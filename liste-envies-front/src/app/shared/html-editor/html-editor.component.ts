@@ -233,7 +233,13 @@ export class HtmlEditorComponent
   }
 
   onChange($event: string) {
-    this._onChange && this._onChange($event);
-    this.contentChange.emit($event);
+    // Quill 2 (getSemanticHTML, utilise par ngx-quill 30) serialise chaque espace
+    // ordinaire U+0020 en entite "&nbsp;" : le texte enregistre devient insecable
+    // et se coupe au milieu des mots a l'affichage sur petit ecran. On restaure
+    // les espaces ordinaires ; une vraie espace insecable (U+00A0) n'est pas
+    // emise comme entite par getSemanticHTML et est donc preservee.
+    const content = $event ? $event.replace(/&nbsp;/g, " ") : $event;
+    this._onChange && this._onChange(content);
+    this.contentChange.emit(content);
   }
 }
