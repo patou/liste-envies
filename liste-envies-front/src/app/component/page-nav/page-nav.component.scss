@@ -134,6 +134,8 @@
         align-items: center;
         justify-content: center;
         padding: 0;
+        // inline-flex change la baseline du bouton dans la barre : realigne avec les icones voisines
+        vertical-align: middle;
       }
     }
   }
