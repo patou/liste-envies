@@ -17,12 +17,12 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 import {
   Auth,
   GoogleAuthProvider,
-  FacebookAuthProvider,
   signInWithPopup,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   sendPasswordResetEmail,
-  updateProfile
+  updateProfile,
+  User
 } from "@angular/fire/auth";
 import { AuthService } from "../../service/auth.service";
 import { FirebaseAuthErrorService } from "../../service/firebase-auth-error.service";
@@ -147,21 +147,6 @@ export class LoginDialogComponent implements OnInit {
       this.successCallback(result.user);
     } catch (error) {
       console.error("Erreur lors de la connexion avec Google:", error);
-      const errorMessage = this.firebaseAuthErrorService.getErrorMessage(error);
-      this.showSnackBar(errorMessage.message);
-    } finally {
-      this.isLoading = false;
-    }
-  }
-
-  async signInWithFacebook() {
-    try {
-      this.isLoading = true;
-      const provider = new FacebookAuthProvider();
-      const result = await signInWithPopup(this.auth, provider);
-      this.successCallback(result.user);
-    } catch (error) {
-      console.error("Erreur lors de la connexion avec Facebook:", error);
       const errorMessage = this.firebaseAuthErrorService.getErrorMessage(error);
       this.showSnackBar(errorMessage.message);
     } finally {
@@ -308,7 +293,7 @@ export class LoginDialogComponent implements OnInit {
     });
   }
 
-  successCallback(signInSuccessData) {
+  successCallback(signInSuccessData: User) {
     this.dialogRef.close(signInSuccessData);
   }
 }
