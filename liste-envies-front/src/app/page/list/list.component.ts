@@ -217,7 +217,16 @@ export class ListComponent implements OnInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes.list && changes.list.currentValue) {
-      this.whishList$ = changes.list.currentValue;
+      if (this.demo) {
+        // Mode aperçu (édition de liste) : pas de store Akita ; on applique
+        // directement la liste reçue pour que l'aperçu (image de fond, couleurs)
+        // suive les options en cours d'édition.
+        this.list = changes.list.currentValue;
+        this.backgroundImage = this.listBackgroundImg();
+        this.colorManagementService.setColorFromUrl(this.getUrlImage());
+      } else {
+        this.whishList$ = changes.list.currentValue;
+      }
     }
   }
 

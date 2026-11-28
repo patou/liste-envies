@@ -134,7 +134,12 @@
         align-items: center;
         justify-content: center;
         padding: 0;
-        // inline-flex change la baseline du bouton dans la barre : realigne avec les icones voisines
+      }
+
+      // Les boutons inline-flex de la barre s'alignent par baseline : avec un contenu
+      // different (icones vs avatar), l'avatar se retrouvait ~7px plus bas que les icones.
+      // L'alignement middle partage par tous les boutons les cale sur la meme reference.
+      button[mat-icon-button] {
         vertical-align: middle;
       }
     }
