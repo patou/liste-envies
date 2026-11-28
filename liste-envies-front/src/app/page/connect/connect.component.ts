@@ -8,7 +8,6 @@ import { LoginPopUpService } from "../../service/login-pop-up.service";
 import {
   Auth,
   GoogleAuthProvider,
-  FacebookAuthProvider,
   signInWithPopup
 } from "@angular/fire/auth";
 import { MatCard } from "@angular/material/card";
@@ -51,16 +50,7 @@ export class ConnectComponent implements OnInit {
     }
   }
 
-  async signInWithFacebook() {
-    try {
-      const provider = new FacebookAuthProvider();
-      await signInWithPopup(this.fireAuth, provider);
-    } catch (error) {
-      console.error("Erreur lors de la connexion avec Facebook:", error);
-    }
-  }
-
   connect() {
-    this.loginPopUp.openLoginPopUp().subscribe(result => {});
+    this.loginPopUp.openLoginPopUp().subscribe(() => {});
   }
 }
