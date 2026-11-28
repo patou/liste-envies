@@ -31,7 +31,7 @@
     <div class="auth-forms">
       <p class="intro-text">
         Si vous n'avez pas de compte, vous pouvez en créer un ci-dessous ou
-        utiliser un compte social (exemple Google ou Facebook). Sinon entrez
+        utiliser un compte social (exemple Google). Sinon entrez
         votre login et mot de passe pour vous connecter via votre compte "liste
         d'envies".
       </p>
@@ -292,16 +292,6 @@
         >
           <mat-icon>login</mat-icon>
           Google
-        </button>
-
-        <button
-          mat-raised-button
-          (click)="signInWithFacebook()"
-          class="provider-button btn-facebook"
-          [disabled]="isLoading"
-        >
-          <mat-icon>login</mat-icon>
-          Facebook
         </button>
       </div>
 
