@@ -245,7 +245,7 @@
                     >
                   </button>-->
           @if (user$ | async; as user) {
-          <button mat-icon-button [matMenuTriggerFor]="userMenu">
+          <button mat-icon-button class="avatar-menu-button" [matMenuTriggerFor]="userMenu">
             <app-avatar
               [name]="user.displayName || user.email"
               [gravatarId]="user.email"

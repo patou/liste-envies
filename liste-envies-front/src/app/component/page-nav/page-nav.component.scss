@@ -126,6 +126,17 @@
         float: left;
         margin-right: 10px;
       }
+
+      // Centre l'avatar 30px dans le mat-icon-button : en inline-block avec padding 8px,
+      // la zone de contenu ne fait que 24px et l'avatar debordait vers le bas
+      button.avatar-menu-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        // inline-flex change la baseline du bouton dans la barre : realigne avec les icones voisines
+        vertical-align: middle;
+      }
     }
   }
 
