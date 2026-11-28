@@ -68,10 +68,12 @@
       </span>
     </div>
     <div class="wish-subtitle layout-row space-between-stretch">
+      @if (wishItem.date) {
       <span matTooltip="{{ wishItem.date | date: 'long' }}" class="date"
         ><mat-icon>date_range</mat-icon>
         {{ wishItem.date | amLocal: "fr" | amTimeAgo }}</span
       >
+      }
       <div
         class="owner"
         matTooltip="{{ wishItem?.owner?.name }} : {{ wishItem?.owner?.email }}"
@@ -204,46 +206,42 @@
           }}
         </mat-panel-title>
       </mat-expansion-panel-header>
-      <mat-list>
+      <div class="comments-list">
         @if (wishItem.comments && wishItem.comments.length > 0) { @for ( comment
-        of wishItem.comments; track comment; let even = $even; let odd = $odd;
-        let last = $last) {
-        <mat-list-item
-          class="comment_item"
-          [ngClass]="{ even: even, odd: odd }"
-        >
+        of wishItem.comments; track comment; let last = $last) {
+        <div class="comment_item">
           <app-avatar
-            matListAvatar
+            class="comment_avatar"
             [name]="comment.from?.name || comment.from?.email"
             [gravatarId]="comment.from?.email"
-            size="40"
+            size="32"
             [round]="true"
             [matTooltip]="comment?.from?.name"
           ></app-avatar>
-          <p matLine>
-            de
-            <span [matTooltip]="comment?.from?.email">
-              <mat-icon inline="true">person</mat-icon>
-              <b>{{ comment?.from?.name }}</b></span
-            >
-            il y
-            <span
-              title="{{ comment?.date | date: 'long' }}"
-              [matTooltip]="comment?.date | date: 'long'"
-            >
-              <mat-icon inline="true">date_range</mat-icon>
-              {{ comment?.date | amLocal: "fr" | amTimeAgo }}
-            </span>
-          </p>
-          <h6 matLine><span [innerHTML]="comment?.text"></span></h6>
-          @if (!last) {
-          <mat-divider [inset]="true"></mat-divider>
-          }
-        </mat-list-item>
+          <div class="comment_content">
+            <p class="comment_meta">
+              de
+              <b [matTooltip]="comment?.from?.email">{{
+                comment?.from?.name
+              }}</b>
+              @if (comment?.date) {
+              <span
+                class="comment_date"
+                [matTooltip]="comment?.date | date: 'long'"
+              >
+                {{ comment?.date | amLocal: "fr" | amTimeAgo }}
+              </span>
+              }
+            </p>
+            <div class="comment_text" [innerHTML]="comment?.text"></div>
+          </div>
+        </div>
+        @if (!last) {
+        <mat-divider></mat-divider>
         }
-        <mat-divider inset="true"></mat-divider>
         }
-      </mat-list>
+        }
+      </div>
       <ng-template matExpansionPanelContent>
         @if (wishItem.canParticipate) {
         <mat-action-row class="add_comment">
@@ -296,7 +294,7 @@
     </mat-label>
     } @if (wishItem.userTake?.length > 0) {
     <mat-label color="warn" disableRipple="true" class="userGiven">
-      <span>Sera offert par</span>
+      <span class="userGiven-label">Sera offert par</span>
       @for (userGiven of wishItem.userTake; track userGiven; let last = $last) {
       <span matTooltip="{{ userGiven?.name }} : {{ userGiven?.email }}">
         <app-avatar

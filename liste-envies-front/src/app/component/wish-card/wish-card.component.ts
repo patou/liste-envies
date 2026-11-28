@@ -46,7 +46,7 @@ import { MatIcon } from "@angular/material/icon";
 import { MatTooltip } from "@angular/material/tooltip";
 import { MatMenuTrigger, MatMenu, MatMenuItem } from "@angular/material/menu";
 import { AvatarComponent } from "../../shared/avatar/avatar.component";
-import { MatDivider, MatList, MatListItem } from "@angular/material/list";
+import { MatDivider } from "@angular/material/list";
 import {
   MatChipOption,
   MatChipListbox,
@@ -113,9 +113,6 @@ import { TruncatePipe } from "../../shared/pipes/truncate.pipe";
     MatExpansionPanelHeader,
     MatExpansionPanelTitle,
     MatBadge,
-    MatList,
-    MatListItem,
-    MatLine,
     MatExpansionPanelContent,
     MatExpansionPanelActionRow,
     MatFormField,
