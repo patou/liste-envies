@@ -9,7 +9,7 @@ import {
 } from "@angular/common/http";
 import { MatDialog } from "@angular/material/dialog";
 import { Auth, user, signOut } from "@angular/fire/auth";
-import { distinct, map, tap } from "rxjs/operators";
+import { distinctUntilChanged, map, tap } from "rxjs/operators";
 import { WishesListService } from "../state/wishes/wishes-list.service";
 import { UserService } from "../state/app/user.service";
 import { UserQuery } from "../state/app/user.query";
@@ -47,7 +47,13 @@ export class AuthService implements HttpInterceptor {
   private subscribeToAuthState(): Promise<boolean> {
     user(this.auth)
       .pipe(
-        distinct((user: FirebaseUser | null) => user?.uid),
+        // Ne pas utiliser distinct() ici : il memorise toutes les cles vues,
+        // donc apres un premier etat "non connecte" (uid undefined), la
+        // deconnexion (retour a null) etait filtree et jamais appliquee.
+        distinctUntilChanged(
+          (previous: FirebaseUser | null, current: FirebaseUser | null) =>
+            previous?.uid === current?.uid
+        ),
         tap(this.emitInitEventForFirstTime())
       )
       .subscribe(
