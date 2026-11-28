@@ -293,7 +293,7 @@ export class LoginDialogComponent implements OnInit {
     });
   }
 
-  successCallback(signInSuccessData: User) {
+  successCallback(signInSuccessData: User | false) {
     this.dialogRef.close(signInSuccessData);
   }
 }
