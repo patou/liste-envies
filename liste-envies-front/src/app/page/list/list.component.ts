@@ -218,12 +218,19 @@ export class ListComponent implements OnInit, OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     if (changes.list && changes.list.currentValue) {
       if (this.demo) {
-        // Mode aperçu (édition de liste) : pas de store Akita ; on applique
-        // directement la liste reçue pour que l'aperçu (image de fond, couleurs)
-        // suive les options en cours d'édition.
-        this.list = changes.list.currentValue;
-        this.backgroundImage = this.listBackgroundImg();
-        this.colorManagementService.setColorFromUrl(this.getUrlImage());
+        // Mode aperçu (édition de liste) : pas de store Akita. On ne met à jour
+        // que le fond et les couleurs, sans assigner this.list : l'objet reçu du
+        // formulaire est partiel et réveillerait les bindings du template
+        // (list.type, list.owners, ...) sur des champs absents.
+        const picture =
+          changes.list.currentValue && changes.list.currentValue.picture;
+        const url = picture
+          ? picture.startsWith("http")
+            ? picture
+            : `assets/${picture}`
+          : "assets/img/default.jpg";
+        this.backgroundImage = `url(${url})`;
+        this.colorManagementService.setColorFromUrl(url);
       } else {
         this.whishList$ = changes.list.currentValue;
       }
