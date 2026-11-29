@@ -132,6 +132,11 @@ export class AddUpdateListComponent implements OnInit {
   // true une fois que la liste complete (avec ses membres) a ete chargee :
   // le resume issu de l'index des listes ne porte pas les utilisateurs (users=null)
   private usersLoadedFromServer: boolean = false;
+  // Dernier etat des membres connu du serveur, et vrai si l'utilisateur a
+  // modifie les partages depuis : permet de reconcilier sans perdre ni un
+  // ajout explicite ni un retrait explicite quand une emission du store arrive.
+  private lastServerUsers: UserShare[] = [];
+  private usersDirty: boolean = false;
 
   constructor(
     private _formBuilder: UntypedFormBuilder,
@@ -182,8 +187,7 @@ export class AddUpdateListComponent implements OnInit {
           const { users, ...rest } = wishlist;
           this.wishListFormGroup.patchValue(rest);
           if (users != null) {
-            this.usersLoadedFromServer = true;
-            this.wishListFormGroup.get("users").setValue(users);
+            this.applyServerUsers(users);
           }
           this.onChanges(wishlist);
           this.cd.markForCheck();
@@ -249,6 +253,9 @@ export class AddUpdateListComponent implements OnInit {
         if (!changes) {
           return;
         }
+        // Seules les modifications explicites arrivent ici : les setValue
+        // programmes depuis le serveur utilisent emitEvent:false.
+        this.usersDirty = true;
         const wishlist: Partial<WishList> = {};
         wishlist.owners = changes.filter(user => user.type === "OWNER");
 
@@ -308,10 +315,7 @@ export class AddUpdateListComponent implements OnInit {
         .getWishListFullInfos(this.wishListFormGroup.getRawValue().name)
         .subscribe({
           next: fullList => {
-            this.usersLoadedFromServer = true;
-            this.wishListFormGroup
-              .get("users")
-              .setValue(fullList.users || []);
+            this.applyServerUsers(fullList.users || []);
             this.createorUpdateList();
           },
           error: () => {
@@ -334,12 +338,55 @@ export class AddUpdateListComponent implements OnInit {
     this.wishListService.createOrReplace(rawValue).subscribe({
       next: newList => {
         this.sending = false;
+        this.usersDirty = false;
+        this.lastServerUsers = rawValue.users || [];
         this.router.navigate(["/", newList.name]);
       },
       error: () => {
         this.sending = false;
       }
     });
+  }
+
+  private applyServerUsers(serverUsers: UserShare[]) {
+    const reconciled = this.reconcileUsers(serverUsers || []);
+    this.lastServerUsers = serverUsers || [];
+    this.usersLoadedFromServer = true;
+    this.wishListFormGroup
+      .get("users")
+      .setValue(reconciled, { emitEvent: false });
+    const same =
+      reconciled.length === this.lastServerUsers.length &&
+      reconciled.every(u =>
+        this.lastServerUsers.some(s => s && s.email === (u && u.email))
+      );
+    this.usersDirty = !same;
+  }
+
+  // Reapplique les ajouts/retraits explicites faits sur le formulaire (par
+  // rapport au dernier etat serveur connu) sur une nouvelle emission serveur,
+  // pour ne perdre ni un ajout ni un retrait explicite.
+  private reconcileUsers(serverUsers: UserShare[]): UserShare[] {
+    if (!this.usersDirty) {
+      return serverUsers;
+    }
+    const formUsers: UserShare[] =
+      this.wishListFormGroup.get("users").value || [];
+    const formEmails = new Set(formUsers.map(u => u && u.email));
+    const lastEmails = new Set(
+      this.lastServerUsers.map(u => u && u.email)
+    );
+    const removedEmails = new Set(
+      this.lastServerUsers
+        .filter(u => u && !formEmails.has(u.email))
+        .map(u => u.email)
+    );
+    const added = formUsers.filter(u => u && !lastEmails.has(u.email));
+    const serverEmails = new Set(serverUsers.map(u => u && u.email));
+    return [
+      ...serverUsers.filter(u => u && !removedEmails.has(u.email)),
+      ...added.filter(u => !serverEmails.has(u.email))
+    ];
   }
 
   private getOwner() {
