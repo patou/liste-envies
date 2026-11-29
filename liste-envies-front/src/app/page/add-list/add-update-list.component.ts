@@ -14,6 +14,11 @@ import { WishItem } from "../../models/WishItem";
 import { DemoService } from "../../state/wishes/demo/demo.service";
 import { WishService } from "../../state/wishes/wish.service";
 import { WishesListService } from "../../state/wishes/wishes-list.service";
+import {
+  applyServerShareUsers,
+  saveListPreservingShares,
+  shouldApplyServerUsers
+} from "./add-update-list.users";
 import { UserQuery } from "../../state/app/user.query";
 import { UserState } from "../../state/app/user.store";
 import {
@@ -186,7 +191,7 @@ export class AddUpdateListComponent implements OnInit {
           // sauvegarde planterait (users null) ou effacerait les partages.
           const { users, ...rest } = wishlist;
           this.wishListFormGroup.patchValue(rest);
-          if (users != null) {
+          if (shouldApplyServerUsers(users)) {
             this.applyServerUsers(users);
           }
           this.onChanges(wishlist);
@@ -306,87 +311,44 @@ export class AddUpdateListComponent implements OnInit {
   }
 
   createorUpdateList() {
-    this.sending = true;
-    if (this.edit && !this.usersLoadedFromServer) {
-      // Les membres n'ont jamais ete charges dans le formulaire : recharger la
-      // liste complete pour preserver les partages existants au lieu d'envoyer
-      // un users vide (qui les effacerait) ou null (qui ferait echouer l'appel).
-      this.wishService
-        .getWishListFullInfos(this.wishListFormGroup.getRawValue().name)
-        .subscribe({
-          next: fullList => {
-            this.applyServerUsers(fullList.users || []);
-            this.createorUpdateList();
-          },
-          error: () => {
-            this.sending = false;
-          }
-        });
-      return;
-    }
-    const rawValue: WishList = this.wishListFormGroup.getRawValue();
-
-    if (rawValue.users.length === 0) {
-      const owner = this.getOwner();
-      rawValue.users = [owner];
-    }
-
-    rawValue.owners = rawValue.users.filter(
-      userShare => userShare.type === "OWNER"
-    );
-
-    this.wishListService.createOrReplace(rawValue).subscribe({
-      next: newList => {
-        this.sending = false;
-        this.usersDirty = false;
-        this.lastServerUsers = rawValue.users || [];
-        this.router.navigate(["/", newList.name]);
+    saveListPreservingShares({
+      edit: this.edit,
+      usersLoadedFromServer: this.usersLoadedFromServer,
+      setSending: sending => (this.sending = sending),
+      loadFullList: () =>
+        this.wishService.getWishListFullInfos(
+          this.wishListFormGroup.getRawValue().name
+        ),
+      applyServerUsers: users => this.applyServerUsers(users),
+      getRawUsers: () => this.wishListFormGroup.getRawValue().users,
+      getOwnerFallback: () => this.getOwner(),
+      save: (users, owners) => {
+        const rawValue: WishList = this.wishListFormGroup.getRawValue();
+        rawValue.users = users;
+        rawValue.owners = owners;
+        return this.wishListService.createOrReplace(rawValue);
       },
-      error: () => {
-        this.sending = false;
+      onSaved: (newList, users) => {
+        this.usersDirty = false;
+        this.lastServerUsers = users || [];
+        this.router.navigate(["/", newList.name]);
       }
     });
   }
 
   private applyServerUsers(serverUsers: UserShare[]) {
-    const reconciled = this.reconcileUsers(serverUsers || []);
-    this.lastServerUsers = serverUsers || [];
+    const result = applyServerShareUsers(
+      serverUsers || [],
+      this.lastServerUsers,
+      this.wishListFormGroup.get("users").value || [],
+      this.usersDirty
+    );
+    this.lastServerUsers = result.lastServerUsers;
     this.usersLoadedFromServer = true;
+    this.usersDirty = result.usersDirty;
     this.wishListFormGroup
       .get("users")
-      .setValue(reconciled, { emitEvent: false });
-    const same =
-      reconciled.length === this.lastServerUsers.length &&
-      reconciled.every(u =>
-        this.lastServerUsers.some(s => s && s.email === (u && u.email))
-      );
-    this.usersDirty = !same;
-  }
-
-  // Reapplique les ajouts/retraits explicites faits sur le formulaire (par
-  // rapport au dernier etat serveur connu) sur une nouvelle emission serveur,
-  // pour ne perdre ni un ajout ni un retrait explicite.
-  private reconcileUsers(serverUsers: UserShare[]): UserShare[] {
-    if (!this.usersDirty) {
-      return serverUsers;
-    }
-    const formUsers: UserShare[] =
-      this.wishListFormGroup.get("users").value || [];
-    const formEmails = new Set(formUsers.map(u => u && u.email));
-    const lastEmails = new Set(
-      this.lastServerUsers.map(u => u && u.email)
-    );
-    const removedEmails = new Set(
-      this.lastServerUsers
-        .filter(u => u && !formEmails.has(u.email))
-        .map(u => u.email)
-    );
-    const added = formUsers.filter(u => u && !lastEmails.has(u.email));
-    const serverEmails = new Set(serverUsers.map(u => u && u.email));
-    return [
-      ...serverUsers.filter(u => u && !removedEmails.has(u.email)),
-      ...added.filter(u => !serverEmails.has(u.email))
-    ];
+      .setValue(result.users, { emitEvent: false });
   }
 
   private getOwner() {
