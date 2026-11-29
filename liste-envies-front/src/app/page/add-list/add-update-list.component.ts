@@ -12,6 +12,7 @@ import { LatinizePipe } from "../../shared/pipes/latinize.pipe";
 import { Subject } from "rxjs";
 import { WishItem } from "../../models/WishItem";
 import { DemoService } from "../../state/wishes/demo/demo.service";
+import { WishService } from "../../state/wishes/wish.service";
 import { WishesListService } from "../../state/wishes/wishes-list.service";
 import { UserQuery } from "../../state/app/user.query";
 import { UserState } from "../../state/app/user.store";
@@ -128,11 +129,15 @@ export class AddUpdateListComponent implements OnInit {
   public sending: boolean;
   public wishListFormGroup: UntypedFormGroup;
   public edit: boolean = false;
+  // true une fois que la liste complete (avec ses membres) a ete chargee :
+  // le resume issu de l'index des listes ne porte pas les utilisateurs (users=null)
+  private usersLoadedFromServer: boolean = false;
 
   constructor(
     private _formBuilder: UntypedFormBuilder,
     private latinize: LatinizePipe,
     private demoService: DemoService,
+    private wishService: WishService,
     private wishListService: WishesListService,
     private wishesListQuery: WishesListQuery,
     private wishQuery: WishQuery,
@@ -171,7 +176,15 @@ export class AddUpdateListComponent implements OnInit {
         .selectActive()
         .pipe(untilDestroyed(this))
         .subscribe((wishlist: WishList) => {
-          this.wishListFormGroup.patchValue(wishlist);
+          // Le resume de liste (index) n'a pas les membres (users=null) : ne
+          // jamais laisser un tel resume vider le champ des partages, sinon la
+          // sauvegarde planterait (users null) ou effacerait les partages.
+          const { users, ...rest } = wishlist;
+          this.wishListFormGroup.patchValue(rest);
+          if (users != null) {
+            this.usersLoadedFromServer = true;
+            this.wishListFormGroup.get("users").setValue(users);
+          }
           this.onChanges(wishlist);
           this.cd.markForCheck();
         });
@@ -233,6 +246,9 @@ export class AddUpdateListComponent implements OnInit {
       .get("users")
       .valueChanges.pipe(untilDestroyed(this))
       .subscribe((changes: UserShare[]) => {
+        if (!changes) {
+          return;
+        }
         const wishlist: Partial<WishList> = {};
         wishlist.owners = changes.filter(user => user.type === "OWNER");
 
@@ -284,6 +300,26 @@ export class AddUpdateListComponent implements OnInit {
 
   createorUpdateList() {
     this.sending = true;
+    if (this.edit && !this.usersLoadedFromServer) {
+      // Les membres n'ont jamais ete charges dans le formulaire : recharger la
+      // liste complete pour preserver les partages existants au lieu d'envoyer
+      // un users vide (qui les effacerait) ou null (qui ferait echouer l'appel).
+      this.wishService
+        .getWishListFullInfos(this.wishListFormGroup.getRawValue().name)
+        .subscribe({
+          next: fullList => {
+            this.usersLoadedFromServer = true;
+            this.wishListFormGroup
+              .get("users")
+              .setValue(fullList.users || []);
+            this.createorUpdateList();
+          },
+          error: () => {
+            this.sending = false;
+          }
+        });
+      return;
+    }
     const rawValue: WishList = this.wishListFormGroup.getRawValue();
 
     if (rawValue.users.length === 0) {
@@ -295,9 +331,14 @@ export class AddUpdateListComponent implements OnInit {
       userShare => userShare.type === "OWNER"
     );
 
-    this.wishListService.createOrReplace(rawValue).subscribe(newList => {
-      this.sending = false;
-      this.router.navigate(["/", newList.name]);
+    this.wishListService.createOrReplace(rawValue).subscribe({
+      next: newList => {
+        this.sending = false;
+        this.router.navigate(["/", newList.name]);
+      },
+      error: () => {
+        this.sending = false;
+      }
     });
   }
 
