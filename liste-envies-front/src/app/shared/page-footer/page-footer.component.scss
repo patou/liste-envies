@@ -1,16 +1,44 @@
 footer {
   margin: 0 5px;
-  color: grey;
+  padding: 5px 0;
+  color: #555;
   font-size: 0.8em;
   text-align: center;
   display: flex;
-  justify-content: space-evenly;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
 
-  div {
+  .links {
     display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 16px;
+    white-space: nowrap;
+  }
+
+  .credits {
+    text-wrap: balance;
+  }
+
+  .build-info {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  footer {
+    flex-direction: row;
     justify-content: space-between;
-    a {
-      margin: 5px;
+    align-items: center;
+    gap: 16px;
+    padding: 5px 16px;
+
+    .credits {
+      flex: 1;
     }
   }
 }

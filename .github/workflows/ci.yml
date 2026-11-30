@@ -39,6 +39,13 @@ jobs:
       - name: Installer les dependances
         working-directory: liste-envies-front
         run: yarn install --frozen-lockfile
+      - name: Version affichee dans le footer (branche et commit)
+        working-directory: liste-envies-front
+        env:
+          BUILD_COMMIT: ${{ github.sha }}
+        run: |
+          # Branche + commit court (7 caracteres)
+          BUILD_LABEL="${GITHUB_REF_NAME} @ ${GITHUB_SHA:0:7}" node scripts/write-build-info.mjs
       - name: Build frontend
         working-directory: liste-envies-front
         run: |
