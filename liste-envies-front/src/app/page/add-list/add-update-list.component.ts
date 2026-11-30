@@ -1,16 +1,24 @@
 import { ChangeDetectorRef, Component, OnInit } from "@angular/core";
 import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  Validators
+  UntypedFormBuilder,
+  UntypedFormControl,
+  UntypedFormGroup,
+  Validators,
+  FormsModule,
+  ReactiveFormsModule
 } from "@angular/forms";
 import { UserShare, WishList } from "../../models/WishList";
-import { LatinizePipe } from "ng-pipes";
+import { LatinizePipe } from "../../shared/pipes/latinize.pipe";
 import { Subject } from "rxjs";
 import { WishItem } from "../../models/WishItem";
 import { DemoService } from "../../state/wishes/demo/demo.service";
+import { WishService } from "../../state/wishes/wish.service";
 import { WishesListService } from "../../state/wishes/wishes-list.service";
+import {
+  applyServerShareUsers,
+  saveListPreservingShares,
+  shouldApplyServerUsers
+} from "./add-update-list.users";
 import { UserQuery } from "../../state/app/user.query";
 import { UserState } from "../../state/app/user.store";
 import {
@@ -18,26 +26,93 @@ import {
   WishListTypeLabelOrder,
   WishListTypePicture
 } from "../../models/const";
-import { Router } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
-import { debounceTime } from "rxjs/operators";
+import { debounceTime, filter } from "rxjs/operators";
 import { merge } from "rxjs";
 
 import { WishesListQuery } from "../../state/wishes/wishes-list.query";
 import { WishQuery } from "../../state/wishes/wish.query";
-import * as moment from "moment";
+import moment from "moment";
+import {
+  MatStepper,
+  MatStep,
+  MatStepLabel,
+  MatStepperNext,
+  MatStepperPrevious
+} from "@angular/material/stepper";
+import {
+  MatFormField,
+  MatLabel,
+  MatInput,
+  MatPrefix,
+  MatSuffix,
+  MatHint
+} from "@angular/material/input";
+import { MatSelect, MatSelectTrigger } from "@angular/material/select";
+import { ListTypeIcon } from "../../shared/list-type-icon/list-type-icon.component";
+import { MatOption } from "@angular/material/autocomplete";
+import {
+  MatDatepickerInput,
+  MatDatepickerToggle,
+  MatDatepicker
+} from "@angular/material/datepicker";
+import { HtmlEditorComponent } from "../../shared/html-editor/html-editor.component";
+import { MatButton } from "@angular/material/button";
+import { MatRadioGroup, MatRadioButton } from "@angular/material/radio";
+import { MatCheckbox } from "@angular/material/checkbox";
+import { UserShareComponent } from "../../shared/user-share/user-share.component";
+import { MatGridList, MatGridTile } from "@angular/material/grid-list";
+import { NgClass } from "@angular/common";
+import { MatDivider } from "@angular/material/list";
+import { MatProgressBar } from "@angular/material/progress-bar";
+import { ListComponent } from "../list/list.component";
 
 @UntilDestroy()
 @Component({
   selector: "app-add-update-list",
   templateUrl: "./add-update-list.component.html",
-  styleUrls: ["./add-update-list.component.scss"]
+  styleUrls: ["./add-update-list.component.scss"],
+  imports: [
+    FormsModule,
+    ReactiveFormsModule,
+    MatStepper,
+    MatStep,
+    MatStepLabel,
+    MatFormField,
+    MatLabel,
+    MatInput,
+    MatPrefix,
+    MatSelect,
+    MatSelectTrigger,
+    ListTypeIcon,
+    MatOption,
+    MatDatepickerInput,
+    MatDatepickerToggle,
+    MatSuffix,
+    MatDatepicker,
+    HtmlEditorComponent,
+    MatHint,
+    MatButton,
+    MatStepperNext,
+    MatRadioGroup,
+    MatRadioButton,
+    MatCheckbox,
+    UserShareComponent,
+    MatStepperPrevious,
+    MatGridList,
+    MatGridTile,
+    NgClass,
+    MatDivider,
+    MatProgressBar,
+    ListComponent
+  ]
 })
 export class AddUpdateListComponent implements OnInit {
   isLinear = false;
-  nameFormGroup: FormGroup;
-  secondFormGroup: FormGroup;
-  addUsers = new FormControl([]);
+  nameFormGroup: UntypedFormGroup;
+  secondFormGroup: UntypedFormGroup;
+  addUsers = new UntypedFormControl([]);
   wishList: WishList = {
     title: "",
     name: "",
@@ -55,21 +130,31 @@ export class AddUpdateListComponent implements OnInit {
   wishListTypeLabelOrder = WishListTypeLabelOrder;
   previewAs: "OWNER" | "REGISTRER" | "PUBLIC" = "OWNER";
   demoWhishs: Subject<WishItem[]> = new Subject<WishItem[]>();
-  startDate = moment().month(1);
+  startDate = moment({ month: 1 });
   public sending: boolean;
-  public wishListFormGroup: FormGroup;
+  public wishListFormGroup: UntypedFormGroup;
   public edit: boolean = false;
+  // true une fois que la liste complete (avec ses membres) a ete chargee :
+  // le resume issu de l'index des listes ne porte pas les utilisateurs (users=null)
+  private usersLoadedFromServer: boolean = false;
+  // Dernier etat des membres connu du serveur, et vrai si l'utilisateur a
+  // modifie les partages depuis : permet de reconcilier sans perdre ni un
+  // ajout explicite ni un retrait explicite quand une emission du store arrive.
+  private lastServerUsers: UserShare[] = [];
+  private usersDirty: boolean = false;
 
   constructor(
-    private _formBuilder: FormBuilder,
+    private _formBuilder: UntypedFormBuilder,
     private latinize: LatinizePipe,
     private demoService: DemoService,
+    private wishService: WishService,
     private wishListService: WishesListService,
     private wishesListQuery: WishesListQuery,
     private wishQuery: WishQuery,
     private user: UserQuery,
     private router: Router,
-    private cd: ChangeDetectorRef
+    private cd: ChangeDetectorRef,
+    private route: ActivatedRoute
   ) {}
 
   get wishListTypePicture(): any[] {
@@ -101,7 +186,14 @@ export class AddUpdateListComponent implements OnInit {
         .selectActive()
         .pipe(untilDestroyed(this))
         .subscribe((wishlist: WishList) => {
-          this.wishListFormGroup.patchValue(wishlist);
+          // Le resume de liste (index) n'a pas les membres (users=null) : ne
+          // jamais laisser un tel resume vider le champ des partages, sinon la
+          // sauvegarde planterait (users null) ou effacerait les partages.
+          const { users, ...rest } = wishlist;
+          this.wishListFormGroup.patchValue(rest);
+          if (shouldApplyServerUsers(users)) {
+            this.applyServerUsers(users);
+          }
           this.onChanges(wishlist);
           this.cd.markForCheck();
         });
@@ -163,6 +255,12 @@ export class AddUpdateListComponent implements OnInit {
       .get("users")
       .valueChanges.pipe(untilDestroyed(this))
       .subscribe((changes: UserShare[]) => {
+        if (!changes) {
+          return;
+        }
+        // Seules les modifications explicites arrivent ici : les setValue
+        // programmes depuis le serveur utilisent emitEvent:false.
+        this.usersDirty = true;
         const wishlist: Partial<WishList> = {};
         wishlist.owners = changes.filter(user => user.type === "OWNER");
 
@@ -181,6 +279,15 @@ export class AddUpdateListComponent implements OnInit {
       .subscribe(value => this.onChanges(value));
 
     this.changesdemoWish();
+
+    this.route.queryParams
+      .pipe(filter(params => !!params.name))
+      .subscribe(params => {
+        this.wishListFormGroup.get("title").setValue(params.name);
+        this.wishListFormGroup
+          .get("name")
+          .setValue(this.formatUrlName(params.name));
+      });
   }
 
   changeName(name) {
@@ -204,22 +311,44 @@ export class AddUpdateListComponent implements OnInit {
   }
 
   createorUpdateList() {
-    this.sending = true;
-    const rawValue: WishList = this.wishListFormGroup.getRawValue();
-
-    if (rawValue.users.length === 0) {
-      const owner = this.getOwner();
-      rawValue.users = [owner];
-    }
-
-    rawValue.owners = rawValue.users.filter(
-      userShare => userShare.type === "OWNER"
-    );
-
-    this.wishListService.createOrReplace(rawValue).subscribe(newList => {
-      this.sending = false;
-      this.router.navigate(["/", newList.name]);
+    saveListPreservingShares({
+      edit: this.edit,
+      usersLoadedFromServer: this.usersLoadedFromServer,
+      setSending: sending => (this.sending = sending),
+      loadFullList: () =>
+        this.wishService.getWishListFullInfos(
+          this.wishListFormGroup.getRawValue().name
+        ),
+      applyServerUsers: users => this.applyServerUsers(users),
+      getRawUsers: () => this.wishListFormGroup.getRawValue().users,
+      getOwnerFallback: () => this.getOwner(),
+      save: (users, owners) => {
+        const rawValue: WishList = this.wishListFormGroup.getRawValue();
+        rawValue.users = users;
+        rawValue.owners = owners;
+        return this.wishListService.createOrReplace(rawValue);
+      },
+      onSaved: (newList, users) => {
+        this.usersDirty = false;
+        this.lastServerUsers = users || [];
+        this.router.navigate(["/", newList.name]);
+      }
     });
+  }
+
+  private applyServerUsers(serverUsers: UserShare[]) {
+    const result = applyServerShareUsers(
+      serverUsers || [],
+      this.lastServerUsers,
+      this.wishListFormGroup.get("users").value || [],
+      this.usersDirty
+    );
+    this.lastServerUsers = result.lastServerUsers;
+    this.usersLoadedFromServer = true;
+    this.usersDirty = result.usersDirty;
+    this.wishListFormGroup
+      .get("users")
+      .setValue(result.users, { emitEvent: false });
   }
 
   private getOwner() {

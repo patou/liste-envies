@@ -2319,6 +2319,18 @@
 }
 
 /** custom CSS **/
+// L'editeur doit remplir son conteneur (form-field MDC) : sans display/width,
+// l'hote inline et le quill-editor inline-block restent retractes (~30px de large)
+// et le champ parait vide et incliquable.
+:host {
+  display: block;
+  width: 100%;
+}
+quill-editor {
+  display: block;
+  width: 100%;
+}
+
 .editor-light {
   .ql-editor {
     overflow: auto;
@@ -2346,7 +2358,10 @@
   }
 }
 
-.form-field-240px .mat-form-field-infix {
+/*TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version.
+ */
+.form-field-240px .mat-form-field-infix,
+.form-field-240px .mat-mdc-form-field-infix {
   height: 240px !important;
   min-height: 240px !important;
   max-height: 240px !important;

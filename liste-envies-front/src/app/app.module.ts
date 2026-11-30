@@ -1,4 +1,4 @@
-import { LOCALE_ID, NgModule } from "@angular/core";
+import { LOCALE_ID, NgModule, provideAppInitializer, inject } from "@angular/core";
 import { registerLocaleData } from "@angular/common";
 import localeFr from "@angular/common/locales/fr";
 
@@ -16,8 +16,7 @@ import { AddUpdateListComponent } from "./page/add-list/add-update-list.componen
 import { HTTP_INTERCEPTORS } from "@angular/common/http";
 import { AuthService } from "./service/auth.service";
 import { LoginDialogComponent } from "./component/login-dialog/login-dialog.component";
-import { WishListResolver } from "./service/wishListResolve";
-import { HttpRestModule } from "ngx-http-annotations";
+import { WishListGuard } from "./service/wishListResolve";
 import { PageNavComponent } from "./component/page-nav/page-nav.component";
 import { LayoutModule } from "@angular/cdk/layout";
 import { MatButtonModule } from "@angular/material/button";
@@ -29,7 +28,7 @@ import { MatToolbarModule } from "@angular/material/toolbar";
 import { MomentModule } from "ngx-moment";
 import "moment/locale/fr";
 import { WishListItemsResolver } from "./service/wishListItemsResolve";
-import { AkitaNgDevtools } from "@datorama/akita-ngdevtools";
+// import { AkitaNgDevtools } from "@datorama/akita-ngdevtools";
 import { environment } from "../environments/environment";
 import { akitaConfig, enableAkitaProdMode } from "@datorama/akita";
 import { NotificationsComponent } from "./component/notifications/notifications.component";
@@ -38,8 +37,12 @@ import { ConnectComponent } from "./page/connect/connect.component";
 import { WishListItemsArchivedResolver } from "./service/wishListItemsArchivedResolve";
 import { ReceivedComponent } from "./page/received/received.component";
 import { WishListItemsReceivedResolver } from "./service/wishListItemsReceivedResolve";
-import { AuthProvider, NgxAuthFirebaseUIModule } from "ngx-auth-firebaseui";
-import { AUTH_PROVIDERS } from "./shared/auth_providers";
+import { provideFirebaseApp } from "@angular/fire/app";
+import { provideAuth } from "@angular/fire/auth";
+import { provideFirestore } from "@angular/fire/firestore";
+import { getApp, getApps, initializeApp } from "firebase/app";
+import { getAuth } from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
 
 akitaConfig({
   resettable: true
@@ -52,9 +55,24 @@ if (environment.production) {
   enableAkitaProdMode();
 }
 
+const app = getApps().length === 0 ? initializeApp(environment.firebaseConfig) : getApp();
+
+
+
 @NgModule({
-  declarations: [
-    AppComponent,
+  declarations: [AppComponent],
+  imports: [
+    AppRoutingModule,
+    SharedModule,
+    LayoutModule,
+    MatToolbarModule,
+    MatButtonModule,
+    MatSidenavModule,
+    MatIconModule,
+    MatListModule,
+    MomentModule,
+    ReactiveFormsModule,
+    // environment.production ? [] : AkitaNgDevtools.forRoot()
     PageComponent,
     HomeComponent,
     ListComponent,
@@ -67,46 +85,35 @@ if (environment.production) {
     ConnectComponent,
     ReceivedComponent
   ],
-  imports: [
-    AppRoutingModule,
-    SharedModule,
-    HttpRestModule,
-    LayoutModule,
-    MatToolbarModule,
-    MatButtonModule,
-    MatSidenavModule,
-    MatIconModule,
-    MatListModule,
-    MomentModule,
-    ReactiveFormsModule,
-    environment.production ? [] : AkitaNgDevtools.forRoot(),
-    NgxAuthFirebaseUIModule.forRoot(environment.firebaseConfig)
-  ],
   providers: [
+    provideFirebaseApp(() => app),
+    provideAuth(() => getAuth(app)),
+    provideFirestore(() => getFirestore(app)),
     {
       provide: HTTP_INTERCEPTORS,
       useClass: AuthService,
       multi: true
     },
     WishListApiService,
-    WishListResolver,
+    WishListGuard,
     WishListItemsResolver,
     WishListItemsArchivedResolver,
     WishListItemsReceivedResolver,
     { provide: LOCALE_ID, useValue: "fr" },
     {
-      provide: AUTH_PROVIDERS,
-      useValue: [
-        AuthProvider.Google,
-        AuthProvider.Facebook,
-        AuthProvider.EmailAndPassword
-      ]
-    },
-    {
       provide: MAT_SNACK_BAR_DEFAULT_OPTIONS,
       useValue: { duration: 2500, horizontalPosition: "right" }
-    }
+    },
+    provideAppInitializer(() => {
+      const authService = inject(AuthService);
+      // Ne pas bloquer l'affichage si Firebase est lent ou injoignable (mobile) :
+      // au-delà de 4 s, l'application démarre, les gardes attendent l'état de connexion.
+      return Promise.race([
+        authService.init(),
+        new Promise<boolean>(resolve => setTimeout(() => resolve(true), 4000))
+      ]);
+    })
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule {}
+export class AppModule { }

@@ -3,7 +3,7 @@ jobs: # a collection of steps
   build-frontend:
     working_directory: ~/liste-envies
     docker:
-      - image: circleci/node:12.18.4
+      - image: cimg/node:24.13
     steps:
       - checkout
       - restore_cache: # restore the saved cache after the first run or if `pom.xml` has changed
@@ -14,7 +14,15 @@ jobs: # a collection of steps
           key: yarn-packages-{{ checksum "liste-envies-front/yarn.lock" }}
           paths:
             - ~/.cache/yarn
-      - run: cd liste-envies-front && yarn run build
+      - run:
+          name: Build Frontend
+          command: |
+             cd liste-envies-front
+             if [ "$CIRCLE_BRANCH" == "master" ]; then
+               yarn run build-prod
+             else
+               yarn run build-recette
+             fi
       - persist_to_workspace:
           root: ~/liste-envies
           paths:
@@ -24,7 +32,7 @@ jobs: # a collection of steps
   build-backend: # runs not using Workflows must have a `build` job as entry point
     working_directory: ~/liste-envies
     docker:
-      - image: circleci/openjdk:8-jdk-stretch
+      - image: cimg/openjdk:25.0
     steps:
       - checkout
       - restore_cache: # restore the saved cache after the first run or if `pom.xml` has changed
@@ -54,7 +62,7 @@ jobs: # a collection of steps
   deploy-test:
     working_directory: ~/liste-envies
     docker:
-      - image: circleci/openjdk:8-jdk-stretch
+      - image: cimg/openjdk:25.0
     steps:
       - checkout
       - attach_workspace:
@@ -85,7 +93,7 @@ jobs: # a collection of steps
   deploy-prod:
     working_directory: ~/liste-envies
     docker:
-      - image: circleci/openjdk:8-jdk-stretch
+      - image: cimg/openjdk:25.0
     steps:
       - checkout
       - attach_workspace:

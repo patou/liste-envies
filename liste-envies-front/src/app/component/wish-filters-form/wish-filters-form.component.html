@@ -1,12 +1,8 @@
 <form
-  fxLayout="row nowrap"
-  fxLayout.lt-lg="row wrap"
-  fxLayoutAlign="space-between center"
-  fxLayoutGap="10px"
-  fxLayoutGap.lt-md="2px"
+  class="form-filters layout-row space-between-center gap-10 layout-row-lt-lg gap-2-lt-md"
   [formGroup]="filtersForm"
-  class="form-filters"
 >
+  <div class="filter-toggles">
   <mat-button-toggle-group
     #typeWishToogle="matButtonToggleGroup"
     formControlName="type"
@@ -45,6 +41,7 @@
       >Commentaires</mat-button-toggle
     >
   </mat-button-toggle-group>
+  </div>
 
   <mat-form-field appearance="fill" class="filters-wish-formfield">
     <mat-label>Recherche</mat-label>
@@ -73,14 +70,15 @@
   </mat-form-field>
 </form>
 <div>
-  <mat-chip-list>
-    <mat-chip
+  <mat-chip-listbox>
+    @for (filter of filters | async; track filter) {
+    <mat-chip-option
       removable="true"
       (removed)="removeFilter(filter.id)"
-      *ngFor="let filter of filters | async"
       matTooltip="Supprimer ce filtre"
       >{{ filter.name }}
       <mat-icon matChipRemove>cancel</mat-icon>
-    </mat-chip>
-  </mat-chip-list>
+    </mat-chip-option>
+    }
+  </mat-chip-listbox>
 </div>

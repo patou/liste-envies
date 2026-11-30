@@ -1,7 +1,5 @@
 package fr.desaintsteban.liste.envies.service;
 
-import com.auth0.jwt.interfaces.Claim;
-import com.auth0.jwt.interfaces.DecodedJWT;
 import com.google.appengine.api.users.User;
 import com.google.appengine.api.users.UserService;
 import com.google.appengine.api.users.UserServiceFactory;
@@ -42,22 +40,9 @@ public final class AppUserService {
             newAppUser.setPicture(user.getPicture());
             newAppUser.setIsAdmin(false);
             newAppUser.setLoginProvider(user.getIssuer());
-        }, appUser -> (!appUser.isAdmin() || !appUser.getEmail().equalsIgnoreCase(user.getEmail()) /*|| !appUser.getPicture() || !appUser.getPicture().equals(user.getPicture())*/));
-    }
-
-    public static AppUser getAppUserFromJwt(DecodedJWT jwt) {
-        Map<String, Claim> user = jwt.getClaims();
-
-
-        return getAppUser(user.get("email").asString(), newAppUser -> {
-            newAppUser.setEmail(user.get("email").asString());
-            newAppUser.setName(user.get("name").asString());
-            if (user.containsKey("picture")) {
-                newAppUser.setPicture(user.get("picture").asString());
-            }
-            newAppUser.setIsAdmin(false);
-            newAppUser.setLoginProvider(user.get("iss").asString());
-        }, appUser -> (!appUser.isAdmin() || !appUser.getEmail().equalsIgnoreCase(user.get("email").asString()) || appUser.getPicture() == null || (appUser.getPicture() != null && !appUser.getPicture().equals(user.get("picture").asString()) ) ));
+        // Ne jamais réécrire un utilisateur existant depuis le jeton : isAdmin est une donnée serveur,
+        // le jeton ne doit ni l'accorder ni le retirer à la connexion.
+        }, appUser -> true);
     }
 
 

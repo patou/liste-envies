@@ -1,66 +1,69 @@
 import { Injectable } from "@angular/core";
-import { Observable } from "rxjs";
-import { User, UserInfo } from "firebase";
+import { lastValueFrom, AsyncSubject, Observable } from "rxjs";
+import type { User as FirebaseUser, UserInfo } from "firebase/auth";
 import {
   HttpEvent,
   HttpHandler,
   HttpInterceptor,
   HttpRequest
 } from "@angular/common/http";
-import { LoginDialogComponent } from "../component/login-dialog/login-dialog.component";
 import { MatDialog } from "@angular/material/dialog";
-import { AngularFireAuth } from "@angular/fire/auth";
-import { distinct, map, pluck } from "rxjs/operators";
+import { Auth, user, signOut } from "@angular/fire/auth";
+import { distinctUntilChanged, map, tap } from "rxjs/operators";
 import { WishesListService } from "../state/wishes/wishes-list.service";
 import { UserService } from "../state/app/user.service";
 import { UserQuery } from "../state/app/user.query";
-import { WishList } from "../models/WishList";
 import { UserState } from "../state/app/user.store";
 
 @Injectable()
 export class AuthService implements HttpInterceptor {
-  public static currentUser: User;
+  public static currentUser: FirebaseUser;
   public static currentToken: string;
 
-  public user: Observable<User>;
+  public user: Observable<FirebaseUser | null>;
+  private firebaseAuthInit$: AsyncSubject<boolean> = new AsyncSubject<
+    boolean
+  >();
+  private _init: boolean = false;
 
   constructor(
-    private firebaseAuth: AngularFireAuth,
+    private auth: Auth,
     public dialog: MatDialog,
     private wishesList: WishesListService,
     private userService: UserService,
     private userQuery: UserQuery
   ) {
-    this.user = this.userQuery.select().pipe(pluck<UserState, User>("user"));
+    this.user = this.userQuery
+      .select()
+      .pipe(map((state: UserState) => state.user as FirebaseUser | null));
 
-    this.firebaseAuth.authState
-      .pipe(distinct((user: User) => user?.uid))
+    this.subscribeToAuthState();
+  }
+
+  init(): Promise<boolean> {
+    return this._init ? Promise.resolve(true) : this.subscribeToAuthState();
+  }
+
+  private subscribeToAuthState(): Promise<boolean> {
+    user(this.auth)
+      .pipe(
+        // Ne pas utiliser distinct() ici : il memorise toutes les cles vues,
+        // donc apres un premier etat "non connecte" (uid undefined), la
+        // deconnexion (retour a null) etait filtree et jamais appliquee.
+        distinctUntilChanged(
+          (previous: FirebaseUser | null, current: FirebaseUser | null) =>
+            previous?.uid === current?.uid
+        ),
+        tap(this.emitInitEventForFirstTime())
+      )
       .subscribe(
-        (user: User) => {
+        (user: FirebaseUser | null) => {
           if (user) {
-            if (
-              (AuthService.currentUser &&
-                user.uid !== AuthService.currentUser.uid) ||
-              !AuthService.currentUser
-            ) {
-              user.getIdToken().then((token: string) => {
-                AuthService.currentToken = token;
-                // emit change user only when the token id was getting.
-                const user1: UserInfo = {
-                  displayName: AuthService.currentUser.displayName,
-                  email: AuthService.currentUser.email,
-                  phoneNumber: AuthService.currentUser.email,
-                  photoURL: AuthService.currentUser.photoURL,
-                  providerId: AuthService.currentUser.providerId,
-                  uid: AuthService.currentUser.uid
-                };
-
-                this.userService.login(user1, token);
-                this.wishesList.updateAllWishlist();
-              });
-            }
-
+            const isNewUser = this.isADifferentUserOrIsNotInitialised(user);
             AuthService.currentUser = user;
+            if (isNewUser) {
+              this.initUser(user);
+            }
           } else {
             this.resetCurrentUser();
           }
@@ -70,6 +73,53 @@ export class AuthService implements HttpInterceptor {
           this.resetCurrentUser();
         }
       );
+    return lastValueFrom(this.firebaseAuthInit$);
+  }
+
+  private emitInitEventForFirstTime() {
+    return () => {
+      if (!this._init) {
+        console.log("Alread init");
+        this.firebaseAuthInit$.next(true);
+        this.firebaseAuthInit$.complete();
+        this._init = true;
+      }
+    };
+  }
+
+  private isADifferentUserOrIsNotInitialised(user: FirebaseUser) {
+    return (
+      (AuthService.currentUser && user.uid !== AuthService.currentUser.uid) ||
+      !AuthService.currentUser
+    );
+  }
+
+  /**
+   * Après une mise à jour du profil (ex: nom d'affichage à l'inscription), le jeton
+   * déjà émis ne contient pas les nouvelles informations (le backend a besoin du nom).
+   * On force un nouveau jeton et on resynchronise l'utilisateur.
+   */
+  async refreshUser(user: FirebaseUser): Promise<void> {
+    await user.reload();
+    AuthService.currentUser = user;
+    await this.initUser(user, true);
+  }
+
+  private initUser(user: FirebaseUser, forceRefresh = false): Promise<void> {
+    return user.getIdToken(forceRefresh).then((token: string) => {
+      AuthService.currentToken = token;
+      const currentUserInfo: UserInfo = {
+        displayName: user.displayName,
+        email: user.email,
+        phoneNumber: user.email,
+        photoURL: user.photoURL,
+        providerId: user.providerId,
+        uid: user.uid
+      };
+
+      this.userService.login(currentUserInfo, token);
+      this.wishesList.updateAllWishlist();
+    });
   }
 
   private resetCurrentUser() {
@@ -101,24 +151,11 @@ export class AuthService implements HttpInterceptor {
     return next.handle(newReq);
   }
 
-  openLoginPopUp() {
-    const dialogRef = this.dialog.open(LoginDialogComponent, {
-      width: "80%",
-      data: {}
-    });
-
-    dialogRef.afterClosed().subscribe(result => {});
-  }
-
-  notifications(): Observable<Notification[]> {
-    return null;
-  }
-
   logout() {
-    this.firebaseAuth.signOut();
+    signOut(this.auth);
   }
 
   isConnected(): Observable<boolean> {
-    return this.firebaseAuth.authState.pipe(map<User, boolean>(user => !!user));
+    return user(this.auth).pipe(map((user: FirebaseUser | null) => !!user));
   }
 }

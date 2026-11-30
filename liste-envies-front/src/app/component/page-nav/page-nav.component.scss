@@ -10,8 +10,19 @@
     .bottom-tabs {
       max-width: 100%;
       min-width: 100%;
-
-      ::ng-deep .mat-tab-body-content {
+      // Material 3 : le groupe remplit la hauteur du panneau, onglets fixes en bas,
+      // en-tete bleu fixe en haut, seul .sidenav-content defile (court ou long)
+      height: 100%;
+      ::ng-deep .mat-mdc-tab-body-wrapper {
+        flex: 1 1 0;
+        min-height: 0;
+        height: auto;
+      }
+      ::ng-deep .mat-mdc-tab-body.mat-mdc-tab-body-active {
+        overflow: hidden;
+        height: 100%;
+      }
+      ::ng-deep .mat-mdc-tab-body-content {
         overflow: hidden;
         height: 100%;
         display: flex;
@@ -40,15 +51,18 @@
         height: 70px;
       }
 
-      ::ng-deep .sidenav-content {
-        flex-grow: 1;
-        overflow-y: scroll;
-        overflow-x: hidden;
-        width: 100%;
-        height: 100%;
+      ::ng-deep mat-toolbar.mat-toolbar.sidenav-top {
+        flex: 0 0 70px;
       }
 
-      ::ng-deep.mat-tab-link,
+      ::ng-deep .sidenav-content {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        width: 100%;
+      }
+      ::ng-deep.mat-mdc-tab-link,
       ::ng-deep.mat-tab-label,
       ::ng-deep.mat-tab-label-active {
         min-width: 20% !important;
@@ -62,15 +76,6 @@
       display: flex;
       flex: 1;
     }
-
-    ::ng-deep .mat-tab-body-wrapper {
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      height: 100%;
-      width: 100%;
-    }
-
     button.closeRightSidePannel {
       position: absolute;
       right: 6px;
@@ -98,6 +103,10 @@
   height: 100vh; /* 1 */
   min-height: 100vh; /* 1 */
   max-height: 100vh; /* 1 */
+  // Mobile : 100vh inclut la zone derriere la barre du navigateur, 100dvh suit la zone visible
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: 100dvh;
   display: flex; /* 2 */
   flex-direction: column; /* 3 */
   overflow: hidden;
@@ -116,6 +125,22 @@
       ngx-avatar {
         float: left;
         margin-right: 10px;
+      }
+
+      // Centre l'avatar 30px dans le mat-icon-button : en inline-block avec padding 8px,
+      // la zone de contenu ne fait que 24px et l'avatar debordait vers le bas
+      button.avatar-menu-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+
+      // Les boutons inline-flex de la barre s'alignent par baseline : avec un contenu
+      // different (icones vs avatar), l'avatar se retrouvait ~7px plus bas que les icones.
+      // L'alignement middle partage par tous les boutons les cale sur la meme reference.
+      button[mat-icon-button] {
+        vertical-align: middle;
       }
     }
   }

@@ -12,3 +12,26 @@
     text-overflow: unset !important;
   }
 }
+
+// Date : icone calendrier alignee a gauche du texte, sur la meme ligne
+.notification-items p.date {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  .mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+  }
+}
+
+// Icone de type centree verticalement par rapport au texte (Material 3 la colle en haut)
+.notification-items {
+  ::ng-deep .mdc-list-item__start {
+    align-self: center !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+}

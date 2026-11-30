@@ -9,15 +9,22 @@ import {
   Self,
   ViewEncapsulation
 } from "@angular/core";
-import { MatAutocompleteSelectedEvent } from "@angular/material/autocomplete";
+import {
+  MatAutocompleteSelectedEvent,
+  MatAutocompleteTrigger,
+  MatAutocomplete,
+  MatOption
+} from "@angular/material/autocomplete";
 import { MatFormFieldControl } from "@angular/material/form-field";
 import { MatTableDataSource } from "@angular/material/table";
 import {
   ControlValueAccessor,
-  FormBuilder,
-  FormControl,
+  UntypedFormBuilder,
+  UntypedFormControl,
   NgControl,
-  Validators
+  Validators,
+  FormsModule,
+  ReactiveFormsModule
 } from "@angular/forms";
 import { UserShare, WishList } from "../../models/WishList";
 import { coerceBooleanProperty } from "@angular/cdk/coercion";
@@ -26,6 +33,31 @@ import { Subject } from "rxjs";
 import { WishesListQuery } from "../../state/wishes/wishes-list.query";
 import * as _ from "lodash";
 import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
+import {
+  MatFormField,
+  MatLabel,
+  MatInput,
+  MatSuffix,
+  MatHint,
+  MatError
+} from "@angular/material/input";
+import { MatMiniFabButton, MatIconButton } from "@angular/material/button";
+import { MatIcon } from "@angular/material/icon";
+import { MatCheckbox } from "@angular/material/checkbox";
+import { MatTooltip } from "@angular/material/tooltip";
+import {
+  MatDivider,
+  MatList,
+  MatListSubheaderCssMatStyler,
+  MatListItem,
+  MatListItemAvatar,
+  MatListItemTitle,
+  MatListItemLine,
+  MatListItemMeta
+} from "@angular/material/list";
+import { NgTemplateOutlet } from "@angular/common";
+import { AvatarComponent } from "../avatar/avatar.component";
+import { MatLine } from "@angular/material/grid-list";
 
 @UntilDestroy()
 @Component({
@@ -33,7 +65,38 @@ import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
   templateUrl: "./user-share.component.html",
   styleUrls: ["./user-share.component.scss"],
   encapsulation: ViewEncapsulation.None,
-  providers: [{ provide: MatFormFieldControl, useExisting: UserShareComponent }]
+  providers: [
+    { provide: MatFormFieldControl, useExisting: UserShareComponent }
+  ],
+  imports: [
+    MatFormField,
+    MatLabel,
+    MatInput,
+    FormsModule,
+    MatAutocompleteTrigger,
+    ReactiveFormsModule,
+    MatAutocomplete,
+    MatOption,
+    MatMiniFabButton,
+    MatSuffix,
+    MatIcon,
+    MatHint,
+    MatCheckbox,
+    MatTooltip,
+    MatError,
+    MatDivider,
+    MatList,
+    MatListSubheaderCssMatStyler,
+    NgTemplateOutlet,
+    MatListItem,
+    MatListItemAvatar,
+    MatListItemTitle,
+    MatListItemLine,
+    MatListItemMeta,
+    AvatarComponent,
+    MatLine,
+    MatIconButton
+  ]
 })
 export class UserShareComponent
   implements
@@ -53,8 +116,11 @@ export class UserShareComponent
   @HostBinding() id = `html-editor-input-${UserShareComponent.nextId++}`;
   readonly stateChanges: Subject<void> = new Subject<void>();
   describedBy = "";
-  addEmailsControl: FormControl = new FormControl("", Validators.email);
-  addOwnersControl: FormControl = new FormControl(false);
+  addEmailsControl: UntypedFormControl = new UntypedFormControl(
+    "",
+    Validators.email
+  );
+  addOwnersControl: UntypedFormControl = new UntypedFormControl(false);
   displayedColumns: string[] = ["infos", "type", "action"];
   users: UserShare[] = [];
   public datasource: MatTableDataSource<UserShare> = new MatTableDataSource(
@@ -63,7 +129,7 @@ export class UserShareComponent
 
   constructor(
     @Optional() @Self() public ngControl: NgControl,
-    fb: FormBuilder,
+    fb: UntypedFormBuilder,
     private fm: FocusMonitor,
     private elRef: ElementRef<HTMLElement>,
     private wishlistQuery: WishesListQuery

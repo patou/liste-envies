@@ -2,27 +2,116 @@ import { ChangeDetectionStrategy, Component, OnInit } from "@angular/core";
 import { BreakpointObserver, Breakpoints } from "@angular/cdk/layout";
 import { map, tap, debounceTime } from "rxjs/operators";
 import { AuthService } from "../../service/auth.service";
-import * as firebase from "firebase";
+import type { User } from "firebase/auth";
 import { Observable } from "rxjs";
 import { WishesListQuery } from "../../state/wishes/wishes-list.query";
 import { WishList } from "../../models/WishList";
 import { NotificationsQuery } from "../../state/app/notifications.query";
-import { FormControl } from "@angular/forms";
-import { Router } from "@angular/router";
+import {
+  UntypedFormControl,
+  FormsModule,
+  ReactiveFormsModule
+} from "@angular/forms";
+import { Router, RouterLink } from "@angular/router";
 import { WishesListService } from "../../state/wishes/wishes-list.service";
 import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
 import { Debounce as DebounceDecorator } from "lodash-decorators";
 import { ID } from "@datorama/akita";
 import { MyWishQuery } from "../../state/wishes/my-wish/my-wish.query";
-import { LinkMenuItem } from "ngx-auth-firebaseui";
 import { LoginPopUpService } from "../../service/login-pop-up.service";
+import {
+  MatSidenavContainer,
+  MatSidenav,
+  MatSidenavContent
+} from "@angular/material/sidenav";
+import { MatToolbar } from "@angular/material/toolbar";
+import { MatIconButton, MatButton } from "@angular/material/button";
+import { MatTooltip } from "@angular/material/tooltip";
+import { MatIcon } from "@angular/material/icon";
+import {
+  MatAccordion,
+  MatExpansionPanel,
+  MatExpansionPanelHeader,
+  MatExpansionPanelTitle
+} from "@angular/material/expansion";
+import { MatBadge } from "@angular/material/badge";
+import { MatNavList, MatDivider } from "@angular/material/list";
+import { WishListNavItemComponent } from "../../shared/wish-list-nav-item/wish-list-nav-item.component";
+import { MatMenuItem, MatMenuTrigger, MatMenu } from "@angular/material/menu";
+import { MatProgressSpinner } from "@angular/material/progress-spinner";
+import { MatFormField, MatInput } from "@angular/material/input";
+import {
+  MatAutocompleteTrigger,
+  MatAutocomplete,
+  MatOptgroup,
+  MatOption
+} from "@angular/material/autocomplete";
+import { ListTypeIcon } from "../../shared/list-type-icon/list-type-icon.component";
+import { AvatarComponent } from "../../shared/avatar/avatar.component";
+import { PageFooterComponent } from "../../shared/page-footer/page-footer.component";
+import {
+  MatTabGroup,
+  MatTab,
+  MatTabLabel,
+  MatTabContent
+} from "@angular/material/tabs";
+import { NotificationsComponent } from "../notifications/notifications.component";
+import { SideOfWishComponent } from "../side_of_wish/side-of-wish.component";
+import { AsyncPipe } from "@angular/common";
+
+interface LinkMenuItem {
+  icon?: string;
+  text?: string;
+  callback?: () => void;
+}
 
 @UntilDestroy()
 @Component({
   selector: "app-page-nav",
   templateUrl: "./page-nav.component.html",
   styleUrls: ["./page-nav.component.scss"],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    MatSidenavContainer,
+    MatSidenav,
+    MatToolbar,
+    MatIconButton,
+    MatTooltip,
+    RouterLink,
+    MatIcon,
+    MatAccordion,
+    MatExpansionPanel,
+    MatExpansionPanelHeader,
+    MatExpansionPanelTitle,
+    MatBadge,
+    MatNavList,
+    WishListNavItemComponent,
+    MatMenuItem,
+    MatProgressSpinner,
+    MatSidenavContent,
+    MatFormField,
+    MatInput,
+    MatAutocompleteTrigger,
+    FormsModule,
+    ReactiveFormsModule,
+    MatAutocomplete,
+    MatOptgroup,
+    MatOption,
+    ListTypeIcon,
+    AvatarComponent,
+    MatMenuTrigger,
+    MatMenu,
+    MatDivider,
+    MatButton,
+    PageFooterComponent,
+    MatTabGroup,
+    MatTab,
+    MatTabLabel,
+    MatTabContent,
+    NotificationsComponent,
+    SideOfWishComponent,
+    AsyncPipe
+  ]
 })
 export class PageNavComponent implements OnInit {
   isHandset$: Observable<boolean> = this.breakpointObserver
@@ -34,7 +123,8 @@ export class PageNavComponent implements OnInit {
 
   isHandset: boolean;
 
-  public userAuth$: Observable<firebase.User>;
+  public user$: Observable<User | null>;
+  public userAuth$: Observable<User | null>;
 
   public myList$: Observable<WishList[]>;
   public otherList$: Observable<WishList[]>;
@@ -47,7 +137,7 @@ export class PageNavComponent implements OnInit {
   public archiveCount$: Observable<number>;
   public trashCount$: Observable<number>;
 
-  public selectListControl = new FormControl("");
+  public selectListControl = new UntypedFormControl("");
   public isOpened: boolean = false;
   public openedRightSideNav: boolean = false;
   public selectedTabsRightSidebar: number = 0;
@@ -71,6 +161,7 @@ export class PageNavComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.user$ = this.auth.user;
     this.userAuth$ = this.auth.user;
     this.myList$ = this.wishListService.selectAllByFilters({
       filterBy: list => list.owner
@@ -111,6 +202,10 @@ export class PageNavComponent implements OnInit {
     this.auth.logout();
   }
 
+  signOut() {
+    this.auth.logout();
+  }
+
   goToAboutPage() {
     this.router.navigateByUrl("/about");
   }
@@ -122,6 +217,16 @@ export class PageNavComponent implements OnInit {
   @DebounceDecorator(100)
   closeNotifications(notifs) {
     notifs.close();
+  }
+
+  // Sur mobile le tiroir est en mode "over" : on le ferme completement (fin de l'animation, donc
+  // fond sombre retire) AVANT de naviguer, sinon le fond reste affiche sur la page de creation.
+  newList(drawer: MatSidenav) {
+    if (this.isHandset) {
+      drawer.close().then(() => this.router.navigateByUrl("/addList"));
+    } else {
+      this.router.navigateByUrl("/addList");
+    }
   }
 
   goToList($event) {

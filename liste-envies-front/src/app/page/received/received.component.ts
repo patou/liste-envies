@@ -9,18 +9,32 @@ import { Observable } from "rxjs";
 import { WishItem } from "../../models/WishItem";
 import { ActivatedRoute, Router } from "@angular/router";
 import { AuthService } from "../../service/auth.service";
-import * as firebase from "firebase";
+import type { User } from "firebase/auth";
 import { WishQuery } from "../../state/wishes/wish.query";
 import { WishService } from "../../state/wishes/wish.service";
 import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
 import { ColorManagementService } from "../../service/color-management.service";
+import { MatCard, MatCardHeader, MatCardTitle } from "@angular/material/card";
+import { MatIcon } from "@angular/material/icon";
+import { ListOfWishComponent } from "../../component/list-of-wish/list-of-wish.component";
+import { MatProgressSpinner } from "@angular/material/progress-spinner";
+import { AsyncPipe } from "@angular/common";
 
 @UntilDestroy()
 @Component({
   selector: "app-archive",
   templateUrl: "./received.component.html",
   styleUrls: ["./received.component.scss"],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    MatCard,
+    MatCardHeader,
+    MatCardTitle,
+    MatIcon,
+    ListOfWishComponent,
+    MatProgressSpinner,
+    AsyncPipe
+  ]
 })
 export class ReceivedComponent implements OnInit {
   listItems: Observable<WishItem[]>;
@@ -30,7 +44,7 @@ export class ReceivedComponent implements OnInit {
   @Input()
   items: Observable<WishItem[]>;
 
-  public userAuth: Observable<firebase.User>;
+  public userAuth: Observable<User | null>;
 
   constructor(
     private wishService: WishService,

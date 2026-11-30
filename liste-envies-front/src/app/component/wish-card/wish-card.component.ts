@@ -1,5 +1,8 @@
 import {
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  CUSTOM_ELEMENTS_SCHEMA,
+  inject,
   Component,
   Input,
   OnChanges,
@@ -9,7 +12,9 @@ import {
   ViewChild
 } from "@angular/core";
 import { WishItem } from "../../models/WishItem";
-import { SwiperConfigInterface } from "ngx-swiper-wrapper";
+import { register as registerSwiper } from "swiper/element/bundle";
+
+registerSwiper();
 import { WishEditComponent } from "../wish-edit/wish-edit.component";
 import { MatDialog } from "@angular/material/dialog";
 import {
@@ -24,12 +29,56 @@ import { bounceInUp } from "ng-animate";
 import { WishService } from "../../state/wishes/wish.service";
 import { WishQuery } from "../../state/wishes/wish.query";
 import { Observable } from "rxjs";
+import {
+  MatCard,
+  MatCardHeader,
+  MatCardContent,
+  MatCardActions
+} from "@angular/material/card";
+import { NgClass, AsyncPipe, DatePipe } from "@angular/common";
+import { MatProgressBar } from "@angular/material/progress-bar";
+import {
+  MatIconButton,
+  MatMiniFabButton,
+  MatButton
+} from "@angular/material/button";
+import { MatIcon } from "@angular/material/icon";
+import { MatTooltip } from "@angular/material/tooltip";
+import { MatMenuTrigger, MatMenu, MatMenuItem } from "@angular/material/menu";
+import { AvatarComponent } from "../../shared/avatar/avatar.component";
+import { MatDivider } from "@angular/material/list";
+import {
+  MatChipOption,
+  MatChipListbox,
+  MatChipRemove
+} from "@angular/material/chips";
+import { RatingComponent } from "../../shared/rating/rating.component";
+import { ReadMoreComponent } from "../../shared/read-more/read-more.component";
+import {
+  MatExpansionPanel,
+  MatExpansionPanelHeader,
+  MatExpansionPanelTitle,
+  MatExpansionPanelContent,
+  MatExpansionPanelActionRow
+} from "@angular/material/expansion";
+import { MatBadge } from "@angular/material/badge";
+import { MatLine } from "@angular/material/grid-list";
+import {
+  MatFormField,
+  MatLabel,
+  MatSuffix,
+  MatHint
+} from "@angular/material/input";
+import { HtmlEditorComponent } from "../../shared/html-editor/html-editor.component";
+import { MomentModule } from "ngx-moment";
+import { TruncatePipe } from "../../shared/pipes/truncate.pipe";
 
 @Component({
   selector: "app-wish-card",
   templateUrl: "./wish-card.component.html",
   styleUrls: ["./wish-card.component.scss"],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   animations: [
     trigger("animateWishCard", [
       transition("* => *", useAnimation(bounceInUp)),
@@ -40,6 +89,44 @@ import { Observable } from "rxjs";
         )
       ])
     ])
+  ],
+  imports: [
+    MatCard,
+    NgClass,
+    MatProgressBar,
+    MatCardHeader,
+    MatIconButton,
+    MatIcon,
+    MatTooltip,
+    MatMenuTrigger,
+    MatMenu,
+    MatMenuItem,
+    AvatarComponent,
+    MatDivider,
+    MatChipOption,
+    MatCardContent,
+    MatChipListbox,
+    MatChipRemove,
+    RatingComponent,
+    ReadMoreComponent,
+    MatExpansionPanel,
+    MatExpansionPanelHeader,
+    MatExpansionPanelTitle,
+    MatBadge,
+    MatExpansionPanelContent,
+    MatExpansionPanelActionRow,
+    MatFormField,
+    MatLabel,
+    HtmlEditorComponent,
+    MatMiniFabButton,
+    MatSuffix,
+    MatHint,
+    MatCardActions,
+    MatButton,
+    AsyncPipe,
+    DatePipe,
+    MomentModule,
+    TruncatePipe
   ]
 })
 export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
@@ -52,27 +139,16 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   //@Input() public wishID: number;
   edit = false;
 
-  public SWIPER_CONFIG: SwiperConfigInterface = {
-    direction: "horizontal",
-    slidesPerView: 1,
-    navigation: true,
-    lazy: true,
-    grabCursor: true,
-    centeredSlides: true,
-    spaceBetween: 15,
-    watchOverflow: false,
-    centerInsufficientSlides: true,
-    pagination: {
-      el: ".swiper-pagination",
-      type: "progressbar"
-    },
-    scrollbar: {
-      el: ".swiper-scrollbar",
-      draggable: true
-    }
-  };
-
   public index: number = 0;
+  private cdr = inject(ChangeDetectorRef);
+
+  onSlideChange(event: Event) {
+    const swiper = (event as CustomEvent).detail?.[0];
+    if (swiper) {
+      this.index = swiper.activeIndex;
+      this.cdr.markForCheck();
+    }
+  }
 
   public addComment: string = "";
 
@@ -144,6 +220,10 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
 
   give(wishItem: WishItem) {
     this.wishService.give(wishItem.id, wishItem);
+  }
+
+  cancelGive(wishItem: WishItem) {
+    this.wishService.cancelGive(wishItem.id, wishItem);
   }
 
   archive(wishItem: WishItem) {

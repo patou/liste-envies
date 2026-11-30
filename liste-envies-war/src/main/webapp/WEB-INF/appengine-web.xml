@@ -2,15 +2,20 @@
 <appengine-web-app xmlns="http://appengine.google.com/ns/1.0">
     <threadsafe>true</threadsafe>
     <sessions-enabled>true</sessions-enabled>
-    <runtime>java8</runtime>
+    <runtime>java25</runtime>
 
     <static-files>
-      <include path="/assets/**.*" />
-      <include path="*.js" />
-      <include path="*.map" />
-      <include path="*.ico" />
-      <include path="*.html" />
-	</static-files>
+      <include path="/assets/**" />
+      <include path="/**.js" />
+      <include path="/**.map" />
+      <include path="/**.ico" />
+      <include path="/**.css" />
+      <include path="/**.png" />
+      <include path="/**.jpg" />
+      <include path="/**.svg" />
+      <include path="/**.txt" />
+      <exclude path="/index.html" />
+    </static-files>
     <resource-files>
         <include path="/**.json" />
         <include path="/index.html" />

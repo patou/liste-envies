@@ -11,12 +11,17 @@
   .wishlist-img {
     width: 330px;
   }
+
+  .btn-google {
+    background-color: #d14836 !important;
+    color: white !important;
+  }
 }
 
 .whishList-Container {
-  width: 90%;
+  width: calc(90% - 1em);
   margin: 2em auto;
-  padding: 3em;
+  padding: 2em 0;
 }
 
 .wishListCard {
@@ -31,7 +36,7 @@
   }*/
 }
 
-img.mat-card-avatar {
+img.mat-mdc-card-avatar {
   height: 29px;
   width: 30px;
   margin: 0 5px;

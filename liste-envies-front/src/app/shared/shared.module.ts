@@ -2,7 +2,10 @@ import { environment } from "../../environments/environment";
 import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
-import { HttpClientModule } from "@angular/common/http";
+import {
+  provideHttpClient,
+  withInterceptorsFromDi
+} from "@angular/common/http";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { MaterialModule } from "./shared/material.module";
@@ -14,21 +17,14 @@ import { QuillModule } from "ngx-quill";
 import { LinksFormComponent } from "./links-form/links-form.component";
 import { ListTypeIcon } from "./list-type-icon/list-type-icon.component";
 
-import {
-  SWIPER_CONFIG,
-  SwiperConfigInterface,
-  SwiperModule
-} from "ngx-swiper-wrapper";
 import { AuthService } from "../service/auth.service";
 
-
-import { AvatarModule } from "ngx-avatar";
-import { FlexLayoutModule } from "@angular/flex-layout";
-import { LatinizePipe, NgPipesModule } from "ng-pipes";
+import { LatinizePipe } from "./pipes/latinize.pipe";
+import { StripTagsPipe } from "./pipes/strip-tags.pipe";
+import { TruncatePipe } from "./pipes/truncate.pipe";
+import { AvatarComponent } from "./avatar/avatar.component";
 import { WishListItemComponent } from "./wish-list-item/wish-list-item.component";
 import { RouterModule } from "@angular/router";
-import { AngularFireModule } from "@angular/fire";
-import { AngularFireAuthModule } from "@angular/fire/auth";
 import { ImgFormComponent } from "./img-form/img-form.component";
 import { ReadMoreComponent } from "./read-more/read-more.component";
 import { PageFooterComponent } from "./page-footer/page-footer.component";
@@ -37,13 +33,6 @@ import { UserShareComponent } from "./user-share/user-share.component";
 import { FilePondModule, registerPlugin } from "ngx-filepond";
 
 /*import { Ng2GridDirective } from './ng2-grid/ng2-grid.directive';*/
-
-const DEFAULT_SWIPER_CONFIG: SwiperConfigInterface = {
-  direction: "horizontal",
-  slidesPerView: 1,
-  navigation: true,
-  pagination: false
-};
 
 import FilePondPluginImageExifOrientation from "filepond-plugin-image-exif-orientation";
 import FilePondPluginFileEncode from "filepond-plugin-file-encode";
@@ -64,26 +53,49 @@ registerPlugin(
 );
 
 @NgModule({
+  exports: [
+    CommonModule,
+    BrowserModule,
+    FormsModule,
+    ReactiveFormsModule,
+    BrowserAnimationsModule,
+    MaterialModule,
+    QuillModule,
+    RatingComponent,
+    FlipCardComponent,
+    HtmlEditorComponent,
+    LinksFormComponent,
+    ImgFormComponent,
+    FilePondModule,
+    LatinizePipe,
+    StripTagsPipe,
+    TruncatePipe,
+    AvatarComponent,
+    ListTypeIcon,
+    WishListItemComponent,
+    ReadMoreComponent,
+    PageFooterComponent,
+    WishFiltersFormComponent,
+    UserShareComponent,
+    SideOfWishComponent,
+    WishCardComponent,
+    WishListNavItemComponent
+  ],
   imports: [
     CommonModule,
     BrowserModule,
-    HttpClientModule,
     FormsModule,
     ReactiveFormsModule,
-    NgPipesModule,
     BrowserAnimationsModule,
     MaterialModule,
     QuillModule.forRoot(),
-    SwiperModule,
     FilePondModule,
-    AvatarModule,
-    AngularFireModule.initializeApp(environment.firebaseConfig),
-    AngularFireAuthModule,
-    FlexLayoutModule,
     RouterModule,
-    MomentModule
-  ],
-  declarations: [
+    MomentModule,
+    LatinizePipe,
+    StripTagsPipe,
+    TruncatePipe,
+    AvatarComponent,
     RatingComponent,
     FlipCardComponent,
     HtmlEditorComponent,
@@ -99,42 +111,10 @@ registerPlugin(
     WishCardComponent,
     UserShareComponent
   ],
-  exports: [
-    CommonModule,
-    BrowserModule,
-    HttpClientModule,
-    FormsModule,
-    ReactiveFormsModule,
-    NgPipesModule,
-    BrowserAnimationsModule,
-    MaterialModule,
-    QuillModule,
-    RatingComponent,
-    FlipCardComponent,
-    HtmlEditorComponent,
-    LinksFormComponent,
-    ImgFormComponent,
-    AvatarModule,
-    FlexLayoutModule,
-    SwiperModule,
-    FilePondModule,
-    ListTypeIcon,
-    WishListItemComponent,
-    ReadMoreComponent,
-    PageFooterComponent,
-    WishFiltersFormComponent,
-    UserShareComponent,
-    SideOfWishComponent,
-    WishCardComponent,
-    WishListNavItemComponent
-  ],
   providers: [
-    {
-      provide: SWIPER_CONFIG,
-      useValue: DEFAULT_SWIPER_CONFIG
-    },
     AuthService,
-    LatinizePipe
+    LatinizePipe,
+    provideHttpClient(withInterceptorsFromDi())
   ]
 })
 export class SharedModule {}

@@ -12,10 +12,17 @@ import {
   ViewEncapsulation
 } from "@angular/core";
 import { MatFormFieldControl } from "@angular/material/form-field";
-import { ControlValueAccessor, FormBuilder, NgControl } from "@angular/forms";
+import {
+  ControlValueAccessor,
+  UntypedFormBuilder,
+  NgControl,
+  FormsModule
+} from "@angular/forms";
 import { Subject } from "rxjs";
 import { FocusMonitor } from "@angular/cdk/a11y";
 import { coerceBooleanProperty } from "@angular/cdk/coercion";
+import { QuillEditorComponent } from "ngx-quill";
+import { NgClass } from "@angular/common";
 
 export enum HtmlEditorType {
   FULL = "full",
@@ -29,7 +36,8 @@ export enum HtmlEditorType {
   encapsulation: ViewEncapsulation.None,
   providers: [
     { provide: MatFormFieldControl, useExisting: HtmlEditorComponent }
-  ]
+  ],
+  imports: [QuillEditorComponent, NgClass, FormsModule]
 })
 export class HtmlEditorComponent
   implements
@@ -112,7 +120,24 @@ export class HtmlEditorComponent
   public _placeholderCurrent: string = "";
 
   /** custom params **/
-  @Input() public content: string | null = "";
+  private _content: string | null = "";
+  // Dernier texte normalise emis vers le parent : si le parent le renvoie tel quel
+  // (liaison [(content)]), il ne faut pas le reinjecter dans Quill.
+  private lastEmitted: string | null = null;
+
+  @Input()
+  get content(): string | null {
+    return this._content;
+  }
+  set content(val: string | null) {
+    // Reinjecter dans Quill la valeur normalisee (espaces au lieu de &nbsp;) que l'on
+    // vient d'emettre, differente du HTML que Quill a produit, ferait recharger
+    // l'editeur a chaque frappe et ramenerait le curseur au debut du texte.
+    if (this.lastEmitted !== null && val === this.lastEmitted) {
+      return;
+    }
+    this._content = val;
+  }
 
   @Input() public type: HtmlEditorType = HtmlEditorType.FULL;
 
@@ -174,7 +199,7 @@ export class HtmlEditorComponent
 
   constructor(
     @Optional() @Self() public ngControl: NgControl,
-    fb: FormBuilder,
+    fb: UntypedFormBuilder,
     private fm: FocusMonitor,
     private elRef: ElementRef<HTMLElement>
   ) {
@@ -225,7 +250,16 @@ export class HtmlEditorComponent
   }
 
   onChange($event: string) {
-    this._onChange && this._onChange($event);
-    this.contentChange.emit($event);
+    // Quill 2 (getSemanticHTML, utilise par ngx-quill 30) serialise chaque espace
+    // ordinaire U+0020 en entite "&nbsp;" : le texte enregistre devient insecable
+    // et se coupe au milieu des mots a l'affichage sur petit ecran. On restaure
+    // les espaces ordinaires ; une vraie espace insecable (U+00A0) n'est pas
+    // emise comme entite par getSemanticHTML et est donc preservee.
+    const content = $event ? $event.replace(/&nbsp;/g, " ") : $event;
+    // On garde le HTML brut de Quill comme valeur du champ : ngModel ne recharge pas l'editeur
+    this._content = $event;
+    this.lastEmitted = content;
+    this._onChange && this._onChange(content);
+    this.contentChange.emit(content);
   }
 }

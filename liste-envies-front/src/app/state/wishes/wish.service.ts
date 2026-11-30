@@ -29,7 +29,7 @@ import { AkitaFiltersPlugin } from "akita-filters-plugin";
 import { WishesListStore } from "./wishes-list.store";
 import { UserAPIService } from "../../service/user-api.service";
 import { LoginPopUpService } from "../../service/login-pop-up.service";
-import { UserInfo } from "firebase";
+import type { UserInfo } from "firebase/auth";
 
 @Injectable({ providedIn: "root" })
 export class WishService extends AkitaFiltersPlugin<WishState> {
@@ -69,7 +69,7 @@ export class WishService extends AkitaFiltersPlugin<WishState> {
     this.displayActive();
   }
 
-  refresh(type: string, listId: string) {
+  refreshList(type: string, listId: string) {
     this.wishStore.setReload();
     if (type === "toOffer") {
       this.get(listId, false);
@@ -183,17 +183,32 @@ export class WishService extends AkitaFiltersPlugin<WishState> {
           if (this.isChanged(id, wish)) {
             this.subscribeAndUpdatedWish(
               id,
-              this.wishListApiService.give(wish.listId, id).pipe(
-                map<WishItem, WishItem>(newWish => {
-                  // todo correct return in serveur
-                  wish.userTake = newWish.userTake;
-                  return wish;
-                })
-              )
+              this.wishListApiService.give(wish.listId, id)
             );
           }
         }
       });
+  }
+
+  @action("cancel give")
+  cancelGive(id: number, wishToCancel: Partial<WishItem>) {
+    const userEmail = this.userQuery.getValue().user?.email;
+    const userTakeFiltered = (wishToCancel.userTake || []).filter(
+      ut => ut.email !== userEmail
+    );
+    const wish: Partial<WishItem> = {
+      listId: wishToCancel.listId,
+      id,
+      userGiven: false,
+      given: userTakeFiltered.length > 0,
+      userTake: userTakeFiltered
+    };
+    if (this.isChanged(id, wish)) {
+      this.subscribeAndUpdatedWish(
+        id,
+        this.wishListApiService.cancelGive(wishToCancel.listId, id)
+      );
+    }
   }
 
   @action("delete wish")
@@ -298,8 +313,6 @@ export class WishService extends AkitaFiltersPlugin<WishState> {
   resetWishes() {
     this.wishStore.reset();
   }
-
-
 
   private isChanged(id, wish: Partial<WishItem>) {
     this.draft.setHead(id);

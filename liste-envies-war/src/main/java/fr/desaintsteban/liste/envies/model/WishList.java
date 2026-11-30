@@ -14,7 +14,6 @@ import fr.desaintsteban.liste.envies.enums.WishListStatus;
 import fr.desaintsteban.liste.envies.enums.WishListType;
 import fr.desaintsteban.liste.envies.enums.WishState;
 
-import javax.jdo.annotations.Embedded;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -28,8 +27,11 @@ import java.util.stream.Collectors;
 @Cache
 @Entity()
 public class WishList {
+    // Le champ s'appelle "id" (et non "name") : certaines entites historiques du Datastore ont aussi une
+    // propriete "name", ce qu'Objectify 6 refuse quand elle porte le meme nom que le champ @Id.
+    // La cle reste identique (kind WishList, nom de cle = name) : getName()/setName() sont inchanges.
     @Id
-    private String name;
+    private String id;
 
     private String title;
     private String description;
@@ -43,12 +45,11 @@ public class WishList {
     @AlsoLoad("forceAnonymus")
     private Boolean forceAnonymous = false;
 
-    @Embedded
     @Index
-    private HashMap<WishState, Integer> counts = new HashMap<>(); //Compte le nombre d'envies dans chaque état
+    private HashMap<WishState, Integer> counts = new HashMap<>(); // Compte le nombre d'envies dans chaque état
 
     @Index
-    private WishListStatus status =  WishListStatus.ACTIVE; // status
+    private WishListStatus status = WishListStatus.ACTIVE; // status
 
     public WishList() {
         this.privacy = SharingPrivacyType.PRIVATE;
@@ -56,7 +57,7 @@ public class WishList {
 
     @VisibleForTesting
     public WishList(String name, String title, String owner, String... shared) {
-        this.name = name;
+        this.id = name;
         this.title = title;
         users = new ArrayList<>();
         users.add(new UserShare(owner, UserShareType.OWNER));
@@ -71,8 +72,8 @@ public class WishList {
     }
 
     public WishList(String name, String title, String description, String picture, WishListType type,
-                    Date date, SharingPrivacyType privacy, String owner, String... shared) {
-        this.name = name;
+            Date date, SharingPrivacyType privacy, String owner, String... shared) {
+        this.id = name;
         this.title = title;
         this.description = description;
         this.picture = picture;
@@ -87,18 +88,19 @@ public class WishList {
         }
     }
 
-
     public WishList(WishListDto dto) {
         setName(dto.getName());
         setTitle(dto.getTitle());
         setDescription(dto.getDescription());
-        List<UserShare> users = dto.getUsers().stream().map(userShareDto -> new UserShare(userShareDto.getEmail(), userShareDto.getType())).collect(Collectors.toList());
+        List<UserShare> users = dto.getUsers().stream()
+                .map(userShareDto -> new UserShare(userShareDto.getEmail(), userShareDto.getType()))
+                .collect(Collectors.toList());
         setUsers(users);
         setPicture(dto.getPicture());
         setType(dto.getType());
         setDate(dto.getDate());
         setPrivacy(dto.getPrivacy());
-        setForceAnonymous(dto.getForceAnonymous() );
+        setForceAnonymous(dto.getForceAnonymous());
         setStatus(dto.getStatus());
     }
 
@@ -119,11 +121,11 @@ public class WishList {
     }
 
     public String getName() {
-        return name;
+        return id;
     }
 
     public void setName(String name) {
-        this.name = name;
+        this.id = name;
     }
 
     public String getTitle() {
@@ -149,7 +151,6 @@ public class WishList {
     public void setUsers(List<UserShare> users) {
         this.users = users;
     }
-
 
     public String getPicture() {
         return picture;
@@ -192,7 +193,8 @@ public class WishList {
     }
 
     public boolean containsOwner(String email) {
-        return (users != null) && users.stream().anyMatch(user -> user.getType() == UserShareType.OWNER && user.getEmail().equals(email));
+        return (users != null) && users.stream()
+                .anyMatch(user -> user.getType() == UserShareType.OWNER && user.getEmail().equals(email));
     }
 
     public boolean containsUser(String email) {
@@ -204,7 +206,8 @@ public class WishList {
     }
 
     public void addUser(AppUser user) {
-        if (users == null) users = new ArrayList<>();
+        if (users == null)
+            users = new ArrayList<>();
         users.add(new UserShare(user.getEmail(), UserShareType.SHARED));
     }
 
