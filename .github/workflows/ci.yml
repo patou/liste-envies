@@ -89,6 +89,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
+      pull-requests: write
     # Pas pour les forks, ni dependabot (pas d'acces aux secrets), ni les branches deployees en prod.
     if: >-
       github.event_name == 'push' &&
@@ -142,6 +143,23 @@ jobs:
           echo "Deploy application ${APP_ID} version ${APP_VERSION}"
           cd liste-envies-war
           mvn -B --no-transfer-progress -DskipTests=true -Dapp.deploy.projectId="${APP_ID}" -Dapp.deploy.version="${APP_VERSION}" -Dapp.deploy.promote=false package appengine:deployAll
+      # Derniere etape, uniquement apres un deploiement reussi : commentaire d'URL sur la PR ouverte de la branche (une seule fois).
+      - name: Commentaire de PR avec l'URL de test
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_ID: ${{ vars.GCP_PROJECT_TEST }}
+          REF_NAME: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          BRANCH="${REF_NAME//[^a-zA-Z0-9]/-}"
+          APP_VERSION="${BRANCH:0:63}"
+          URL="https://${APP_VERSION,,}-dot-${APP_ID}.appspot.com/"
+          PR=$(gh pr list --repo "$REPO" --head "$REF_NAME" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$PR" ]; then echo "Pas de PR ouverte pour ${REF_NAME}, pas de commentaire"; exit 0; fi
+          if gh api "repos/${REPO}/issues/${PR}/comments" --paginate --jq '.[].body' | grep -qF "$URL"; then
+            echo "Commentaire deja present"; exit 0
+          fi
+          gh pr comment "$PR" --repo "$REPO" --body "Application déployée sur ${URL}"
 
   deploy-prod:
     name: deploy-prod
