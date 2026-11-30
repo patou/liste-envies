@@ -16,6 +16,7 @@
         matTooltip="Créer une nouvelle liste d'envies"
         matTooltipPosition="left"
         routerLink="/addList"
+        (click)="isHandset && drawer.close()"
       >
         <mat-icon>playlist_add</mat-icon>
       </button>
