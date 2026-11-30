@@ -1,0 +1,192 @@
+name: CI
+
+# Remplace CircleCI : build, tests et deploiement App Engine.
+# - master, beta/** et preprod/** : frontend en build-prod, deploiement sur le projet de PROD
+#   (version MASTER_VERSION, non promue : aucun trafic tant qu'elle n'est pas promue a la main).
+# - toutes les autres branches : frontend en build-recette, deploiement sur le projet de TEST
+#   (version = nom de la branche, non promue).
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    # Les PR du depot sont deja couvertes par "push". Ce declencheur ne sert qu'aux forks (build/tests seuls).
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # On n'annule jamais un deploiement de prod en cours.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' && !startsWith(github.ref, 'refs/heads/beta/') && !startsWith(github.ref, 'refs/heads/preprod/') }}
+
+env:
+  # Branches deployees en prod (frontend en build-prod).
+  IS_PROD: ${{ github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/heads/beta/') || startsWith(github.ref, 'refs/heads/preprod/') }}
+
+jobs:
+  build-frontend:
+    name: build-frontend
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: yarn
+          cache-dependency-path: liste-envies-front/yarn.lock
+      - name: Installer les dependances
+        working-directory: liste-envies-front
+        run: yarn install --frozen-lockfile
+      - name: Build frontend
+        working-directory: liste-envies-front
+        run: |
+          if [ "$IS_PROD" == "true" ]; then
+            yarn run build-prod
+          else
+            yarn run build-recette
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: frontend-dist
+          path: liste-envies-front/dist
+          retention-days: 7
+          if-no-files-found: error
+
+  build-backend:
+    name: build-backend
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+          cache-dependency-path: liste-envies-war/pom.xml
+      - name: Cle Firebase de test (necessaire aux tests)
+        env:
+          FIREBASE_SERVICE_TEST_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_TEST_ACCOUNT }}
+        run: printf '%s' "$FIREBASE_SERVICE_TEST_ACCOUNT" > liste-envies-war/src/main/resources/firebase.json
+      - name: Tests backend
+        working-directory: liste-envies-war
+        run: mvn -B -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=error clean test
+      - name: Resultats des tests
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: liste-envies-war/target/surefire-reports
+          retention-days: 7
+          if-no-files-found: ignore
+
+  deploy-test:
+    name: deploy-test
+    needs: [build-frontend, build-backend]
+    runs-on: ubuntu-latest
+    # Pas pour les forks, ni dependabot (pas d'acces aux secrets), ni les branches deployees en prod.
+    if: >-
+      github.event_name == 'push' &&
+      github.actor != 'dependabot[bot]' &&
+      !(github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/heads/beta/') || startsWith(github.ref, 'refs/heads/preprod/'))
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: frontend-dist
+          path: liste-envies-front/dist
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+          cache-dependency-path: liste-envies-war/pom.xml
+      - name: Verifier la configuration
+        env:
+          GCP_SA_KEY_TEST: ${{ secrets.GCP_SA_KEY_TEST }}
+          FIREBASE_SERVICE_ACCOUNT_TEST: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_TEST }}
+          GCP_PROJECT_TEST: ${{ vars.GCP_PROJECT_TEST }}
+        run: |
+          missing=""
+          [ -n "$GCP_SA_KEY_TEST" ] || missing="$missing secret:GCP_SA_KEY_TEST"
+          [ -n "$FIREBASE_SERVICE_ACCOUNT_TEST" ] || missing="$missing secret:FIREBASE_SERVICE_ACCOUNT_TEST"
+          [ -n "$GCP_PROJECT_TEST" ] || missing="$missing variable:GCP_PROJECT_TEST"
+          if [ -n "$missing" ]; then
+            echo "::error::Configuration de deploiement test manquante :$missing (Settings > Secrets and variables > Actions)"
+            exit 1
+          fi
+      - uses: google-github-actions/auth@v3
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY_TEST }}
+      - uses: google-github-actions/setup-gcloud@v3
+        with:
+          install_components: app-engine-java
+      - name: Deploiement App Engine (test)
+        env:
+          FIREBASE_SERVICE_ACCOUNT_TEST: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_TEST }}
+          APP_ID: ${{ vars.GCP_PROJECT_TEST }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_TEST" > liste-envies-war/src/main/resources/firebase.json
+          # Meme calcul du nom que .github/workflows/delete.yml
+          BRANCH="${REF_NAME//[^a-zA-Z0-9]/-}"
+          APP_VERSION="${BRANCH:0:63}"
+          echo "Deploy application ${APP_ID} version ${APP_VERSION}"
+          cd liste-envies-war
+          mvn -B --no-transfer-progress -DskipTests=true -Dapp.deploy.projectId="${APP_ID}" -Dapp.deploy.version="${APP_VERSION}" -Dapp.deploy.promote=false package appengine:deployAll
+
+  deploy-prod:
+    name: deploy-prod
+    needs: [build-frontend, build-backend]
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'push' &&
+      github.actor != 'dependabot[bot]' &&
+      (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/heads/beta/') || startsWith(github.ref, 'refs/heads/preprod/'))
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: frontend-dist
+          path: liste-envies-front/dist
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+          cache-dependency-path: liste-envies-war/pom.xml
+      - name: Verifier la configuration
+        env:
+          GCP_SA_KEY_PROD: ${{ secrets.GCP_SA_KEY_PROD }}
+          FIREBASE_SERVICE_ACCOUNT_PROD: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PROD }}
+          GCP_PROJECT_PROD: ${{ vars.GCP_PROJECT_PROD }}
+          MASTER_VERSION: ${{ vars.MASTER_VERSION }}
+        run: |
+          missing=""
+          [ -n "$GCP_SA_KEY_PROD" ] || missing="$missing secret:GCP_SA_KEY_PROD"
+          [ -n "$FIREBASE_SERVICE_ACCOUNT_PROD" ] || missing="$missing secret:FIREBASE_SERVICE_ACCOUNT_PROD"
+          [ -n "$GCP_PROJECT_PROD" ] || missing="$missing variable:GCP_PROJECT_PROD"
+          [ -n "$MASTER_VERSION" ] || missing="$missing variable:MASTER_VERSION"
+          if [ -n "$missing" ]; then
+            echo "::error::Configuration de deploiement prod manquante :$missing (Settings > Secrets and variables > Actions)"
+            exit 1
+          fi
+      - uses: google-github-actions/auth@v3
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY_PROD }}
+      - uses: google-github-actions/setup-gcloud@v3
+        with:
+          install_components: app-engine-java
+      - name: Deploiement App Engine (prod, version non promue)
+        env:
+          FIREBASE_SERVICE_ACCOUNT_PROD: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PROD }}
+          APP_ID: ${{ vars.GCP_PROJECT_PROD }}
+          MASTER_VERSION: ${{ vars.MASTER_VERSION }}
+        run: |
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_PROD" > liste-envies-war/src/main/resources/firebase.json
+          APP_VERSION="${MASTER_VERSION:0:63}"
+          echo "Deploy application ${APP_ID} version ${APP_VERSION} (promote=false)"
+          cd liste-envies-war
+          mvn -B --no-transfer-progress -DskipTests=true -Dapp.deploy.projectId="${APP_ID}" -Dapp.deploy.version="${APP_VERSION}" -Dapp.deploy.promote=false package appengine:deployAll

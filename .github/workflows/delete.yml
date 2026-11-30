@@ -24,10 +24,10 @@ jobs:
         env:
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
-          # Meme nom que dans .circleci/config.yml
+          # Meme nom que dans .github/workflows/ci.yml (job deploy-test)
           BRANCH="${HEAD_REF//[^a-zA-Z0-9]/-}"
           APP_VERSION="${BRANCH:0:63}"
-          # Branches protegees (liste de noms, voir aussi les branches deployees en prod dans .circleci/config.yml)
+          # Branches protegees (liste de noms, les branches master, beta/** et preprod/** sont deployees en prod par .github/workflows/ci.yml)
           case "$HEAD_REF" in
             master|develop|beta*|preprod|preprod/*) echo "Branche protegee, rien supprime"; exit 0 ;;
           esac

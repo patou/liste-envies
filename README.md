@@ -11,10 +11,23 @@ The application use :
 
 # Deployement :
 
-- In CircleCI environnement variable add theses var :
-  - CLOUDSDK_CORE_PROJECT : Production app engine project id
-  - CLOUDSDK_TEST_PROJECT : Test app engine project id
-  - FIREBASE_SERVICE_ACCOUNT : The firebase service account private key in the JSON format (add '' arrount the json content)
-  - GOOGLE_CLIENT_SECRET : Production app engine deploy private key (add '' arrount the json content)
-  - GOOGLE_CLIENT_SECRET_TEST : Production app engine deploy private key (add '' arrount the json content)
-  - VERSION_CORE_NAME : Version of the production application (master branch), in test, the version is the branch name.
+CI/CD avec GitHub Actions (`.github/workflows/ci.yml`). Aucune CI externe.
+
+- `master`, `beta/**`, `preprod/**` : frontend en `build-prod`, deploiement sur le projet de PROD, version `MASTER_VERSION`, non promue (aucun trafic tant qu'on ne la promeut pas dans la console App Engine).
+- Toutes les autres branches : frontend en `build-recette`, deploiement sur le projet de TEST, version = nom de la branche (non promue). La version est supprimee a la fusion de la PR (`delete.yml`).
+
+Dans GitHub, Settings > Secrets and variables > Actions :
+
+Secrets
+- `GCP_SA_KEY_TEST` : cle JSON du compte de service de deploiement du projet de test
+- `GCP_SA_KEY_PROD` : cle JSON du compte de service de deploiement du projet de prod
+- `FIREBASE_SERVICE_ACCOUNT_TEST` : cle JSON Firebase (admin) du projet de test
+- `FIREBASE_SERVICE_ACCOUNT_PROD` : cle JSON Firebase (admin) du projet de prod
+- `FIREBASE_SERVICE_TEST_ACCOUNT` : cle Firebase utilisee par les tests backend
+- `GCP_SA_KEY` : cle d'un compte de service limite a la suppression de versions du projet de test (`delete.yml`)
+- `SLACK_WEBHOOK` : optionnel
+
+Variables
+- `GCP_PROJECT_TEST` : id du projet App Engine de test
+- `GCP_PROJECT_PROD` : id du projet App Engine de prod
+- `MASTER_VERSION` : nom de la version deployee en prod (ex. `v8`)
