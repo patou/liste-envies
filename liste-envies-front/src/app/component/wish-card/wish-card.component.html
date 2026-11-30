@@ -155,29 +155,27 @@
     <read-more [content]="wishItem.description" maxHeight="100"></read-more>
 
     @if (wishItem.urls && wishItem.urls.length > 0) {
-    <div>
-      <mat-chip-listbox>
-        @if (wishItem.urls.length === 1) {
-        <span>Lien :</span>
-        } @else { Liens : } @for (url of wishItem.urls; track url) {
-        <a
-          [href]="url.url"
-          target="_blank"
-          [matTooltip]="
-            url?.name
-              ? 'Acheter sur ' + url?.name + ' : ' + url.url
-              : 'Acheter sur : ' + url.url
-          "
-        >
-          <mat-chip-option selectable class="link-chips"
-            >{{
-              !url.name ? "lien pour acheter" : (url.name | truncate: 46:"...")
-            }}
-            <mat-icon matChipRemove>open_in_new</mat-icon>
-          </mat-chip-option>
-        </a>
-        }
-      </mat-chip-listbox>
+    <div class="link-chips-list">
+      @if (wishItem.urls.length === 1) {
+      <span>Lien :</span>
+      } @else { <span>Liens :</span> } @for (url of wishItem.urls; track url) {
+      <a
+        class="link-chips"
+        [href]="url.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        [matTooltip]="
+          url?.name
+            ? 'Acheter sur ' + url?.name + ' : ' + url.url
+            : 'Acheter sur : ' + url.url
+        "
+      >
+        <span class="link-chips-label">{{
+          !url.name ? "lien pour acheter" : (url.name | truncate: 46:"...")
+        }}</span>
+        <mat-icon aria-hidden="true">open_in_new</mat-icon>
+      </a>
+      }
     </div>
     }
 
