@@ -276,12 +276,42 @@
       }
     }
   }
-  mat-chip.link-chips {
+  // Lien d'achat : un seul controle (un <a>), pas de chip selectionnable imbrique.
+  .link-chips-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  a.link-chips {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 16px;
+    background-color: rgba(0, 0, 0, 0.12);
+    color: inherit;
+    text-decoration: none;
     cursor: pointer;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     max-width: 500px;
+    box-sizing: border-box;
+
+    .link-chips-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    mat-icon {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      font-size: 18px;
+    }
+    &:hover,
+    &:focus-visible {
+      background-color: rgba(0, 0, 0, 0.2);
+    }
   }
 
   .allreadyGiven {
@@ -601,7 +631,7 @@ div.material-icons.form-control-feedback {
 @include mq(medium) {
   .wish-card {
     // This code shows only on phone media query
-    mat-chip.link-chips {
+    a.link-chips {
       font-size: 11px !important;
       max-width: 200px;
     }
@@ -618,7 +648,7 @@ div.material-icons.form-control-feedback {
 @include mq(small) {
   .wish-card {
     // This code shows only on phone media query
-    mat-chip.link-chips {
+    a.link-chips {
       font-size: 11px !important;
     }
 
