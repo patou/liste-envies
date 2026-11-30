@@ -1,10 +1,9 @@
 name: CI
 
-# Remplace CircleCI : build, tests et deploiement App Engine.
-# - master, beta/** et preprod/** : frontend en build-prod, deploiement sur le projet de PROD
-#   (version MASTER_VERSION, non promue : aucun trafic tant qu'elle n'est pas promue a la main).
-# - toutes les autres branches : frontend en build-recette, deploiement sur le projet de TEST
-#   (version = nom de la branche, non promue).
+# Remplace CircleCI : build, tests et deploiement App Engine de TEST.
+# - toutes les branches : frontend en build-recette, deploiement sur le projet de TEST
+#   (version = nom de la branche, non promue), sauf master (build et tests seulement).
+# - la PROD ne se deploie que par release GitHub : voir .github/workflows/release.yml
 on:
   push:
     branches: ["**"]
@@ -17,12 +16,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  # On n'annule jamais un deploiement de prod en cours.
-  cancel-in-progress: ${{ github.ref != 'refs/heads/master' && !startsWith(github.ref, 'refs/heads/beta/') && !startsWith(github.ref, 'refs/heads/preprod/') }}
-
-env:
-  # Branches deployees en prod (frontend en build-prod).
-  IS_PROD: ${{ github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/heads/beta/') || startsWith(github.ref, 'refs/heads/preprod/') }}
+  cancel-in-progress: true
 
 jobs:
   build-frontend:
@@ -48,12 +42,7 @@ jobs:
           BUILD_LABEL="${GITHUB_REF_NAME} @ ${GITHUB_SHA:0:7}" node scripts/write-build-info.mjs
       - name: Build frontend
         working-directory: liste-envies-front
-        run: |
-          if [ "$IS_PROD" == "true" ]; then
-            yarn run build-prod
-          else
-            yarn run build-recette
-          fi
+        run: yarn run build-recette
       - uses: actions/upload-artifact@v7
         with:
           name: frontend-dist
@@ -97,11 +86,11 @@ jobs:
       contents: read
       id-token: write
       pull-requests: write
-    # Pas pour les forks, ni dependabot (pas d'acces aux secrets), ni les branches deployees en prod.
+    # Pas pour les forks, ni dependabot (pas d'acces aux secrets), ni master (la prod se deploie par release).
     if: >-
       github.event_name == 'push' &&
       github.actor != 'dependabot[bot]' &&
-      !(github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/heads/beta/') || startsWith(github.ref, 'refs/heads/preprod/'))
+      github.ref != 'refs/heads/master'
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -167,63 +156,3 @@ jobs:
             echo "Commentaire deja present"; exit 0
           fi
           gh pr comment "$PR" --repo "$REPO" --body "Application déployée sur ${URL}"
-
-  deploy-prod:
-    name: deploy-prod
-    needs: [build-frontend, build-backend]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-    if: >-
-      github.event_name == 'push' &&
-      github.actor != 'dependabot[bot]' &&
-      (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/heads/beta/') || startsWith(github.ref, 'refs/heads/preprod/'))
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
-        with:
-          name: frontend-dist
-          path: liste-envies-front/dist
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: "25"
-          cache: maven
-          cache-dependency-path: liste-envies-war/pom.xml
-      - name: Verifier la configuration
-        env:
-          GCP_WIF_PROVIDER_PROD: ${{ vars.GCP_WIF_PROVIDER_PROD }}
-          GCP_SERVICE_ACCOUNT_PROD: ${{ vars.GCP_SERVICE_ACCOUNT_PROD }}
-          FIREBASE_SERVICE_ACCOUNT_PROD: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PROD }}
-          GCP_PROJECT_PROD: ${{ vars.GCP_PROJECT_PROD }}
-          MASTER_VERSION: ${{ vars.MASTER_VERSION }}
-        run: |
-          missing=""
-          [ -n "$GCP_WIF_PROVIDER_PROD" ] || missing="$missing variable:GCP_WIF_PROVIDER_PROD"
-          [ -n "$GCP_SERVICE_ACCOUNT_PROD" ] || missing="$missing variable:GCP_SERVICE_ACCOUNT_PROD"
-          [ -n "$FIREBASE_SERVICE_ACCOUNT_PROD" ] || missing="$missing secret:FIREBASE_SERVICE_ACCOUNT_PROD"
-          [ -n "$GCP_PROJECT_PROD" ] || missing="$missing variable:GCP_PROJECT_PROD"
-          [ -n "$MASTER_VERSION" ] || missing="$missing variable:MASTER_VERSION"
-          if [ -n "$missing" ]; then
-            echo "::error::Configuration de deploiement prod manquante :$missing (Settings > Secrets and variables > Actions)"
-            exit 1
-          fi
-      - uses: google-github-actions/auth@v3
-        with:
-          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER_PROD }}
-          service_account: ${{ vars.GCP_SERVICE_ACCOUNT_PROD }}
-      - uses: google-github-actions/setup-gcloud@v3
-        with:
-          install_components: app-engine-java
-      - name: Deploiement App Engine (prod, version non promue)
-        env:
-          FIREBASE_SERVICE_ACCOUNT_PROD: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PROD }}
-          APP_ID: ${{ vars.GCP_PROJECT_PROD }}
-          MASTER_VERSION: ${{ vars.MASTER_VERSION }}
-        run: |
-          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_PROD" > liste-envies-war/src/main/resources/firebase.json
-          APP_VERSION="${MASTER_VERSION:0:63}"
-          echo "Deploy application ${APP_ID} version ${APP_VERSION} (promote=false)"
-          cd liste-envies-war
-          mvn -B --no-transfer-progress -DskipTests=true -Dapp.deploy.projectId="${APP_ID}" -Dapp.deploy.version="${APP_VERSION}" -Dapp.deploy.promote=false package appengine:deployAll
