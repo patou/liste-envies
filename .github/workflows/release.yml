@@ -105,7 +105,9 @@ jobs:
     name: deploy-prod
     needs: [verify, build-frontend, build-backend]
     runs-on: ubuntu-latest
-    # Pas d'approbation supplementaire : publier la release (draft) est le geste de validation.
+    # Environnement GitHub "production" SANS reviewers : pas d'approbation supplementaire (publier la release est
+    # le geste de validation). Sa regle "Deployment branches and tags" limite les runs aux tags `v*`.
+    environment: production
     permissions:
       contents: read
       id-token: write
