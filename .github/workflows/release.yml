@@ -2,6 +2,8 @@ name: Release (deploiement PROD)
 
 # La prod se deploie uniquement par release GitHub vMAJEUR.MINEUR.PATCH (ex. v8.1.0).
 # - version App Engine = v<majeur>-<mineur> (ex. v8-1) ; un patch (v8.1.1) remplace cette meme version.
+# - la release est creee en draft par .github/workflows/release-draft.yml a chaque commit sur develop ;
+#   la PUBLIER (geste unique de validation) lance ce workflow, sans autre approbation.
 # - la version est deployee SANS migrer le trafic (promote=false) : voir README pour la promotion.
 on:
   release:
@@ -40,10 +42,11 @@ jobs:
             echo "::error::Une pre-release ne se deploie pas en prod"
             exit 1
           fi
-          # Le commit du tag doit etre sur master.
-          git fetch --no-tags origin master:refs/remotes/origin/master
-          if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/master; then
-            echo "::error::Le commit du tag $TAG n'est pas dans master"
+          # Le commit du tag doit etre dans develop (la release draft cible develop) ou master.
+          git fetch --no-tags origin develop:refs/remotes/origin/develop master:refs/remotes/origin/master || git fetch --no-tags origin develop:refs/remotes/origin/develop
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/develop && \
+             ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/master 2>/dev/null; then
+            echo "::error::Le commit du tag $TAG n'est ni dans develop ni dans master"
             exit 1
           fi
           echo "app_version=v${BASH_REMATCH[1]}-${BASH_REMATCH[2]}" >> "$GITHUB_OUTPUT"
@@ -102,8 +105,7 @@ jobs:
     name: deploy-prod
     needs: [verify, build-frontend, build-backend]
     runs-on: ubuntu-latest
-    # Environnement GitHub "production" : approbation manuelle possible (Settings > Environments).
-    environment: production
+    # Pas d'approbation supplementaire : publier la release (draft) est le geste de validation.
     permissions:
       contents: read
       id-token: write

@@ -26,13 +26,17 @@ Numerotation semver `vMAJEUR.MINEUR.PATCH` (ex. `v8.1.0`) :
 - un patch (`v8.1.1`) redeploie la meme version `v8-1` : elle est remplacee en place, donc si elle sert deja le trafic, le nouveau code est servi tout de suite ;
 - une nouvelle mineure ou majeure (`v8.2.0`) cree une nouvelle version SANS trafic : l'ancienne continue de servir tant qu'on ne promeut pas.
 
-Procedure :
-1. Merger dans `master` ce qui doit partir en prod.
-2. GitHub > Releases > Draft a new release : creer le tag `vX.Y.Z` sur le commit de `master`, titre et notes, puis Publish (pas une pre-release).
-3. Le workflow verifie le format du tag, que le commit est dans `master`, construit le frontend en `build-prod` (le footer affiche le tag), lance les tests, puis le job `deploy-prod` deploie (environnement GitHub `production`, approbation manuelle possible).
-4. Nouvelle mineure/majeure : promouvoir la version quand elle est prete, dans la console App Engine (Versions > selectionner la version > Migrer le trafic) ou `gcloud app services set-traffic default --splits v8-2=1 --project <GCP_PROJECT_PROD>`.
-5. Retour arriere : mineure/majeure, repointer le trafic sur l'ancienne version (instantane). Patch : publier un nouveau patch (ou une release d'un ancien tag, selon le cas), car la version est remplacee en place.
+Flux (un seul geste de validation) :
+1. Chaque commit sur `develop` cree ou met a jour la release en BROUILLON (draft) : `.github/workflows/release-draft.yml` (release-drafter, config `.github/release-drafter.yml`). Notes = PR mergees ; numero semver suivant calcule depuis les etiquettes des PR : `major`, `minor`, sinon patch.
+2. GitHub > Releases > ouvrir le brouillon, relire, puis **Publish release** (pas une pre-release). C'est la validation : le tag est cree et `release.yml` demarre. Il n'y a pas d'autre approbation.
+3. `release.yml` verifie le format du tag, que le commit est dans `develop` ou `master`, construit le frontend en `build-prod` (le footer affiche le tag), lance les tests, puis deploie (`promote=false`).
+4. Nouvelle mineure/majeure : promouvoir la version quand elle est prete, dans la console App Engine (Versions > selectionner la version > Migrer le trafic) ou `gcloud app services set-traffic default --splits v8-2=1 --project <GCP_PROJECT_PROD>`. Un patch est deja servi si la version sert le trafic.
+5. Retour arriere : mineure/majeure, repointer le trafic sur l'ancienne version (instantane). Patch : publier un nouveau patch, car la version est remplacee en place.
 6. Supprimer de temps en temps les anciennes versions App Engine inutilisees.
+
+Premiere release (v8.1.0) : aucune release n'existe encore, donc le numero calcule partirait de zero. Lancer une fois a la main Actions > "Release draft" > Run workflow avec `version` = `8.1.0` : cela cree le brouillon `v8.1.0`. Le relire puis le publier. Les commits suivants sur develop le mettent a jour.
+
+Attention : le brouillon cible `develop`. A la publication, GitHub cree le tag sur la tete de `develop` a ce moment-la (comportement habituel de GitHub, a verifier a la premiere release), pas sur le commit de la derniere mise a jour du brouillon.
 
 Prerequis cote Google Cloud : la condition d'attribut du fournisseur Workload Identity de PROD doit accepter ce workflow (voir ci-dessous). Premiere release prevue : `v8.1.0` (version `v8-1`, la `v8` actuelle n'est pas touchee).
 
@@ -53,6 +57,4 @@ Variables
 
 `MASTER_VERSION` n'est plus utilisee (la version vient du tag).
 
-Environnement GitHub `production` (Settings > Environments) : y ajouter des reviewers requis et limiter les tags/branches autorises si disponible pour le depot.
-
-Google Cloud, par projet : compte `github-deploy` (roles App Engine Deployer, App Engine Service Admin, Cloud Build Editor, Storage Object Admin, Cloud Datastore Index Admin, Service Account User sur le compte App Engine par defaut), pool `github`, fournisseur OIDC `https://token.actions.githubusercontent.com` avec mappage `google.subject=assertion.sub` et `attribute.repository=assertion.repository`, et `roles/iam.workloadIdentityUser` pour le principalSet `attribute.repository/patou/liste-envies` sur `github-deploy`. Condition d'attribut TEST : `assertion.repository == "patou/liste-envies"`. Condition PROD : a adapter pour les releases (voir la PR de cette procedure : le deploiement par release n'a pas de ref de branche).
+Google Cloud, par projet : compte `github-deploy` (roles App Engine Deployer, App Engine Service Admin, Cloud Build Editor, Storage Object Admin, Cloud Datastore Index Admin, Service Account User sur le compte App Engine par defaut), pool `github`, fournisseur OIDC `https://token.actions.githubusercontent.com` avec mappage `google.subject=assertion.sub` et `attribute.repository=assertion.repository`, et `roles/iam.workloadIdentityUser` pour le principalSet `attribute.repository/patou/liste-envies` sur `github-deploy`. Condition d'attribut TEST : `assertion.repository == "patou/liste-envies"`. Condition PROD : a adapter pour les releases (le deploiement par release n'a pas de ref de branche). Candidate, a prouver au premier deploiement (un echec a l'authentification est sans dommage) : `assertion.repository == "patou/liste-envies" && assertion.event_name == "release"`. Pendant la transition, garder l'ancienne condition en `||`. Ne pas elargir sans decision.

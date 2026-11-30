@@ -1,0 +1,30 @@
+name: Release draft
+
+# Chaque commit sur develop cree ou met a jour la release en brouillon (notes + prochain numero semver).
+# Publier ce brouillon sur GitHub deploie la prod : voir .github/workflows/release.yml
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Forcer le numero (ex. 8.1.0), sans le v. A utiliser pour la premiere release."
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: release-draft
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    name: draft
+    runs-on: ubuntu-latest
+    steps:
+      - uses: release-drafter/release-drafter@v7
+        with:
+          config-name: release-drafter.yml
+          version: ${{ inputs.version }}
