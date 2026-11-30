@@ -219,6 +219,16 @@ export class PageNavComponent implements OnInit {
     notifs.close();
   }
 
+  // Sur mobile le tiroir est en mode "over" : on le ferme completement (fin de l'animation, donc
+  // fond sombre retire) AVANT de naviguer, sinon le fond reste affiche sur la page de creation.
+  newList(drawer: MatSidenav) {
+    if (this.isHandset) {
+      drawer.close().then(() => this.router.navigateByUrl("/addList"));
+    } else {
+      this.router.navigateByUrl("/addList");
+    }
+  }
+
   goToList($event) {
     this.isOpened = false;
     this.selectListControl.reset();

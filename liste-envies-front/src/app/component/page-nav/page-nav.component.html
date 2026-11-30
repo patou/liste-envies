@@ -15,7 +15,7 @@
         mat-icon-button
         matTooltip="Créer une nouvelle liste d'envies"
         matTooltipPosition="left"
-        routerLink="/addList"
+        (click)="newList(drawer)"
       >
         <mat-icon>playlist_add</mat-icon>
       </button>
