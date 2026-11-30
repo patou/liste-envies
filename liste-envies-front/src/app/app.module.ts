@@ -24,7 +24,6 @@ import { MatIconModule } from "@angular/material/icon";
 import { MatListModule } from "@angular/material/list";
 import { MatSidenavModule } from "@angular/material/sidenav";
 import { MAT_SNACK_BAR_DEFAULT_OPTIONS } from "@angular/material/snack-bar";
-import { MAT_TOOLTIP_DEFAULT_OPTIONS, MatTooltipDefaultOptions } from "@angular/material/tooltip";
 import { MatToolbarModule } from "@angular/material/toolbar";
 import { MomentModule } from "ngx-moment";
 import "moment/locale/fr";
@@ -104,13 +103,6 @@ const app = getApps().length === 0 ? initializeApp(environment.firebaseConfig) :
     {
       provide: MAT_SNACK_BAR_DEFAULT_OPTIONS,
       useValue: { duration: 2500, horizontalPosition: "right" }
-    },
-    {
-      // Sur Android/iOS, matTooltip pose touch-action:none sur son hôte, ce qui empêche
-      // de faire défiler en démarrant le geste sur une carte. On désactive ces gestes tactiles
-      // (le survol desktop reste actif, l'appui long ne montre plus le tooltip sur mobile).
-      provide: MAT_TOOLTIP_DEFAULT_OPTIONS,
-      useValue: { touchGestures: "off" } as MatTooltipDefaultOptions
     },
     provideAppInitializer(() => {
       const authService = inject(AuthService);
