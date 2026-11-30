@@ -147,7 +147,10 @@
 
   #scroll-page {
     flex-grow: 1; /* 4 */
+    min-height: 0;
     overflow: auto;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
     display: flex; /* 2 */
     flex-direction: column; /* 3 */
 

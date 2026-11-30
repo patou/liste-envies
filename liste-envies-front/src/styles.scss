@@ -156,22 +156,24 @@ mat-toolbar-row {
 .page-background {
   background-image: url(/assets/img/default.jpg);
   background-repeat: no-repeat;
-  background-attachment: fixed;
   background-position: center;
   background-size: cover;
-  position: absolute;
-  width: 100%;
-  height: calc(100% - 64px);
-  top: 64px;
+  // Fond fixe SANS background-attachment: fixed : sur Chrome Android, ce dernier dans un
+  // conteneur defilant force un repaint a chaque frame et bloque le defilement tactile
+  // des longues listes. Un calque position: fixed donne le meme rendu sans ce cout.
+  position: fixed;
   left: 0;
+  right: 0;
+  top: 64px;
+  bottom: 0;
   z-index: -1;
   opacity: 0.5;
+  pointer-events: none;
 }
 
 // Barre d'outils Material : 56px sur mobile (64px au-dessus), le fond doit commencer juste dessous
 @media (max-width: 599px) {
   .page-background {
-    height: calc(100% - 56px);
     top: 56px;
   }
 }
