@@ -86,6 +86,9 @@ jobs:
     name: deploy-test
     needs: [build-frontend, build-backend]
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     # Pas pour les forks, ni dependabot (pas d'acces aux secrets), ni les branches deployees en prod.
     if: >-
       github.event_name == 'push' &&
@@ -105,12 +108,14 @@ jobs:
           cache-dependency-path: liste-envies-war/pom.xml
       - name: Verifier la configuration
         env:
-          GCP_SA_KEY_TEST: ${{ secrets.GCP_SA_KEY_TEST }}
+          GCP_WIF_PROVIDER_TEST: ${{ vars.GCP_WIF_PROVIDER_TEST }}
+          GCP_SERVICE_ACCOUNT_TEST: ${{ vars.GCP_SERVICE_ACCOUNT_TEST }}
           FIREBASE_SERVICE_ACCOUNT_TEST: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_TEST }}
           GCP_PROJECT_TEST: ${{ vars.GCP_PROJECT_TEST }}
         run: |
           missing=""
-          [ -n "$GCP_SA_KEY_TEST" ] || missing="$missing secret:GCP_SA_KEY_TEST"
+          [ -n "$GCP_WIF_PROVIDER_TEST" ] || missing="$missing variable:GCP_WIF_PROVIDER_TEST"
+          [ -n "$GCP_SERVICE_ACCOUNT_TEST" ] || missing="$missing variable:GCP_SERVICE_ACCOUNT_TEST"
           [ -n "$FIREBASE_SERVICE_ACCOUNT_TEST" ] || missing="$missing secret:FIREBASE_SERVICE_ACCOUNT_TEST"
           [ -n "$GCP_PROJECT_TEST" ] || missing="$missing variable:GCP_PROJECT_TEST"
           if [ -n "$missing" ]; then
@@ -119,7 +124,8 @@ jobs:
           fi
       - uses: google-github-actions/auth@v3
         with:
-          credentials_json: ${{ secrets.GCP_SA_KEY_TEST }}
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER_TEST }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT_TEST }}
       - uses: google-github-actions/setup-gcloud@v3
         with:
           install_components: app-engine-java
@@ -141,6 +147,9 @@ jobs:
     name: deploy-prod
     needs: [build-frontend, build-backend]
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     if: >-
       github.event_name == 'push' &&
       github.actor != 'dependabot[bot]' &&
@@ -159,13 +168,15 @@ jobs:
           cache-dependency-path: liste-envies-war/pom.xml
       - name: Verifier la configuration
         env:
-          GCP_SA_KEY_PROD: ${{ secrets.GCP_SA_KEY_PROD }}
+          GCP_WIF_PROVIDER_PROD: ${{ vars.GCP_WIF_PROVIDER_PROD }}
+          GCP_SERVICE_ACCOUNT_PROD: ${{ vars.GCP_SERVICE_ACCOUNT_PROD }}
           FIREBASE_SERVICE_ACCOUNT_PROD: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PROD }}
           GCP_PROJECT_PROD: ${{ vars.GCP_PROJECT_PROD }}
           MASTER_VERSION: ${{ vars.MASTER_VERSION }}
         run: |
           missing=""
-          [ -n "$GCP_SA_KEY_PROD" ] || missing="$missing secret:GCP_SA_KEY_PROD"
+          [ -n "$GCP_WIF_PROVIDER_PROD" ] || missing="$missing variable:GCP_WIF_PROVIDER_PROD"
+          [ -n "$GCP_SERVICE_ACCOUNT_PROD" ] || missing="$missing variable:GCP_SERVICE_ACCOUNT_PROD"
           [ -n "$FIREBASE_SERVICE_ACCOUNT_PROD" ] || missing="$missing secret:FIREBASE_SERVICE_ACCOUNT_PROD"
           [ -n "$GCP_PROJECT_PROD" ] || missing="$missing variable:GCP_PROJECT_PROD"
           [ -n "$MASTER_VERSION" ] || missing="$missing variable:MASTER_VERSION"
@@ -175,7 +186,8 @@ jobs:
           fi
       - uses: google-github-actions/auth@v3
         with:
-          credentials_json: ${{ secrets.GCP_SA_KEY_PROD }}
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER_PROD }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT_PROD }}
       - uses: google-github-actions/setup-gcloud@v3
         with:
           install_components: app-engine-java

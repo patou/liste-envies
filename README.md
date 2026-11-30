@@ -19,15 +19,14 @@ CI/CD avec GitHub Actions (`.github/workflows/ci.yml`). Aucune CI externe.
 Dans GitHub, Settings > Secrets and variables > Actions :
 
 Secrets
-- `GCP_SA_KEY_TEST` : cle JSON du compte de service de deploiement du projet de test
-- `GCP_SA_KEY_PROD` : cle JSON du compte de service de deploiement du projet de prod
 - `FIREBASE_SERVICE_ACCOUNT_TEST` : cle JSON Firebase (admin) du projet de test
 - `FIREBASE_SERVICE_ACCOUNT_PROD` : cle JSON Firebase (admin) du projet de prod
 - `FIREBASE_SERVICE_TEST_ACCOUNT` : cle Firebase utilisee par les tests backend
-- `GCP_SA_KEY` : cle d'un compte de service limite a la suppression de versions du projet de test (`delete.yml`)
 - `SLACK_WEBHOOK` : optionnel
 
 Variables
+- `GCP_WIF_PROVIDER_TEST` / `GCP_WIF_PROVIDER_PROD` : nom complet du fournisseur Workload Identity (`projects/NUM/locations/global/workloadIdentityPools/POOL/providers/PROVIDER`), aucune cle GCP stockee
+- `GCP_SERVICE_ACCOUNT_TEST` / `GCP_SERVICE_ACCOUNT_PROD` : email du compte de service `github-deploy` du projet (utilise aussi par `delete.yml` pour le test)
 - `GCP_PROJECT_TEST` : id du projet App Engine de test
 - `GCP_PROJECT_PROD` : id du projet App Engine de prod
 - `MASTER_VERSION` : nom de la version deployee en prod (ex. `v8`)

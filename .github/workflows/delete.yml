@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   removeversion:
@@ -16,13 +17,27 @@ jobs:
       github.event.pull_request.merged == true &&
       github.event.pull_request.head.repo.full_name == github.repository
     steps:
+      - name: Verifier la configuration
+        env:
+          GCP_WIF_PROVIDER_TEST: ${{ vars.GCP_WIF_PROVIDER_TEST }}
+          GCP_SERVICE_ACCOUNT_TEST: ${{ vars.GCP_SERVICE_ACCOUNT_TEST }}
+          GCP_PROJECT_TEST: ${{ vars.GCP_PROJECT_TEST }}
+        run: |
+          missing=""
+          [ -n "$GCP_WIF_PROVIDER_TEST" ] || missing="$missing variable:GCP_WIF_PROVIDER_TEST"
+          [ -n "$GCP_SERVICE_ACCOUNT_TEST" ] || missing="$missing variable:GCP_SERVICE_ACCOUNT_TEST"
+          [ -n "$GCP_PROJECT_TEST" ] || missing="$missing variable:GCP_PROJECT_TEST"
+          if [ -n "$missing" ]; then echo "::error::Configuration manquante :$missing"; exit 1; fi
+      # Aucun code de la PR n'est recupere ici (pull_request_target): seul le workflow de la branche de base s'execute.
       - uses: google-github-actions/auth@v3
         with:
-          credentials_json: ${{ secrets.GCP_SA_KEY }}
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER_TEST }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT_TEST }}
       - uses: google-github-actions/setup-gcloud@v3
       - name: Suppression de la version App Engine
         env:
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          GCP_PROJECT_TEST: ${{ vars.GCP_PROJECT_TEST }}
         run: |
           # Meme nom que dans .github/workflows/ci.yml (job deploy-test)
           BRANCH="${HEAD_REF//[^a-zA-Z0-9]/-}"
@@ -34,4 +49,4 @@ jobs:
           [ -n "$APP_VERSION" ] || { echo "Nom de version vide, rien supprime"; exit 0; }
           echo "Delete version ${APP_VERSION}"
           # gcloud refuse de supprimer une version qui recoit du trafic
-          gcloud app versions delete --quiet --project test-liste-envies "${APP_VERSION}"
+          gcloud app versions delete --quiet --project "$GCP_PROJECT_TEST" "${APP_VERSION}"
