@@ -70,7 +70,8 @@ export class WishFiltersFormComponent implements OnInit {
     search: new UntypedFormControl("", { updateOn: "blur" }),
     type: new UntypedFormControl("all"),
     sort: new UntypedFormControl("+date"),
-    comment: new UntypedFormControl("")
+    // multiple : un toggle seul en selection unique ne peut pas etre desactive (tableau de valeurs selectionnees)
+    comment: new UntypedFormControl([])
     /*categoryControl: new FormControl(),
     size: new FormControl(),
     fastDeliveryControl: new FormControl()*/
@@ -139,8 +140,8 @@ export class WishFiltersFormComponent implements OnInit {
 
     this.filtersForm.controls.comment.valueChanges
       .pipe(untilDestroyed(this))
-      .subscribe((comment: string) => {
-        if (comment) {
+      .subscribe((comment: string[]) => {
+        if (comment && comment.length) {
           this.wishService.setFilter({
             id: "comment",
             value: "comment",
@@ -162,7 +163,7 @@ export class WishFiltersFormComponent implements OnInit {
     this.filtersForm.setValue(
       {
         search: this.wishService.getFilterValue("search"),
-        comment: this.wishService.getFilterValue("comment"),
+        comment: this.wishService.getFilterValue("comment") ? ["comment"] : [],
         sort: this.wishService.getSort(),
         type: this.wishService.getFilterValue("type")
       },
@@ -172,5 +173,9 @@ export class WishFiltersFormComponent implements OnInit {
 
   removeFilter(id: any) {
     this.wishService.removeFilter(id);
+    if (id === "comment") {
+      // Garder le toggle synchronise quand on retire le filtre via sa pastille.
+      this.filtersForm.controls.comment.setValue([], { emitEvent: false });
+    }
   }
 }
