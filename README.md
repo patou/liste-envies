@@ -22,7 +22,6 @@ Secrets
 - `FIREBASE_SERVICE_ACCOUNT_TEST` : cle JSON Firebase (admin) du projet de test
 - `FIREBASE_SERVICE_ACCOUNT_PROD` : cle JSON Firebase (admin) du projet de prod
 - `FIREBASE_SERVICE_TEST_ACCOUNT` : cle Firebase utilisee par les tests backend
-- `SLACK_WEBHOOK` : optionnel
 
 Variables
 - `GCP_WIF_PROVIDER_TEST` / `GCP_WIF_PROVIDER_PROD` : nom complet du fournisseur Workload Identity (`projects/NUM/locations/global/workloadIdentityPools/POOL/providers/PROVIDER`), aucune cle GCP stockee
