@@ -120,7 +120,24 @@ export class HtmlEditorComponent
   public _placeholderCurrent: string = "";
 
   /** custom params **/
-  @Input() public content: string | null = "";
+  private _content: string | null = "";
+  // Dernier texte normalise emis vers le parent : si le parent le renvoie tel quel
+  // (liaison [(content)]), il ne faut pas le reinjecter dans Quill.
+  private lastEmitted: string | null = null;
+
+  @Input()
+  get content(): string | null {
+    return this._content;
+  }
+  set content(val: string | null) {
+    // Reinjecter dans Quill la valeur normalisee (espaces au lieu de &nbsp;) que l'on
+    // vient d'emettre, differente du HTML que Quill a produit, ferait recharger
+    // l'editeur a chaque frappe et ramenerait le curseur au debut du texte.
+    if (this.lastEmitted !== null && val === this.lastEmitted) {
+      return;
+    }
+    this._content = val;
+  }
 
   @Input() public type: HtmlEditorType = HtmlEditorType.FULL;
 
@@ -239,6 +256,9 @@ export class HtmlEditorComponent
     // les espaces ordinaires ; une vraie espace insecable (U+00A0) n'est pas
     // emise comme entite par getSemanticHTML et est donc preservee.
     const content = $event ? $event.replace(/&nbsp;/g, " ") : $event;
+    // On garde le HTML brut de Quill comme valeur du champ : ngModel ne recharge pas l'editeur
+    this._content = $event;
+    this.lastEmitted = content;
     this._onChange && this._onChange(content);
     this.contentChange.emit(content);
   }
