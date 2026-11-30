@@ -20,6 +20,43 @@
       href="https://cdn.quilljs.com/1.2.2/quill.snow.css"
       rel="stylesheet"
     />
+    <script>
+      // DIAGNOSTIC TEMPORAIRE (a retirer) : ajouter ?scrolldebug=1 a l'URL pour afficher l'etat du defilement
+      if (location.search.indexOf("scrolldebug") !== -1) {
+        window.addEventListener("DOMContentLoaded", function () {
+          var box = document.createElement("pre");
+          box.style.cssText =
+            "position:fixed;left:0;right:0;top:60px;z-index:2147483647;margin:0;padding:4px;font:11px/1.25 monospace;color:#0f0;background:rgba(0,0,0,.78);pointer-events:none;white-space:pre-wrap";
+          document.body.appendChild(box);
+          var last = "-", cancels = 0, prevented = 0, n = 0, scrolls = 0, lastScrollAt = 0, lastMove = "-";
+          function sp() { return document.getElementById("scroll-page"); }
+          function draw() {
+            var e = sp(), d = document.scrollingElement, v = window.visualViewport;
+            var t = document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2);
+            box.textContent =
+              "sp top/sh/ch: " + (e ? Math.round(e.scrollTop) + "/" + e.scrollHeight + "/" + e.clientHeight : "none") +
+              "\ndoc top/sh/ch: " + Math.round(d.scrollTop) + "/" + d.scrollHeight + "/" + d.clientHeight +
+              "\ninnerH " + innerHeight + " vv " + (v ? Math.round(v.height) + " off " + Math.round(v.offsetTop) + " sc " + v.scale : "-") +
+              "\nlast: " + last + " | cancel " + cancels + " prevented " + prevented + " touches " + n + " scrollEvt " + scrolls +
+              "\nmove: " + lastMove + "\ncenter el: " + (t ? t.tagName + "." + String(t.className).slice(0, 40) : "-");
+          }
+          ["touchstart", "touchmove", "touchend", "touchcancel", "pointercancel"].forEach(function (name) {
+            document.addEventListener(name, function (ev) {
+              n++;
+              if (name === "touchcancel" || name === "pointercancel") cancels++;
+              if (ev.defaultPrevented) prevented++;
+              last = name + " cancelable=" + ev.cancelable + " prevented=" + ev.defaultPrevented + " tgt=" + (ev.target && ev.target.tagName);
+              if (name === "touchmove" && ev.touches && ev.touches[0]) lastMove = "y=" + Math.round(ev.touches[0].clientY);
+              draw();
+            }, { capture: true, passive: true });
+          });
+          document.addEventListener("scroll", function () { scrolls++; draw(); }, { capture: true, passive: true });
+          window.addEventListener("resize", draw);
+          setInterval(draw, 500);
+          draw();
+        });
+      }
+    </script>
   </head>
   <body>
     <app-root></app-root>
