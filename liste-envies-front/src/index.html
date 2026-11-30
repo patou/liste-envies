@@ -38,6 +38,7 @@
               "\ndoc top/sh/ch: " + Math.round(d.scrollTop) + "/" + d.scrollHeight + "/" + d.clientHeight +
               "\ninnerH " + innerHeight + " vv " + (v ? Math.round(v.height) + " off " + Math.round(v.offsetTop) + " sc " + v.scale : "-") +
               "\nlast: " + last + " | cancel " + cancels + " prevented " + prevented + " touches " + n + " scrollEvt " + scrolls +
+              "\nripple els " + document.querySelectorAll(".mat-ripple-element").length + " tooltips " + document.querySelectorAll(".mat-mdc-tooltip").length + " overlay kids " + (document.querySelector(".cdk-overlay-container") ? document.querySelector(".cdk-overlay-container").childElementCount : "-") + " isolate " + (location.search.indexOf("isolate") !== -1) +
               "\nmove: " + lastMove + "\ncenter el: " + (t ? t.tagName + "." + String(t.className).slice(0, 40) : "-");
           }
           ["touchstart", "touchmove", "touchend", "touchcancel", "pointercancel"].forEach(function (name) {
@@ -50,6 +51,15 @@
               draw();
             }, { capture: true, passive: true });
           });
+          // ?isolate=1 : les ecouteurs de la carte (ripple, tooltip) ne recoivent plus les evenements tactiles/souris
+          if (location.search.indexOf("isolate") !== -1) {
+            ["touchstart", "touchend", "touchcancel", "mousedown", "mouseup", "pointerdown", "pointerup", "pointercancel"].forEach(function (name) {
+              document.addEventListener(name, function (ev) {
+                var s = sp();
+                if (s && s.contains(ev.target)) ev.stopPropagation();
+              }, { capture: true, passive: true });
+            });
+          }
           document.addEventListener("scroll", function () { scrolls++; draw(); }, { capture: true, passive: true });
           window.addEventListener("resize", draw);
           setInterval(draw, 500);
