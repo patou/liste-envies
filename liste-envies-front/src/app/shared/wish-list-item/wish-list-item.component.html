@@ -10,6 +10,7 @@
   matRipple
   class="wish-list-item list-envies-item layout-column space-between-stretch"
   matTooltipPosition="above"
+  matTooltipTouchGestures="off"
 >
   @if (wishlist.picture) {
   <div
@@ -45,6 +46,7 @@
       [round]="true"
       [src]="owner.photoURL"
       matTooltipPosition="above"
+      matTooltipTouchGestures="off"
       size="15"
     >
     </app-avatar>
@@ -53,6 +55,7 @@
       [title]="owner.email"
       class="owners"
       matTooltipPosition="above"
+      matTooltipTouchGestures="off"
       >{{ owner.name || owner.email }}</span
     >@if (!last) {
     <span>, </span>
