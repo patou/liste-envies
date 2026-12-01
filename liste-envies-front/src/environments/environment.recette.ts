@@ -13,6 +13,5 @@ export const environment = {
     storageBucket: "test-liste-envies.firebasestorage.app",
     messagingSenderId: "424684618174",
     appId: "1:424684618174:web:a300cf545f9f87b7cd79ef"
-  },
-  hmr: false
+  }
 };

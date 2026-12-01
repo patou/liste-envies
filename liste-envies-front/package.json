@@ -16,9 +16,7 @@
     "test": "ng test",
     "test:deps": "node scripts/check-firebase-deps.mjs",
     "lint": "ng lint",
-    "e2e": "ng e2e",
     "compodoc": "./node_modules/.bin/compodoc -p src/tsconfig.app.json",
-    "hmr": "ng serve --hmr --proxy-config proxy-config.dist.json --host 0.0.0.0 --port 8004 --disable-host-check",
     "prepare": "husky"
   },
   "private": true,
@@ -69,7 +67,6 @@
     "@angular/cli": "^21.2.0",
     "@angular/compiler-cli": "^21.2.0",
     "@angular/language-service": "^21.2.0",
-    "@angularclass/hmr": "^3.0.0",
     "@compodoc/compodoc": "1.2.1",
     "@schuchard/prettier": "5.1.0",
     "@types/node": "25.1.0",
