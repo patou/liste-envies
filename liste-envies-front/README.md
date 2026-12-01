@@ -22,7 +22,7 @@ Run `yarn run build` to build the project. The build artifacts will be stored in
 
 ## Running unit tests
 
-Run `yarn run test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Run `yarn run test` to execute the unit tests via [Vitest](https://vitest.dev) (builder Angular `unit-test`).
 
 ## Further help
 
