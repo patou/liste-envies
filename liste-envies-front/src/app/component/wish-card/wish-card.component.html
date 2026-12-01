@@ -1,7 +1,7 @@
 <mat-card
   appearance="outlined"
   class="wish-card flip-front layout-column space-between-stretch"
-  [ngClass]="{ active: isActive$ | async, draft: wishItem().draft }"
+  [class]="{ active: isActive$ | async, draft: wishItem().draft }"
   [@animateWishCard]="animateWishCard"
 >
   @if (wishItem().draft) {

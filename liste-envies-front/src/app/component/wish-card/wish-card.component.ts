@@ -35,7 +35,7 @@ import {
   MatCardContent,
   MatCardActions
 } from "@angular/material/card";
-import { NgClass, AsyncPipe, DatePipe } from "@angular/common";
+import { AsyncPipe, DatePipe } from "@angular/common";
 import { MatProgressBar } from "@angular/material/progress-bar";
 import {
   MatIconButton,
@@ -92,7 +92,6 @@ import { TruncatePipe } from "../../shared/pipes/truncate.pipe";
   ],
   imports: [
     MatCard,
-    NgClass,
     MatProgressBar,
     MatCardHeader,
     MatIconButton,

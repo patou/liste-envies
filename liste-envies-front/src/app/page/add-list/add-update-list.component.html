@@ -223,7 +223,7 @@
                     title="{{ picture.credit }}"
                     (click)="selectImg(picture)"
                     class="bordered"
-                    [ngClass]="{ active: picture.picture == wishList.picture }"
+                    [class.active]="picture.picture == wishList.picture"
                 /></mat-grid-tile>
               }
             </mat-grid-list>

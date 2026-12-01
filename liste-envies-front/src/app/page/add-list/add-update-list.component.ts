@@ -1,8 +1,4 @@
-import {
-  ChangeDetectorRef,
-  Component,
-  OnInit
-} from "@angular/core";
+import { ChangeDetectorRef, Component, OnInit } from "@angular/core";
 import {
   UntypedFormBuilder,
   UntypedFormControl,
@@ -67,7 +63,7 @@ import { MatRadioGroup, MatRadioButton } from "@angular/material/radio";
 import { MatCheckbox } from "@angular/material/checkbox";
 import { UserShareComponent } from "../../shared/user-share/user-share.component";
 import { MatGridList, MatGridTile } from "@angular/material/grid-list";
-import { NgClass } from "@angular/common";
+
 import { MatDivider } from "@angular/material/list";
 import { MatProgressBar } from "@angular/material/progress-bar";
 import { ListComponent } from "../list/list.component";
@@ -106,7 +102,6 @@ import { ListComponent } from "../list/list.component";
     MatStepperPrevious,
     MatGridList,
     MatGridTile,
-    NgClass,
     MatDivider,
     MatProgressBar,
     ListComponent

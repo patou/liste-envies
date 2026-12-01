@@ -10,7 +10,7 @@ import { FocusMonitor } from "@angular/cdk/a11y";
 import { coerceBooleanProperty } from "@angular/cdk/coercion";
 import { MatFormFieldControl } from "@angular/material/form-field";
 import { Subject } from "rxjs";
-import { NgClass, NgTemplateOutlet } from "@angular/common";
+import { NgTemplateOutlet } from "@angular/common";
 import { MatIconButton } from "@angular/material/button";
 import { MatIcon } from "@angular/material/icon";
 import { MatTooltip } from "@angular/material/tooltip";
@@ -20,7 +20,7 @@ import { MatTooltip } from "@angular/material/tooltip";
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (!readonly) {
-      <span class="rating" [ngClass]="{ pointer: !readonly }">
+      <span class="rating" [class.pointer]="!readonly">
         @for (rate of [1, 2, 3, 4, 5]; track rate) {
           <button
             mat-icon-button
@@ -119,7 +119,7 @@ import { MatTooltip } from "@angular/material/tooltip";
     `
   ],
   providers: [{ provide: MatFormFieldControl, useExisting: RatingComponent }],
-  imports: [NgClass, MatIconButton, NgTemplateOutlet, MatIcon, MatTooltip]
+  imports: [MatIconButton, NgTemplateOutlet, MatIcon, MatTooltip]
 })
 export class RatingComponent implements MatFormFieldControl<number>, OnInit {
   static nextId = 0;

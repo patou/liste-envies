@@ -1,4 +1,4 @@
-<div class="card-container" [ngClass]="{ flip: flip() }">
+<div class="card-container" [class.flip]="flip()">
   <div class="card">
     <div class="front"><ng-content select=".flip-front" /></div>
     <div class="back"><ng-content select=".flip-back" /></div>
