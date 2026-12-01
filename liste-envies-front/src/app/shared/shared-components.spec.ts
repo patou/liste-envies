@@ -1,5 +1,4 @@
 import "../testing/dom-polyfills";
-import { setInput } from "../testing/set-input";
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { describe, expect, it, vi } from "vitest";
@@ -222,8 +221,9 @@ describe("ImgFormComponent", () => {
   it("fichier envoyé (FilePond) : encodé en data URL puis retiré de la zone d'envoi", () => {
     const f = render<ImgFormComponent>(ImgFormComponent, {});
     const c = f.componentInstance;
-    const pond = { removeFile: vi.fn() };
-    setInput(c, "myPond", pond);
+    const pond = typeof c.myPond === "function" ? c.myPond() : c.myPond;
+    expect(pond).toBeTruthy();
+    vi.spyOn(pond, "removeFile").mockImplementation(() => {});
     const spy = vi.fn();
     c.onChange.subscribe(spy);
     c.pondHandleAddFile({ file: { id: "f1", getFileEncodeDataURL: () => "data:image/jpeg;base64,AAA" } });

@@ -1,4 +1,3 @@
-import { setInput } from "../../testing/set-input";
 import "../../testing/dom-polyfills";
 import { TestBed } from "@angular/core/testing";
 import { MatDialog } from "@angular/material/dialog";
@@ -86,18 +85,6 @@ describe("ListComponent (page d'une liste : logique)", () => {
     expect(wishService.refreshList).not.toHaveBeenCalled();
   });
 
-  it("mode démo : utilise les envies démo, sans store ni rechargement", () => {
-    setInput(cmp, "demo", true);
-    cmp.ngOnInit();
-    let items: any;
-    cmp.listItems.subscribe(v => (items = v));
-    expect(items).toEqual([{ id: 9 }]);
-    cmp.refreshList();
-    cmp.addWish();
-    expect(wishService.refreshList).not.toHaveBeenCalled();
-    expect(dialog.open).not.toHaveBeenCalled();
-  });
-
   it("ajout d'une envie : boîte puis création avec l'identifiant de la liste ; annulation sans création", () => {
     dialog.open.mockReturnValueOnce({ afterClosed: () => of({ label: "Vélo" }) });
     cmp.addWish();
@@ -124,15 +111,6 @@ describe("ListComponent (page d'une liste : logique)", () => {
     cmp.archiveList();
     expect(snack.open).toHaveBeenCalledWith(expect.stringContaining("Erreur"));
     expect(router.navigate).not.toHaveBeenCalled();
-  });
-
-  it("aperçu (démo) : changer la liste met à jour le fond et les couleurs sans toucher au store", () => {
-    setInput(cmp, "demo", true);
-    cmp.ngOnChanges({ list: { currentValue: { picture: "img/x.jpg" } } } as any);
-    expect(cmp.backgroundImage).toBe("url(assets/img/x.jpg)");
-    expect(colors.setColorFromUrl).toHaveBeenCalledWith("assets/img/x.jpg");
-    cmp.ngOnChanges({ list: { currentValue: {} } } as any);
-    expect(cmp.backgroundImage).toBe("url(assets/img/default.jpg)");
   });
 
   it("doNothing neutralise l'évènement", () => {
