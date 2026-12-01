@@ -9,7 +9,8 @@ import {
   Optional,
   Output,
   Self,
-  ViewEncapsulation
+  ViewEncapsulation,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import { MatFormFieldControl } from "@angular/material/form-field";
 import {
@@ -37,6 +38,7 @@ export enum HtmlEditorType {
   providers: [
     { provide: MatFormFieldControl, useExisting: HtmlEditorComponent }
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [QuillEditorComponent, NgClass, FormsModule]
 })
 export class HtmlEditorComponent
@@ -44,7 +46,8 @@ export class HtmlEditorComponent
     OnInit,
     OnDestroy,
     MatFormFieldControl<string>,
-    ControlValueAccessor {
+    ControlValueAccessor
+{
   static nextId = 0;
 
   /** MatFormFieldControl **/

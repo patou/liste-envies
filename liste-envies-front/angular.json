@@ -26,12 +26,7 @@
             },
             "assets": [
               "src/assets",
-              "src/favicon.ico",
-              {
-                "glob": "**/*",
-                "input": "node_modules/ngx-auth-firebaseui/assets/",
-                "output": "./assets/"
-              }
+              "src/favicon.ico"
             ],
             "styles": [
               "src/styles.scss"
@@ -71,20 +66,6 @@
                 }
               ]
             },
-            "hmr": {
-              "budgets": [
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "6kb"
-                }
-              ],
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.hmr.ts"
-                }
-              ]
-            },
             "recette": {
               "budgets": [
                 {
@@ -115,9 +96,6 @@
           "configurations": {
             "production": {
               "buildTarget": "liste-envies-front:build:production"
-            },
-            "hmr": {
-              "buildTarget": "liste-envies-front:build:hmr"
             }
           }
         },
@@ -142,20 +120,6 @@
               "src/assets",
               "src/favicon.ico"
             ]
-          }
-        }
-      }
-    },
-    "liste-envies-front-e2e": {
-      "root": "",
-      "sourceRoot": "",
-      "projectType": "application",
-      "architect": {
-        "e2e": {
-          "builder": "@angular-devkit/build-angular:protractor",
-          "options": {
-            "protractorConfig": "./protractor.conf.js",
-            "devServerTarget": "liste-envies-front:serve"
           }
         }
       }

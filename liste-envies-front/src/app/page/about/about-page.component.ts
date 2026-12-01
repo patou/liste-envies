@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import "./legacy-globals";
 import "./js/n2-j.min.js";
 import "./js/nextend-gsap.min.js";
@@ -25,7 +25,7 @@ window.N2GSAP = 1;
 window.N2PLATFORM = "joomla";
 (function () {
   var N = this;
-  (N.N2_ = N.N2_ || { r: [], d: [] }),
+  ((N.N2_ = N.N2_ || { r: [], d: [] }),
     (N.N2R =
       N.N2R ||
       function () {
@@ -35,8 +35,8 @@ window.N2PLATFORM = "joomla";
       N.N2D ||
       function () {
         N.N2_.d.push(arguments);
-      });
-}.call(window));
+      }));
+}).call(window);
 if (!window.n2jQuery) {
   window.n2jQuery = {
     ready: function (cb) {
@@ -1282,6 +1282,7 @@ N2R("documentReady", function ($) {
 @Component({
   selector: "app-about-page",
   templateUrl: "./about-page.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ["./about-page.component.scss"]
 })
 export class AboutPageComponent implements OnInit {

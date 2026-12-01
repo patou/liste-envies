@@ -4,7 +4,8 @@ import {
   Input,
   OnInit,
   Output,
-  ViewChild
+  ViewChild,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import {
   MatFormField,
@@ -24,6 +25,7 @@ import { MatGridList, MatGridTile } from "@angular/material/grid-list";
   selector: "app-img-form",
   templateUrl: "./img-form.component.html",
   styleUrls: ["./img-form.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatFormField,
     MatLabel,

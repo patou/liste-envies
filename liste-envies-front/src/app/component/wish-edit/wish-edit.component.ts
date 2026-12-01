@@ -1,4 +1,10 @@
-import { Component, Inject, Input, OnInit } from "@angular/core";
+import {
+  Component,
+  Inject,
+  Input,
+  OnInit,
+  ChangeDetectionStrategy
+} from "@angular/core";
 import { UrlsEntity, WishItem } from "../../models/WishItem";
 import {
   MAT_DIALOG_DATA,
@@ -28,6 +34,7 @@ import { MatButton } from "@angular/material/button";
   selector: "app-wish-edit",
   templateUrl: "./wish-edit.component.html",
   styleUrls: ["./wish-edit.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatDialogTitle,
     CdkScrollable,
