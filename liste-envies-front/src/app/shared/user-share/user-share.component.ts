@@ -7,7 +7,8 @@ import {
   OnInit,
   Optional,
   Self,
-  ViewEncapsulation
+  ViewEncapsulation,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import {
   MatAutocompleteSelectedEvent,
@@ -68,6 +69,7 @@ import { MatLine } from "@angular/material/grid-list";
   providers: [
     { provide: MatFormFieldControl, useExisting: UserShareComponent }
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatFormField,
     MatLabel,
@@ -103,7 +105,8 @@ export class UserShareComponent
     OnInit,
     OnDestroy,
     MatFormFieldControl<UserShare[]>,
-    ControlValueAccessor {
+    ControlValueAccessor
+{
   //region Constructor
   static nextId = 0;
   //region MatFormFiels

@@ -1,15 +1,11 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { AuthService } from "../../service/auth.service";
 import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
 import { UserState } from "../../state/app/user.store";
 import { UserQuery } from "../../state/app/user.query";
 import { Router } from "@angular/router";
 import { LoginPopUpService } from "../../service/login-pop-up.service";
-import {
-  Auth,
-  GoogleAuthProvider,
-  signInWithPopup
-} from "@angular/fire/auth";
+import { Auth, GoogleAuthProvider, signInWithPopup } from "@angular/fire/auth";
 import { MatCard } from "@angular/material/card";
 import { MatAnchor, MatButton } from "@angular/material/button";
 import { MatIcon } from "@angular/material/icon";
@@ -19,6 +15,7 @@ import { MatIcon } from "@angular/material/icon";
   selector: "app-connect",
   templateUrl: "./connect.component.html",
   styleUrls: ["./connect.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [MatCard, MatAnchor, MatButton, MatIcon]
 })
 export class ConnectComponent implements OnInit {

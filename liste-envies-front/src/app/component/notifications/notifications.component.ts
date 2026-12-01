@@ -1,4 +1,10 @@
-import { Component, EventEmitter, OnInit, Output } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  OnInit,
+  Output,
+  ChangeDetectionStrategy
+} from "@angular/core";
 import { ID } from "@datorama/akita";
 import { Observable } from "rxjs";
 import { NotificationsService } from "../../state/app/notifications.service";
@@ -27,6 +33,7 @@ import { MomentModule } from "ngx-moment";
   selector: "app-notifications",
   templateUrl: "./notifications.component.html",
   styleUrls: ["./notifications.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatNavList,
     MatListItem,

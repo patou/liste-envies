@@ -19,7 +19,7 @@ Application web pour créer sa liste d'envies et la partager avec sa famille et 
 
 ## Prérequis pour développer
 
-- Node.js 22 (voir `.nvmrc`) et Yarn
+- Node.js 26 (voir `.nvmrc`) et Yarn
 - JDK 25 et Maven
 - Un fichier `liste-envies-war/src/main/resources/firebase.json` : clé privée JSON du compte de service Firebase Admin du projet utilisé. Il est ignoré par git, ne jamais le committer.
 

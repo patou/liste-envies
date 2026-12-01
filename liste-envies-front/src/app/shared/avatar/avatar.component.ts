@@ -1,4 +1,4 @@
-import { Component, Input } from "@angular/core";
+import { Component, Input, ChangeDetectionStrategy } from "@angular/core";
 
 @Component({
   selector: "app-avatar",
@@ -12,12 +12,13 @@ import { Component, Input } from "@angular/core";
       [style.font-size.px]="size / 2"
     >
       @if (imageUrl && !imageFailed) {
-      <img [src]="imageUrl" [alt]="name" (error)="imageFailed = true" />
+        <img [src]="imageUrl" [alt]="name" (error)="imageFailed = true" />
       } @else {
-      <span class="initials">{{ initials }}</span>
+        <span class="initials">{{ initials }}</span>
       }
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       /* Aligne tous les avatars sur le texte voisin (liste, en-tete, envie) : centre vertical + espace avant/apres */
@@ -88,7 +89,9 @@ export class AvatarComponent {
       k[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) | 0;
     }
     const r = [7, 12, 17, 22, 5, 9, 14, 20, 4, 11, 16, 23, 6, 10, 15, 21];
-    const bytes = Array.from(new TextEncoder().encode(str.toLowerCase().trim()));
+    const bytes = Array.from(
+      new TextEncoder().encode(str.toLowerCase().trim())
+    );
     const len = bytes.length;
     bytes.push(0x80);
     while (bytes.length % 64 !== 56) {
@@ -145,9 +148,9 @@ export class AvatarComponent {
       d0 = (d0 + d) | 0;
     }
     return [a0, b0, c0, d0]
-      .map((v) =>
+      .map(v =>
         [0, 8, 16, 24]
-          .map((sh) => ((v >>> sh) & 0xff).toString(16).padStart(2, "0"))
+          .map(sh => ((v >>> sh) & 0xff).toString(16).padStart(2, "0"))
           .join("")
       )
       .join("");

@@ -1,4 +1,9 @@
-import { ChangeDetectorRef, Component, OnInit } from "@angular/core";
+import {
+  ChangeDetectorRef,
+  Component,
+  OnInit,
+  ChangeDetectionStrategy
+} from "@angular/core";
 import {
   UntypedFormBuilder,
   UntypedFormControl,
@@ -73,6 +78,7 @@ import { ListComponent } from "../list/list.component";
   selector: "app-add-update-list",
   templateUrl: "./add-update-list.component.html",
   styleUrls: ["./add-update-list.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormsModule,
     ReactiveFormsModule,

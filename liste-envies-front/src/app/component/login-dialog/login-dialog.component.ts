@@ -1,4 +1,9 @@
-import { Component, Inject, OnInit } from "@angular/core";
+import {
+  Component,
+  Inject,
+  OnInit,
+  ChangeDetectionStrategy
+} from "@angular/core";
 import {
   MAT_DIALOG_DATA,
   MatDialogRef,
@@ -47,6 +52,7 @@ import { MatDivider } from "@angular/material/list";
   selector: "app-login-dialog",
   templateUrl: "./login-dialog.component.html",
   styleUrls: ["./login-dialog.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatIcon,
     MatDialogTitle,

@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ChangeDetectionStrategy
+} from "@angular/core";
 import { UrlsEntity } from "../../models/WishItem";
 import {
   MatFormField,
@@ -21,6 +28,7 @@ import { MatTooltip } from "@angular/material/tooltip";
   selector: "app-links-form",
   templateUrl: "./links-form.component.html",
   styleUrls: ["./links-form.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatFormField,
     MatLabel,
