@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import { ID } from "@datorama/akita";
 import { MyWishStore } from "./my-wish.store";
 import { WishItem } from "../../../models/WishItem";
@@ -7,10 +7,8 @@ import { Debounce, Delay } from "lodash-decorators";
 
 @Injectable({ providedIn: "root" })
 export class MyWishService {
-  constructor(
-    private myWishStore: MyWishStore,
-    private userApi: UserAPIService
-  ) {}
+  private myWishStore = inject(MyWishStore);
+  private userApi = inject(UserAPIService);
 
   add(wishes: WishItem[]) {
     this.myWishStore.upsertMany(wishes);

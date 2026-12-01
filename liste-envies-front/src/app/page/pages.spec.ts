@@ -149,10 +149,10 @@ describe("ReceivedComponent (cadeaux reçus)", () => {
 
 describe("ConnectComponent", () => {
   it("redirige vers l'accueil dès qu'un utilisateur est connecté", () => {
-    const store = new (UserStore as any)();
+    const store: any = TestBed.inject(UserStore);
     const c = setup(ConnectComponent, [
       { provide: Auth, useValue: {} },
-      { provide: UserQuery, useValue: new (UserQuery as any)(store) }
+      { provide: UserQuery, useValue: TestBed.runInInjectionContext(() => new UserQuery()) }
     ]);
     c.ngOnInit();
     expect(router.navigateByUrl).not.toHaveBeenCalled();

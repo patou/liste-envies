@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit, signal } from "@angular/core";
+import { Component, OnInit, signal, inject } from "@angular/core";
 import {
   MAT_DIALOG_DATA,
   MatDialogRef,
@@ -72,6 +72,16 @@ import { MatDivider } from "@angular/material/list";
   ]
 })
 export class LoginDialogComponent implements OnInit {
+  dialogRef = inject<MatDialogRef<LoginDialogComponent>>(MatDialogRef);
+  data = inject<{
+    message?: string;
+  }>(MAT_DIALOG_DATA);
+  private auth = inject(Auth);
+  private authService = inject(AuthService);
+  private fb = inject(FormBuilder);
+  private snackBar = inject(MatSnackBar);
+  private firebaseAuthErrorService = inject(FirebaseAuthErrorService);
+
   loginForm: FormGroup;
   registerForm: FormGroup;
   isResetMode = signal(false);
@@ -85,15 +95,7 @@ export class LoginDialogComponent implements OnInit {
   nameError = signal<string | null>(null);
   generalError = signal<string | null>(null);
 
-  constructor(
-    public dialogRef: MatDialogRef<LoginDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: { message?: string },
-    private auth: Auth,
-    private authService: AuthService,
-    private fb: FormBuilder,
-    private snackBar: MatSnackBar,
-    private firebaseAuthErrorService: FirebaseAuthErrorService
-  ) {
+  constructor() {
     // Formulaire de connexion
     this.loginForm = this.fb.group({
       email: ["", [Validators.required, Validators.email]],

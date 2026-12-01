@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import {
   ActivatedRouteSnapshot,
   RouterStateSnapshot,
@@ -14,16 +14,19 @@ import type { User } from "firebase/auth";
   providedIn: "root"
 })
 export class IsConnectedGuard {
-  constructor(private authService: AuthService, private router: Router) {}
+  private authService = inject(AuthService);
+  private router = inject(Router);
 
   canActivate(
     next: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): Observable<boolean | UrlTree> {
-    return this.authService.isConnected().pipe(
-      map<boolean, boolean | UrlTree>(user =>
-        user ? true : this.router.parseUrl("/connect")
-      )
-    );
+    return this.authService
+      .isConnected()
+      .pipe(
+        map<boolean, boolean | UrlTree>(user =>
+          user ? true : this.router.parseUrl("/connect")
+        )
+      );
   }
 }

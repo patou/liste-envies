@@ -4,7 +4,8 @@ import {
   ElementRef,
   Input,
   OnInit,
-  output
+  output,
+  inject
 } from "@angular/core";
 import { FocusMonitor } from "@angular/cdk/a11y";
 import { coerceBooleanProperty } from "@angular/cdk/coercion";
@@ -122,6 +123,9 @@ import { MatTooltip } from "@angular/material/tooltip";
   imports: [MatIconButton, NgTemplateOutlet, MatIcon, MatTooltip]
 })
 export class RatingComponent implements MatFormFieldControl<number>, OnInit {
+  private fm = inject(FocusMonitor);
+  private elRef = inject(ElementRef);
+
   static nextId = 0;
 
   @Input()
@@ -190,10 +194,10 @@ export class RatingComponent implements MatFormFieldControl<number>, OnInit {
   }
   private _readonly = false;
 
-  constructor(
-    private fm: FocusMonitor,
-    private elRef: ElementRef
-  ) {
+  constructor() {
+    const fm = this.fm;
+    const elRef = this.elRef;
+
     fm.monitor(elRef.nativeElement, true).subscribe(origin => {
       this.focused = !!origin;
       this.stateChanges.next();

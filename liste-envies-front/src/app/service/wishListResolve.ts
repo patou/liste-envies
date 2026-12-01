@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import {
   ActivatedRouteSnapshot,
   Router,
@@ -13,12 +13,10 @@ import { ListComponent } from "../page/list/list.component";
 
 @Injectable()
 export class WishListGuard {
-  constructor(
-    private router: Router,
-    private wishService: WishService,
-    private wishQuery: WishQuery,
-    private wishListService: WishesListService
-  ) {}
+  private router = inject(Router);
+  private wishService = inject(WishService);
+  private wishQuery = inject(WishQuery);
+  private wishListService = inject(WishesListService);
 
   canActivate(
     route: ActivatedRouteSnapshot,

@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import { Order, QueryConfig, QueryEntity } from "@datorama/akita";
 import { MyWishState, MyWishStore } from "./my-wish.store";
 import { Observable } from "rxjs";
@@ -12,8 +12,14 @@ import { WishItem, WishItemState } from "../../../models/WishItem";
   sortByOrder: Order.DESC
 })
 export class MyWishQuery extends QueryEntity<MyWishState> {
-  constructor(protected store: MyWishStore) {
+  protected store: MyWishStore;
+
+  constructor() {
+    const store = inject(MyWishStore);
+
     super(store);
+
+    this.store = store;
   }
 
   public countBasket(): Observable<number> {

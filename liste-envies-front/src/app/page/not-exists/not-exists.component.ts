@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, inject } from "@angular/core";
 import { AuthService } from "../../service/auth.service";
 import { Observable } from "rxjs";
 import type { User } from "firebase/auth";
@@ -16,15 +16,13 @@ import { AsyncPipe } from "@angular/common";
   imports: [MatCard, MatAnchor, RouterLink, MatDivider, MatButton, AsyncPipe]
 })
 export class NotExistsComponent implements OnInit {
+  private auth = inject(AuthService);
+  private loginPopUp = inject(LoginPopUpService);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+
   public userAuth: Observable<User | null>;
   name: string;
-
-  constructor(
-    private auth: AuthService,
-    private loginPopUp: LoginPopUpService,
-    private router: Router,
-    private route: ActivatedRoute
-  ) {}
 
   ngOnInit(): void {
     this.userAuth = this.auth.user;

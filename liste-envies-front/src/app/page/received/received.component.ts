@@ -2,7 +2,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   OnInit,
-  input
+  input,
+  inject
 } from "@angular/core";
 
 import { Observable } from "rxjs";
@@ -37,6 +38,13 @@ import { AsyncPipe } from "@angular/common";
   ]
 })
 export class ReceivedComponent implements OnInit {
+  private wishService = inject(WishService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private auth = inject(AuthService);
+  private wishQuery = inject(WishQuery);
+  private colorManagementService = inject(ColorManagementService);
+
   listItems: Observable<WishItem[]>;
 
   loading$: Observable<boolean>;
@@ -44,15 +52,6 @@ export class ReceivedComponent implements OnInit {
   readonly items = input<Observable<WishItem[]>>(undefined);
 
   public userAuth: Observable<User | null>;
-
-  constructor(
-    private wishService: WishService,
-    private route: ActivatedRoute,
-    private router: Router,
-    private auth: AuthService,
-    private wishQuery: WishQuery,
-    private colorManagementService: ColorManagementService
-  ) {}
 
   ngOnInit() {
     this.colorManagementService.applyDefaultColor();

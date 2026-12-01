@@ -5,10 +5,9 @@ import {
   Input,
   OnDestroy,
   OnInit,
-  Optional,
-  Self,
   ViewEncapsulation,
-  output
+  output,
+  inject
 } from "@angular/core";
 import { MatFormFieldControl } from "@angular/material/form-field";
 import {
@@ -44,6 +43,10 @@ export class HtmlEditorComponent
     MatFormFieldControl<string>,
     ControlValueAccessor
 {
+  ngControl = inject(NgControl, { optional: true, self: true });
+  private fm = inject(FocusMonitor);
+  private elRef = inject<ElementRef<HTMLElement>>(ElementRef);
+
   static nextId = 0;
 
   /** MatFormFieldControl **/
@@ -196,12 +199,10 @@ export class HtmlEditorComponent
     }
   }
 
-  constructor(
-    @Optional() @Self() public ngControl: NgControl,
-    fb: UntypedFormBuilder,
-    private fm: FocusMonitor,
-    private elRef: ElementRef<HTMLElement>
-  ) {
+  constructor() {
+    const fm = this.fm;
+    const elRef = this.elRef;
+
     fm.monitor(elRef, true).subscribe(origin => {
       this.focused = !!origin;
       if (origin == null) {

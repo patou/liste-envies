@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import { ID } from "@datorama/akita";
 import { DemoStore } from "./demo.store";
 import { WishItem } from "../../../models/WishItem";
@@ -6,6 +6,8 @@ import { WishList } from "../../../models/WishList";
 
 @Injectable({ providedIn: "root" })
 export class DemoService {
+  private demoStore = inject(DemoStore);
+
   private defaultWishs: WishItem[] = [
     {
       id: 4785074604081152,
@@ -176,8 +178,7 @@ export class DemoService {
       date: 1481904657207,
       urls: [
         {
-          url:
-            "http://www.origines-parfums.com/miss-dior-blooming-bouquet.htm?gclid=CjwKEAiAvs7CBRC24rao6bGCoiASJABaCt5DLSPU_Pg-5a8Xla1BXXjsVP7Agk07EO0hyyPOtDGeghoCKLXw_wcB",
+          url: "http://www.origines-parfums.com/miss-dior-blooming-bouquet.htm?gclid=CjwKEAiAvs7CBRC24rao6bGCoiASJABaCt5DLSPU_Pg-5a8Xla1BXXjsVP7Agk07EO0hyyPOtDGeghoCKLXw_wcB",
           name: null
         }
       ],
@@ -247,8 +248,6 @@ export class DemoService {
       rating: 4
     }
   ];
-
-  constructor(private demoStore: DemoStore) {}
 
   get() {}
 

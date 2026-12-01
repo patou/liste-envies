@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import {
   action,
   EntityDirtyCheckPlugin,
@@ -33,20 +33,24 @@ import type { UserInfo } from "firebase/auth";
 
 @Injectable({ providedIn: "root" })
 export class WishService extends AkitaFiltersPlugin<WishState> {
+  private wishStore = inject(WishStore);
+  private wishQuery: WishQuery;
+  private wishListApiService = inject(WishListApiService);
+  private userAPIService = inject(UserAPIService);
+  private userQuery = inject(UserQuery);
+  private snackBar = inject(MatSnackBar);
+  private wishesListStore = inject(WishesListStore);
+  private loginPopUp = inject(LoginPopUpService);
+
   private draft: EntityDirtyCheckPlugin<WishItem>;
 
-  constructor(
-    private wishStore: WishStore,
-    private wishQuery: WishQuery,
-    private wishListApiService: WishListApiService,
-    private userAPIService: UserAPIService,
-    private userQuery: UserQuery,
-    private snackBar: MatSnackBar,
-    private wishesListStore: WishesListStore,
-    private loginPopUp: LoginPopUpService
-  ) {
+  constructor() {
+    const wishQuery = inject(WishQuery);
+
     // @ts-ignore todo correct error with this parameters typescript error
     super(wishQuery, { filtersStoreName: "WishFilters" });
+    this.wishQuery = wishQuery;
+
     // @ts-ignore todo correct error with this parameters typescript error
     this.draft = new EntityDirtyCheckPlugin<WishItem>(this.wishQuery);
   }

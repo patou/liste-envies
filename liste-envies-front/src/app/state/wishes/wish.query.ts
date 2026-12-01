@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import { ID, Order, QueryConfig, QueryEntity } from "@datorama/akita";
 import { WishStore, WishState } from "./wish.store";
 import { distinct, map } from "rxjs/operators";
@@ -13,8 +13,14 @@ import { WishList } from "../../models/WishList";
   sortByOrder: Order.DESC
 })
 export class WishQuery extends QueryEntity<WishState> {
-  constructor(protected store: WishStore) {
+  protected store: WishStore;
+
+  constructor() {
+    const store = inject(WishStore);
+
     super(store);
+
+    this.store = store;
   }
 
   selectIsActive(id: ID): Observable<boolean> {

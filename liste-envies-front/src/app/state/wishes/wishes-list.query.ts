@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import { Order, QueryConfig, QueryEntity } from "@datorama/akita";
 import { WishesListStore, WishesListState } from "./wishes-list.store";
 import { WishList } from "../../models/WishList";
@@ -11,7 +11,13 @@ import { WishList } from "../../models/WishList";
   sortByOrder: Order.ASC
 })
 export class WishesListQuery extends QueryEntity<WishesListState> {
-  constructor(protected store: WishesListStore) {
+  protected store: WishesListStore;
+
+  constructor() {
+    const store = inject(WishesListStore);
+
     super(store);
+
+    this.store = store;
   }
 }

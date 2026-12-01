@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import { ID, SelectOptions } from "@datorama/akita";
 import { WishesListState, WishesListStore } from "./wishes-list.store";
 import { WishListApiService } from "../../service/wish-list-api.service";
@@ -23,17 +23,17 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 
 @Injectable({ providedIn: "root" })
 export class WishesListService {
+  private wishesListStore = inject(WishesListStore);
+  private wishListService = inject(WishListApiService);
+  private wishService = inject(WishService);
+  private wishesListQuery = inject(WishesListQuery);
+  private router = inject(Router);
+  private loginPopUp = inject(LoginPopUpService);
+  private snackBar = inject(MatSnackBar);
+
   private filters: AkitaFiltersPlugin<WishesListState>;
 
-  constructor(
-    private wishesListStore: WishesListStore,
-    private wishListService: WishListApiService,
-    private wishService: WishService,
-    private wishesListQuery: WishesListQuery,
-    private router: Router,
-    private loginPopUp: LoginPopUpService,
-    private snackBar: MatSnackBar
-  ) {
+  constructor() {
     this.filters = new AkitaFiltersPlugin<WishesListState>(
       this.wishesListQuery
     );

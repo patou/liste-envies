@@ -1,9 +1,4 @@
-import {
-  Component,
-  Inject,
-  Input,
-  OnInit
-} from "@angular/core";
+import { Component, Input, OnInit, inject } from "@angular/core";
 import { UrlsEntity, WishItem } from "../../models/WishItem";
 import {
   MAT_DIALOG_DATA,
@@ -54,13 +49,11 @@ import { MatButton } from "@angular/material/button";
   ]
 })
 export class WishEditComponent implements OnInit {
+  dialogRef = inject<MatDialogRef<WishEditComponent>>(MatDialogRef);
+  data = inject(MAT_DIALOG_DATA);
+
   public wishItem: WishItem;
   public isAddWhish: boolean;
-
-  constructor(
-    public dialogRef: MatDialogRef<WishEditComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any
-  ) {}
 
   ngOnInit() {
     if (this.data) {

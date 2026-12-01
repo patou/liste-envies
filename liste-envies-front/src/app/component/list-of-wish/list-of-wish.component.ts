@@ -4,7 +4,8 @@ import {
   OnChanges,
   OnInit,
   SimpleChanges,
-  input
+  input,
+  inject
 } from "@angular/core";
 import { WishItem } from "../../models/WishItem";
 import { transition, trigger, useAnimation } from "@angular/animations";
@@ -32,6 +33,12 @@ declare var Macy;
   imports: [WishCardComponent, AsyncPipe]
 })
 export class ListOfWishComponent implements OnInit, OnChanges {
+  dialog = inject(MatDialog);
+  wishApi = inject(WishListApiService);
+  wishService = inject(WishService);
+  wishQuery = inject(WishQuery);
+  demoQuery = inject(DemoQuery);
+
   animateItems: any;
   animateColumn: any;
 
@@ -41,14 +48,6 @@ export class ListOfWishComponent implements OnInit, OnChanges {
   public columns: Observable<WishItem[]>[];
 
   public readonly demo = input<boolean>(undefined);
-
-  constructor(
-    public dialog: MatDialog,
-    public wishApi: WishListApiService,
-    public wishService: WishService,
-    public wishQuery: WishQuery,
-    public demoQuery: DemoQuery
-  ) {}
 
   ngOnInit() {
     this.splitObservable();

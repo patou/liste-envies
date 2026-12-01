@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import { lastValueFrom, AsyncSubject, Observable } from "rxjs";
 import type { User as FirebaseUser, UserInfo } from "firebase/auth";
 import {
@@ -17,22 +17,21 @@ import { UserState } from "../state/app/user.store";
 
 @Injectable()
 export class AuthService implements HttpInterceptor {
+  private auth = inject(Auth);
+  dialog = inject(MatDialog);
+  private wishesList = inject(WishesListService);
+  private userService = inject(UserService);
+  private userQuery = inject(UserQuery);
+
   public static currentUser: FirebaseUser;
   public static currentToken: string;
 
   public user: Observable<FirebaseUser | null>;
-  private firebaseAuthInit$: AsyncSubject<boolean> = new AsyncSubject<
-    boolean
-  >();
+  private firebaseAuthInit$: AsyncSubject<boolean> =
+    new AsyncSubject<boolean>();
   private _init: boolean = false;
 
-  constructor(
-    private auth: Auth,
-    public dialog: MatDialog,
-    private wishesList: WishesListService,
-    private userService: UserService,
-    private userQuery: UserQuery
-  ) {
+  constructor() {
     this.user = this.userQuery
       .select()
       .pipe(map((state: UserState) => state.user as FirebaseUser | null));

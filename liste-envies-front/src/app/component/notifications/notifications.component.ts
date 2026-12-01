@@ -1,8 +1,4 @@
-import {
-  Component,
-  OnInit,
-  output
-} from "@angular/core";
+import { Component, OnInit, output, inject } from "@angular/core";
 import { ID } from "@datorama/akita";
 import { Observable } from "rxjs";
 import { NotificationsService } from "../../state/app/notifications.service";
@@ -49,17 +45,15 @@ import { MomentModule } from "ngx-moment";
   ]
 })
 export class NotificationsComponent implements OnInit {
+  private notificationsQuery = inject(NotificationsQuery);
+  private notificationsService = inject(NotificationsService);
+
   Notification_type = Notification_type;
 
   notifications$: Observable<Notification[]>;
   isLoading$: Observable<boolean>;
 
   readonly onSelect = output<void>();
-
-  constructor(
-    private notificationsQuery: NotificationsQuery,
-    private notificationsService: NotificationsService
-  ) {}
 
   ngOnInit() {
     this.notifications$ = this.notificationsQuery.selectAll();

@@ -8,7 +8,8 @@ import {
   OnInit,
   SimpleChanges,
   input,
-  viewChild
+  viewChild,
+  inject
 } from "@angular/core";
 import { debounce } from "lodash-decorators";
 import { MatButton } from "@angular/material/button";
@@ -74,6 +75,9 @@ import { MatButton } from "@angular/material/button";
   imports: [MatButton]
 })
 export class ReadMoreComponent implements OnInit, AfterViewInit, OnChanges {
+  private el = inject(ElementRef);
+  private cdr = inject(ChangeDetectorRef);
+
   public readonly maxHeight = input<number>(120);
   public currentMaxHeight: string;
 
@@ -85,11 +89,6 @@ export class ReadMoreComponent implements OnInit, AfterViewInit, OnChanges {
 
   public opened = false;
   public hasReadMore = false;
-
-  constructor(
-    private el: ElementRef,
-    private cdr: ChangeDetectorRef
-  ) {}
 
   ngOnInit() {
     this.currentMaxHeight = this.maxHeight() + "px";

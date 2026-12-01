@@ -5,7 +5,8 @@ import {
   OnChanges,
   OnInit,
   SimpleChanges,
-  input
+  input,
+  inject
 } from "@angular/core";
 
 import { WishListApiService } from "../../service/wish-list-api.service";
@@ -112,6 +113,20 @@ import { MomentModule } from "ngx-moment";
   ]
 })
 export class ListComponent implements OnInit, OnChanges {
+  private wishService = inject(WishService);
+  private wishListApiService = inject(WishListApiService);
+  private demoWishService = inject(DemoService);
+  private demoWishQuery = inject(DemoQuery);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private auth = inject(AuthService);
+  dialog = inject(MatDialog);
+  private wishQuery = inject(WishQuery);
+  private wishesListService = inject(WishesListService);
+  private colorManagementService = inject(ColorManagementService);
+  private snackBar = inject(MatSnackBar);
+  private breakpointObserver = inject(BreakpointObserver);
+
   listItems: Observable<WishItem[]>;
 
   whishList$: Observable<WishList>;
@@ -133,22 +148,6 @@ export class ListComponent implements OnInit, OnChanges {
     .pipe(map(result => !result.matches));
 
   public headerOpened: boolean;
-
-  constructor(
-    private wishService: WishService,
-    private wishListApiService: WishListApiService,
-    private demoWishService: DemoService,
-    private demoWishQuery: DemoQuery,
-    private route: ActivatedRoute,
-    private router: Router,
-    private auth: AuthService,
-    public dialog: MatDialog,
-    private wishQuery: WishQuery,
-    private wishesListService: WishesListService,
-    private colorManagementService: ColorManagementService,
-    private snackBar: MatSnackBar,
-    private breakpointObserver: BreakpointObserver
-  ) {}
 
   ngOnInit() {
     this.userAuth = this.auth.user;
