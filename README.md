@@ -1,62 +1,108 @@
-# Liste Envies [![Build Status](https://travis-ci.org/patou/liste-envies.svg?branch=master)](https://travis-ci.org/patou/liste-envies)
+# Liste d'envies
 
-Application pour créer la liste de ces envies, et la partager avec notre famille. Elle peut alors la voir et dire quel cadeaux elle souhaite offrir sans que nous pouvons la voir.
+Application web pour créer sa liste d'envies et la partager avec sa famille et ses amis. Ils voient la liste et indiquent quel cadeau ils offrent, sans que le propriétaire de la liste puisse le voir.
 
-The application use :
+## Technologies
 
-- Google App Engine
-- Angular
-- Angular Material
-- Sass
+- Frontend : Angular, Angular Material, Sass (`liste-envies-front/`)
+- Backend : Java 25, Jersey (API REST), Objectify (Datastore), Firebase Admin (authentification), sur Google App Engine (`liste-envies-war/`)
+- Authentification : Firebase (compte email, Google)
+- CI/CD : GitHub Actions
 
-# Deployement :
+## Structure
 
-CI/CD avec GitHub Actions. Aucune CI externe.
+| Dossier | Contenu |
+| --- | --- |
+| `liste-envies-front/` | Application Angular. Le build est écrit dans `dist/browser/`. |
+| `liste-envies-war/` | Backend Java, packagé en WAR avec le frontend construit, déployé sur App Engine. |
+| `.github/workflows/` | `ci.yml` (build, tests, déploiement test), `release.yml` (déploiement prod), `release-draft.yml` (brouillon de release), `delete.yml` (nettoyage des versions de test). |
 
-## Test (branches et PR)
+## Prérequis pour développer
 
-`.github/workflows/ci.yml` : build, tests, puis deploiement sur le projet de TEST pour toutes les branches sauf `master` (frontend en `build-recette`, version App Engine = nom de la branche, non promue). La version est supprimee a la fusion de la PR (`delete.yml`). Le job `deploy-test` commente la PR avec l'URL en derniere etape, apres un deploiement reussi. Le footer de l'application affiche `branche @ commit`.
+- Node.js 22 (voir `.nvmrc`) et Yarn
+- JDK 25 et Maven
+- Un fichier `liste-envies-war/src/main/resources/firebase.json` : clé privée JSON du compte de service Firebase Admin du projet utilisé. Il est ignoré par git, ne jamais le committer.
 
-## Prod : uniquement par release GitHub
+## Frontend
 
-`.github/workflows/release.yml`. Aucun push (master, beta/**, preprod/**) ne deploie en prod.
+Dans `liste-envies-front/` :
 
-Numerotation semver `vMAJEUR.MINEUR.PATCH` (ex. `v8.1.0`) :
-- version App Engine = `v<majeur>-<mineur>` (ex. `v8-1`, les points sont interdits dans un ID de version) ;
-- un patch (`v8.1.1`) redeploie la meme version `v8-1` : elle est remplacee en place, donc si elle sert deja le trafic, le nouveau code est servi tout de suite ;
-- une nouvelle mineure ou majeure (`v8.2.0`) cree une nouvelle version SANS trafic : l'ancienne continue de servir tant qu'on ne promeut pas.
+```
+yarn install
+yarn start        # http://localhost:4200, API proxifiée vers un backend local sur localhost:8080
+yarn run serve    # http://localhost:4242, API proxifiée vers le backend de test (proxy-config.dist.json)
+yarn test         # tests unitaires (Karma)
+yarn lint
+yarn run build-recette   # build pour le projet de test
+yarn run build-prod      # build pour la prod
+```
 
-Flux (un seul geste de validation) :
-1. Chaque commit sur `develop` cree ou met a jour la release en BROUILLON (draft) : `.github/workflows/release-draft.yml` (release-drafter, config `.github/release-drafter.yml`). Notes = PR mergees ; numero semver suivant calcule depuis les etiquettes des PR : `major`, `minor`, sinon patch.
-2. GitHub > Releases > ouvrir le brouillon, relire, puis **Publish release** (pas une pre-release). C'est la validation : le tag est cree et `release.yml` demarre. Il n'y a pas d'autre approbation.
-3. `release.yml` verifie le format du tag, que le commit est dans `develop` ou `master`, construit le frontend en `build-prod` (le footer affiche le tag), lance les tests, puis deploie (`promote=false`).
-4. Nouvelle mineure/majeure : promouvoir la version quand elle est prete, dans la console App Engine (Versions > selectionner la version > Migrer le trafic) ou `gcloud app services set-traffic default --splits v8-2=1 --project <GCP_PROJECT_PROD>`. Un patch est deja servi si la version sert le trafic.
-5. Retour arriere : mineure/majeure, repointer le trafic sur l'ancienne version (instantane). Patch : publier un nouveau patch, car la version est remplacee en place.
-6. Supprimer de temps en temps les anciennes versions App Engine inutilisees.
+Les proxys sont définis dans `proxy-config.local.json` et `proxy-config.dist.json`. La configuration Firebase du frontend est dans `src/environments/` : `environment.ts` (dev et test), `environment.recette.ts`, `environment.prod.ts`.
 
-Premiere release : tant qu'aucune release `vX.Y.Z` (3 composantes) n'est publiee, `release-draft.yml` force la prochaine a `v8.1.0` (les anciennes `v3.0` a `v7.0` ne comptent pas) : le premier commit sur `develop` apres le merge prepare donc le brouillon `v8.1.0` sans action manuelle. Pour forcer un autre numero : Actions > "Release draft" > Run workflow > `version`.
+Pied de page : il affiche `branche @ commit` pour une version de test, et le tag de la release (par exemple `v8.1.0`) en prod, via `src/environments/build-info.ts` réécrit au build par `scripts/write-build-info.mjs`. En local, il affiche `dev`.
 
-Quel code est deploye : a chaque mise a jour, le brouillon cible le SHA exact du commit de `develop` qui l'a mis a jour (`commitish`). A la publication, GitHub cree le tag sur ce SHA (REST : `target_commitish` « determine ou le tag est cree », branche ou SHA ; inutilise si le tag existe deja). Le code deploye est donc exactement celui du dernier commit represente dans le brouillon. Reste a la marge : un commit pousse sur `develop` juste avant la publication, dont la mise a jour du brouillon n'a pas fini, n'est pas inclus (il ira dans la release suivante) ; verifier la date de mise a jour du brouillon dans la page des releases.
+## Backend
 
-Prerequis cote Google Cloud : la condition d'attribut du fournisseur Workload Identity de PROD doit accepter ce workflow (voir ci-dessous). Premiere release prevue : `v8.1.0` (version `v8-1`, la `v8` actuelle n'est pas touchee).
+Dans `liste-envies-war/` :
+
+```
+mvn clean test       # tests
+mvn package          # construit le WAR (le frontend doit être construit avant dans liste-envies-front/dist/browser/)
+```
+
+Le déploiement utilise le plugin `appengine-maven-plugin` (`appengine:deployAll`). Pour faire tourner le backend en local, il doit écouter sur `localhost:8080` (cible de `yarn start`).
+
+## Environnements
+
+| Environnement | Projet Google Cloud | Déploiement |
+| --- | --- | --- |
+| Test | `test-liste-envies` | Automatique pour chaque branche et chaque PR |
+| Prod | `liste-envies` | Uniquement par publication d'une release GitHub |
+
+### Test (branches et pull requests)
+
+`ci.yml` construit le frontend (`build-recette`), lance les tests puis déploie sur le projet de test, pour toutes les branches sauf `master`. La version App Engine porte le nom de la branche et ne reçoit pas le trafic par défaut. À la fin du déploiement, le CI commente la PR avec l'URL de test (`https://<branche>-dot-test-liste-envies.appspot.com/`). La version est supprimée quand la PR est fermée (`delete.yml`).
+
+`master` est construite et testée, sans déploiement.
+
+### Prod : publier une release
+
+1. Chaque commit sur `develop` crée ou met à jour une release en brouillon (`release-draft.yml`, configuration `.github/release-drafter.yml`). Les notes listent les PR fusionnées. Le numéro suivant se déduit des étiquettes des PR : `major`, `minor`, sinon patch. Tant qu'aucune release `vX.Y.Z` n'est publiée, le brouillon est `v8.1.0`. Pour forcer un numéro : Actions > Release draft > Run workflow > `version`.
+2. Le brouillon cible le dernier commit de `develop` qui l'a mis à jour. Avant de publier, vérifier dans Releases que sa date de mise à jour est postérieure au dernier commit fusionné.
+3. Releases > ouvrir le brouillon > relire > **Publish release** (pas une pré-release). C'est la seule validation. Le tag est créé sur le commit du brouillon et `release.yml` démarre.
+4. `release.yml` vérifie le format du tag (`vMAJEUR.MINEUR.PATCH`) et que le commit appartient à `develop` ou `master`, construit le frontend en `build-prod`, lance les tests, puis déploie sur le projet de prod sans migrer le trafic.
+
+Version App Engine : `v<majeur>-<mineur>` (`v8.1.0` donne `v8-1`, les points sont interdits dans un ID de version).
+- Un patch (`v8.1.1`) remplace la version `v8-1` sur place. Si elle sert déjà le trafic, le nouveau code est servi immédiatement.
+- Une nouvelle mineure ou majeure (`v8.2.0`) crée une version sans trafic. Elle sert quand on la promeut : console App Engine (Versions > sélectionner > Migrer le trafic) ou `gcloud app services set-traffic default --splits v8-2=1 --project <GCP_PROJECT_PROD>`.
+
+Retour arrière : pour une mineure ou majeure, repointer le trafic vers l'ancienne version. Pour un patch, publier un nouveau patch. Supprimer de temps en temps les anciennes versions App Engine inutilisées.
 
 ## Configuration GitHub
 
-Settings > Secrets and variables > Actions :
+Settings > Secrets and variables > Actions.
 
 Secrets
-- `FIREBASE_SERVICE_ACCOUNT_TEST` : cle JSON Firebase (admin) du projet de test
-- `FIREBASE_SERVICE_ACCOUNT_PROD` : cle JSON Firebase (admin) du projet de prod
-- `FIREBASE_SERVICE_TEST_ACCOUNT` : cle Firebase utilisee par les tests backend (facultatif aujourd'hui)
+- `FIREBASE_SERVICE_ACCOUNT_TEST` : clé JSON Firebase Admin du projet de test
+- `FIREBASE_SERVICE_ACCOUNT_PROD` : clé JSON Firebase Admin du projet de prod
+- `FIREBASE_SERVICE_TEST_ACCOUNT` : clé utilisée par les tests backend (facultative, les tests passent sans)
 
 Variables
-- `GCP_WIF_PROVIDER_TEST` / `GCP_WIF_PROVIDER_PROD` : nom complet du fournisseur Workload Identity (`projects/NUM/locations/global/workloadIdentityPools/POOL/providers/PROVIDER`), aucune cle GCP stockee
-- `GCP_SERVICE_ACCOUNT_TEST` / `GCP_SERVICE_ACCOUNT_PROD` : email du compte de service `github-deploy` du projet (utilise aussi par `delete.yml` pour le test)
-- `GCP_PROJECT_TEST` : id du projet App Engine de test
-- `GCP_PROJECT_PROD` : id du projet App Engine de prod
+- `GCP_WIF_PROVIDER_TEST`, `GCP_WIF_PROVIDER_PROD` : nom complet du fournisseur Workload Identity (`projects/NUM/locations/global/workloadIdentityPools/POOL/providers/PROVIDER`)
+- `GCP_SERVICE_ACCOUNT_TEST`, `GCP_SERVICE_ACCOUNT_PROD` : email du compte de service `github-deploy` du projet
+- `GCP_PROJECT_TEST`, `GCP_PROJECT_PROD` : identifiants des projets App Engine
 
-`MASTER_VERSION` n'est plus utilisee (la version vient du tag).
+Aucune clé Google Cloud n'est stockée : l'authentification passe par Workload Identity Federation.
 
-Google Cloud, par projet : compte `github-deploy` (roles App Engine Deployer, App Engine Service Admin, Cloud Build Editor, Storage Object Admin, Cloud Datastore Index Admin, Service Account User sur le compte App Engine par defaut), pool `github`, fournisseur OIDC `https://token.actions.githubusercontent.com` avec mappage `google.subject=assertion.sub` et `attribute.repository=assertion.repository`, et `roles/iam.workloadIdentityUser` pour le principalSet `attribute.repository/patou/liste-envies` sur `github-deploy`. Condition d'attribut TEST : `assertion.repository == "patou/liste-envies"`. Condition PROD (a appliquer avant la premiere release, apres le merge de la procedure) : `assertion.repository == "patou/liste-envies" && assertion.ref.startsWith("refs/tags/v")`. Elle remplace l'ancienne (branches master/beta/preprod), qui n'est plus necessaire puisque plus aucun push ne deploie en prod ; pas d'elargissement transitoire. Pour une release, GitHub fixe `GITHUB_REF` a `refs/tags/<tag>` (doc « Events that trigger workflows », evenement `release`) et le claim `ref` du jeton OIDC est ce ref.
+Environnement GitHub `production` (Settings > Environments) : sans reviewers, avec « Deployment branches and tags » limité à la règle de tag `v*`. Le job `deploy-prod` de `release.yml` le référence.
 
-Environnement GitHub `production` (Settings > Environments > New environment) : SANS reviewers (pas d'approbation supplementaire), avec « Deployment branches and tags » > Selected branches and tags > ajouter une regle de TAG `v*`. Ainsi seuls les runs dont le ref est un tag `v*` peuvent referencer l'environnement (regle comparee au `GITHUB_REF`, disponible pour les depots publics). Le job `deploy-prod` reference cet environnement.
+## Configuration Google Cloud
+
+Pour chaque projet (test et prod) :
+- compte de service `github-deploy` avec les rôles App Engine Deployer, App Engine Service Admin, Cloud Build Editor, Storage Object Admin, Cloud Datastore Index Admin, et Service Account User sur le compte App Engine par défaut ;
+- pool Workload Identity `github` et fournisseur OIDC `https://token.actions.githubusercontent.com` (fournisseur `github-liste-envies`), avec les mappages `google.subject=assertion.sub` et `attribute.repository=assertion.repository` ;
+- rôle `roles/iam.workloadIdentityUser` accordé sur `github-deploy` au principalSet `attribute.repository/patou/liste-envies`.
+
+Condition d'attribut du fournisseur :
+- test : `assertion.repository == "patou/liste-envies"`
+- prod : `assertion.repository == "patou/liste-envies" && assertion.ref.startsWith("refs/tags/v")`. Pour un événement `release`, `GITHUB_REF` vaut `refs/tags/<tag>` (documentation GitHub, « Events that trigger workflows »).
