@@ -1,9 +1,7 @@
 import {
   Component,
-  EventEmitter,
   OnInit,
-  Output,
-  ChangeDetectionStrategy
+  output
 } from "@angular/core";
 import { ID } from "@datorama/akita";
 import { Observable } from "rxjs";
@@ -33,7 +31,6 @@ import { MomentModule } from "ngx-moment";
   selector: "app-notifications",
   templateUrl: "./notifications.component.html",
   styleUrls: ["./notifications.component.scss"],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatNavList,
     MatListItem,
@@ -57,7 +54,7 @@ export class NotificationsComponent implements OnInit {
   notifications$: Observable<Notification[]>;
   isLoading$: Observable<boolean>;
 
-  @Output() onSelect = new EventEmitter<void>();
+  readonly onSelect = output<void>();
 
   constructor(
     private notificationsQuery: NotificationsQuery,

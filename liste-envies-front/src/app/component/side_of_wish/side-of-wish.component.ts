@@ -1,8 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
-  OnInit
+  OnInit,
+  input
 } from "@angular/core";
 import { WishItem } from "../../models/WishItem";
 import { transition, trigger, useAnimation } from "@angular/animations";
@@ -53,7 +53,7 @@ export class SideOfWishComponent implements OnInit {
   animateItems: any;
   animateColumn: any;
 
-  @Input() typeWish: "BASKET" | "ARCHIVE" | "TRASH";
+  readonly typeWish = input<"BASKET" | "ARCHIVE" | "TRASH">(undefined);
 
   public list$: Observable<WishItem[]>;
 
@@ -65,7 +65,7 @@ export class SideOfWishComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.list$ = this.myWishService.selectForType(this.typeWish);
+    this.list$ = this.myWishService.selectForType(this.typeWish());
   }
 
   trackByFn(index: number, item: WishItem) {

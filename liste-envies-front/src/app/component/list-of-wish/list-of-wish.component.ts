@@ -1,10 +1,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   OnChanges,
   OnInit,
-  SimpleChanges
+  SimpleChanges,
+  input
 } from "@angular/core";
 import { WishItem } from "../../models/WishItem";
 import { transition, trigger, useAnimation } from "@angular/animations";
@@ -35,14 +35,12 @@ export class ListOfWishComponent implements OnInit, OnChanges {
   animateItems: any;
   animateColumn: any;
 
-  @Input() public list: Observable<WishItem[]>;
+  public readonly list = input<Observable<WishItem[]>>(undefined);
 
-  @Input()
-  public nbrColumns = 3;
+  public readonly nbrColumns = input(3);
   public columns: Observable<WishItem[]>[];
 
-  @Input()
-  public demo: boolean;
+  public readonly demo = input<boolean>(undefined);
 
   constructor(
     public dialog: MatDialog,
@@ -67,20 +65,20 @@ export class ListOfWishComponent implements OnInit, OnChanges {
   }
 
   private splitObservable() {
-    if (this.demo) {
+    if (this.demo()) {
       this.columns = [];
-      for (let i = 0; i < this.nbrColumns; i++) {
+      for (let i = 0; i < this.nbrColumns(); i++) {
         this.columns[i] = this.demoQuery.selectAll({
           filterBy: (wish: WishItem, index: number) =>
-            index % this.nbrColumns === i
+            index % this.nbrColumns() === i
         });
       }
     } else {
       this.columns = [];
-      for (let i = 0; i < this.nbrColumns; i++) {
+      for (let i = 0; i < this.nbrColumns(); i++) {
         this.columns[i] = this.wishService.selectAllByFilters({
           filterBy: (wish: WishItem, index: number) =>
-            index % this.nbrColumns === i
+            index % this.nbrColumns() === i
         }) as Observable<WishItem[]>;
       }
     }

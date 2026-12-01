@@ -1,8 +1,7 @@
 import {
   Component,
   OnDestroy,
-  OnInit,
-  ChangeDetectionStrategy
+  OnInit
 } from "@angular/core";
 import { WishList } from "../../models/WishList";
 import type { User } from "firebase/auth";
@@ -35,7 +34,6 @@ import { AsyncPipe } from "@angular/common";
   selector: "app-home",
   templateUrl: "./home.component.html",
   styleUrls: ["./home.component.scss"],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatCard,
     MatAnchor,

@@ -1,16 +1,14 @@
 import {
   Component,
   ElementRef,
-  EventEmitter,
   HostBinding,
   Input,
   OnDestroy,
   OnInit,
   Optional,
-  Output,
   Self,
   ViewEncapsulation,
-  ChangeDetectionStrategy
+  output
 } from "@angular/core";
 import { MatFormFieldControl } from "@angular/material/form-field";
 import {
@@ -38,7 +36,6 @@ export enum HtmlEditorType {
   providers: [
     { provide: MatFormFieldControl, useExisting: HtmlEditorComponent }
   ],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [QuillEditorComponent, NgClass, FormsModule]
 })
 export class HtmlEditorComponent
@@ -110,7 +107,7 @@ export class HtmlEditorComponent
     this.stateChanges.next();
   }
 
-  @Output() public contentChange = new EventEmitter<string>();
+  public readonly contentChange = output<string>();
   @Input()
   get placeholder() {
     return this._placeholder;

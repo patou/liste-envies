@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { Component, OnInit } from "@angular/core";
 import { AuthService } from "../../service/auth.service";
 import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
 import { UserState } from "../../state/app/user.store";
@@ -15,7 +15,6 @@ import { MatIcon } from "@angular/material/icon";
   selector: "app-connect",
   templateUrl: "./connect.component.html",
   styleUrls: ["./connect.component.scss"],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [MatCard, MatAnchor, MatButton, MatIcon]
 })
 export class ConnectComponent implements OnInit {

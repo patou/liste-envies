@@ -4,7 +4,8 @@ import {
   Input,
   OnChanges,
   OnInit,
-  SimpleChanges
+  SimpleChanges,
+  input
 } from "@angular/core";
 
 import { WishListApiService } from "../../service/wish-list-api.service";
@@ -122,11 +123,9 @@ export class ListComponent implements OnInit, OnChanges {
   @Input()
   list: WishList;
 
-  @Input()
-  items: Observable<WishItem[]>;
+  readonly items = input<Observable<WishItem[]>>(undefined);
 
-  @Input()
-  demo = false;
+  readonly demo = input(false);
 
   public userAuth: Observable<User | null>;
   expandedHeader: Observable<boolean> = this.breakpointObserver
@@ -154,7 +153,7 @@ export class ListComponent implements OnInit, OnChanges {
   ngOnInit() {
     this.userAuth = this.auth.user;
 
-    if (this.demo) {
+    if (this.demo()) {
       this.listItems = this.demoWishQuery.selectAll();
       this.loading$ = this.demoWishQuery.selectLoading();
 
@@ -189,7 +188,7 @@ export class ListComponent implements OnInit, OnChanges {
   }
 
   public refreshList() {
-    if (this.demo) return;
+    if (this.demo()) return;
     this.wishService.refreshList(
       this.route.snapshot.url.join(""),
       this.route.snapshot.params["listId"]
@@ -197,7 +196,7 @@ export class ListComponent implements OnInit, OnChanges {
   }
 
   addWish() {
-    if (this.demo) return;
+    if (this.demo()) return;
 
     this.dialog
       .open(WishEditComponent, {
@@ -217,7 +216,7 @@ export class ListComponent implements OnInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes.list && changes.list.currentValue) {
-      if (this.demo) {
+      if (this.demo()) {
         // Mode aperçu (édition de liste) : pas de store Akita. On ne met à jour
         // que le fond et les couleurs, sans assigner this.list : l'objet reçu du
         // formulaire est partiel et réveillerait les bindings du template
