@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import {
   ActivatedRouteSnapshot,
   RouterStateSnapshot,
@@ -17,7 +17,8 @@ import { WishList } from "../models/WishList";
   providedIn: "root"
 })
 export class IsOwnerGuard {
-  constructor(private wishListQuery: WishesListQuery, private router: Router) {}
+  private wishListQuery = inject(WishesListQuery);
+  private router = inject(Router);
 
   canActivate(
     next: ActivatedRouteSnapshot,

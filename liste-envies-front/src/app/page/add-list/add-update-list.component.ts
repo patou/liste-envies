@@ -1,8 +1,4 @@
-import {
-  ChangeDetectorRef,
-  Component,
-  OnInit
-} from "@angular/core";
+import { ChangeDetectorRef, Component, OnInit, inject } from "@angular/core";
 import {
   UntypedFormBuilder,
   UntypedFormControl,
@@ -67,7 +63,7 @@ import { MatRadioGroup, MatRadioButton } from "@angular/material/radio";
 import { MatCheckbox } from "@angular/material/checkbox";
 import { UserShareComponent } from "../../shared/user-share/user-share.component";
 import { MatGridList, MatGridTile } from "@angular/material/grid-list";
-import { NgClass } from "@angular/common";
+
 import { MatDivider } from "@angular/material/list";
 import { MatProgressBar } from "@angular/material/progress-bar";
 import { ListComponent } from "../list/list.component";
@@ -106,13 +102,24 @@ import { ListComponent } from "../list/list.component";
     MatStepperPrevious,
     MatGridList,
     MatGridTile,
-    NgClass,
     MatDivider,
     MatProgressBar,
     ListComponent
   ]
 })
 export class AddUpdateListComponent implements OnInit {
+  private _formBuilder = inject(UntypedFormBuilder);
+  private latinize = inject(LatinizePipe);
+  private demoService = inject(DemoService);
+  private wishService = inject(WishService);
+  private wishListService = inject(WishesListService);
+  private wishesListQuery = inject(WishesListQuery);
+  private wishQuery = inject(WishQuery);
+  private user = inject(UserQuery);
+  private router = inject(Router);
+  private cd = inject(ChangeDetectorRef);
+  private route = inject(ActivatedRoute);
+
   isLinear = false;
   nameFormGroup: UntypedFormGroup;
   secondFormGroup: UntypedFormGroup;
@@ -146,20 +153,6 @@ export class AddUpdateListComponent implements OnInit {
   // ajout explicite ni un retrait explicite quand une emission du store arrive.
   private lastServerUsers: UserShare[] = [];
   private usersDirty: boolean = false;
-
-  constructor(
-    private _formBuilder: UntypedFormBuilder,
-    private latinize: LatinizePipe,
-    private demoService: DemoService,
-    private wishService: WishService,
-    private wishListService: WishesListService,
-    private wishesListQuery: WishesListQuery,
-    private wishQuery: WishQuery,
-    private user: UserQuery,
-    private router: Router,
-    private cd: ChangeDetectorRef,
-    private route: ActivatedRoute
-  ) {}
 
   get wishListTypePicture(): any[] {
     return !!this.wishList.type

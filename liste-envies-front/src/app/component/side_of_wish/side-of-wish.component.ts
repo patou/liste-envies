@@ -2,7 +2,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   OnInit,
-  input
+  input,
+  inject
 } from "@angular/core";
 import { WishItem } from "../../models/WishItem";
 import { transition, trigger, useAnimation } from "@angular/animations";
@@ -50,19 +51,17 @@ import { AsyncPipe } from "@angular/common";
   ]
 })
 export class SideOfWishComponent implements OnInit {
+  dialog = inject(MatDialog);
+  userApi = inject(UserAPIService);
+  wishService = inject(WishService);
+  private myWishService = inject(MyWishQuery);
+
   animateItems: any;
   animateColumn: any;
 
   readonly typeWish = input<"BASKET" | "ARCHIVE" | "TRASH">(undefined);
 
   public list$: Observable<WishItem[]>;
-
-  constructor(
-    public dialog: MatDialog,
-    public userApi: UserAPIService,
-    public wishService: WishService,
-    private myWishService: MyWishQuery
-  ) {}
 
   ngOnInit() {
     this.list$ = this.myWishService.selectForType(this.typeWish());

@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import {
   ActivatedRouteSnapshot,
   RouterStateSnapshot,
@@ -13,16 +13,19 @@ import { map } from "rxjs/operators";
   providedIn: "root"
 })
 export class IsNotConnectedGuard {
-  constructor(private authService: AuthService, private router: Router) {}
+  private authService = inject(AuthService);
+  private router = inject(Router);
 
   canActivate(
     next: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): Observable<boolean | UrlTree> {
-    return this.authService.isConnected().pipe(
-      map<boolean, boolean | UrlTree>(user =>
-        user ? this.router.parseUrl("/") : true
-      )
-    );
+    return this.authService
+      .isConnected()
+      .pipe(
+        map<boolean, boolean | UrlTree>(user =>
+          user ? this.router.parseUrl("/") : true
+        )
+      );
   }
 }

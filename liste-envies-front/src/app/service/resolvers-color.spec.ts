@@ -1,8 +1,9 @@
 import { TestBed } from "@angular/core/testing";
 import { MatDialog } from "@angular/material/dialog";
-import { ActivatedRouteSnapshot } from "@angular/router";
+import { ActivatedRouteSnapshot, Router } from "@angular/router";
 import { of } from "rxjs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { WishQuery } from "../state/wishes/wish.query";
 import { WishService } from "../state/wishes/wish.service";
 import { WishesListService } from "../state/wishes/wishes-list.service";
 import { ColorManagementService } from "./color-management.service";
@@ -26,12 +27,12 @@ describe("Resolvers des envies", () => {
         WishListItemsArchivedResolver,
         WishListItemsReceivedResolver,
         { provide: WishService, useValue: wishService },
-        { provide: "router", useValue: {} }
+        { provide: Router, useValue: {} }
       ]
     });
   });
 
-  const make = (cls: any) => new cls({}, wishService);
+  const make = (cls: any) => TestBed.runInInjectionContext(() => new cls());
 
   it("à offrir : charge les envies de la liste", () => {
     expect(make(WishListItemsResolver).resolve(route("noel"), null as any)).toBe(true);
@@ -54,7 +55,18 @@ describe("WishListGuard", () => {
     setActiveOrLoad: vi.fn().mockReturnValue(of(true)),
     removeActive: vi.fn().mockReturnValue(true)
   };
-  const guard = new WishListGuard({} as any, {} as any, {} as any, lists as any);
+  const guard = (() => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: Router, useValue: {} },
+        { provide: WishService, useValue: {} },
+        { provide: WishQuery, useValue: {} },
+        { provide: WishesListService, useValue: lists }
+      ]
+    });
+    return TestBed.runInInjectionContext(() => new WishListGuard());
+  })();
 
   it("canActivate délègue le chargement avec l'identifiant de la liste", async () => {
     const r: any = guard.canActivate(route("noel"), null as any);

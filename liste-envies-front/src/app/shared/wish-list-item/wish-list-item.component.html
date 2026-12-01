@@ -19,7 +19,7 @@
     ></div>
   }
   <div class="wish-list-item-text layout-row space-between-stretch">
-    <list-type-icon [type]="wishlist().type"></list-type-icon>
+    <list-type-icon [type]="wishlist().type" />
     <h2 class="wish-list-item-heading flex-grow">
       {{ wishlist().title }}
     </h2>
@@ -48,8 +48,7 @@
         matTooltipPosition="above"
         matTooltipTouchGestures="off"
         size="15"
-      >
-      </app-avatar>
+      />
       <span
         [matTooltip]="owner.email"
         [title]="owner.email"

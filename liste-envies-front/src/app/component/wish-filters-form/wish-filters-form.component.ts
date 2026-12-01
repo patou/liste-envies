@@ -2,7 +2,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   OnInit,
-  ViewEncapsulation
+  ViewEncapsulation,
+  inject
 } from "@angular/core";
 import {
   UntypedFormControl,
@@ -66,6 +67,8 @@ import { AsyncPipe } from "@angular/common";
   ]
 })
 export class WishFiltersFormComponent implements OnInit {
+  private wishService = inject(WishService);
+
   filtersForm = new UntypedFormGroup({
     search: new UntypedFormControl("", { updateOn: "blur" }),
     type: new UntypedFormControl("all"),
@@ -77,8 +80,6 @@ export class WishFiltersFormComponent implements OnInit {
     fastDeliveryControl: new FormControl()*/
   });
   public filters: Observable<AkitaFilter<WishState>[]>;
-
-  constructor(private wishService: WishService) {}
 
   ngOnInit() {
     this.filtersForm.controls.search.valueChanges

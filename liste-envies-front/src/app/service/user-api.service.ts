@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { WishItem } from "../models/WishItem";
@@ -8,9 +8,9 @@ import { Notification } from "../state/app/notification.model";
   providedIn: "root"
 })
 export class UserAPIService {
-  private readonly basePath = "/api/utilisateur";
+  private http = inject(HttpClient);
 
-  constructor(private http: HttpClient) {}
+  private readonly basePath = "/api/utilisateur";
 
   notifications(email: string): Observable<Notification[]> {
     return this.http.get<Notification[]>(

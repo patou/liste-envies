@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { WishComment, WishItem } from "../models/WishItem";
@@ -6,9 +6,9 @@ import { WishList } from "../models/WishList";
 
 @Injectable()
 export class WishListApiService {
-  private readonly basePath = "/api";
+  private http = inject(HttpClient);
 
-  constructor(private http: HttpClient) {}
+  private readonly basePath = "/api";
 
   listAll(): Observable<WishList[]> {
     return this.http.get<WishList[]>(`${this.basePath}/list/`);

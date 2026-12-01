@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnInit } from "@angular/core";
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject
+} from "@angular/core";
 import { BreakpointObserver, Breakpoints } from "@angular/cdk/layout";
 import { map, tap, debounceTime } from "rxjs/operators";
 import { AuthService } from "../../service/auth.service";
@@ -114,6 +119,15 @@ interface LinkMenuItem {
   ]
 })
 export class PageNavComponent implements OnInit {
+  private breakpointObserver = inject(BreakpointObserver);
+  private wishesListQuery = inject(WishesListQuery);
+  private wishListService = inject(WishesListService);
+  private auth = inject(AuthService);
+  private notificationsQuery = inject(NotificationsQuery);
+  private router = inject(Router);
+  private myWishQuery = inject(MyWishQuery);
+  private loginPopUp = inject(LoginPopUpService);
+
   isHandset$: Observable<boolean> = this.breakpointObserver
     .observe(Breakpoints.Handset)
     .pipe(
@@ -148,17 +162,6 @@ export class PageNavComponent implements OnInit {
       callback: () => this.goToAboutPage()
     }
   ];
-
-  constructor(
-    private breakpointObserver: BreakpointObserver,
-    private wishesListQuery: WishesListQuery,
-    private wishListService: WishesListService,
-    private auth: AuthService,
-    private notificationsQuery: NotificationsQuery,
-    private router: Router,
-    private myWishQuery: MyWishQuery,
-    private loginPopUp: LoginPopUpService
-  ) {}
 
   ngOnInit() {
     this.user$ = this.auth.user;

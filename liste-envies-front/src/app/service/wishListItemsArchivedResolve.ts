@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import {
   ActivatedRouteSnapshot,
   Router,
@@ -9,7 +9,8 @@ import { WishService } from "../state/wishes/wish.service";
 
 @Injectable()
 export class WishListItemsArchivedResolver {
-  constructor(private router: Router, private wishService: WishService) {}
+  private router = inject(Router);
+  private wishService = inject(WishService);
 
   resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
     this.wishService.getArchived(route.params.listId);

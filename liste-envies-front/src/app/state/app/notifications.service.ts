@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import { ID } from "@datorama/akita";
 import { HttpClient } from "@angular/common/http";
 import { NotificationsStore } from "./notifications.store";
@@ -8,10 +8,8 @@ import { NotificationsQuery } from "./notifications.query";
 
 @Injectable({ providedIn: "root" })
 export class NotificationsService {
-  constructor(
-    private notificationsStore: NotificationsStore,
-    private notificationsQuery: NotificationsQuery
-  ) {}
+  private notificationsStore = inject(NotificationsStore);
+  private notificationsQuery = inject(NotificationsQuery);
 
   add(notification: Notification[]) {
     if (this.notificationsQuery.getHasCache()) {

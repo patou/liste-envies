@@ -5,9 +5,8 @@ import {
   Input,
   OnDestroy,
   OnInit,
-  Optional,
-  Self,
-  ViewEncapsulation
+  ViewEncapsulation,
+  inject
 } from "@angular/core";
 import {
   MatAutocompleteSelectedEvent,
@@ -105,6 +104,11 @@ export class UserShareComponent
     MatFormFieldControl<UserShare[]>,
     ControlValueAccessor
 {
+  ngControl = inject(NgControl, { optional: true, self: true });
+  private fm = inject(FocusMonitor);
+  private elRef = inject<ElementRef<HTMLElement>>(ElementRef);
+  private wishlistQuery = inject(WishesListQuery);
+
   //region Constructor
   static nextId = 0;
   //region MatFormFiels
@@ -128,13 +132,10 @@ export class UserShareComponent
     this.value
   );
 
-  constructor(
-    @Optional() @Self() public ngControl: NgControl,
-    fb: UntypedFormBuilder,
-    private fm: FocusMonitor,
-    private elRef: ElementRef<HTMLElement>,
-    private wishlistQuery: WishesListQuery
-  ) {
+  constructor() {
+    const fm = this.fm;
+    const elRef = this.elRef;
+
     fm.monitor(elRef, true)
       .pipe(untilDestroyed(this))
       .subscribe(origin => {

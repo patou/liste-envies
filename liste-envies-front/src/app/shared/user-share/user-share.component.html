@@ -40,7 +40,7 @@
   </mat-error>
 }
 <br />
-<mat-divider></mat-divider>
+<mat-divider />
 <br /><br />
 @if (value && value.length > 0) {
   <div class="mat-elevation-z3 user-share-container">
@@ -50,11 +50,10 @@
         @if (owner.type === "OWNER") {
           <ng-container
             *ngTemplateOutlet="userShareLine; context: { $implicit: owner }"
-          >
-          </ng-container>
+          />
         }
       }
-      <mat-divider></mat-divider>
+      <mat-divider />
       <div mat-subheader>Participants</div>
       @for (participant of value; track participant) {
         @if (participant.type !== "OWNER") {
@@ -63,8 +62,7 @@
               userShareLine;
               context: { $implicit: participant }
             "
-          >
-          </ng-container>
+          />
         }
       }
     </mat-list>
@@ -78,8 +76,7 @@
           [round]="true"
           matTooltipPosition="below"
           size="30"
-        >
-        </app-avatar>
+        />
         <div matListItemTitle>{{ userShare?.name || userShare?.email }}</div>
         @if (userShare?.name) {
           <div matListItemLine>{{ userShare?.email }}</div>

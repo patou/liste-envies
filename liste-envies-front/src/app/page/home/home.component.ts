@@ -1,8 +1,4 @@
-import {
-  Component,
-  OnDestroy,
-  OnInit
-} from "@angular/core";
+import { Component, OnDestroy, OnInit, inject } from "@angular/core";
 import { WishList } from "../../models/WishList";
 import type { User } from "firebase/auth";
 import { AuthService } from "../../service/auth.service";
@@ -51,20 +47,20 @@ import { AsyncPipe } from "@angular/common";
   ]
 })
 export class HomeComponent implements OnInit, OnDestroy {
+  private wishesListQuery = inject(WishesListQuery);
+  private wishesListService = inject(WishesListService);
+  private breakpointObserver = inject(BreakpointObserver);
+  private auth = inject(AuthService);
+  private colorManagementService = inject(ColorManagementService);
+  private loginPopUp = inject(LoginPopUpService);
+
   public userAuth: Observable<User | null>;
 
   private list$: Observable<WishList[]>;
   public loading$: Observable<boolean>;
   public column$: Observable<number>;
 
-  constructor(
-    private wishesListQuery: WishesListQuery,
-    private wishesListService: WishesListService,
-    private breakpointObserver: BreakpointObserver,
-    private auth: AuthService,
-    private colorManagementService: ColorManagementService,
-    private loginPopUp: LoginPopUpService
-  ) {
+  constructor() {
     this.column$ = this.breakpointObserver
       .observe([
         Breakpoints.Small,

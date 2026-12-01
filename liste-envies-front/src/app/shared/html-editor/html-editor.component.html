@@ -1,7 +1,7 @@
 <!---->
 <quill-editor
   class="editor-{{ type }}"
-  [ngClass]="{ focused: focused, hideToolbar: hideToolbar }"
+  [class]="{ focused: focused, hideToolbar: hideToolbar }"
   [ngModel]="content"
   [ngModelOptions]="{ standalone: true }"
   (ngModelChange)="onChange($event)"
@@ -13,5 +13,4 @@
   [modules]="modulesToolbar"
   [readOnly]="disabled"
   [required]="required"
->
-</quill-editor>
+/>

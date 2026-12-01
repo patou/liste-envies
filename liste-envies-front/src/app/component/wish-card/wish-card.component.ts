@@ -35,7 +35,7 @@ import {
   MatCardContent,
   MatCardActions
 } from "@angular/material/card";
-import { NgClass, AsyncPipe, DatePipe } from "@angular/common";
+import { AsyncPipe, DatePipe } from "@angular/common";
 import { MatProgressBar } from "@angular/material/progress-bar";
 import {
   MatIconButton,
@@ -92,7 +92,6 @@ import { TruncatePipe } from "../../shared/pipes/truncate.pipe";
   ],
   imports: [
     MatCard,
-    NgClass,
     MatProgressBar,
     MatCardHeader,
     MatIconButton,
@@ -130,6 +129,11 @@ import { TruncatePipe } from "../../shared/pipes/truncate.pipe";
   ]
 })
 export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
+  dialog = inject(MatDialog);
+  wishApi = inject(WishListApiService);
+  wishQuery = inject(WishQuery);
+  private wishService = inject(WishService);
+
   animateWishCard: any;
 
   public wishItem$: Observable<WishItem>;
@@ -161,13 +165,6 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   ];
   public commentExpanded: boolean = false;
   public isActive$: Observable<boolean>;
-
-  constructor(
-    public dialog: MatDialog,
-    public wishApi: WishListApiService,
-    public wishQuery: WishQuery,
-    private wishService: WishService
-  ) {}
 
   ngOnInit() {
     this.subscriveWish();

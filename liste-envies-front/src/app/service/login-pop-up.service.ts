@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { LoginDialogComponent } from "../component/login-dialog/login-dialog.component";
 
@@ -6,7 +6,7 @@ import { LoginDialogComponent } from "../component/login-dialog/login-dialog.com
   providedIn: "root"
 })
 export class LoginPopUpService {
-  constructor(public dialog: MatDialog) {}
+  dialog = inject(MatDialog);
 
   openLoginPopUp(message: string = null) {
     const dialogRef = this.dialog.open(LoginDialogComponent, {

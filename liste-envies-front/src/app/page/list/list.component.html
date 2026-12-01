@@ -49,7 +49,7 @@
             [type]="list.type"
             class="header-wishlist-icon"
             size="large"
-          ></list-type-icon>
+          />
           <div class="header-wishlist-title_block">
             <h1 class="title-list">
               {{ list.title }}
@@ -81,8 +81,7 @@
                     "
                     matTooltipPosition="below"
                     size="15"
-                  >
-                  </app-avatar>
+                  />
                   <span
                     [matTooltip]="owner.email"
                     [title]="owner.email"
@@ -139,11 +138,9 @@
           [content]="list.description"
           maxHeight="200"
           (click)="doNothing($event)"
-        ></read-more>
+        />
         <mat-action-row class="list-filters">
-          <app-wish-filters-form
-            (click)="doNothing($event)"
-          ></app-wish-filters-form>
+          <app-wish-filters-form (click)="doNothing($event)" />
         </mat-action-row>
         <nav mat-tab-nav-bar color="accent" class="tabs-actif-archive">
           <a
@@ -201,15 +198,11 @@
   }
   @if (!(loading$ | async)) {
     <div>
-      <app-list-of-wish
-        [list]="listItems"
-        [demo]="demo()"
-        class="col-12"
-      ></app-list-of-wish>
+      <app-list-of-wish [list]="listItems" [demo]="demo()" class="col-12" />
     </div>
   } @else {
     <div class="layout-column center-center">
-      <mat-spinner></mat-spinner>
+      <mat-spinner />
     </div>
   }
 

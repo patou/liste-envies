@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 import { createInitialState, UserStore } from "./user.store";
 import type { UserInfo } from "firebase/auth";
 import { UserAPIService } from "../../service/user-api.service";
@@ -14,17 +14,15 @@ import { Router } from "@angular/router";
 
 @Injectable({ providedIn: "root" })
 export class UserService {
+  private userStore = inject(UserStore);
+  private userQuery = inject(UserQuery);
+  private api = inject(UserAPIService);
+  private notificationService = inject(NotificationsService);
+  private myWishService = inject(MyWishService);
+  private router = inject(Router);
+
   private pollingNotifications$: Observable<Notification[]>;
   private pollingNotificationsSubscription$: Subscription;
-
-  constructor(
-    private userStore: UserStore,
-    private userQuery: UserQuery,
-    private api: UserAPIService,
-    private notificationService: NotificationsService,
-    private myWishService: MyWishService,
-    private router: Router
-  ) {}
 
   async login(user: UserInfo, token) {
     const updateUser = this.userStore.update({ user, token });
@@ -61,14 +59,15 @@ export class UserService {
           this.getNotifications()
         )
       );
-      this.pollingNotificationsSubscription$ = this.pollingNotifications$.subscribe(
-        (notifications: Notification[]) => {
-          if (isFirst) {
-            resolve();
+      this.pollingNotificationsSubscription$ =
+        this.pollingNotifications$.subscribe(
+          (notifications: Notification[]) => {
+            if (isFirst) {
+              resolve();
+            }
+            this.notificationService.add(notifications);
           }
-          this.notificationService.add(notifications);
-        }
-      );
+        );
     });
   }
 

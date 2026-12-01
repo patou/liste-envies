@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, inject } from "@angular/core";
 import { AuthService } from "../../service/auth.service";
 import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
 import { UserState } from "../../state/app/user.store";
@@ -18,13 +18,11 @@ import { MatIcon } from "@angular/material/icon";
   imports: [MatCard, MatAnchor, MatButton, MatIcon]
 })
 export class ConnectComponent implements OnInit {
-  constructor(
-    private auth: AuthService,
-    private fireAuth: Auth,
-    private user: UserQuery,
-    private router: Router,
-    private loginPopUp: LoginPopUpService
-  ) {}
+  private auth = inject(AuthService);
+  private fireAuth = inject(Auth);
+  private user = inject(UserQuery);
+  private router = inject(Router);
+  private loginPopUp = inject(LoginPopUpService);
 
   ngOnInit() {
     this.user
