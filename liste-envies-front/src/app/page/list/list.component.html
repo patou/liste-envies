@@ -53,7 +53,7 @@
           <div class="header-wishlist-title_block">
             <h1 class="title-list">
               {{ list.title }}
-              @if (!demo && list.owner) {
+              @if (!demo() && list.owner) {
                 <a
                   mat-icon-button
                   [routerLink]="['/', list.name, 'edit']"
@@ -95,7 +95,7 @@
             }
           </div>
         </mat-panel-title>
-        @if (!demo && list.owner) {
+        @if (!demo() && list.owner) {
           <button
             mat-icon-button
             [matMenuTriggerFor]="menu"
@@ -203,7 +203,7 @@
     <div>
       <app-list-of-wish
         [list]="listItems"
-        [demo]="demo"
+        [demo]="demo()"
         class="col-12"
       ></app-list-of-wish>
     </div>
@@ -217,7 +217,7 @@
     <button
       mat-fab
       (click)="addWish()"
-      [disabled]="demo"
+      [disabled]="demo()"
       matTooltip="Ajouter une nouvelle envie"
       matTooltipPosition="left"
     >

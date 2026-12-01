@@ -9,7 +9,8 @@ import {
   OnDestroy,
   OnInit,
   SimpleChanges,
-  ViewChild
+  ViewChild,
+  input
 } from "@angular/core";
 import { WishItem } from "../../models/WishItem";
 import { register as registerSwiper } from "swiper/element/bundle";
@@ -135,7 +136,7 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   public wishItem$: Observable<WishItem>;
   @Input() public wishItem: WishItem;
 
-  @Input() readOnly: boolean;
+  readonly readOnly = input<boolean>(undefined);
   //@Input() public wishID: number;
   edit = false;
 

@@ -43,7 +43,7 @@
             <button
               mat-menu-item
               disabled
-              [disabled]="readOnly"
+              [disabled]="readOnly()"
               (click)="archive(wishItem)"
             >
               <mat-icon>archive</mat-icon>
@@ -54,7 +54,7 @@
             <button
               mat-menu-item
               disabled
-              [disabled]="readOnly"
+              [disabled]="readOnly()"
               (click)="remove(wishItem)"
             >
               <mat-icon>delete</mat-icon>
@@ -293,7 +293,7 @@
                   matTooltip="Envoyer le commentaire"
                   class="button-add-comment"
                   (click)="sendComment(addComment, wishItem)"
-                  [disabled]="readOnly"
+                  [disabled]="readOnly()"
                 >
                   <mat-icon aria-label="Envoyer le commentaire"
                     >add_comment
@@ -344,7 +344,7 @@
         class="wish-action-button"
         color="accent"
         (click)="give(wishItem)"
-        [disabled]="readOnly"
+        [disabled]="readOnly()"
         [matTooltip]="'Je souhaite joindre ma participation à cette envie'"
       >
         Je souhaite participer
@@ -356,7 +356,7 @@
         class="wish-action-button"
         color="warn"
         (click)="cancelGive(wishItem)"
-        [disabled]="readOnly"
+        [disabled]="readOnly()"
         matTooltip="Annulez ma participation à cette envie"
       >
         Annuler ma participation
@@ -369,7 +369,7 @@
         mat-raised-button
         class="wish-action-button"
         color="accent"
-        [disabled]="readOnly"
+        [disabled]="readOnly()"
         (click)="give(wishItem)"
         matTooltip="Indiquez aux autres que vous offrez cette envie, puis à vous de l'acheter et de l'offrir"
       >
@@ -382,7 +382,7 @@
         class="wish-action-button"
         color="primary"
         (click)="editWish(wishItem)"
-        [disabled]="readOnly"
+        [disabled]="readOnly()"
       >
         Modifier
       </button>

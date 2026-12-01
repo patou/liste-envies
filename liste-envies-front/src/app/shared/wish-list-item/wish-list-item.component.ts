@@ -2,7 +2,8 @@ import {
   Component,
   OnInit,
   Input,
-  ChangeDetectionStrategy
+  ChangeDetectionStrategy,
+  input
 } from "@angular/core";
 import { WishList } from "../../models/WishList";
 import { NotificationsQuery } from "../../state/app/notifications.query";
@@ -38,8 +39,7 @@ export class WishListItemComponent implements OnInit {
   @Input()
   wishlist: WishList;
 
-  @Input()
-  active: boolean = false;
+  readonly active = input<boolean>(false);
 
   notifsCount$: Observable<number>;
 

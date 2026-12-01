@@ -1,10 +1,8 @@
 import {
   Component,
-  EventEmitter,
-  Input,
   OnInit,
-  Output,
-  ChangeDetectionStrategy
+  input,
+  output
 } from "@angular/core";
 import { UrlsEntity } from "../../models/WishItem";
 import {
@@ -28,7 +26,6 @@ import { MatTooltip } from "@angular/material/tooltip";
   selector: "app-links-form",
   templateUrl: "./links-form.component.html",
   styleUrls: ["./links-form.component.scss"],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatFormField,
     MatLabel,
@@ -45,20 +42,19 @@ import { MatTooltip } from "@angular/material/tooltip";
   ]
 })
 export class LinksFormComponent implements OnInit {
-  @Input()
-  public urls: UrlsEntity[];
+  public readonly urls = input<UrlsEntity[]>(undefined);
 
   public newUrls: UrlsEntity[];
 
-  @Output()
-  public onChange = new EventEmitter<UrlsEntity[]>();
+  public readonly onChange = output<UrlsEntity[]>();
 
   public addUrl: UrlsEntity = { name: "", url: "" };
 
   constructor() {}
 
   ngOnInit() {
-    this.newUrls = this.urls ? this.urls.slice(0) : [];
+    const urls = this.urls();
+    this.newUrls = urls ? urls.slice(0) : [];
     if (!this.newUrls) {
       this.newUrls = [];
     }
