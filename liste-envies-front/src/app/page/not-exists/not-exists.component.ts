@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { Component, OnInit } from "@angular/core";
 import { AuthService } from "../../service/auth.service";
 import { Observable } from "rxjs";
 import type { User } from "firebase/auth";
@@ -13,7 +13,6 @@ import { AsyncPipe } from "@angular/common";
   selector: "app-not-exists",
   templateUrl: "./not-exists.component.html",
   styleUrls: ["./not-exists.component.scss"],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [MatCard, MatAnchor, RouterLink, MatDivider, MatButton, AsyncPipe]
 })
 export class NotExistsComponent implements OnInit {

@@ -1,11 +1,9 @@
 import {
   Component,
-  EventEmitter,
-  Input,
   OnInit,
-  Output,
-  ViewChild,
-  ChangeDetectionStrategy
+  input,
+  output,
+  viewChild
 } from "@angular/core";
 import {
   MatFormField,
@@ -25,7 +23,6 @@ import { MatGridList, MatGridTile } from "@angular/material/grid-list";
   selector: "app-img-form",
   templateUrl: "./img-form.component.html",
   styleUrls: ["./img-form.component.scss"],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatFormField,
     MatLabel,
@@ -42,17 +39,15 @@ import { MatGridList, MatGridTile } from "@angular/material/grid-list";
   ]
 })
 export class ImgFormComponent implements OnInit {
-  @Input()
-  public imgs: string[];
+  public readonly imgs = input<string[]>(undefined);
 
   public newImages: string[];
 
-  @Output()
-  public onChange = new EventEmitter<string[]>();
+  public readonly onChange = output<string[]>();
 
   public addImage = "";
 
-  @ViewChild("myPond") myPond: any;
+  readonly myPond = viewChild<any>("myPond");
 
   pondOptions = {
     class: "my-filepond",
@@ -74,7 +69,8 @@ export class ImgFormComponent implements OnInit {
   constructor() {}
 
   ngOnInit() {
-    this.newImages = this.imgs ? this.imgs.slice(0) : [];
+    const imgs = this.imgs();
+    this.newImages = imgs ? imgs.slice(0) : [];
   }
 
   public addImg(name: string) {
@@ -102,7 +98,7 @@ export class ImgFormComponent implements OnInit {
   pondHandleAddFile(event: any) {
     this.addImg(event.file.getFileEncodeDataURL());
     if (!event.error && !event.status) {
-      this.myPond.removeFile(event.file.id);
+      this.myPond().removeFile(event.file.id);
     }
   }
 }

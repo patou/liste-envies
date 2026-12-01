@@ -2,10 +2,9 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
-  EventEmitter,
   Input,
   OnInit,
-  Output
+  output
 } from "@angular/core";
 import { FocusMonitor } from "@angular/cdk/a11y";
 import { coerceBooleanProperty } from "@angular/cdk/coercion";
@@ -21,70 +20,79 @@ import { MatTooltip } from "@angular/material/tooltip";
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (!readonly) {
-    <span class="rating" [ngClass]="{ pointer: !readonly }"
-      >@for (rate of [1, 2, 3, 4, 5]; track rate) {
-      <button
-        mat-icon-button
-        (click)="selectStar(rate)"
-        [color]="rate === value ? 'accent' : 'primary'"
-      >
+      <span class="rating" [ngClass]="{ pointer: !readonly }">
+        @for (rate of [1, 2, 3, 4, 5]; track rate) {
+          <button
+            mat-icon-button
+            (click)="selectStar(rate)"
+            [color]="rate === value ? 'accent' : 'primary'"
+          >
+            <ng-container
+              *ngTemplateOutlet="iconTemplate; context: { $implicit: rate }"
+            >
+            </ng-container>
+          </button>
+        }
+        @if (!readonly) {
+          <mat-icon (click)="selectStar(undefined)" class="light"
+            >close</mat-icon
+          >
+        }
+      </span>
+    }
+    @if (readonly) {
+      <span>
         <ng-container
-          *ngTemplateOutlet="iconTemplate; context: { $implicit: rate }"
+          *ngTemplateOutlet="iconTemplate; context: { $implicit: value }"
         >
         </ng-container>
-      </button>
-      } @if (!readonly) {
-      <mat-icon (click)="selectStar(undefined)" class="light">close</mat-icon>
-      }
-    </span>
-    } @if (readonly) {
-    <span>
-      <ng-container
-        *ngTemplateOutlet="iconTemplate; context: { $implicit: value }"
-      >
-      </ng-container>
-    </span>
+      </span>
     }
 
     <ng-template #iconTemplate let-rate>
       @switch (rate) {
-      <!-- the same view can be shown in more than one case -->
-      @case (1) {
-      <mat-icon
-        class="rating-icon fa-2x"
-        fontSet="fa"
-        matTooltip="Cela me ferait rire"
-        fontIcon="fa-laugh"
-      ></mat-icon>
-      } @case (2) {
-      <mat-icon
-        class="rating-icon fa-2x"
-        fontSet="fa"
-        matTooltip="Cela me serait utile"
-        fontIcon="fa-toolbox"
-      ></mat-icon>
-      } @case (3) {
-      <mat-icon
-        class="rating-icon fa-2x"
-        fontSet="fa"
-        matTooltip="Bonne idée"
-        fontIcon="fa-lightbulb"
-      ></mat-icon>
-      } @case (4) {
-      <mat-icon
-        class="rating-icon fa-2x"
-        fontSet="fa"
-        matTooltip="J'aime"
-        fontIcon="fa-thumbs-up"
-      ></mat-icon>
-      } @case (5) {
-      <mat-icon
-        class="rating-icon fa-2x"
-        fontSet="fa"
-        matTooltip="J'adore"
-        fontIcon="fa-heart"
-      ></mat-icon>
-      } }
+        <!-- the same view can be shown in more than one case -->
+        @case (1) {
+          <mat-icon
+            class="rating-icon fa-2x"
+            fontSet="fa"
+            matTooltip="Cela me ferait rire"
+            fontIcon="fa-laugh"
+          ></mat-icon>
+        }
+        @case (2) {
+          <mat-icon
+            class="rating-icon fa-2x"
+            fontSet="fa"
+            matTooltip="Cela me serait utile"
+            fontIcon="fa-toolbox"
+          ></mat-icon>
+        }
+        @case (3) {
+          <mat-icon
+            class="rating-icon fa-2x"
+            fontSet="fa"
+            matTooltip="Bonne idée"
+            fontIcon="fa-lightbulb"
+          ></mat-icon>
+        }
+        @case (4) {
+          <mat-icon
+            class="rating-icon fa-2x"
+            fontSet="fa"
+            matTooltip="J'aime"
+            fontIcon="fa-thumbs-up"
+          ></mat-icon>
+        }
+        @case (5) {
+          <mat-icon
+            class="rating-icon fa-2x"
+            fontSet="fa"
+            matTooltip="J'adore"
+            fontIcon="fa-heart"
+          ></mat-icon>
+        }
+      }
     </ng-template>
   `,
   styles: [
@@ -120,7 +128,7 @@ export class RatingComponent implements MatFormFieldControl<number>, OnInit {
 
   @Input()
   value: number;
-  @Output() valueChange = new EventEmitter();
+  readonly valueChange = output<number | undefined>();
 
   stateChanges = new Subject<void>();
 
@@ -184,7 +192,10 @@ export class RatingComponent implements MatFormFieldControl<number>, OnInit {
   }
   private _readonly = false;
 
-  constructor(private fm: FocusMonitor, private elRef: ElementRef) {
+  constructor(
+    private fm: FocusMonitor,
+    private elRef: ElementRef
+  ) {
     fm.monitor(elRef.nativeElement, true).subscribe(origin => {
       this.focused = !!origin;
       this.stateChanges.next();

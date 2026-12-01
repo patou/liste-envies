@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from "@angular/core";
+import { Component } from "@angular/core";
 import { MatIconRegistry } from "@angular/material/icon";
 import { WishesListService } from "./state/wishes/wishes-list.service";
 
@@ -6,7 +6,6 @@ import { WishesListService } from "./state/wishes/wishes-list.service";
   selector: "app-root",
   templateUrl: "./app.component.html",
   styleUrls: ["./app.component.scss"],
-  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AppComponent {

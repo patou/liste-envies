@@ -40,7 +40,7 @@
         <!-- Onglet Connexion -->
         <mat-tab label="Se connecter">
           <div class="tab-content">
-@if (!isResetMode) {
+@if (!isResetMode()) {
             <h3>Connectez-vous</h3>
             } @else {
             <h3>Réinitialisation du mot de passe</h3>
@@ -48,7 +48,7 @@
 
             <form
               [formGroup]="loginForm"
-              (ngSubmit)="isResetMode ? onResetPassword() : onLogin()"
+              (ngSubmit)="isResetMode() ? onResetPassword() : onLogin()"
             >
               <!-- Email -->
               <mat-form-field appearance="outline" class="full-width">
@@ -58,22 +58,22 @@
                   type="email"
                   formControlName="email"
                   placeholder="email@exemple.com"
-                  [attr.aria-describedby]="emailError ? 'email-error' : null"
+                  [attr.aria-describedby]="emailError() ? 'email-error' : null"
                 />
                 <mat-icon matPrefix>email</mat-icon>
 @if (loginForm.get('email')?.hasError('required')) {
                 <mat-error> L'email est requis </mat-error>
                 } @else if (loginForm.get('email')?.hasError('email')) {
                 <mat-error> Email invalide </mat-error>
-                } @else if (emailError) {
+                } @else if (emailError()) {
                 <mat-error id="email-error">
-                  {{ emailError }}
+                  {{ emailError() }}
                 </mat-error>
                 }
               </mat-form-field>
 
               <!-- Mot de passe (masqué en mode reset) -->
-              @if (!isResetMode) {
+              @if (!isResetMode()) {
               <mat-form-field appearance="outline" class="full-width">
                 <mat-label>Mot de passe</mat-label>
                 <input
@@ -82,7 +82,7 @@
                   formControlName="password"
                   placeholder="Mot de passe"
                   [attr.aria-describedby]="
-                    passwordError ? 'password-error' : null
+                    passwordError() ? 'password-error' : null
                   "
                 />
                 <mat-icon matPrefix>lock</mat-icon>
@@ -105,16 +105,16 @@
                 <mat-error>
                   Le mot de passe doit contenir au moins 6 caractères
                 </mat-error>
-                } @if (passwordError) {
+                } @if (passwordError()) {
                 <mat-error id="password-error">
-                  {{ passwordError }}
+                  {{ passwordError() }}
                 </mat-error>
                 }
               </mat-form-field>
               }
 
               <!-- Lien mot de passe oublié -->
-              @if (!isResetMode) {
+              @if (!isResetMode()) {
               <div class="forgot-password">
                 <a (click)="switchToResetMode()" class="link-button"
                   >Mot de passe oublié ?</a
@@ -134,13 +134,13 @@
                 color="primary"
                 type="submit"
                 class="submit-button"
-                [disabled]="loginForm.invalid || isLoading"
+                [disabled]="loginForm.invalid || isLoading()"
               >
-                @if (isLoading) {
+                @if (isLoading()) {
                 <mat-spinner diameter="20"></mat-spinner>
                 } @else {
                 <span>{{
-                  isResetMode ? "Réinitialiser" : "Se connecter"
+                  isResetMode() ? "Réinitialiser" : "Se connecter"
                 }}</span>
                 }
               </button>
@@ -163,7 +163,7 @@
                   formControlName="name"
                   placeholder="Votre nom"
                   maxlength="50"
-                  [attr.aria-describedby]="nameError ? 'name-error' : null"
+                  [attr.aria-describedby]="nameError() ? 'name-error' : null"
                 />
                 <mat-icon matPrefix>person</mat-icon>
                 <mat-hint align="end"
@@ -178,9 +178,9 @@
                 <mat-error> Le nom est trop court ! </mat-error>
                 } @if (registerForm.get('name')?.hasError('maxlength')) {
                 <mat-error> Le nom est trop long ! </mat-error>
-                } @if (nameError) {
+                } @if (nameError()) {
                 <mat-error id="name-error">
-                  {{ nameError }}
+                  {{ nameError() }}
                 </mat-error>
                 }
               </mat-form-field>
@@ -194,7 +194,7 @@
                   formControlName="email"
                   placeholder="email@exemple.com"
                   [attr.aria-describedby]="
-                    emailError ? 'register-email-error' : null
+                    emailError() ? 'register-email-error' : null
                   "
                 />
                 <mat-icon matPrefix>email</mat-icon>
@@ -202,9 +202,9 @@
                 <mat-error> L'email est requis </mat-error>
                 } @else if (registerForm.get('email')?.hasError('email')) {
                 <mat-error> Email invalide </mat-error>
-                } @else if (emailError) {
+                } @else if (emailError()) {
                 <mat-error id="register-email-error">
-                  {{ emailError }}
+                  {{ emailError() }}
                 </mat-error>
                 }
               </mat-form-field>
@@ -219,7 +219,7 @@
                   placeholder="Mot de passe"
                   maxlength="60"
                   [attr.aria-describedby]="
-                    passwordError ? 'register-password-error' : null
+                    passwordError() ? 'register-password-error' : null
                   "
                 />
                 <mat-icon matPrefix>lock</mat-icon>
@@ -246,9 +246,9 @@
                 <mat-error>
                   Le mot de passe doit contenir au moins 6 caractères
                 </mat-error>
-                } @if (passwordError) {
+                } @if (passwordError()) {
                 <mat-error id="register-password-error">
-                  {{ passwordError }}
+                  {{ passwordError() }}
                 </mat-error>
                 }
               </mat-form-field>
@@ -259,9 +259,9 @@
                 color="primary"
                 type="submit"
                 class="submit-button"
-                [disabled]="registerForm.invalid || isLoading"
+                [disabled]="registerForm.invalid || isLoading()"
               >
-@if (isLoading) {
+@if (isLoading()) {
                 <mat-spinner diameter="20"></mat-spinner>
                 } @else {
                 <span>Créer</span>
@@ -288,7 +288,7 @@
           mat-raised-button
           (click)="signInWithGoogle()"
           class="provider-button btn-google"
-          [disabled]="isLoading"
+          [disabled]="isLoading()"
         >
           <mat-icon>login</mat-icon>
           Google

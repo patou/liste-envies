@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from "@angular/core";
+import { Component, input } from "@angular/core";
 
 @Component({
   selector: "app-avatar",
@@ -6,19 +6,18 @@ import { Component, Input, ChangeDetectionStrategy } from "@angular/core";
   template: `
     <div
       class="avatar"
-      [class.round]="round"
-      [style.width.px]="size"
-      [style.height.px]="size"
-      [style.font-size.px]="size / 2"
+      [class.round]="round()"
+      [style.width.px]="size()"
+      [style.height.px]="size()"
+      [style.font-size.px]="size() / 2"
     >
       @if (imageUrl && !imageFailed) {
-        <img [src]="imageUrl" [alt]="name" (error)="imageFailed = true" />
+        <img [src]="imageUrl" [alt]="name()" (error)="imageFailed = true" />
       } @else {
         <span class="initials">{{ initials }}</span>
       }
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       /* Aligne tous les avatars sur le texte voisin (liste, en-tete, envie) : centre vertical + espace avant/apres */
@@ -54,32 +53,35 @@ import { Component, Input, ChangeDetectionStrategy } from "@angular/core";
   ]
 })
 export class AvatarComponent {
-  @Input() name: string = "";
-  @Input() gravatarId: string = "";
-  @Input() src: string = "";
-  @Input() size: number = 40;
-  @Input() round: boolean = false;
+  readonly name = input<string>("");
+  readonly gravatarId = input<string>("");
+  readonly src = input<string>("");
+  readonly size = input<number>(40);
+  readonly round = input<boolean>(false);
   imageFailed = false;
 
   get imageUrl(): string {
-    if (this.src) {
-      return this.src;
+    const src = this.src();
+    if (src) {
+      return src;
     }
-    if (this.gravatarId) {
+    const gravatarId = this.gravatarId();
+    if (gravatarId) {
       return `https://www.gravatar.com/avatar/${this.md5(
-        this.gravatarId
-      )}?d=identicon&s=${this.size}`;
+        gravatarId
+      )}?d=identicon&s=${this.size()}`;
     }
     return "";
   }
 
   get initials(): string {
-    if (!this.name) return "?";
-    const parts = this.name.split(" ");
+    const name = this.name();
+    if (!name) return "?";
+    const parts = name.split(" ");
     if (parts.length >= 2) {
       return parts[0].charAt(0) + parts[parts.length - 1].charAt(0);
     }
-    return this.name.substring(0, 2);
+    return name.substring(0, 2);
   }
 
   // MD5 requis par Gravatar (hash de l'email en minuscules)

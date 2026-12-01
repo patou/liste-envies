@@ -7,8 +7,7 @@ import {
   OnInit,
   Optional,
   Self,
-  ViewEncapsulation,
-  ChangeDetectionStrategy
+  ViewEncapsulation
 } from "@angular/core";
 import {
   MatAutocompleteSelectedEvent,
@@ -69,7 +68,6 @@ import { MatLine } from "@angular/material/grid-list";
   providers: [
     { provide: MatFormFieldControl, useExisting: UserShareComponent }
   ],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatFormField,
     MatLabel,

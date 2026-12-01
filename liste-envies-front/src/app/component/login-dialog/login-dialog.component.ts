@@ -1,9 +1,4 @@
-import {
-  Component,
-  Inject,
-  OnInit,
-  ChangeDetectionStrategy
-} from "@angular/core";
+import { Component, Inject, OnInit, signal } from "@angular/core";
 import {
   MAT_DIALOG_DATA,
   MatDialogRef,
@@ -52,7 +47,6 @@ import { MatDivider } from "@angular/material/list";
   selector: "app-login-dialog",
   templateUrl: "./login-dialog.component.html",
   styleUrls: ["./login-dialog.component.scss"],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatIcon,
     MatDialogTitle,
@@ -80,16 +74,16 @@ import { MatDivider } from "@angular/material/list";
 export class LoginDialogComponent implements OnInit {
   loginForm: FormGroup;
   registerForm: FormGroup;
-  isResetMode = false;
-  isLoading = false;
+  isResetMode = signal(false);
+  isLoading = signal(false);
   hidePassword = true;
   hideRegisterPassword = true;
 
   // Erreurs pour chaque champ
-  emailError: string | null = null;
-  passwordError: string | null = null;
-  nameError: string | null = null;
-  generalError: string | null = null;
+  emailError = signal<string | null>(null);
+  passwordError = signal<string | null>(null);
+  nameError = signal<string | null>(null);
+  generalError = signal<string | null>(null);
 
   constructor(
     public dialogRef: MatDialogRef<LoginDialogComponent>,
@@ -120,34 +114,34 @@ export class LoginDialogComponent implements OnInit {
   ngOnInit() {
     // Effacer les erreurs quand l'utilisateur modifie les champs
     this.loginForm.get("email")?.valueChanges.subscribe(() => {
-      this.emailError = null;
-      this.generalError = null;
+      this.emailError.set(null);
+      this.generalError.set(null);
     });
 
     this.loginForm.get("password")?.valueChanges.subscribe(() => {
-      this.passwordError = null;
-      this.generalError = null;
+      this.passwordError.set(null);
+      this.generalError.set(null);
     });
 
     this.registerForm.get("email")?.valueChanges.subscribe(() => {
-      this.emailError = null;
-      this.generalError = null;
+      this.emailError.set(null);
+      this.generalError.set(null);
     });
 
     this.registerForm.get("password")?.valueChanges.subscribe(() => {
-      this.passwordError = null;
-      this.generalError = null;
+      this.passwordError.set(null);
+      this.generalError.set(null);
     });
 
     this.registerForm.get("name")?.valueChanges.subscribe(() => {
-      this.nameError = null;
-      this.generalError = null;
+      this.nameError.set(null);
+      this.generalError.set(null);
     });
   }
 
   async signInWithGoogle() {
     try {
-      this.isLoading = true;
+      this.isLoading.set(true);
       const provider = new GoogleAuthProvider();
       const result = await signInWithPopup(this.auth, provider);
       this.successCallback(result.user);
@@ -156,7 +150,7 @@ export class LoginDialogComponent implements OnInit {
       const errorMessage = this.firebaseAuthErrorService.getErrorMessage(error);
       this.showSnackBar(errorMessage.message);
     } finally {
-      this.isLoading = false;
+      this.isLoading.set(false);
     }
   }
 
@@ -166,7 +160,7 @@ export class LoginDialogComponent implements OnInit {
     }
 
     this.clearErrors();
-    this.isLoading = true;
+    this.isLoading.set(true);
 
     try {
       const { email, password } = this.loginForm.value;
@@ -179,15 +173,15 @@ export class LoginDialogComponent implements OnInit {
     } catch (error) {
       const errorMessage = this.firebaseAuthErrorService.getErrorMessage(error);
       if (errorMessage.field === "email") {
-        this.emailError = errorMessage.message;
+        this.emailError.set(errorMessage.message);
       } else if (errorMessage.field === "password") {
-        this.passwordError = errorMessage.message;
+        this.passwordError.set(errorMessage.message);
       } else {
-        this.generalError = errorMessage.message;
+        this.generalError.set(errorMessage.message);
         this.showSnackBar(errorMessage.message);
       }
     } finally {
-      this.isLoading = false;
+      this.isLoading.set(false);
     }
   }
 
@@ -197,7 +191,7 @@ export class LoginDialogComponent implements OnInit {
     }
 
     this.clearErrors();
-    this.isLoading = true;
+    this.isLoading.set(true);
 
     try {
       const { name, email, password } = this.registerForm.value;
@@ -219,17 +213,17 @@ export class LoginDialogComponent implements OnInit {
     } catch (error) {
       const errorMessage = this.firebaseAuthErrorService.getErrorMessage(error);
       if (errorMessage.field === "email") {
-        this.emailError = errorMessage.message;
+        this.emailError.set(errorMessage.message);
       } else if (errorMessage.field === "password") {
-        this.passwordError = errorMessage.message;
+        this.passwordError.set(errorMessage.message);
       } else if (errorMessage.field === "name") {
-        this.nameError = errorMessage.message;
+        this.nameError.set(errorMessage.message);
       } else {
-        this.generalError = errorMessage.message;
+        this.generalError.set(errorMessage.message);
         this.showSnackBar(errorMessage.message);
       }
     } finally {
-      this.isLoading = false;
+      this.isLoading.set(false);
     }
   }
 
@@ -237,44 +231,45 @@ export class LoginDialogComponent implements OnInit {
     const email = this.loginForm.get("email")?.value;
 
     if (!email) {
-      this.emailError =
-        "Un email est requis pour réinitialiser le mot de passe !";
+      this.emailError.set(
+        "Un email est requis pour réinitialiser le mot de passe !"
+      );
       return;
     }
 
     if (!this.loginForm.get("email")?.valid) {
-      this.emailError = "S'il vous plaît, mettez une adresse email valide";
+      this.emailError.set("S'il vous plaît, mettez une adresse email valide");
       return;
     }
 
     this.clearErrors();
-    this.isLoading = true;
+    this.isLoading.set(true);
 
     try {
       await sendPasswordResetEmail(this.auth, email);
       this.showSnackBar(
         "Un email vous a été envoyé pour réinitialiser votre mot de passe"
       );
-      this.isResetMode = false;
+      this.isResetMode.set(false);
     } catch (error) {
       const errorMessage = this.firebaseAuthErrorService.getErrorMessage(error);
       if (errorMessage.field === "email") {
-        this.emailError = errorMessage.message;
+        this.emailError.set(errorMessage.message);
       } else {
         this.showSnackBar(errorMessage.message);
       }
     } finally {
-      this.isLoading = false;
+      this.isLoading.set(false);
     }
   }
 
   switchToResetMode() {
-    this.isResetMode = true;
+    this.isResetMode.set(true);
     this.clearErrors();
   }
 
   switchToLoginMode() {
-    this.isResetMode = false;
+    this.isResetMode.set(false);
     this.clearErrors();
   }
 
@@ -285,10 +280,10 @@ export class LoginDialogComponent implements OnInit {
   }
 
   private clearErrors() {
-    this.emailError = null;
-    this.passwordError = null;
-    this.nameError = null;
-    this.generalError = null;
+    this.emailError.set(null);
+    this.passwordError.set(null);
+    this.nameError.set(null);
+    this.generalError.set(null);
   }
 
   private showSnackBar(message: string) {

@@ -1,8 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
-  OnInit
+  OnInit,
+  input
 } from "@angular/core";
 
 import { Observable } from "rxjs";
@@ -41,8 +41,7 @@ export class ReceivedComponent implements OnInit {
 
   loading$: Observable<boolean>;
 
-  @Input()
-  items: Observable<WishItem[]>;
+  readonly items = input<Observable<WishItem[]>>(undefined);
 
   public userAuth: Observable<User | null>;
 

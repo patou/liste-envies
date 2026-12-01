@@ -4,12 +4,12 @@ import {
   CUSTOM_ELEMENTS_SCHEMA,
   inject,
   Component,
-  Input,
   OnChanges,
   OnDestroy,
   OnInit,
   SimpleChanges,
-  ViewChild
+  ViewChild,
+  input
 } from "@angular/core";
 import { WishItem } from "../../models/WishItem";
 import { register as registerSwiper } from "swiper/element/bundle";
@@ -133,9 +133,9 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   animateWishCard: any;
 
   public wishItem$: Observable<WishItem>;
-  @Input() public wishItem: WishItem;
+  public readonly wishItem = input<WishItem>(undefined);
 
-  @Input() readOnly: boolean;
+  readonly readOnly = input<boolean>(undefined);
   //@Input() public wishID: number;
   edit = false;
 
@@ -171,7 +171,7 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
 
   ngOnInit() {
     this.subscriveWish();
-    this.isActive$ = this.wishService.selectIsActive(this.wishItem.id);
+    this.isActive$ = this.wishService.selectIsActive(this.wishItem().id);
   }
 
   private subscriveWish() {

@@ -4,11 +4,11 @@ import {
   ChangeDetectorRef,
   Component,
   ElementRef,
-  Input,
   OnChanges,
   OnInit,
   SimpleChanges,
-  ViewChild
+  input,
+  viewChild
 } from "@angular/core";
 import { debounce } from "lodash-decorators";
 import { MatButton } from "@angular/material/button";
@@ -17,33 +17,33 @@ import { MatButton } from "@angular/material/button";
   selector: "read-more",
   template: `
     <div class="read-more-box" [style.max-height]="currentMaxHeight">
-      <p [innerHTML]="content" #readMoreContent></p>
+      <p [innerHTML]="content()" #readMoreContent></p>
       @if (hasReadMore) {
-      <p class="read-more" [hidden]="opened">
-        <br />
-        <br />
-      </p>
+        <p class="read-more" [hidden]="opened">
+          <br />
+          <br />
+        </p>
       }
     </div>
     @if (hasReadMore) {
-    <div>
-      <button
-        mat-button
-        color="primary"
-        (click)="toggleReadMore()"
-        [hidden]="!opened"
-      >
-        {{ textReadLess }}
-      </button>
-      <button
-        mat-button
-        color="accent"
-        (click)="toggleReadMore()"
-        [hidden]="opened"
-      >
-        {{ textReadMore }}
-      </button>
-    </div>
+      <div>
+        <button
+          mat-button
+          color="primary"
+          (click)="toggleReadMore()"
+          [hidden]="!opened"
+        >
+          {{ textReadLess() }}
+        </button>
+        <button
+          mat-button
+          color="accent"
+          (click)="toggleReadMore()"
+          [hidden]="opened"
+        >
+          {{ textReadMore() }}
+        </button>
+      </div>
     }
   `,
   styles: [
@@ -74,27 +74,30 @@ import { MatButton } from "@angular/material/button";
   imports: [MatButton]
 })
 export class ReadMoreComponent implements OnInit, AfterViewInit, OnChanges {
-  @Input() public maxHeight: number = 120;
+  public readonly maxHeight = input<number>(120);
   public currentMaxHeight: string;
 
-  @Input() public content: string;
-  @Input() public textReadMore: string = "voir plus ...";
-  @Input() public textReadLess: string = "voir moins ...";
+  public readonly content = input<string>(undefined);
+  public readonly textReadMore = input<string>("voir plus ...");
+  public readonly textReadLess = input<string>("voir moins ...");
 
-  @ViewChild("readMoreContent") readMoreContent: ElementRef;
+  readonly readMoreContent = viewChild<ElementRef>("readMoreContent");
 
   public opened = false;
   public hasReadMore = false;
 
-  constructor(private el: ElementRef, private cdr: ChangeDetectorRef) {}
+  constructor(
+    private el: ElementRef,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit() {
-    this.currentMaxHeight = this.maxHeight + "px";
+    this.currentMaxHeight = this.maxHeight() + "px";
   }
 
   toggleReadMore() {
     this.opened = !this.opened;
-    this.currentMaxHeight = this.opened ? "10000px" : this.maxHeight + "px";
+    this.currentMaxHeight = this.opened ? "10000px" : this.maxHeight() + "px";
     this.cdr.detectChanges();
   }
 
@@ -105,8 +108,8 @@ export class ReadMoreComponent implements OnInit, AfterViewInit, OnChanges {
   @debounce(300)
   private testHeight() {
     if (
-      this.el.nativeElement.offsetHeight >= this.maxHeight ||
-      this.el.nativeElement.getBoundingClientRect().height >= this.maxHeight
+      this.el.nativeElement.offsetHeight >= this.maxHeight() ||
+      this.el.nativeElement.getBoundingClientRect().height >= this.maxHeight()
     ) {
       this.hasReadMore = true;
       this.cdr.detectChanges();
