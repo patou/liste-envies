@@ -42,7 +42,7 @@ import FilePondPluginImageTransform from "filepond-plugin-image-transform";
 import FilePondPluginFileValidateType from "filepond-plugin-file-validate-type";
 import { WishListNavItemComponent } from "./wish-list-nav-item/wish-list-nav-item.component";
 import { SideOfWishComponent } from "../component/side_of_wish/side-of-wish.component";
-import { AppModule } from "../app.module";
+
 import { WishCardComponent } from "../component/wish-card/wish-card.component";
 import { MomentModule } from "ngx-moment";
 registerPlugin(
