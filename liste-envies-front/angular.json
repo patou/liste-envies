@@ -104,7 +104,8 @@
           "options": {
             "tsConfig": "src/tsconfig.spec.json",
             "buildTarget": ":build:testing",
-            "runner": "vitest"
+            "runner": "vitest",
+            "runnerConfig": "vitest.config.mjs"
           }
         }
       }
