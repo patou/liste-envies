@@ -199,7 +199,6 @@ export class AddUpdateListComponent implements OnInit {
             this.applyServerUsers(users);
           }
           this.onChanges(wishlist);
-          this.cd.markForCheck();
         });
 
       this.wishListFormGroup.get("users").setValue(this.wishList.users || []);
