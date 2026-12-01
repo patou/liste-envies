@@ -10,7 +10,7 @@ import {
 import { environment } from "./environments/environment";
 import { provideFirebaseApp } from "@angular/fire/app";
 import { getApps, initializeApp, getApp } from "firebase/app";
-import { enableAkitaProdMode } from "@datorama/akita";
+import { configureAkita } from "./app/akita-config";
 import { provideAuth } from "@angular/fire/auth";
 import { getAuth } from "firebase/auth";
 import { provideFirestore } from "@angular/fire/firestore";
@@ -42,6 +42,8 @@ import localeFr from "@angular/common/locales/fr";
 const app =
   getApps().length === 0 ? initializeApp(environment.firebaseConfig) : getApp();
 registerLocaleData(localeFr, "fr");
+
+configureAkita();
 
 if (environment.production) {
   enableProdMode();
