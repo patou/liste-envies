@@ -1,15 +1,15 @@
+import { createFakeFirebase } from "../../testing/fake-firebase";
 import { TestBed } from "@angular/core/testing";
 import { Auth } from "@angular/fire/auth";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthService } from "../../service/auth.service";
 import { LoginDialogComponent } from "./login-dialog.component";
 
-// Le mock de module (vi.mock) n'est pas utilisable avec le builder Angular : les appels
-// Firebase passent par les vraies fonctions avec un objet Auth factice, ce qui ne couvre
-// que les chemins d'erreur. Les succès (connexion, inscription, reset) restent à tester.
+// Isolation : le vrai SDK Firebase Auth tourne contre un serveur HTTP local (émulateur
+// simulé, voir testing/fake-firebase.ts). Aucun appel vers Google, aucune base touchée.
 describe("LoginDialogComponent (connexion, inscription, mot de passe oublié)", () => {
   const dialogRef = { close: vi.fn() };
   const snackBar = { open: vi.fn() };
@@ -17,8 +17,14 @@ describe("LoginDialogComponent (connexion, inscription, mot de passe oublié)", 
   let cmp: LoginDialogComponent;
   let fixture: any;
 
-  beforeEach(() => {
+  let fake: ReturnType<typeof createFakeFirebase>;
+  let auth: any;
+
+  beforeEach(async () => {
     vi.clearAllMocks();
+    fake = createFakeFirebase();
+    auth = await fake.create();
+    fake.backend.accounts.set("a@b.fr", { password: "123456", uid: "u1" });
     vi.spyOn(console, "error").mockImplementation(() => {});
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
@@ -26,7 +32,7 @@ describe("LoginDialogComponent (connexion, inscription, mot de passe oublié)", 
       providers: [
         { provide: MatDialogRef, useValue: dialogRef },
         { provide: MAT_DIALOG_DATA, useValue: { message: "Connecte-toi pour continuer" } },
-        { provide: Auth, useValue: {} },
+        { provide: Auth, useValue: auth },
         { provide: AuthService, useValue: authService },
         { provide: MatSnackBar, useValue: snackBar }
       ]
@@ -34,6 +40,10 @@ describe("LoginDialogComponent (connexion, inscription, mot de passe oublié)", 
     fixture = TestBed.createComponent(LoginDialogComponent);
     cmp = fixture.componentInstance;
     fixture.detectChanges();
+  });
+
+  afterEach(async () => {
+    await fake.destroy();
   });
 
   it("s'affiche avec ses champs de connexion", () => {
@@ -66,16 +76,9 @@ describe("LoginDialogComponent (connexion, inscription, mot de passe oublié)", 
     expect(dialogRef.close).not.toHaveBeenCalled();
   });
 
-  it("connexion avec un Auth inutilisable : erreur affichée, boîte ouverte, chargement terminé", async () => {
-    cmp.loginForm.setValue({ email: "a@b.fr", password: "123456" });
-    await cmp.onLogin();
-    expect(dialogRef.close).not.toHaveBeenCalled();
-    expect(cmp.isLoading).toBe(false);
-    expect(cmp.passwordError ?? cmp.generalError ?? cmp.emailError).toBeTruthy();
-  });
 
   it("modifier un champ efface l'erreur affichée", async () => {
-    cmp.loginForm.setValue({ email: "a@b.fr", password: "123456" });
+    cmp.loginForm.setValue({ email: "a@b.fr", password: "mauvais1" });
     await cmp.onLogin();
     cmp.loginForm.get("password")!.setValue("autre123");
     expect(cmp.passwordError).toBeNull();
@@ -98,5 +101,61 @@ describe("LoginDialogComponent (connexion, inscription, mot de passe oublié)", 
     cmp.loginForm.setValue({ email: "a@b.fr", password: "123456" });
     cmp.onTabChange();
     expect(cmp.loginForm.get("email")!.value).toBeNull();
+  });
+
+  it("connexion réussie : appelle l'API et ferme la boîte avec l'utilisateur", async () => {
+    cmp.loginForm.setValue({ email: "a@b.fr", password: "123456" });
+    await cmp.onLogin();
+    expect(dialogRef.close).toHaveBeenCalledTimes(1);
+    expect(dialogRef.close.mock.calls[0][0].email).toBe("a@b.fr");
+    expect(fake.backend.calls.some(c => c.endpoint === "signInWithPassword")).toBe(true);
+    expect(cmp.isLoading).toBe(false);
+    expect(cmp.generalError ?? cmp.passwordError ?? cmp.emailError).toBeNull();
+  });
+
+  it("mauvais mot de passe : erreur affichée, boîte ouverte", async () => {
+    cmp.loginForm.setValue({ email: "a@b.fr", password: "mauvais1" });
+    await cmp.onLogin();
+    expect(dialogRef.close).not.toHaveBeenCalled();
+    expect(cmp.passwordError ?? cmp.generalError).toBeTruthy();
+    fixture.detectChanges();
+  });
+
+  it("compte inconnu : erreur sur l'email", async () => {
+    cmp.loginForm.setValue({ email: "inconnu@b.fr", password: "123456" });
+    await cmp.onLogin();
+    expect(dialogRef.close).not.toHaveBeenCalled();
+    expect(cmp.emailError ?? cmp.generalError).toBeTruthy();
+  });
+
+  it("inscription réussie : crée le compte, enregistre le nom, renouvelle le jeton, ferme", async () => {
+    cmp.registerForm.setValue({ name: "Marie", email: "marie@x.fr", password: "secret1" });
+    await cmp.onRegister();
+    expect(fake.backend.accounts.get("marie@x.fr")?.displayName).toBe("Marie");
+    expect(authService.refreshUser).toHaveBeenCalledTimes(1);
+    expect(dialogRef.close).toHaveBeenCalledTimes(1);
+    expect(snackBar.open).toHaveBeenCalledWith("Compte créé avec succès !", "Fermer", expect.anything());
+  });
+
+  it("inscription : email déjà utilisé refusé", async () => {
+    cmp.registerForm.setValue({ name: "Alice", email: "a@b.fr", password: "secret1" });
+    await cmp.onRegister();
+    expect(dialogRef.close).not.toHaveBeenCalled();
+    expect(cmp.emailError ?? cmp.generalError).toBeTruthy();
+  });
+
+  it("mot de passe oublié : envoie l'email de réinitialisation et revient à la connexion", async () => {
+    cmp.switchToResetMode();
+    cmp.loginForm.get("email")!.setValue("a@b.fr");
+    await cmp.onResetPassword();
+    expect(fake.backend.calls.some(c => c.endpoint === "sendOobCode")).toBe(true);
+    expect(cmp.isResetMode).toBe(false);
+    expect(snackBar.open).toHaveBeenCalled();
+  });
+
+  it("mot de passe oublié : adresse inconnue signalée", async () => {
+    cmp.loginForm.get("email")!.setValue("inconnu@b.fr");
+    await cmp.onResetPassword();
+    expect(cmp.emailError ?? snackBar.open.mock.calls.length).toBeTruthy();
   });
 });
