@@ -33,6 +33,9 @@ jobs:
       - name: Installer les dependances
         working-directory: liste-envies-front
         run: yarn install --frozen-lockfile
+      - name: Tests frontend (Vitest)
+        working-directory: liste-envies-front
+        run: yarn test --watch=false
       - name: Version affichee dans le footer (branche et commit)
         working-directory: liste-envies-front
         env:
