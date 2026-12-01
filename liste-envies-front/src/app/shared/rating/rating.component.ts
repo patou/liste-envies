@@ -29,8 +29,7 @@ import { MatTooltip } from "@angular/material/tooltip";
           >
             <ng-container
               *ngTemplateOutlet="iconTemplate; context: { $implicit: rate }"
-            >
-            </ng-container>
+            />
           </button>
         }
         @if (!readonly) {
@@ -44,8 +43,7 @@ import { MatTooltip } from "@angular/material/tooltip";
       <span>
         <ng-container
           *ngTemplateOutlet="iconTemplate; context: { $implicit: value }"
-        >
-        </ng-container>
+        />
       </span>
     }
 
@@ -58,7 +56,7 @@ import { MatTooltip } from "@angular/material/tooltip";
             fontSet="fa"
             matTooltip="Cela me ferait rire"
             fontIcon="fa-laugh"
-          ></mat-icon>
+          />
         }
         @case (2) {
           <mat-icon
@@ -66,7 +64,7 @@ import { MatTooltip } from "@angular/material/tooltip";
             fontSet="fa"
             matTooltip="Cela me serait utile"
             fontIcon="fa-toolbox"
-          ></mat-icon>
+          />
         }
         @case (3) {
           <mat-icon
@@ -74,7 +72,7 @@ import { MatTooltip } from "@angular/material/tooltip";
             fontSet="fa"
             matTooltip="Bonne idée"
             fontIcon="fa-lightbulb"
-          ></mat-icon>
+          />
         }
         @case (4) {
           <mat-icon
@@ -82,7 +80,7 @@ import { MatTooltip } from "@angular/material/tooltip";
             fontSet="fa"
             matTooltip="J'aime"
             fontIcon="fa-thumbs-up"
-          ></mat-icon>
+          />
         }
         @case (5) {
           <mat-icon
@@ -90,7 +88,7 @@ import { MatTooltip } from "@angular/material/tooltip";
             fontSet="fa"
             matTooltip="J'adore"
             fontIcon="fa-heart"
-          ></mat-icon>
+          />
         }
       }
     </ng-template>

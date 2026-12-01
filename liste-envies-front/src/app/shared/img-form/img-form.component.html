@@ -12,7 +12,11 @@
     />
   </div>
 
-  <mat-form-field appearance="outline" class="form-add-img no-padding grow" subscriptSizing="dynamic">
+  <mat-form-field
+    appearance="outline"
+    class="form-add-img no-padding grow"
+    subscriptSizing="dynamic"
+  >
     <mat-label>Ajouter une image par Url</mat-label>
     <input
       matInput="url"
@@ -22,12 +26,17 @@
     />
     <mat-icon matSuffix>add_photo_alternate</mat-icon>
   </mat-form-field>
-  <button mat-mini-fab class="add-btn" (click)="addImg(name.value)" aria-label="Ajouter l'image">
+  <button
+    mat-mini-fab
+    class="add-btn"
+    (click)="addImg(name.value)"
+    aria-label="Ajouter l'image"
+  >
     <mat-icon>add</mat-icon>
   </button>
 </div>
 @if (name.value) {
-<mat-error> Cliquez sur l'icone + pour ajouter l'image </mat-error>
+  <mat-error> Cliquez sur l'icone + pour ajouter l'image </mat-error>
 }
 <div>
   <mat-label>Ou envoyer votre propre image</mat-label>
@@ -36,8 +45,7 @@
     [options]="pondOptions"
     [files]="pondFiles"
     (onaddfile)="pondHandleAddFile($event)"
-  >
-  </file-pond>
+  />
   <mat-hint
     >Pour des raisons de stockage, l'image est retaillée et fortement dégradée.
     Pour une meilleure qualité préférez l'envoyer vous même sur un service en
@@ -46,14 +54,14 @@
 </div>
 
 @if ((newImages && newImages.length > 0) || addImage) {
-<div>
-  <mat-grid-list cols="4" rowHeight="2:1" gutterSize="3" class="list-img">
-    @for (img of newImages; track img; let i = $index) {
-    <mat-grid-tile (click)="removeImg(i)">
-      <img [src]="img" class="border fixed" />
-      <mat-icon class="remove-img">cancel</mat-icon>
-    </mat-grid-tile>
-    }
-  </mat-grid-list>
-</div>
+  <div>
+    <mat-grid-list cols="4" rowHeight="2:1" gutterSize="3" class="list-img">
+      @for (img of newImages; track img; let i = $index) {
+        <mat-grid-tile (click)="removeImg(i)">
+          <img [src]="img" class="border fixed" />
+          <mat-icon class="remove-img">cancel</mat-icon>
+        </mat-grid-tile>
+      }
+    </mat-grid-list>
+  </div>
 }

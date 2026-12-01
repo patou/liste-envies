@@ -19,11 +19,11 @@
 
 <mat-dialog-content>
   @if (data?.message) {
-  <div class="row">
-    <div class="col-12 message">
-      {{ data?.message }}
+    <div class="row">
+      <div class="col-12 message">
+        {{ data?.message }}
+      </div>
     </div>
-  </div>
   }
 
   <div class="auth-content layout-row">
@@ -31,19 +31,18 @@
     <div class="auth-forms">
       <p class="intro-text">
         Si vous n'avez pas de compte, vous pouvez en créer un ci-dessous ou
-        utiliser un compte social (exemple Google). Sinon entrez
-        votre login et mot de passe pour vous connecter via votre compte "liste
-        d'envies".
+        utiliser un compte social (exemple Google). Sinon entrez votre login et
+        mot de passe pour vous connecter via votre compte "liste d'envies".
       </p>
 
       <mat-tab-group (selectedTabChange)="onTabChange()">
         <!-- Onglet Connexion -->
         <mat-tab label="Se connecter">
           <div class="tab-content">
-@if (!isResetMode()) {
-            <h3>Connectez-vous</h3>
+            @if (!isResetMode()) {
+              <h3>Connectez-vous</h3>
             } @else {
-            <h3>Réinitialisation du mot de passe</h3>
+              <h3>Réinitialisation du mot de passe</h3>
             }
 
             <form
@@ -61,71 +60,75 @@
                   [attr.aria-describedby]="emailError() ? 'email-error' : null"
                 />
                 <mat-icon matPrefix>email</mat-icon>
-@if (loginForm.get('email')?.hasError('required')) {
-                <mat-error> L'email est requis </mat-error>
-                } @else if (loginForm.get('email')?.hasError('email')) {
-                <mat-error> Email invalide </mat-error>
+                @if (loginForm.get("email")?.hasError("required")) {
+                  <mat-error> L'email est requis </mat-error>
+                } @else if (loginForm.get("email")?.hasError("email")) {
+                  <mat-error> Email invalide </mat-error>
                 } @else if (emailError()) {
-                <mat-error id="email-error">
-                  {{ emailError() }}
-                </mat-error>
+                  <mat-error id="email-error">
+                    {{ emailError() }}
+                  </mat-error>
                 }
               </mat-form-field>
 
               <!-- Mot de passe (masqué en mode reset) -->
               @if (!isResetMode()) {
-              <mat-form-field appearance="outline" class="full-width">
-                <mat-label>Mot de passe</mat-label>
-                <input
-                  matInput
-                  [type]="hidePassword ? 'password' : 'text'"
-                  formControlName="password"
-                  placeholder="Mot de passe"
-                  [attr.aria-describedby]="
-                    passwordError() ? 'password-error' : null
-                  "
-                />
-                <mat-icon matPrefix>lock</mat-icon>
-                <button
-                  mat-icon-button
-                  matSuffix
-                  type="button"
-                  (click)="hidePassword = !hidePassword"
-                  [attr.aria-label]="'Afficher/masquer le mot de passe'"
-                >
-                  <mat-icon>{{
-                    hidePassword ? "visibility_off" : "visibility"
-                  }}</mat-icon>
-                </button>
-                <mat-hint align="end">0/60</mat-hint>
-                @if (loginForm.get('password')?.hasError('required')) {
-                <mat-error> Le mot de passe est requis </mat-error>
-                } @if ( loginForm.get('password')?.hasError('minlength') &&
-                !loginForm.get('password')?.hasError('required') ) {
-                <mat-error>
-                  Le mot de passe doit contenir au moins 6 caractères
-                </mat-error>
-                } @if (passwordError()) {
-                <mat-error id="password-error">
-                  {{ passwordError() }}
-                </mat-error>
-                }
-              </mat-form-field>
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Mot de passe</mat-label>
+                  <input
+                    matInput
+                    [type]="hidePassword ? 'password' : 'text'"
+                    formControlName="password"
+                    placeholder="Mot de passe"
+                    [attr.aria-describedby]="
+                      passwordError() ? 'password-error' : null
+                    "
+                  />
+                  <mat-icon matPrefix>lock</mat-icon>
+                  <button
+                    mat-icon-button
+                    matSuffix
+                    type="button"
+                    (click)="hidePassword = !hidePassword"
+                    [attr.aria-label]="'Afficher/masquer le mot de passe'"
+                  >
+                    <mat-icon>{{
+                      hidePassword ? "visibility_off" : "visibility"
+                    }}</mat-icon>
+                  </button>
+                  <mat-hint align="end">0/60</mat-hint>
+                  @if (loginForm.get("password")?.hasError("required")) {
+                    <mat-error> Le mot de passe est requis </mat-error>
+                  }
+                  @if (
+                    loginForm.get("password")?.hasError("minlength") &&
+                    !loginForm.get("password")?.hasError("required")
+                  ) {
+                    <mat-error>
+                      Le mot de passe doit contenir au moins 6 caractères
+                    </mat-error>
+                  }
+                  @if (passwordError()) {
+                    <mat-error id="password-error">
+                      {{ passwordError() }}
+                    </mat-error>
+                  }
+                </mat-form-field>
               }
 
               <!-- Lien mot de passe oublié -->
               @if (!isResetMode()) {
-              <div class="forgot-password">
-                <a (click)="switchToResetMode()" class="link-button"
-                  >Mot de passe oublié ?</a
-                >
-              </div>
+                <div class="forgot-password">
+                  <a (click)="switchToResetMode()" class="link-button"
+                    >Mot de passe oublié ?</a
+                  >
+                </div>
               } @else {
-              <div class="forgot-password">
-                <a (click)="switchToLoginMode()" class="link-button"
-                  >Retour à la connexion</a
-                >
-              </div>
+                <div class="forgot-password">
+                  <a (click)="switchToLoginMode()" class="link-button"
+                    >Retour à la connexion</a
+                  >
+                </div>
               }
 
               <!-- Bouton de soumission -->
@@ -137,11 +140,11 @@
                 [disabled]="loginForm.invalid || isLoading()"
               >
                 @if (isLoading()) {
-                <mat-spinner diameter="20"></mat-spinner>
+                  <mat-spinner diameter="20" />
                 } @else {
-                <span>{{
-                  isResetMode() ? "Réinitialiser" : "Se connecter"
-                }}</span>
+                  <span>{{
+                    isResetMode() ? "Réinitialiser" : "Se connecter"
+                  }}</span>
                 }
               </button>
             </form>
@@ -171,17 +174,22 @@
                     registerForm.get("name")?.value?.length || 0
                   }}/50</mat-hint
                 >
-                @if (registerForm.get('name')?.hasError('required')) {
-                <mat-error> Le nom est requis </mat-error>
-                } @if ( registerForm.get('name')?.hasError('minlength') &&
-                !registerForm.get('name')?.hasError('required') ) {
-                <mat-error> Le nom est trop court ! </mat-error>
-                } @if (registerForm.get('name')?.hasError('maxlength')) {
-                <mat-error> Le nom est trop long ! </mat-error>
-                } @if (nameError()) {
-                <mat-error id="name-error">
-                  {{ nameError() }}
-                </mat-error>
+                @if (registerForm.get("name")?.hasError("required")) {
+                  <mat-error> Le nom est requis </mat-error>
+                }
+                @if (
+                  registerForm.get("name")?.hasError("minlength") &&
+                  !registerForm.get("name")?.hasError("required")
+                ) {
+                  <mat-error> Le nom est trop court ! </mat-error>
+                }
+                @if (registerForm.get("name")?.hasError("maxlength")) {
+                  <mat-error> Le nom est trop long ! </mat-error>
+                }
+                @if (nameError()) {
+                  <mat-error id="name-error">
+                    {{ nameError() }}
+                  </mat-error>
                 }
               </mat-form-field>
 
@@ -198,14 +206,14 @@
                   "
                 />
                 <mat-icon matPrefix>email</mat-icon>
-@if (registerForm.get('email')?.hasError('required')) {
-                <mat-error> L'email est requis </mat-error>
-                } @else if (registerForm.get('email')?.hasError('email')) {
-                <mat-error> Email invalide </mat-error>
+                @if (registerForm.get("email")?.hasError("required")) {
+                  <mat-error> L'email est requis </mat-error>
+                } @else if (registerForm.get("email")?.hasError("email")) {
+                  <mat-error> Email invalide </mat-error>
                 } @else if (emailError()) {
-                <mat-error id="register-email-error">
-                  {{ emailError() }}
-                </mat-error>
+                  <mat-error id="register-email-error">
+                    {{ emailError() }}
+                  </mat-error>
                 }
               </mat-form-field>
 
@@ -239,17 +247,21 @@
                     registerForm.get("password")?.value?.length || 0
                   }}/60</mat-hint
                 >
-                @if (registerForm.get('password')?.hasError('required')) {
-                <mat-error> Le mot de passe est requis </mat-error>
-                } @if ( registerForm.get('password')?.hasError('minlength') &&
-                !registerForm.get('password')?.hasError('required') ) {
-                <mat-error>
-                  Le mot de passe doit contenir au moins 6 caractères
-                </mat-error>
-                } @if (passwordError()) {
-                <mat-error id="register-password-error">
-                  {{ passwordError() }}
-                </mat-error>
+                @if (registerForm.get("password")?.hasError("required")) {
+                  <mat-error> Le mot de passe est requis </mat-error>
+                }
+                @if (
+                  registerForm.get("password")?.hasError("minlength") &&
+                  !registerForm.get("password")?.hasError("required")
+                ) {
+                  <mat-error>
+                    Le mot de passe doit contenir au moins 6 caractères
+                  </mat-error>
+                }
+                @if (passwordError()) {
+                  <mat-error id="register-password-error">
+                    {{ passwordError() }}
+                  </mat-error>
                 }
               </mat-form-field>
 
@@ -261,10 +273,10 @@
                 class="submit-button"
                 [disabled]="registerForm.invalid || isLoading()"
               >
-@if (isLoading()) {
-                <mat-spinner diameter="20"></mat-spinner>
+                @if (isLoading()) {
+                  <mat-spinner diameter="20" />
                 } @else {
-                <span>Créer</span>
+                  <span>Créer</span>
                 }
               </button>
             </form>
@@ -274,7 +286,7 @@
     </div>
 
     <!-- Séparateur vertical -->
-    <mat-divider [vertical]="true" class="divider-vertical"></mat-divider>
+    <mat-divider [vertical]="true" class="divider-vertical" />
 
     <!-- Section boutons sociaux (droite) -->
     <div class="auth-social">

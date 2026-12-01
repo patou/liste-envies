@@ -8,10 +8,12 @@ import { UserShareComponent } from "./user-share.component";
 
 @Component({
   imports: [ReactiveFormsModule, UserShareComponent],
-  template: `<app-user-share [formControl]="control"></app-user-share>`
+  template: `<app-user-share [formControl]="control" />`
 })
 class HostComponent {
-  control = new FormControl([{ email: "owner@x.fr", name: "Owner", type: "OWNER" }]);
+  control = new FormControl([
+    { email: "owner@x.fr", name: "Owner", type: "OWNER" }
+  ]);
 }
 
 describe("UserShareComponent (partage d'une liste)", () => {
@@ -21,7 +23,9 @@ describe("UserShareComponent (partage d'une liste)", () => {
 
   beforeEach(() => {
     TestBed.resetTestingModule();
-    TestBed.configureTestingModule({ imports: [HostComponent, NoopAnimationsModule] });
+    TestBed.configureTestingModule({
+      imports: [HostComponent, NoopAnimationsModule]
+    });
     TestBed.inject(WishesListStore).set([
       { name: "a", owners: [{ email: "co@x.fr", name: "Co", type: "OWNER" }] },
       { name: "b", owners: [{ email: "co@x.fr", name: "Co", type: "OWNER" }] }
@@ -42,7 +46,11 @@ describe("UserShareComponent (partage d'une liste)", () => {
     share.addEmailsControl.setValue("marie.dupont@x.fr, paul_2@y.fr");
     share.addUsers();
     const users = host.control.value as any[];
-    expect(users.map(u => u.email)).toEqual(["owner@x.fr", "marie.dupont@x.fr", "paul_2@y.fr"]);
+    expect(users.map(u => u.email)).toEqual([
+      "owner@x.fr",
+      "marie.dupont@x.fr",
+      "paul_2@y.fr"
+    ]);
     expect(users[1]).toMatchObject({ name: "marie dupont", type: "SHARED" });
     expect(users[2].name).toBe("paul");
     expect(share.addEmailsControl.value).toBe("");
@@ -79,7 +87,9 @@ describe("UserShareComponent (partage d'une liste)", () => {
   });
 
   it("sélection d'une suggestion ajoute le membre", () => {
-    share.selectedUsers({ option: { value: { email: "co@x.fr", name: "Co" } } } as any);
+    share.selectedUsers({
+      option: { value: { email: "co@x.fr", name: "Co" } }
+    } as any);
     expect(share.value!.some(u => u.email === "co@x.fr")).toBe(true);
   });
 

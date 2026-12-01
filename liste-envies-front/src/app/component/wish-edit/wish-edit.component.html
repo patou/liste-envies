@@ -1,7 +1,7 @@
 <h1 mat-dialog-title>
   {{ wishItem.label || "Ajouter une nouvelle envie" }}
   @if (wishItem?.owner) {
-  <span>par {{ wishItem?.owner?.name }}</span>
+    <span>par {{ wishItem?.owner?.name }}</span>
   }
 </h1>
 <mat-dialog-content class="example-form">
@@ -36,17 +36,21 @@
         placeholder="Note"
         [(value)]="wishItem.rating"
         [readonly]="false"
-      ></app-rating>
+      />
     </mat-label>
   </div>
 
-  <mat-form-field appearance="outline" class="col-12 description-field" floatLabel="always">
+  <mat-form-field
+    appearance="outline"
+    class="col-12 description-field"
+    floatLabel="always"
+  >
     <mat-label>Description</mat-label>
     <app-html-editor
       #description
       [(content)]="wishItem.description"
       placeholder="Description de l'envie"
-    ></app-html-editor>
+    />
     <mat-hint>Vous pouvez donner plus de details sur votre envie.</mat-hint>
   </mat-form-field>
 
@@ -55,14 +59,11 @@
     <app-img-form
       [imgs]="wishItem.pictures"
       (onChange)="updatesPictures($event)"
-    ></app-img-form>
+    />
   </div>
   <div>
     <h5>Liens</h5>
-    <app-links-form
-      [urls]="wishItem.urls"
-      (onChange)="updatesLinks($event)"
-    ></app-links-form>
+    <app-links-form [urls]="wishItem.urls" (onChange)="updatesLinks($event)" />
   </div>
 
   <div></div>

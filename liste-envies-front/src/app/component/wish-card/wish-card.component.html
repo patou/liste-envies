@@ -5,7 +5,7 @@
   [@animateWishCard]="animateWishCard"
 >
   @if (wishItem().draft) {
-    <mat-progress-bar mode="query"></mat-progress-bar>
+    <mat-progress-bar mode="query" />
   }
 
   <mat-card-header class="layout-column space-between-stretch">
@@ -86,12 +86,11 @@
           [gravatarId]="$safeNavigationMigration(wishItem()?.owner?.email)"
           size="15"
           [round]="true"
-        >
-        </app-avatar>
+        />
         <span class="ownerName">{{ wishItem()?.owner?.name }}</span>
       </div>
     </div>
-    <mat-divider inset="true"></mat-divider>
+    <mat-divider inset="true" />
   </mat-card-header>
   @if (wishItem().pictures && wishItem().pictures.length > 1) {
     <div class="card-image">
@@ -153,11 +152,11 @@
         }
       </mat-chip-listbox>
       @if (wishItem().rating) {
-        <app-rating [value]="wishItem().rating" [readonly]="true"></app-rating>
+        <app-rating [value]="wishItem().rating" [readonly]="true" />
       }
     </div>
 
-    <read-more [content]="wishItem().description" maxHeight="100"></read-more>
+    <read-more [content]="wishItem().description" maxHeight="100" />
 
     @if (wishItem().urls && wishItem().urls.length > 0) {
       <div class="link-chips-list">
@@ -232,7 +231,7 @@
                   size="32"
                   [round]="true"
                   [matTooltip]="$safeNavigationMigration(comment?.from?.name)"
-                ></app-avatar>
+                />
                 <div class="comment_content">
                   <p class="comment_meta">
                     de
@@ -264,7 +263,7 @@
                 </div>
               </div>
               @if (!last) {
-                <mat-divider></mat-divider>
+                <mat-divider />
               }
             }
           }
@@ -288,7 +287,7 @@
                   (contentChange)="addComment = $event"
                   type="light"
                   placeholder="Tapez ici votre commentaire et cliquez sur le bouton pour l'envoyer"
-                ></app-html-editor>
+                />
                 <button
                   mat-mini-fab
                   matSuffix
@@ -334,7 +333,7 @@
               [gravatarId]="$safeNavigationMigration(userGiven?.email)"
               size="15"
               [round]="true"
-            ></app-avatar>
+            />
             {{ userGiven?.name }}{{ !last ? "," : "" }}
           </span>
         }

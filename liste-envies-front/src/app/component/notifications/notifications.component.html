@@ -1,175 +1,185 @@
 <ng-template #loading>Loading...</ng-template>
 <mat-nav-list (click)="onSelect.emit()">
-  @for (notification of notifications$ | async; track notification) { @switch
-  (notification.type) { @case (Notification_type.ADD_WISH) {
-  <mat-list-item
-    class="notification-items"
-    [routerLink]="['/', notification.listId]"
-  >
-    <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-plus"></mat-icon>
-    <h4 matListItemTitle class="notification-text">
-      <b>{{ notification.actionUserName }}</b> a ajouté une nouvelle envie
-      <b>{{ notification.message }}</b> à la liste "<u>{{
-        notification.listName
-      }}</u
-      >"
-    </h4>
-    <p
-      matListItemLine
-      matTooltip="{{ notification.date | date: 'long' }}"
-      class="date"
-    >
-      <mat-icon>date_range</mat-icon>
-      {{ notification.date | amLocal: "fr" | amTimeAgo }}
-    </p>
-    <mat-divider [inset]="true"></mat-divider>
-  </mat-list-item>
-  } @case (Notification_type.UPDATE_WISH) {
-  <mat-list-item
-    class="notification-items"
-    [routerLink]="['/', notification.listId]"
-  >
-    <mat-icon fontSet="far" matListItemIcon fontIcon="fa-edit"></mat-icon>
-    <h4 matListItemTitle class="notification-text">
-      L'envie <b>{{ notification.message }}</b> de la liste "<u>{{
-        notification.listName
-      }}</u
-      >" a été mise à jour
-    </h4>
-    <p
-      matListItemLine
-      matTooltip="{{ notification.date | date: 'long' }}"
-      class="date"
-    >
-      <mat-icon>date_range</mat-icon>
-      {{ notification.date | amLocal: "fr" | amTimeAgo }}
-    </p>
-    <mat-divider [inset]="true"></mat-divider>
-  </mat-list-item>
-  } @case (Notification_type.DELETE_WISH) {
-  <mat-list-item class="notification-items">
-    <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-trash"></mat-icon>
-    <h4 matListItemTitle class="notification-text">
-      L'envie <b>{{ notification.message }}</b> de la liste "<u>{{
-        notification.listName
-      }}</u
-      >" a été supprimée
-    </h4>
-    <p
-      matListItemLine
-      matTooltip="{{ notification.date | date: 'long' }}"
-      class="date"
-    >
-      <mat-icon>date_range</mat-icon>
-      {{ notification.date | amLocal: "fr" | amTimeAgo }}
-    </p>
-    <mat-divider [inset]="true"></mat-divider>
-  </mat-list-item>
-  } @case (Notification_type.GIVEN_WISH) {
-  <mat-list-item
-    class="notification-items"
-    [routerLink]="['/', notification.listId]"
-  >
-    <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-gift"></mat-icon>
-    <h4 matListItemTitle class="notification-text">
-      L'envie <b>{{ notification.message }}</b> de la liste "<u>{{
-        notification.listName
-      }}</u
-      >" sera offerte par <b>{{ notification.actionUserName }}</b>
-    </h4>
-    <p
-      matListItemLine
-      matTooltip="{{ notification.date | date: 'long' }}"
-      class="date"
-    >
-      <mat-icon>date_range</mat-icon>
-      {{ notification.date | amLocal: "fr" | amTimeAgo }}
-    </p>
-    <mat-divider [inset]="true"></mat-divider>
-  </mat-list-item>
-  } @case (Notification_type.NEW_LIST) {
-  <mat-list-item
-    class="notification-items"
-    [routerLink]="['/', notification.listId]"
-  >
-    <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-list"></mat-icon>
-    <h4 matListItemTitle class="notification-text">
-      Une nouvelle liste <i>{{ notification.message }}</i> a été créée par
-      <b>{{ notification.actionUserName }}</b>
-    </h4>
-    <p
-      matListItemLine
-      matTooltip="{{ notification.date | date: 'long' }}"
-      class="date"
-    >
-      <mat-icon>date_range</mat-icon>
-      {{ notification.date | amLocal: "fr" | amTimeAgo }}
-    </p>
-    <mat-divider [inset]="true"></mat-divider>
-  </mat-list-item>
-  } @case (Notification_type.ADD_USER) {
-  <mat-list-item
-    class="notification-items"
-    [routerLink]="['/', notification.listId]"
-  >
-    <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-user-plus"></mat-icon>
-    <h4 matListItemTitle class="notification-text">
-      La liste "<u>{{ notification.listName }}</u
-      >" vous a été partagée par <b>{{ notification.actionUserName }}</b>
-    </h4>
-    <p
-      matListItemLine
-      matTooltip="{{ notification.date | date: 'long' }}"
-      class="date"
-    >
-      <mat-icon>date_range</mat-icon>
-      {{ notification.date | amLocal: "fr" | amTimeAgo }}
-    </p>
-    <mat-divider [inset]="true"></mat-divider>
-  </mat-list-item>
-  } @case (Notification_type.ARCHIVE_WISH) {
-  <mat-list-item class="notification-items">
-    <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-archive"></mat-icon>
-    <h4 matListItemTitle class="notification-text">
-      <b>{{ notification.actionUserName }}</b> a archivé une envie
-      <i>{{ notification.message }}</i> de la liste "<u>{{
-        notification.listName
-      }}</u
-      >"
-    </h4>
-    <p
-      matListItemLine
-      matTooltip="{{ notification.date | date: 'long' }}"
-      class="date"
-    >
-      <mat-icon>date_range</mat-icon>
-      {{ notification.date | amLocal: "fr" | amTimeAgo }}
-    </p>
-    <mat-divider [inset]="true"></mat-divider>
-  </mat-list-item>
-  } @case (Notification_type.ADD_NOTE) {
-  <mat-list-item
-    class="notification-items"
-    [routerLink]="['/', notification.listId]"
-  >
-    <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-comment"></mat-icon>
-    <h4 matListItemTitle class="notification-text">
-      <b>{{ notification.actionUserName }}</b> a commenté sur une envie de la
-      liste "<u>{{ notification.listName }}</u
-      >" :
-    </h4>
-    <p matListItemLine class="comment-line">
-      {{ notification.message | stripTags | truncate: 60 }}
-    </p>
-    <p
-      matListItemLine
-      matTooltip="{{ notification.date | date: 'long' }}"
-      class="date"
-    >
-      <mat-icon>date_range</mat-icon>
-      {{ notification.date | amLocal: "fr" | amTimeAgo }}
-    </p>
-    <mat-divider [inset]="true"></mat-divider>
-  </mat-list-item>
-  } } }
+  @for (notification of notifications$ | async; track notification) {
+    @switch (notification.type) {
+      @case (Notification_type.ADD_WISH) {
+        <mat-list-item
+          class="notification-items"
+          [routerLink]="['/', notification.listId]"
+        >
+          <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-plus" />
+          <h4 matListItemTitle class="notification-text">
+            <b>{{ notification.actionUserName }}</b> a ajouté une nouvelle envie
+            <b>{{ notification.message }}</b> à la liste "<u>{{
+              notification.listName
+            }}</u
+            >"
+          </h4>
+          <p
+            matListItemLine
+            matTooltip="{{ notification.date | date: 'long' }}"
+            class="date"
+          >
+            <mat-icon>date_range</mat-icon>
+            {{ notification.date | amLocal: "fr" | amTimeAgo }}
+          </p>
+          <mat-divider [inset]="true" />
+        </mat-list-item>
+      }
+      @case (Notification_type.UPDATE_WISH) {
+        <mat-list-item
+          class="notification-items"
+          [routerLink]="['/', notification.listId]"
+        >
+          <mat-icon fontSet="far" matListItemIcon fontIcon="fa-edit" />
+          <h4 matListItemTitle class="notification-text">
+            L'envie <b>{{ notification.message }}</b> de la liste "<u>{{
+              notification.listName
+            }}</u
+            >" a été mise à jour
+          </h4>
+          <p
+            matListItemLine
+            matTooltip="{{ notification.date | date: 'long' }}"
+            class="date"
+          >
+            <mat-icon>date_range</mat-icon>
+            {{ notification.date | amLocal: "fr" | amTimeAgo }}
+          </p>
+          <mat-divider [inset]="true" />
+        </mat-list-item>
+      }
+      @case (Notification_type.DELETE_WISH) {
+        <mat-list-item class="notification-items">
+          <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-trash" />
+          <h4 matListItemTitle class="notification-text">
+            L'envie <b>{{ notification.message }}</b> de la liste "<u>{{
+              notification.listName
+            }}</u
+            >" a été supprimée
+          </h4>
+          <p
+            matListItemLine
+            matTooltip="{{ notification.date | date: 'long' }}"
+            class="date"
+          >
+            <mat-icon>date_range</mat-icon>
+            {{ notification.date | amLocal: "fr" | amTimeAgo }}
+          </p>
+          <mat-divider [inset]="true" />
+        </mat-list-item>
+      }
+      @case (Notification_type.GIVEN_WISH) {
+        <mat-list-item
+          class="notification-items"
+          [routerLink]="['/', notification.listId]"
+        >
+          <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-gift" />
+          <h4 matListItemTitle class="notification-text">
+            L'envie <b>{{ notification.message }}</b> de la liste "<u>{{
+              notification.listName
+            }}</u
+            >" sera offerte par <b>{{ notification.actionUserName }}</b>
+          </h4>
+          <p
+            matListItemLine
+            matTooltip="{{ notification.date | date: 'long' }}"
+            class="date"
+          >
+            <mat-icon>date_range</mat-icon>
+            {{ notification.date | amLocal: "fr" | amTimeAgo }}
+          </p>
+          <mat-divider [inset]="true" />
+        </mat-list-item>
+      }
+      @case (Notification_type.NEW_LIST) {
+        <mat-list-item
+          class="notification-items"
+          [routerLink]="['/', notification.listId]"
+        >
+          <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-list" />
+          <h4 matListItemTitle class="notification-text">
+            Une nouvelle liste <i>{{ notification.message }}</i> a été créée par
+            <b>{{ notification.actionUserName }}</b>
+          </h4>
+          <p
+            matListItemLine
+            matTooltip="{{ notification.date | date: 'long' }}"
+            class="date"
+          >
+            <mat-icon>date_range</mat-icon>
+            {{ notification.date | amLocal: "fr" | amTimeAgo }}
+          </p>
+          <mat-divider [inset]="true" />
+        </mat-list-item>
+      }
+      @case (Notification_type.ADD_USER) {
+        <mat-list-item
+          class="notification-items"
+          [routerLink]="['/', notification.listId]"
+        >
+          <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-user-plus" />
+          <h4 matListItemTitle class="notification-text">
+            La liste "<u>{{ notification.listName }}</u
+            >" vous a été partagée par <b>{{ notification.actionUserName }}</b>
+          </h4>
+          <p
+            matListItemLine
+            matTooltip="{{ notification.date | date: 'long' }}"
+            class="date"
+          >
+            <mat-icon>date_range</mat-icon>
+            {{ notification.date | amLocal: "fr" | amTimeAgo }}
+          </p>
+          <mat-divider [inset]="true" />
+        </mat-list-item>
+      }
+      @case (Notification_type.ARCHIVE_WISH) {
+        <mat-list-item class="notification-items">
+          <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-archive" />
+          <h4 matListItemTitle class="notification-text">
+            <b>{{ notification.actionUserName }}</b> a archivé une envie
+            <i>{{ notification.message }}</i> de la liste "<u>{{
+              notification.listName
+            }}</u
+            >"
+          </h4>
+          <p
+            matListItemLine
+            matTooltip="{{ notification.date | date: 'long' }}"
+            class="date"
+          >
+            <mat-icon>date_range</mat-icon>
+            {{ notification.date | amLocal: "fr" | amTimeAgo }}
+          </p>
+          <mat-divider [inset]="true" />
+        </mat-list-item>
+      }
+      @case (Notification_type.ADD_NOTE) {
+        <mat-list-item
+          class="notification-items"
+          [routerLink]="['/', notification.listId]"
+        >
+          <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-comment" />
+          <h4 matListItemTitle class="notification-text">
+            <b>{{ notification.actionUserName }}</b> a commenté sur une envie de
+            la liste "<u>{{ notification.listName }}</u
+            >" :
+          </h4>
+          <p matListItemLine class="comment-line">
+            {{ notification.message | stripTags | truncate: 60 }}
+          </p>
+          <p
+            matListItemLine
+            matTooltip="{{ notification.date | date: 'long' }}"
+            class="date"
+          >
+            <mat-icon>date_range</mat-icon>
+            {{ notification.date | amLocal: "fr" | amTimeAgo }}
+          </p>
+          <mat-divider [inset]="true" />
+        </mat-list-item>
+      }
+    }
+  }
 </mat-nav-list>

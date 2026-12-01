@@ -22,91 +22,94 @@
     </mat-toolbar>
 
     @if (!(loading$ | async)) {
-    <div class="content_sidenav">
-      <mat-accordion multi="true" displayMode="flat">
-        @if (myListCount$ | async; as myListCount) {
-        <mat-expansion-panel
-          class="mat-elevation-z0 badge-expansion-panel"
-          expanded="true"
-        >
-          <mat-expansion-panel-header>
-            <mat-panel-title
-              [matBadge]="myListCount"
-              matBadgeColor="accent"
-              matBadgeSize="medium"
-              matBadgeOverlap="false"
-              matBadgePosition="after"
+      <div class="content_sidenav">
+        <mat-accordion multi="true" displayMode="flat">
+          @if (myListCount$ | async; as myListCount) {
+            <mat-expansion-panel
+              class="mat-elevation-z0 badge-expansion-panel"
+              expanded="true"
             >
-              Mes listes
-            </mat-panel-title>
-          </mat-expansion-panel-header>
-          <mat-nav-list>
-            @for (wishList of myList$ | async; track trackByFn($index,
-            wishList)) {
-            <wish-list-nav-item
-              [wishlist]="wishList"
-              [active]="wishList.name === (activeList$ | async)"
-              class="wishListCard"
-              mat-list-item
-              (click)="drawer.close()"
-            >
-            </wish-list-nav-item>
-            }
-          </mat-nav-list>
-        </mat-expansion-panel>
-        } @if (otherListCount$ | async; as otherListCount) {
-        <mat-expansion-panel
-          expanded="true"
-          class="mat-elevation-z0 badge-expansion-panel"
-        >
-          <mat-expansion-panel-header>
-            <mat-panel-title
-              [matBadge]="otherListCount"
-              matBadgeColor="accent"
-              matBadgeSize="medium"
-              matBadgeOverlap="false"
-              matBadgePosition="after"
-            >
-              Autres listes partagées
-            </mat-panel-title>
-          </mat-expansion-panel-header>
-          <mat-nav-list>
-            @for (wishList of otherList$ | async; track trackByFn($index,
-            wishList)) {
-            <wish-list-nav-item
-              [wishlist]="wishList"
-              [active]="wishList.name === (activeList$ | async)"
-              class="wishListCard"
-              mat-list-item
-              (click)="drawer.close()"
-            >
-            </wish-list-nav-item>
-            }
-          </mat-nav-list>
-        </mat-expansion-panel>
-        }
-        <mat-expansion-panel
-          expanded="true"
-          class="mat-elevation-z0 badge-expansion-panel"
-        >
-          <mat-expansion-panel-header>
-            <mat-panel-title> Autre </mat-panel-title>
-          </mat-expansion-panel-header>
-          @if (userAuth$ | async; as user) {
-          <mat-nav-list>
-            <button mat-menu-item routerLink="/received">
-              <mat-icon>history</mat-icon>
-              Mes cadeaux reçus
-            </button>
-          </mat-nav-list>
+              <mat-expansion-panel-header>
+                <mat-panel-title
+                  [matBadge]="myListCount"
+                  matBadgeColor="accent"
+                  matBadgeSize="medium"
+                  matBadgeOverlap="false"
+                  matBadgePosition="after"
+                >
+                  Mes listes
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+              <mat-nav-list>
+                @for (
+                  wishList of myList$ | async;
+                  track trackByFn($index, wishList)
+                ) {
+                  <wish-list-nav-item
+                    [wishlist]="wishList"
+                    [active]="wishList.name === (activeList$ | async)"
+                    class="wishListCard"
+                    mat-list-item
+                    (click)="drawer.close()"
+                  />
+                }
+              </mat-nav-list>
+            </mat-expansion-panel>
           }
-        </mat-expansion-panel>
-      </mat-accordion>
-    </div>
+          @if (otherListCount$ | async; as otherListCount) {
+            <mat-expansion-panel
+              expanded="true"
+              class="mat-elevation-z0 badge-expansion-panel"
+            >
+              <mat-expansion-panel-header>
+                <mat-panel-title
+                  [matBadge]="otherListCount"
+                  matBadgeColor="accent"
+                  matBadgeSize="medium"
+                  matBadgeOverlap="false"
+                  matBadgePosition="after"
+                >
+                  Autres listes partagées
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+              <mat-nav-list>
+                @for (
+                  wishList of otherList$ | async;
+                  track trackByFn($index, wishList)
+                ) {
+                  <wish-list-nav-item
+                    [wishlist]="wishList"
+                    [active]="wishList.name === (activeList$ | async)"
+                    class="wishListCard"
+                    mat-list-item
+                    (click)="drawer.close()"
+                  />
+                }
+              </mat-nav-list>
+            </mat-expansion-panel>
+          }
+          <mat-expansion-panel
+            expanded="true"
+            class="mat-elevation-z0 badge-expansion-panel"
+          >
+            <mat-expansion-panel-header>
+              <mat-panel-title> Autre </mat-panel-title>
+            </mat-expansion-panel-header>
+            @if (userAuth$ | async; as user) {
+              <mat-nav-list>
+                <button mat-menu-item routerLink="/received">
+                  <mat-icon>history</mat-icon>
+                  Mes cadeaux reçus
+                </button>
+              </mat-nav-list>
+            }
+          </mat-expansion-panel>
+        </mat-accordion>
+      </div>
     } @else {
-    <div class="layout-column center-center">
-      <mat-spinner></mat-spinner>
-    </div>
+      <div class="layout-column center-center">
+        <mat-spinner />
+      </div>
     }
   </mat-sidenav>
   <mat-sidenav-content id="page">
@@ -121,116 +124,123 @@
           <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
         </button>
         <a routerLink="/" class="title layout-row start-center">
-          <mat-icon fontSet="fa" fontIcon="fa-gift"></mat-icon>
+          <mat-icon fontSet="fa" fontIcon="fa-gift" />
           Liste d'envies</a
         >
 
         @if (userAuth$ | async; as user) {
-        <div>
-          @if (!(loading$ | async) && !(isHandset$ | async)) {
-          <mat-form-field>
-            <input
-              matInput
-              placeholder="Rechercher une liste"
-              aria-label="State"
-              [matAutocomplete]="auto"
-              [formControl]="selectListControl"
-            />
-            <mat-autocomplete
-              #auto="matAutocomplete"
-              panelWidth="250"
-              (optionSelected)="goToList($event)"
-            >
-              <mat-optgroup label="Mes listes">
-                @for (wishList of myList$ | async; track trackByFn($index,
-                wishList)) {
-                <mat-option [value]="wishList.name">
-                  <div class="option-whishlist">
-                    <list-type-icon [type]="wishList.type"></list-type-icon>
-                    <span class="option-title">{{ wishList.title }}</span>
-                    @for (owner of wishList.owners; track owner) {
-                    <app-avatar
-                      [gravatarId]="owner.email"
-                      [matTooltip]="owner.name + ' (' + owner.email + ')'"
-                      [name]="owner.name || owner.email"
-                      [round]="true"
-                      [src]="owner.photoURL"
-                      matTooltipPosition="above"
-                      size="20"
-                    >
-                    </app-avatar>
+          <div>
+            @if (!(loading$ | async) && !(isHandset$ | async)) {
+              <mat-form-field>
+                <input
+                  matInput
+                  placeholder="Rechercher une liste"
+                  aria-label="State"
+                  [matAutocomplete]="auto"
+                  [formControl]="selectListControl"
+                />
+                <mat-autocomplete
+                  #auto="matAutocomplete"
+                  panelWidth="250"
+                  (optionSelected)="goToList($event)"
+                >
+                  <mat-optgroup label="Mes listes">
+                    @for (
+                      wishList of myList$ | async;
+                      track trackByFn($index, wishList)
+                    ) {
+                      <mat-option [value]="wishList.name">
+                        <div class="option-whishlist">
+                          <list-type-icon [type]="wishList.type" />
+                          <span class="option-title">{{ wishList.title }}</span>
+                          @for (owner of wishList.owners; track owner) {
+                            <app-avatar
+                              [gravatarId]="owner.email"
+                              [matTooltip]="
+                                owner.name + ' (' + owner.email + ')'
+                              "
+                              [name]="owner.name || owner.email"
+                              [round]="true"
+                              [src]="owner.photoURL"
+                              matTooltipPosition="above"
+                              size="20"
+                            />
+                          }
+                        </div>
+                      </mat-option>
                     }
-                  </div>
-                </mat-option>
-                }
-              </mat-optgroup>
-              <mat-optgroup label="Autres listes">
-                @for ( wishList of otherList$ | async; track trackByFn($index,
-                wishList)) {
-                <mat-option [value]="wishList.name">
-                  <div class="option-whishlist">
-                    <list-type-icon [type]="wishList.type"></list-type-icon>
-                    <span class="option-title">{{ wishList.title }}</span>
-                    @for (owner of wishList.owners; track owner) {
-                    <app-avatar
-                      [gravatarId]="owner.email"
-                      [matTooltip]="owner.name + ' (' + owner.email + ')'"
-                      [name]="owner.name || owner.email"
-                      [round]="true"
-                      [src]="owner.photoURL"
-                      matTooltipPosition="above"
-                      size="20"
-                    ></app-avatar>
+                  </mat-optgroup>
+                  <mat-optgroup label="Autres listes">
+                    @for (
+                      wishList of otherList$ | async;
+                      track trackByFn($index, wishList)
+                    ) {
+                      <mat-option [value]="wishList.name">
+                        <div class="option-whishlist">
+                          <list-type-icon [type]="wishList.type" />
+                          <span class="option-title">{{ wishList.title }}</span>
+                          @for (owner of wishList.owners; track owner) {
+                            <app-avatar
+                              [gravatarId]="owner.email"
+                              [matTooltip]="
+                                owner.name + ' (' + owner.email + ')'
+                              "
+                              [name]="owner.name || owner.email"
+                              [round]="true"
+                              [src]="owner.photoURL"
+                              matTooltipPosition="above"
+                              size="20"
+                            />
+                          }
+                        </div>
+                      </mat-option>
                     }
-                  </div>
-                </mat-option>
-                }
-              </mat-optgroup>
-            </mat-autocomplete>
-          </mat-form-field>
-          }
-          <button
-            type="button"
-            aria-label="Toggle sidenav"
-            mat-icon-button
-            (click)="openRightSidePanel(0)"
-          >
-            <mat-icon
-              aria-label="Side nav toggle icon"
-              [matBadge]="notifsCount$ | async"
-              matBadgeColor="warn"
-              >notifications_active
-            </mat-icon>
-          </button>
-          <button
-            type="button"
-            aria-label="Toggle sidenav"
-            mat-icon-button
-            (click)="openRightSidePanel(1)"
-          >
-            <mat-icon
-              aria-label="notification icon"
-              [matBadge]="basketCount$ | async"
-              matBadgeColor="primary"
-              matTooltip="Les envies que j'offre"
-              >shopping_cart</mat-icon
+                  </mat-optgroup>
+                </mat-autocomplete>
+              </mat-form-field>
+            }
+            <button
+              type="button"
+              aria-label="Toggle sidenav"
+              mat-icon-button
+              (click)="openRightSidePanel(0)"
             >
-          </button>
-          <button
-            type="button"
-            aria-label="Toggle sidenav"
-            mat-icon-button
-            (click)="openRightSidePanel(2)"
-          >
-            <mat-icon
-              aria-label="notification icon"
-              [matBadge]="archiveCount$ | async"
-              matBadgeColor="primary"
-              matTooltip="Mes envies reçus et/ou archivées"
-              >archive</mat-icon
+              <mat-icon
+                aria-label="Side nav toggle icon"
+                [matBadge]="notifsCount$ | async"
+                matBadgeColor="warn"
+                >notifications_active
+              </mat-icon>
+            </button>
+            <button
+              type="button"
+              aria-label="Toggle sidenav"
+              mat-icon-button
+              (click)="openRightSidePanel(1)"
             >
-          </button>
-          <!--<button
+              <mat-icon
+                aria-label="notification icon"
+                [matBadge]="basketCount$ | async"
+                matBadgeColor="primary"
+                matTooltip="Les envies que j'offre"
+                >shopping_cart</mat-icon
+              >
+            </button>
+            <button
+              type="button"
+              aria-label="Toggle sidenav"
+              mat-icon-button
+              (click)="openRightSidePanel(2)"
+            >
+              <mat-icon
+                aria-label="notification icon"
+                [matBadge]="archiveCount$ | async"
+                matBadgeColor="primary"
+                matTooltip="Mes envies reçus et/ou archivées"
+                >archive</mat-icon
+              >
+            </button>
+            <!--<button
                   type="button"
                   aria-label="Toggle sidenav"
                   mat-icon-button
@@ -244,44 +254,47 @@
                     >delete</mat-icon
                     >
                   </button>-->
-          @if (user$ | async; as user) {
-          <button mat-icon-button class="avatar-menu-button" [matMenuTriggerFor]="userMenu">
-            <app-avatar
-              [name]="user.displayName || user.email"
-              [gravatarId]="user.email"
-              [src]="user.photoURL"
-              size="30"
-              [round]="true"
-            >
-            </app-avatar>
-          </button>
-          }
-          <mat-menu #userMenu="matMenu">
-            <div mat-menu-item disabled class="user-info">
-              <strong>{{
-                (user$ | async)?.displayName || (user$ | async)?.email
-              }}</strong>
-            </div>
-            <mat-divider></mat-divider>
-            <button mat-menu-item (click)="signOut()">
-              <mat-icon>logout</mat-icon>
-              <span>Déconnexion</span>
-            </button>
-          </mat-menu>
-        </div>
+            @if (user$ | async; as user) {
+              <button
+                mat-icon-button
+                class="avatar-menu-button"
+                [matMenuTriggerFor]="userMenu"
+              >
+                <app-avatar
+                  [name]="user.displayName || user.email"
+                  [gravatarId]="user.email"
+                  [src]="user.photoURL"
+                  size="30"
+                  [round]="true"
+                />
+              </button>
+            }
+            <mat-menu #userMenu="matMenu">
+              <div mat-menu-item disabled class="user-info">
+                <strong>{{
+                  (user$ | async)?.displayName || (user$ | async)?.email
+                }}</strong>
+              </div>
+              <mat-divider />
+              <button mat-menu-item (click)="signOut()">
+                <mat-icon>logout</mat-icon>
+                <span>Déconnexion</span>
+              </button>
+            </mat-menu>
+          </div>
         } @else {
-        <button mat-button (click)="connect()">
-          <mat-icon>login</mat-icon>
-          Connexion
-        </button>
+          <button mat-button (click)="connect()">
+            <mat-icon>login</mat-icon>
+            Connexion
+          </button>
         }
       </mat-toolbar>
     </div>
     <div id="scroll-page">
       <div id="content">
-        <ng-content></ng-content>
+        <ng-content />
       </div>
-      <app-page-footer id="footer"></app-page-footer>
+      <app-page-footer id="footer" />
     </div>
   </mat-sidenav-content>
 
@@ -327,9 +340,7 @@
             </button>
           </mat-toolbar>
           <div class="sidenav-content">
-            <app-notifications
-              (onSelect)="closeNotifications(right_sidebar)"
-            ></app-notifications>
+            <app-notifications (onSelect)="closeNotifications(right_sidebar)" />
           </div>
         </ng-template>
       </mat-tab>
@@ -360,7 +371,7 @@
             </button>
           </mat-toolbar>
           <div class="sidenav-content">
-            <app-side-of-wish typeWish="BASKET"></app-side-of-wish>
+            <app-side-of-wish typeWish="BASKET" />
           </div>
         </ng-template>
       </mat-tab>
@@ -390,7 +401,7 @@
             </button>
           </mat-toolbar>
           <div class="sidenav-content">
-            <app-side-of-wish typeWish="ARCHIVE"></app-side-of-wish>
+            <app-side-of-wish typeWish="ARCHIVE" />
           </div>
         </ng-template>
       </mat-tab>
