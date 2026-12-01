@@ -1,3 +1,4 @@
+import { setInput } from "../../testing/set-input";
 import { ChangeDetectorRef } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { MatDialog } from "@angular/material/dialog";
@@ -66,7 +67,7 @@ describe("WishCardComponent (logique de la carte d'envie, sans rendu)", () => {
   });
 
   it("ngOnInit : suit l'état actif de l'envie", () => {
-    cmp.wishItem = wish;
+    setInput(cmp, "wishItem", wish);
     cmp.ngOnInit();
     expect(wishService.selectIsActive).toHaveBeenCalledWith(7);
   });

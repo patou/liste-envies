@@ -1,3 +1,4 @@
+import { setInput } from "../../testing/set-input";
 import "../../testing/dom-polyfills";
 import { TestBed } from "@angular/core/testing";
 import { MatDialog } from "@angular/material/dialog";
@@ -86,7 +87,7 @@ describe("ListComponent (page d'une liste : logique)", () => {
   });
 
   it("mode démo : utilise les envies démo, sans store ni rechargement", () => {
-    cmp.demo = true;
+    setInput(cmp, "demo", true);
     cmp.ngOnInit();
     let items: any;
     cmp.listItems.subscribe(v => (items = v));
@@ -126,7 +127,7 @@ describe("ListComponent (page d'une liste : logique)", () => {
   });
 
   it("aperçu (démo) : changer la liste met à jour le fond et les couleurs sans toucher au store", () => {
-    cmp.demo = true;
+    setInput(cmp, "demo", true);
     cmp.ngOnChanges({ list: { currentValue: { picture: "img/x.jpg" } } } as any);
     expect(cmp.backgroundImage).toBe("url(assets/img/x.jpg)");
     expect(colors.setColorFromUrl).toHaveBeenCalledWith("assets/img/x.jpg");
