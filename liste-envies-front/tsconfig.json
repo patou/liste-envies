@@ -16,5 +16,8 @@
     "skipLibCheck": true,
     "strict": false,
     "noUncheckedSideEffectImports": false
+  },
+  "angularCompilerOptions": {
+    "strictTemplates": true
   }
 }
