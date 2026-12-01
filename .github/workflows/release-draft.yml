@@ -1,0 +1,48 @@
+name: Release draft
+
+# Chaque commit sur develop cree ou met a jour la release en brouillon (notes + prochain numero semver).
+# Publier ce brouillon sur GitHub deploie la prod : voir .github/workflows/release.yml
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Forcer le numero (ex. 8.1.0), sans le v. A utiliser pour la premiere release."
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: release-draft
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    name: draft
+    runs-on: ubuntu-latest
+    steps:
+      # Tant qu'aucune release semver vX.Y.Z n'est publiee, la prochaine est v8.1.0 (premiere release par releases GitHub).
+      # Les anciennes releases (v3.0 ... v7.0) n'ont pas 3 composantes et ne comptent pas.
+      - name: Numero de la premiere release
+        id: first
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ -n "$INPUT_VERSION" ]; then
+            echo "version=$INPUT_VERSION" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          count=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --limit 200 --json tagName --jq '[.[] | select(.tagName | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))] | length')
+          if [ "$count" == "0" ]; then
+            echo "version=8.1.0" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: release-drafter/release-drafter@v7
+        with:
+          config-name: release-drafter.yml
+          version: ${{ steps.first.outputs.version }}
+          # Le tag sera cree sur CE commit a la publication : le code deploye est exactement celui du brouillon.
+          commitish: ${{ github.sha }}

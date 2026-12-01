@@ -1,0 +1,33 @@
+# Release draft : prochain numero semver calcule depuis les etiquettes des PR mergees.
+# - etiquette "major" : version majeure (v9.0.0), nouvelle version App Engine
+# - etiquette "minor" : version mineure (v8.2.0), nouvelle version App Engine (sans trafic tant qu'on ne promeut pas)
+# - sinon : patch (v8.1.1), remplace la version App Engine v8-1 en place
+name-template: 'v$RESOLVED_VERSION'
+tag-template: 'v$RESOLVED_VERSION'
+tag-prefix: 'v'
+categories:
+  - title: 'Nouveautes'
+    when:
+      labels:
+        - 'feature'
+        - 'enhancement'
+  - title: 'Corrections'
+    when:
+      labels:
+        - 'fix'
+        - 'bug'
+  - type: 'version-resolver'
+    semver-increment: 'major'
+    when:
+      label: 'major'
+  - type: 'version-resolver'
+    semver-increment: 'minor'
+    when:
+      label: 'minor'
+  - type: 'version-resolver'
+    semver-increment: 'patch'
+change-template: '- $TITLE (#$NUMBER)'
+template: |
+  ## Changements
+
+  $CHANGES

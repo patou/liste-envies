@@ -1,0 +1,158 @@
+name: Release (deploiement PROD)
+
+# La prod se deploie uniquement par release GitHub vMAJEUR.MINEUR.PATCH (ex. v8.1.0).
+# - version App Engine = v<majeur>-<mineur> (ex. v8-1) ; un patch (v8.1.1) remplace cette meme version.
+# - la release est creee en draft par .github/workflows/release-draft.yml a chaque commit sur develop ;
+#   la PUBLIER (geste unique de validation) lance ce workflow, sans autre approbation.
+# - la version est deployee SANS migrer le trafic (promote=false) : voir README pour la promotion.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  # On n'annule jamais un deploiement de prod en cours.
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    outputs:
+      app_version: ${{ steps.v.outputs.app_version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Verifier le tag et le commit
+        id: v
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [[ ! "$TAG" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            echo "::error::Tag '$TAG' invalide : attendu vMAJEUR.MINEUR.PATCH (ex. v8.1.0)"
+            exit 1
+          fi
+          if [ "$PRERELEASE" == "true" ]; then
+            echo "::error::Une pre-release ne se deploie pas en prod"
+            exit 1
+          fi
+          # Le commit du tag doit etre dans develop (la release draft cible develop) ou master.
+          git fetch --no-tags origin develop:refs/remotes/origin/develop master:refs/remotes/origin/master || git fetch --no-tags origin develop:refs/remotes/origin/develop
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/develop && \
+             ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/master 2>/dev/null; then
+            echo "::error::Le commit du tag $TAG n'est ni dans develop ni dans master"
+            exit 1
+          fi
+          echo "app_version=v${BASH_REMATCH[1]}-${BASH_REMATCH[2]}" >> "$GITHUB_OUTPUT"
+
+  build-frontend:
+    name: build-frontend
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: yarn
+          cache-dependency-path: liste-envies-front/yarn.lock
+      - name: Installer les dependances
+        working-directory: liste-envies-front
+        run: yarn install --frozen-lockfile
+      - name: Version affichee dans le footer (tag)
+        working-directory: liste-envies-front
+        env:
+          BUILD_LABEL: ${{ github.event.release.tag_name }}
+          BUILD_COMMIT: ${{ github.sha }}
+        run: node scripts/write-build-info.mjs
+      - name: Build frontend (prod)
+        working-directory: liste-envies-front
+        run: yarn run build-prod
+      - uses: actions/upload-artifact@v7
+        with:
+          name: frontend-dist
+          path: liste-envies-front/dist
+          retention-days: 7
+          if-no-files-found: error
+
+  build-backend:
+    name: build-backend
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+          cache-dependency-path: liste-envies-war/pom.xml
+      - name: Cle Firebase de test (necessaire aux tests)
+        env:
+          FIREBASE_SERVICE_TEST_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_TEST_ACCOUNT }}
+        run: printf '%s' "$FIREBASE_SERVICE_TEST_ACCOUNT" > liste-envies-war/src/main/resources/firebase.json
+      - name: Tests backend
+        working-directory: liste-envies-war
+        run: mvn -B -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=error clean test
+
+  deploy-prod:
+    name: deploy-prod
+    needs: [verify, build-frontend, build-backend]
+    runs-on: ubuntu-latest
+    # Environnement GitHub "production" SANS reviewers : pas d'approbation supplementaire (publier la release est
+    # le geste de validation). Sa regle "Deployment branches and tags" limite les runs aux tags `v*`.
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: frontend-dist
+          path: liste-envies-front/dist
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+          cache-dependency-path: liste-envies-war/pom.xml
+      - name: Verifier la configuration
+        env:
+          GCP_WIF_PROVIDER_PROD: ${{ vars.GCP_WIF_PROVIDER_PROD }}
+          GCP_SERVICE_ACCOUNT_PROD: ${{ vars.GCP_SERVICE_ACCOUNT_PROD }}
+          FIREBASE_SERVICE_ACCOUNT_PROD: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PROD }}
+          GCP_PROJECT_PROD: ${{ vars.GCP_PROJECT_PROD }}
+        run: |
+          missing=""
+          [ -n "$GCP_WIF_PROVIDER_PROD" ] || missing="$missing variable:GCP_WIF_PROVIDER_PROD"
+          [ -n "$GCP_SERVICE_ACCOUNT_PROD" ] || missing="$missing variable:GCP_SERVICE_ACCOUNT_PROD"
+          [ -n "$FIREBASE_SERVICE_ACCOUNT_PROD" ] || missing="$missing secret:FIREBASE_SERVICE_ACCOUNT_PROD"
+          [ -n "$GCP_PROJECT_PROD" ] || missing="$missing variable:GCP_PROJECT_PROD"
+          if [ -n "$missing" ]; then
+            echo "::error::Configuration de deploiement prod manquante :$missing (Settings > Secrets and variables > Actions)"
+            exit 1
+          fi
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER_PROD }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT_PROD }}
+      - uses: google-github-actions/setup-gcloud@v3
+        with:
+          install_components: app-engine-java
+      - name: Deploiement App Engine (prod, version non promue)
+        env:
+          FIREBASE_SERVICE_ACCOUNT_PROD: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PROD }}
+          APP_ID: ${{ vars.GCP_PROJECT_PROD }}
+          APP_VERSION: ${{ needs.verify.outputs.app_version }}
+        run: |
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_PROD" > liste-envies-war/src/main/resources/firebase.json
+          echo "Deploy application ${APP_ID} version ${APP_VERSION} (promote=false)"
+          cd liste-envies-war
+          mvn -B --no-transfer-progress -DskipTests=true -Dapp.deploy.projectId="${APP_ID}" -Dapp.deploy.version="${APP_VERSION}" -Dapp.deploy.promote=false package appengine:deployAll
