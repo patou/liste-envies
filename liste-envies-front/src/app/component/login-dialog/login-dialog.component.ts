@@ -1,9 +1,4 @@
-import {
-  Component,
-  Inject,
-  OnInit,
-  signal
-} from "@angular/core";
+import { Component, Inject, OnInit, signal } from "@angular/core";
 import {
   MAT_DIALOG_DATA,
   MatDialogRef,
@@ -236,8 +231,9 @@ export class LoginDialogComponent implements OnInit {
     const email = this.loginForm.get("email")?.value;
 
     if (!email) {
-      this.emailError =
-        "Un email est requis pour réinitialiser le mot de passe !";
+      this.emailError.set(
+        "Un email est requis pour réinitialiser le mot de passe !"
+      );
       return;
     }
 

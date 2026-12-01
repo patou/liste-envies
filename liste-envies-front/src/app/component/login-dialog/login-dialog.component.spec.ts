@@ -71,8 +71,8 @@ describe("LoginDialogComponent (connexion, inscription, mot de passe oublié)", 
   it("inscription : formulaire invalide refusé sans erreur ni chargement", async () => {
     cmp.registerForm.setValue({ name: "M", email: "m@x.fr", password: "secret1" });
     await cmp.onRegister();
-    expect(cmp.isLoading).toBe(false);
-    expect(cmp.generalError).toBeNull();
+    expect(cmp.isLoading()).toBe(false);
+    expect(cmp.generalError()).toBeNull();
     expect(dialogRef.close).not.toHaveBeenCalled();
   });
 
@@ -81,18 +81,18 @@ describe("LoginDialogComponent (connexion, inscription, mot de passe oublié)", 
     cmp.loginForm.setValue({ email: "a@b.fr", password: "mauvais1" });
     await cmp.onLogin();
     cmp.loginForm.get("password")!.setValue("autre123");
-    expect(cmp.passwordError).toBeNull();
-    expect(cmp.generalError).toBeNull();
+    expect(cmp.passwordError()).toBeNull();
+    expect(cmp.generalError()).toBeNull();
   });
 
 
   it("mot de passe oublié : email requis puis valide", async () => {
     await cmp.onResetPassword();
-    expect(cmp.emailError).toContain("requis");
+    expect(cmp.emailError()).toContain("requis");
     cmp.loginForm.get("email")!.setValue("pas-valide");
     await cmp.onResetPassword();
-    expect(cmp.emailError).toContain("valide");
-    expect(cmp.isLoading).toBe(false);
+    expect(cmp.emailError()).toContain("valide");
+    expect(cmp.isLoading()).toBe(false);
   });
 
 
@@ -109,15 +109,15 @@ describe("LoginDialogComponent (connexion, inscription, mot de passe oublié)", 
     expect(dialogRef.close).toHaveBeenCalledTimes(1);
     expect(dialogRef.close.mock.calls[0][0].email).toBe("a@b.fr");
     expect(fake.backend.calls.some(c => c.endpoint === "signInWithPassword")).toBe(true);
-    expect(cmp.isLoading).toBe(false);
-    expect(cmp.generalError ?? cmp.passwordError ?? cmp.emailError).toBeNull();
+    expect(cmp.isLoading()).toBe(false);
+    expect(cmp.generalError() ?? cmp.passwordError() ?? cmp.emailError()).toBeNull();
   });
 
   it("mauvais mot de passe : erreur affichée, boîte ouverte", async () => {
     cmp.loginForm.setValue({ email: "a@b.fr", password: "mauvais1" });
     await cmp.onLogin();
     expect(dialogRef.close).not.toHaveBeenCalled();
-    expect(cmp.passwordError ?? cmp.generalError).toBeTruthy();
+    expect(cmp.passwordError() ?? cmp.generalError()).toBeTruthy();
     fixture.detectChanges();
   });
 
@@ -125,7 +125,7 @@ describe("LoginDialogComponent (connexion, inscription, mot de passe oublié)", 
     cmp.loginForm.setValue({ email: "inconnu@b.fr", password: "123456" });
     await cmp.onLogin();
     expect(dialogRef.close).not.toHaveBeenCalled();
-    expect(cmp.emailError ?? cmp.generalError).toBeTruthy();
+    expect(cmp.emailError() ?? cmp.generalError()).toBeTruthy();
   });
 
   it("inscription réussie : crée le compte, enregistre le nom, renouvelle le jeton, ferme", async () => {
@@ -141,7 +141,7 @@ describe("LoginDialogComponent (connexion, inscription, mot de passe oublié)", 
     cmp.registerForm.setValue({ name: "Alice", email: "a@b.fr", password: "secret1" });
     await cmp.onRegister();
     expect(dialogRef.close).not.toHaveBeenCalled();
-    expect(cmp.emailError ?? cmp.generalError).toBeTruthy();
+    expect(cmp.emailError() ?? cmp.generalError()).toBeTruthy();
   });
 
   it("mot de passe oublié : envoie l'email de réinitialisation et revient à la connexion", async () => {
@@ -149,13 +149,13 @@ describe("LoginDialogComponent (connexion, inscription, mot de passe oublié)", 
     cmp.loginForm.get("email")!.setValue("a@b.fr");
     await cmp.onResetPassword();
     expect(fake.backend.calls.some(c => c.endpoint === "sendOobCode")).toBe(true);
-    expect(cmp.isResetMode).toBe(false);
+    expect(cmp.isResetMode()).toBe(false);
     expect(snackBar.open).toHaveBeenCalled();
   });
 
   it("mot de passe oublié : adresse inconnue signalée", async () => {
     cmp.loginForm.get("email")!.setValue("inconnu@b.fr");
     await cmp.onResetPassword();
-    expect(cmp.emailError ?? snackBar.open.mock.calls.length).toBeTruthy();
+    expect(cmp.emailError() ?? snackBar.open.mock.calls.length).toBeTruthy();
   });
 });
