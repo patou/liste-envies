@@ -1,4 +1,5 @@
 import { TestBed } from "@angular/core/testing";
+import { akitaConfig } from "@datorama/akita";
 import { firstValueFrom } from "rxjs";
 import { beforeEach, describe, expect, it } from "vitest";
 import { WishItemState } from "../models/WishItem";
@@ -13,6 +14,9 @@ import { WishQuery } from "./wishes/wish.query";
 import { WishStore } from "./wishes/wish.store";
 import { WishesListQuery } from "./wishes/wishes-list.query";
 import { WishesListStore } from "./wishes/wishes-list.store";
+
+// Même configuration globale que app.module.ts : sans elle reset() est ignoré.
+akitaConfig({ resettable: true });
 
 describe("MyWishQuery (panier, archives, corbeille)", () => {
   let store: MyWishStore;
@@ -167,10 +171,7 @@ describe("NotificationsService", () => {
     expect(query.getCount()).toBe(1);
   });
 
-  // Défaut préexistant (identique sur develop) : NotificationsStore n'est pas
-  // déclaré `resettable: true`, donc Akita ignore reset(). it.fails devient rouge
-  // une fois le store corrigé, pour penser à retirer le marqueur.
-  it.fails("reset vide la liste (défaut préexistant : store non resettable)", () => {
+  it("reset vide la liste (resettable activé comme dans app.module.ts)", () => {
     service.add([n(1)]);
     service.reset();
     expect(query.getCount()).toBe(0);
