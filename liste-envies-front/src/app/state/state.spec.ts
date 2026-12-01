@@ -167,8 +167,10 @@ describe("NotificationsService", () => {
     expect(query.getCount()).toBe(1);
   });
 
-  // Observé : reset() ne vide pas les entités dans ce contexte de test (à investiguer côté appli).
-  it.skip("reset vide la liste", () => {
+  // Défaut préexistant (identique sur develop) : NotificationsStore n'est pas
+  // déclaré `resettable: true`, donc Akita ignore reset(). it.fails devient rouge
+  // une fois le store corrigé, pour penser à retirer le marqueur.
+  it.fails("reset vide la liste (défaut préexistant : store non resettable)", () => {
     service.add([n(1)]);
     service.reset();
     expect(query.getCount()).toBe(0);
