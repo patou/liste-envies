@@ -1,8 +1,9 @@
 import "../testing/dom-polyfills";
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { FormControl, ReactiveFormsModule } from "@angular/forms";
+import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { By } from "@angular/platform-browser";
 import { describe, expect, it, vi } from "vitest";
 import { HtmlEditorComponent, HtmlEditorType } from "./html-editor/html-editor.component";
 import { ReadMoreComponent } from "./read-more/read-more.component";
@@ -81,6 +82,39 @@ describe("HtmlEditorComponent : rendu réel (Quill) dans un formulaire réactif"
     editor.required = true as any;
     expect(editor.required).toBe(true);
     f.destroy();
+  });
+});
+
+describe("HtmlEditorComponent dans un formulaire parent (non-régression NG01354, Angular 22)", () => {
+  @Component({
+    imports: [HtmlEditorComponent, ReactiveFormsModule],
+    template: `<form [formGroup]="form"><app-html-editor formControlName="description"></app-html-editor></form>`
+  })
+  class FormHost {
+    form = new FormGroup({ description: new FormControl<string | null>("<p>Texte</p>") });
+  }
+
+  it("le ngModel interne de Quill ne tente pas de s'enregistrer dans le formulaire parent, et la valeur reste liée", async () => {
+    const errors: string[] = [];
+    const record = (...a: any[]) => {
+      errors.push(a.map(String).join(" "));
+    };
+    const spy = vi.spyOn(console, "error").mockImplementation(record);
+    const spyWarn = vi.spyOn(console, "warn").mockImplementation(record);
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ imports: [FormHost, NoopAnimationsModule] });
+    const f = TestBed.createComponent(FormHost);
+    f.detectChanges();
+    await f.whenStable();
+    f.detectChanges();
+    const editor = f.debugElement.query(By.directive(HtmlEditorComponent)).componentInstance as HtmlEditorComponent;
+    editor.onChange("<p>Nouveau&nbsp;texte</p>");
+    spy.mockRestore();
+    spyWarn.mockRestore();
+    expect(errors.filter(e => e.includes("NG01354"))).toEqual([]);
+    expect(f.componentInstance.form.value.description).toBe("<p>Nouveau texte</p>");
+    // le champ interne de Quill n'est pas un contrôle du formulaire parent
+    expect(Object.keys(f.componentInstance.form.controls)).toEqual(["description"]);
   });
 });
 
