@@ -2,7 +2,7 @@ import {
   Component,
   Inject,
   OnInit,
-  ChangeDetectionStrategy
+  ChangeDetectorRef
 } from "@angular/core";
 import {
   MAT_DIALOG_DATA,
@@ -52,7 +52,6 @@ import { MatDivider } from "@angular/material/list";
   selector: "app-login-dialog",
   templateUrl: "./login-dialog.component.html",
   styleUrls: ["./login-dialog.component.scss"],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatIcon,
     MatDialogTitle,
@@ -98,7 +97,8 @@ export class LoginDialogComponent implements OnInit {
     private authService: AuthService,
     private fb: FormBuilder,
     private snackBar: MatSnackBar,
-    private firebaseAuthErrorService: FirebaseAuthErrorService
+    private firebaseAuthErrorService: FirebaseAuthErrorService,
+    private cd: ChangeDetectorRef
   ) {
     // Formulaire de connexion
     this.loginForm = this.fb.group({
@@ -121,33 +121,44 @@ export class LoginDialogComponent implements OnInit {
     // Effacer les erreurs quand l'utilisateur modifie les champs
     this.loginForm.get("email")?.valueChanges.subscribe(() => {
       this.emailError = null;
+      this.cd.markForCheck();
       this.generalError = null;
+      this.cd.markForCheck();
     });
 
     this.loginForm.get("password")?.valueChanges.subscribe(() => {
       this.passwordError = null;
+      this.cd.markForCheck();
       this.generalError = null;
+      this.cd.markForCheck();
     });
 
     this.registerForm.get("email")?.valueChanges.subscribe(() => {
       this.emailError = null;
+      this.cd.markForCheck();
       this.generalError = null;
+      this.cd.markForCheck();
     });
 
     this.registerForm.get("password")?.valueChanges.subscribe(() => {
       this.passwordError = null;
+      this.cd.markForCheck();
       this.generalError = null;
+      this.cd.markForCheck();
     });
 
     this.registerForm.get("name")?.valueChanges.subscribe(() => {
       this.nameError = null;
+      this.cd.markForCheck();
       this.generalError = null;
+      this.cd.markForCheck();
     });
   }
 
   async signInWithGoogle() {
     try {
       this.isLoading = true;
+      this.cd.markForCheck();
       const provider = new GoogleAuthProvider();
       const result = await signInWithPopup(this.auth, provider);
       this.successCallback(result.user);
@@ -157,6 +168,7 @@ export class LoginDialogComponent implements OnInit {
       this.showSnackBar(errorMessage.message);
     } finally {
       this.isLoading = false;
+      this.cd.markForCheck();
     }
   }
 
@@ -167,6 +179,7 @@ export class LoginDialogComponent implements OnInit {
 
     this.clearErrors();
     this.isLoading = true;
+    this.cd.markForCheck();
 
     try {
       const { email, password } = this.loginForm.value;
@@ -180,14 +193,18 @@ export class LoginDialogComponent implements OnInit {
       const errorMessage = this.firebaseAuthErrorService.getErrorMessage(error);
       if (errorMessage.field === "email") {
         this.emailError = errorMessage.message;
+        this.cd.markForCheck();
       } else if (errorMessage.field === "password") {
         this.passwordError = errorMessage.message;
+        this.cd.markForCheck();
       } else {
         this.generalError = errorMessage.message;
+        this.cd.markForCheck();
         this.showSnackBar(errorMessage.message);
       }
     } finally {
       this.isLoading = false;
+      this.cd.markForCheck();
     }
   }
 
@@ -198,6 +215,7 @@ export class LoginDialogComponent implements OnInit {
 
     this.clearErrors();
     this.isLoading = true;
+    this.cd.markForCheck();
 
     try {
       const { name, email, password } = this.registerForm.value;
@@ -220,16 +238,21 @@ export class LoginDialogComponent implements OnInit {
       const errorMessage = this.firebaseAuthErrorService.getErrorMessage(error);
       if (errorMessage.field === "email") {
         this.emailError = errorMessage.message;
+        this.cd.markForCheck();
       } else if (errorMessage.field === "password") {
         this.passwordError = errorMessage.message;
+        this.cd.markForCheck();
       } else if (errorMessage.field === "name") {
         this.nameError = errorMessage.message;
+        this.cd.markForCheck();
       } else {
         this.generalError = errorMessage.message;
+        this.cd.markForCheck();
         this.showSnackBar(errorMessage.message);
       }
     } finally {
       this.isLoading = false;
+      this.cd.markForCheck();
     }
   }
 
@@ -244,11 +267,13 @@ export class LoginDialogComponent implements OnInit {
 
     if (!this.loginForm.get("email")?.valid) {
       this.emailError = "S'il vous plaît, mettez une adresse email valide";
+      this.cd.markForCheck();
       return;
     }
 
     this.clearErrors();
     this.isLoading = true;
+    this.cd.markForCheck();
 
     try {
       await sendPasswordResetEmail(this.auth, email);
@@ -256,25 +281,30 @@ export class LoginDialogComponent implements OnInit {
         "Un email vous a été envoyé pour réinitialiser votre mot de passe"
       );
       this.isResetMode = false;
+      this.cd.markForCheck();
     } catch (error) {
       const errorMessage = this.firebaseAuthErrorService.getErrorMessage(error);
       if (errorMessage.field === "email") {
         this.emailError = errorMessage.message;
+        this.cd.markForCheck();
       } else {
         this.showSnackBar(errorMessage.message);
       }
     } finally {
       this.isLoading = false;
+      this.cd.markForCheck();
     }
   }
 
   switchToResetMode() {
     this.isResetMode = true;
+    this.cd.markForCheck();
     this.clearErrors();
   }
 
   switchToLoginMode() {
     this.isResetMode = false;
+    this.cd.markForCheck();
     this.clearErrors();
   }
 
@@ -286,9 +316,13 @@ export class LoginDialogComponent implements OnInit {
 
   private clearErrors() {
     this.emailError = null;
+    this.cd.markForCheck();
     this.passwordError = null;
+    this.cd.markForCheck();
     this.nameError = null;
+    this.cd.markForCheck();
     this.generalError = null;
+    this.cd.markForCheck();
   }
 
   private showSnackBar(message: string) {

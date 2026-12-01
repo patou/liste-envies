@@ -1,7 +1,6 @@
 import {
   Component,
   OnInit,
-  Input,
   ChangeDetectionStrategy,
   input
 } from "@angular/core";
@@ -36,8 +35,7 @@ import { TruncatePipe } from "../pipes/truncate.pipe";
   ]
 })
 export class WishListItemComponent implements OnInit {
-  @Input()
-  wishlist: WishList;
+  readonly wishlist = input<WishList>(undefined);
 
   readonly active = input<boolean>(false);
 
@@ -47,7 +45,7 @@ export class WishListItemComponent implements OnInit {
 
   ngOnInit() {
     this.notifsCount$ = this.notificationQuery.selectCount(
-      notification => notification.listId === this.wishlist.name
+      notification => notification.listId === this.wishlist().name
     );
   }
 }

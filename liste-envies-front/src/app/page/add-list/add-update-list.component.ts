@@ -1,8 +1,7 @@
 import {
   ChangeDetectorRef,
   Component,
-  OnInit,
-  ChangeDetectionStrategy
+  OnInit
 } from "@angular/core";
 import {
   UntypedFormBuilder,
@@ -78,7 +77,6 @@ import { ListComponent } from "../list/list.component";
   selector: "app-add-update-list",
   templateUrl: "./add-update-list.component.html",
   styleUrls: ["./add-update-list.component.scss"],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormsModule,
     ReactiveFormsModule,
@@ -305,6 +303,7 @@ export class AddUpdateListComponent implements OnInit {
   public onChanges(wishList) {
     this.wishList = wishList;
     this.demoList = { ...this.wishList };
+    this.cd.markForCheck();
   }
 
   public onChangePreview($event) {
@@ -320,7 +319,10 @@ export class AddUpdateListComponent implements OnInit {
     saveListPreservingShares({
       edit: this.edit,
       usersLoadedFromServer: this.usersLoadedFromServer,
-      setSending: sending => (this.sending = sending),
+      setSending: sending => {
+        this.sending = sending;
+        this.cd.markForCheck();
+      },
       loadFullList: () =>
         this.wishService.getWishListFullInfos(
           this.wishListFormGroup.getRawValue().name
@@ -355,6 +357,7 @@ export class AddUpdateListComponent implements OnInit {
     this.wishListFormGroup
       .get("users")
       .setValue(result.users, { emitEvent: false });
+    this.cd.markForCheck();
   }
 
   private getOwner() {
