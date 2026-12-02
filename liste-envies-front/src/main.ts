@@ -3,8 +3,7 @@ import {
   provideZoneChangeDetection,
   LOCALE_ID,
   provideAppInitializer,
-  inject,
-  importProvidersFrom
+  inject
 } from "@angular/core";
 
 import { environment } from "./environments/environment";
@@ -22,19 +21,9 @@ import { WishListGuard } from "./app/service/wishListResolve";
 import { WishListItemsResolver } from "./app/service/wishListItemsResolve";
 import { WishListItemsArchivedResolver } from "./app/service/wishListItemsArchivedResolve";
 import { WishListItemsReceivedResolver } from "./app/service/wishListItemsReceivedResolve";
-import { MAT_SNACK_BAR_DEFAULT_OPTIONS } from "@angular/material/snack-bar";
-import { AppRoutingModule } from "./app/app-routing.module";
-import { SharedModule } from "./app/shared/shared.module";
-import { LayoutModule } from "@angular/cdk/layout";
-import { MatToolbarModule } from "@angular/material/toolbar";
-import { MatButtonModule } from "@angular/material/button";
-import { MatSidenavModule } from "@angular/material/sidenav";
-import { MatIconModule } from "@angular/material/icon";
-import { MatListModule } from "@angular/material/list";
-import { MomentModule } from "ngx-moment";
-import { ReactiveFormsModule } from "@angular/forms";
 import { registerLocaleData } from "@angular/common";
 import { AppComponent } from "./app/app.component";
+import { uiProviders } from "./app/app.config";
 import { bootstrapApplication } from "@angular/platform-browser";
 
 import localeFr from "@angular/common/locales/fr";
@@ -52,18 +41,8 @@ if (environment.production) {
 bootstrapApplication(AppComponent, {
   providers: [
     provideZoneChangeDetection(),
-    importProvidersFrom(
-      AppRoutingModule,
-      SharedModule,
-      LayoutModule,
-      MatToolbarModule,
-      MatButtonModule,
-      MatSidenavModule,
-      MatIconModule,
-      MatListModule,
-      MomentModule,
-      ReactiveFormsModule
-    ),
+    uiProviders,
+    AuthService,
     provideFirebaseApp(() => app),
     provideAuth(() => getAuth(app)),
     provideFirestore(() => getFirestore(app)),
@@ -78,10 +57,6 @@ bootstrapApplication(AppComponent, {
     WishListItemsArchivedResolver,
     WishListItemsReceivedResolver,
     { provide: LOCALE_ID, useValue: "fr" },
-    {
-      provide: MAT_SNACK_BAR_DEFAULT_OPTIONS,
-      useValue: { duration: 2500, horizontalPosition: "right" }
-    },
     provideAppInitializer(() => {
       const authService = inject(AuthService);
       // Ne pas bloquer l'affichage si Firebase est lent ou injoignable (mobile) :
