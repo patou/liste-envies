@@ -2,10 +2,13 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
-  Input,
   OnInit,
-  output,
-  inject
+  booleanAttribute,
+  effect,
+  inject,
+  input,
+  linkedSignal,
+  model
 } from "@angular/core";
 import { FocusMonitor } from "@angular/cdk/a11y";
 import { coerceBooleanProperty } from "@angular/cdk/coercion";
@@ -128,9 +131,11 @@ export class RatingComponent implements MatFormFieldControl<number>, OnInit {
 
   static nextId = 0;
 
-  @Input()
-  value: number;
-  readonly valueChange = output<number | undefined>();
+  // Les entrées sont des signaux ; les accesseurs ci-dessous existent car MatFormFieldControl
+  // exige des propriétés simples (value, placeholder, required, disabled).
+  readonly valueModel = model<number | undefined>(undefined, {
+    alias: "value"
+  });
 
   stateChanges = new Subject<void>();
 
@@ -144,6 +149,13 @@ export class RatingComponent implements MatFormFieldControl<number>, OnInit {
 
   id = "rating";
 
+  get value(): number {
+    return this.valueModel();
+  }
+  set value(rate: number) {
+    this.valueModel.set(rate);
+  }
+
   get empty() {
     return !this.value;
   }
@@ -154,47 +166,68 @@ export class RatingComponent implements MatFormFieldControl<number>, OnInit {
 
   describedBy = "";
 
-  @Input()
+  readonly placeholderInput = input<string>(undefined, {
+    alias: "placeholder"
+  });
+  private readonly placeholderState = linkedSignal(() =>
+    this.placeholderInput()
+  );
   get placeholder() {
-    return this._placeholder;
+    return this.placeholderState();
   }
   set placeholder(plh) {
-    this._placeholder = plh;
+    this.placeholderState.set(plh);
     this.stateChanges.next();
   }
-  private _placeholder: string;
 
-  @Input()
+  readonly requiredInput = input(false, {
+    alias: "required",
+    transform: booleanAttribute
+  });
+  private readonly requiredState = linkedSignal(() => this.requiredInput());
   get required() {
-    return this._required;
+    return this.requiredState();
   }
   set required(req) {
-    this._required = coerceBooleanProperty(req);
+    this.requiredState.set(coerceBooleanProperty(req));
     this.stateChanges.next();
   }
-  private _required = false;
 
-  @Input()
+  readonly disabledInput = input(false, {
+    alias: "disabled",
+    transform: booleanAttribute
+  });
+  private readonly disabledState = linkedSignal(() => this.disabledInput());
   get disabled() {
-    return this._disabled;
+    return this.disabledState();
   }
   set disabled(dis) {
-    this._disabled = coerceBooleanProperty(dis);
+    this.disabledState.set(coerceBooleanProperty(dis));
     this.stateChanges.next();
   }
-  private _disabled = false;
 
-  @Input()
+  readonly readonlyInput = input(false, {
+    alias: "readonly",
+    transform: booleanAttribute
+  });
+  private readonly readonlyState = linkedSignal(() => this.readonlyInput());
   get readonly() {
-    return this._readonly;
+    return this.readonlyState();
   }
-  set readonly(req) {
-    this._readonly = coerceBooleanProperty(req);
+  set readonly(ro) {
+    this.readonlyState.set(coerceBooleanProperty(ro));
     this.stateChanges.next();
   }
-  private _readonly = false;
 
   constructor() {
+    // Les changements d'entrées préviennent le MatFormField, comme les anciens setters.
+    effect(() => {
+      this.placeholderInput();
+      this.requiredInput();
+      this.disabledInput();
+      this.readonlyInput();
+      this.stateChanges.next();
+    });
     const fm = this.fm;
     const elRef = this.elRef;
 
@@ -218,9 +251,8 @@ export class RatingComponent implements MatFormFieldControl<number>, OnInit {
   ngOnInit() {}
 
   selectStar(rate: number) {
-    if (!this._readonly) {
-      this.value = rate;
-      this.valueChange.emit(rate);
+    if (!this.readonly) {
+      this.valueModel.set(rate);
     }
   }
 }

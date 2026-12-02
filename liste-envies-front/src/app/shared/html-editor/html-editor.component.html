@@ -1,6 +1,6 @@
 <!---->
 <quill-editor
-  class="editor-{{ type }}"
+  class="editor-{{ type() }}"
   [class]="{ focused: focused, hideToolbar: hideToolbar }"
   [ngModel]="content"
   [ngModelOptions]="{ standalone: true }"

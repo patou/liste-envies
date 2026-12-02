@@ -2,12 +2,16 @@ import {
   Component,
   ElementRef,
   HostBinding,
-  Input,
   OnDestroy,
   OnInit,
   ViewEncapsulation,
+  booleanAttribute,
+  effect,
+  inject,
+  input,
+  linkedSignal,
   output,
-  inject
+  untracked
 } from "@angular/core";
 import { MatFormFieldControl } from "@angular/material/form-field";
 import {
@@ -56,16 +60,15 @@ export class HtmlEditorComponent
   private _onTouch: () => {};
   private _onChange: (_: string) => {};
 
-  @Input() // hide toolbar when no focuse, default true. False, to display always.
+  // Les entrées sont des signaux ; les accesseurs existent car MatFormFieldControl exige
+  // des propriétés simples. Masquer la barre d'outils hors focus (défaut) ; false = toujours visible.
+  readonly hideToolbarInput = input(true, {
+    alias: "hideToolbar",
+    transform: booleanAttribute
+  });
   get hideToolbar(): boolean {
-    return this._hideToolbar;
+    return this.hideToolbarInput();
   }
-
-  set hideToolbar(value: boolean) {
-    this._hideToolbar = coerceBooleanProperty(value);
-    this.stateChanges.next();
-  }
-  private _hideToolbar = true;
 
   focused = false;
   errorState = false;
@@ -80,27 +83,30 @@ export class HtmlEditorComponent
     return this.focused || !this.empty;
   }
 
-  @Input()
+  readonly requiredInput = input(false, {
+    alias: "required",
+    transform: booleanAttribute
+  });
   get required(): boolean {
-    return this._required;
+    return this.requiredInput();
   }
-  set required(value: boolean) {
-    this._required = coerceBooleanProperty(value);
-    this.stateChanges.next();
-  }
-  private _required = false;
 
-  @Input()
+  // Modifiable aussi par le formulaire (setDisabledState), d'où le linkedSignal.
+  readonly disabledInput = input(false, {
+    alias: "disabled",
+    transform: booleanAttribute
+  });
+  private readonly disabledState = linkedSignal(() => this.disabledInput());
   get disabled(): boolean {
-    return this._disabled;
+    return this.disabledState();
   }
   set disabled(value: boolean) {
-    this._disabled = coerceBooleanProperty(value);
+    this.disabledState.set(booleanAttribute(value));
     this.stateChanges.next();
   }
-  private _disabled = false;
 
-  @Input()
+  // value : alias de content pour MatFormFieldControl
+  readonly valueInput = input<string | null>(undefined, { alias: "value" });
   get value(): string | null {
     return this.content;
   }
@@ -110,58 +116,65 @@ export class HtmlEditorComponent
   }
 
   public readonly contentChange = output<string>();
-  @Input()
+
+  readonly placeholderInput = input<string>("Entrez un texte", {
+    alias: "placeholder"
+  });
   get placeholder() {
-    return this._placeholder;
+    return this.placeholderInput();
   }
-  set placeholder(plh) {
-    this._placeholder = plh;
-    this.stateChanges.next();
-  }
-  private _placeholder: string = "Entrez un texte";
   public _placeholderCurrent: string = "";
 
   /** custom params **/
-  private _content: string | null = "";
   // Dernier texte normalise emis vers le parent : si le parent le renvoie tel quel
   // (liaison [(content)]), il ne faut pas le reinjecter dans Quill.
   private lastEmitted: string | null = null;
 
-  @Input()
+  readonly contentInput = input<string | null>("", { alias: "content" });
+  private readonly contentState = linkedSignal<string | null, string | null>({
+    source: this.contentInput,
+    computation: (val, previous) =>
+      // Reinjecter dans Quill la valeur normalisee (espaces au lieu de &nbsp;) que l'on
+      // vient d'emettre, differente du HTML que Quill a produit, ferait recharger
+      // l'editeur a chaque frappe et ramenerait le curseur au debut du texte.
+      previous && this.lastEmitted !== null && val === this.lastEmitted
+        ? previous.value
+        : val
+  });
   get content(): string | null {
-    return this._content;
+    return this.contentState();
   }
   set content(val: string | null) {
-    // Reinjecter dans Quill la valeur normalisee (espaces au lieu de &nbsp;) que l'on
-    // vient d'emettre, differente du HTML que Quill a produit, ferait recharger
-    // l'editeur a chaque frappe et ramenerait le curseur au debut du texte.
     if (this.lastEmitted !== null && val === this.lastEmitted) {
       return;
     }
-    this._content = val;
+    this.contentState.set(val);
   }
 
-  @Input() public type: HtmlEditorType = HtmlEditorType.FULL;
+  public readonly type = input<HtmlEditorType>(HtmlEditorType.FULL);
 
   public theme: string;
-  @Input()
-  get editorHeight(): string {
-    return this._height;
-  }
 
+  readonly editorHeightInput = input<string>(undefined, {
+    alias: "editorHeight"
+  });
+  // Hauteur par defaut selon le type, si aucune hauteur n'est donnee en entree.
+  private readonly heightState = linkedSignal(() => this.editorHeightInput());
+  get editorHeight(): string {
+    return this.heightState();
+  }
   set editorHeight(value: string) {
-    this._height = value;
+    this.heightState.set(value);
     this.stateChanges.next();
   }
-  private _height: string;
 
   public modulesToolbar;
 
   ngOnInit() {
-    switch (this.type) {
+    switch (this.type()) {
       case HtmlEditorType.LIGHT:
         this.theme = "bubble";
-        this._height = !this._height ? "90px" : this._height;
+        this.heightState.update(height => height || "90px");
         this.modulesToolbar = {
           toolbar: [
             [
@@ -179,7 +192,7 @@ export class HtmlEditorComponent
       case HtmlEditorType.FULL:
       default:
         this.theme = "snow";
-        this._height = !this._height ? "250px" : this._height;
+        this.heightState.update(height => height || "250px");
         this.modulesToolbar = {
           toolbar: [
             [
@@ -200,6 +213,21 @@ export class HtmlEditorComponent
   }
 
   constructor() {
+    // Les changements d'entrées préviennent le MatFormField, comme les anciens setters.
+    effect(() => {
+      this.hideToolbarInput();
+      this.requiredInput();
+      this.disabledInput();
+      this.placeholderInput();
+      this.editorHeightInput();
+      this.stateChanges.next();
+    });
+    effect(() => {
+      const val = this.valueInput();
+      if (val !== undefined) {
+        untracked(() => (this.value = val));
+      }
+    });
     const fm = this.fm;
     const elRef = this.elRef;
 
@@ -208,7 +236,7 @@ export class HtmlEditorComponent
       if (origin == null) {
         this._placeholderCurrent = "";
       } else {
-        this._placeholderCurrent = this._placeholder;
+        this._placeholderCurrent = this.placeholder;
       }
       this.stateChanges.next();
     });
@@ -230,7 +258,7 @@ export class HtmlEditorComponent
   }
 
   onContainerClick(event: MouseEvent) {
-    this._placeholderCurrent = this._placeholder;
+    this._placeholderCurrent = this.placeholder;
   }
 
   registerOnChange(fn: any): void {
@@ -257,7 +285,7 @@ export class HtmlEditorComponent
     // emise comme entite par getSemanticHTML et est donc preservee.
     const content = $event ? $event.replace(/&nbsp;/g, " ") : $event;
     // On garde le HTML brut de Quill comme valeur du champ : ngModel ne recharge pas l'editeur
-    this._content = $event;
+    this.contentState.set($event);
     this.lastEmitted = content;
     this._onChange && this._onChange(content);
     this.contentChange.emit(content);

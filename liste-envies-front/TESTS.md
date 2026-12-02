@@ -38,6 +38,7 @@ Node 26, TypeScript 6, Angular 22.
 | Partage | `user-share` avec un contrôle de formulaire | `user-share.component.spec` | |
 | Cartes de liste et menu | Titre, propriétaires, lien, image, état actif, badge de notifications par liste, panier / archives / corbeille | `lists-items.spec` | Icône `RETIREMENT` non vérifiée (voir défauts) |
 | Composants partagés | Avatar (initiales, Gravatar MD5), carte retournable, note, liens, images, éditeur HTML (Quill réel), « voir plus », pied de page | `shared-components.spec`, `editor-readmore.spec`, `lists-items.spec` | Envoi réel de fichier FilePond |
+| Entrées en signaux (champs Material) | `value`, `placeholder`, `required`, `disabled`, `readonly`, `content`, `hideToolbar`, `editorHeight`, `type` suivent les liaisons du parent ; `[(value)]` et `[(content)]` bidirectionnels | `inputs-signaux.spec` | |
 | Notifications | Rendu | `notifications.component.spec` | |
 | Page About | Rendu, liens (`/connect`, `/`), absence de lien externe ou `javascript:`, images avec source | `about-page.component.spec` | Le slider tiers (script legacy externe) n'est pas testé |
 | Non-régression Angular 22 | `ngModel` interne de Quill ne s'enregistre pas dans le formulaire parent (NG01354), valeur toujours liée | `editor-readmore.spec` | |

@@ -3,7 +3,7 @@
   <mat-menu #menu="matMenu">
     <button
       mat-menu-item
-      [routerLink]="['/', list?.name, 'edit']"
+      [routerLink]="['/', list()?.name, 'edit']"
       color="accent"
     >
       <mat-icon>edit</mat-icon>
@@ -25,7 +25,7 @@
     </button>
   </mat-menu>
 
-  @if (list) {
+  @if (list()) {
     <mat-expansion-panel
       #headerList
       class="header-page-card"
@@ -46,17 +46,17 @@
           (click)="headerList.toggle()"
           ><list-type-icon
             mat-card-avatar
-            [type]="list.type"
+            [type]="list().type"
             class="header-wishlist-icon"
             size="large"
           />
           <div class="header-wishlist-title_block">
             <h1 class="title-list">
-              {{ list.title }}
-              @if (!demo() && list.owner) {
+              {{ list().title }}
+              @if (!demo() && list().owner) {
                 <a
                   mat-icon-button
-                  [routerLink]="['/', list.name, 'edit']"
+                  [routerLink]="['/', list()?.name, 'edit']"
                   color="accent"
                   class="hidden-small icon-edit"
                   (click)="doNothing($event)"
@@ -65,10 +65,10 @@
                 </a>
               }
             </h1>
-            @if (list?.owners && list?.owners?.length) {
+            @if (list()?.owners && list()?.owners?.length) {
               <p class="owners-list">
                 de
-                @for (owner of list?.owners; track owner; let last = $last) {
+                @for (owner of list()?.owners; track owner; let last = $last) {
                   <app-avatar
                     [gravatarId]="$safeNavigationMigration(owner?.email)"
                     [matTooltip]="owner?.name || owner?.email"
@@ -94,7 +94,7 @@
             }
           </div>
         </mat-panel-title>
-        @if (!demo() && list.owner) {
+        @if (!demo() && list().owner) {
           <button
             mat-icon-button
             [matMenuTriggerFor]="menu"
@@ -119,23 +119,23 @@
         </button>
       </mat-expansion-panel-header>
       <div (click)="doNothing($event)">
-        @if (list.date) {
+        @if (list().date) {
           <mat-card appearance="outlined" class="dateList">
             <mat-card-header>
               <mat-card-title>{{
-                list.date | amDateFormat: "dddd D"
+                list().date | amDateFormat: "dddd D"
               }}</mat-card-title>
               <mat-card-subtitle>{{
-                list.date | amDateFormat: "MMMM YYYY"
+                list().date | amDateFormat: "MMMM YYYY"
               }}</mat-card-subtitle>
             </mat-card-header>
             <mat-card-content>
-              {{ list.date | amTimeAgo }}
+              {{ list().date | amTimeAgo }}
             </mat-card-content>
           </mat-card>
         }
         <read-more
-          [content]="list.description"
+          [content]="list().description"
           maxHeight="200"
           (click)="doNothing($event)"
         />
@@ -146,7 +146,7 @@
           <a
             mat-tab-link
             class="tab"
-            [routerLink]="['/', list.name, 'toOffer']"
+            [routerLink]="['/', list().name, 'toOffer']"
             routerLinkActive
             #currentList="routerLinkActive"
             [active]="currentList.isActive"
@@ -155,18 +155,18 @@
           >
             <mat-icon
               class="tab-icon"
-              [matBadge]="$safeNavigationMigration(list?.counts?.ACTIVE)"
+              [matBadge]="$safeNavigationMigration(list()?.counts?.ACTIVE)"
               matBadgeSize="small"
             >
               card_giftcard
             </mat-icon>
             A offrir
           </a>
-          @if (list?.counts?.ARCHIVED > 0) {
+          @if (list()?.counts?.ARCHIVED > 0) {
             <a
               mat-tab-link
               class="tab"
-              [routerLink]="['/', list.name, 'archived']"
+              [routerLink]="['/', list().name, 'archived']"
               routerLinkActive
               #archiveList="routerLinkActive"
               [active]="archiveList.isActive"
@@ -175,7 +175,7 @@
             >
               <mat-icon
                 class="tab-icon"
-                [matBadge]="$safeNavigationMigration(list?.counts?.ARCHIVED)"
+                [matBadge]="$safeNavigationMigration(list()?.counts?.ARCHIVED)"
                 matBadgeSize="small"
               >
                 history

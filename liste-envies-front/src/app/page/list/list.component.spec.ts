@@ -53,11 +53,11 @@ describe("ListComponent (page d'une liste : logique)", () => {
   });
 
   it("image de fond : défaut, relative aux assets, ou URL absolue", () => {
-    cmp.list = {} as any;
+    cmp.list.set({} as any);
     expect(cmp.getUrlImage()).toBe("assets/img/default.jpg");
-    cmp.list = { picture: "img/noel.jpg" } as any;
+    cmp.list.set({ picture: "img/noel.jpg" } as any);
     expect(cmp.getUrlImage()).toBe("assets/img/noel.jpg");
-    cmp.list = { picture: "https://x.fr/a.png" } as any;
+    cmp.list.set({ picture: "https://x.fr/a.png" } as any);
     expect(cmp.listBackgroundImg()).toBe("url(https://x.fr/a.png)");
   });
 
@@ -65,7 +65,7 @@ describe("ListComponent (page d'une liste : logique)", () => {
     cmp.ngOnInit();
     expect(colors.setColorFromUrl).toHaveBeenCalledTimes(1);
     store.update({ wishList: { name: "noel", picture: "img/noel.jpg" } as any });
-    expect(cmp.list.name).toBe("noel");
+    expect(cmp.list().name).toBe("noel");
     expect(colors.setColorFromUrl).toHaveBeenLastCalledWith("assets/img/noel.jpg");
     store.update({ wishList: { name: "noel", picture: "img/noel.jpg", title: "Noël" } as any });
     expect(colors.setColorFromUrl).toHaveBeenCalledTimes(2);
@@ -96,7 +96,7 @@ describe("ListComponent (page d'une liste : logique)", () => {
   });
 
   it("archivage réussi : message puis retour à l'accueil", () => {
-    cmp.list = { name: "noel" } as any;
+    cmp.list.set({ name: "noel" } as any);
     lists.archiveWishList.mockReturnValue(of({}));
     cmp.archiveList();
     expect(lists.archiveWishList).toHaveBeenCalledWith("noel");
@@ -106,7 +106,7 @@ describe("ListComponent (page d'une liste : logique)", () => {
 
   it("archivage en erreur : message d'erreur, pas de navigation", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    cmp.list = { name: "noel" } as any;
+    cmp.list.set({ name: "noel" } as any);
     lists.archiveWishList.mockReturnValue(throwError(() => new Error("500")));
     cmp.archiveList();
     expect(snack.open).toHaveBeenCalledWith(expect.stringContaining("Erreur"));
