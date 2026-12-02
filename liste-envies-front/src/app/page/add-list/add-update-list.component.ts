@@ -50,6 +50,7 @@ import {
   MatHint,
   MatError
 } from "@angular/material/input";
+import { ErrorStateMatcher } from "@angular/material/core";
 import { MatSelect, MatSelectTrigger } from "@angular/material/select";
 import { ListTypeIcon } from "../../shared/list-type-icon/list-type-icon.component";
 import { MatOption } from "@angular/material/autocomplete";
@@ -68,6 +69,15 @@ import { MatGridList, MatGridTile } from "@angular/material/grid-list";
 import { MatDivider } from "@angular/material/list";
 import { MatProgressBar } from "@angular/material/progress-bar";
 import { ListComponent } from "../list/list.component";
+
+// Le nom d'URL est déduit du titre pendant la saisie : on affiche l'erreur dès qu'il est
+// invalide et non vide, sans attendre que le champ soit touché (sinon le bouton « Suivant »
+// serait désactivé sans explication).
+class NameErrorStateMatcher implements ErrorStateMatcher {
+  isErrorState(control: { invalid: boolean; value: unknown } | null): boolean {
+    return !!control && control.invalid && !!control.value;
+  }
+}
 
 @UntilDestroy()
 @Component({
@@ -122,6 +132,7 @@ export class AddUpdateListComponent implements OnInit {
   private cd = inject(ChangeDetectorRef);
   private route = inject(ActivatedRoute);
 
+  readonly nameErrorStateMatcher = new NameErrorStateMatcher();
   isLinear = false;
   nameFormGroup: UntypedFormGroup;
   secondFormGroup: UntypedFormGroup;

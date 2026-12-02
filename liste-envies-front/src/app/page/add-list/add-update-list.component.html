@@ -35,6 +35,7 @@
                 [readonly]="edit"
                 formControlName="name"
                 #urlName
+                [errorStateMatcher]="nameErrorStateMatcher"
               />
               @if (wishListFormGroup.controls.name.hasError("pattern")) {
                 <mat-error

@@ -120,6 +120,13 @@ describe("AddUpdateListComponent : rendu réel du formulaire (API simulée, aucu
     http.expectNone(r => r.method === "POST");
   });
 
+  it("titre avec un caractère interdit : l'erreur du nom déduit s'affiche sans avoir touché le champ", () => {
+    type(input("title"), "Noël 2026 !");
+    expect(input("name").value).toBe("noel_2026_!");
+    expect(root().querySelector("mat-error")!.textContent).toContain("minuscules");
+    expect(button("Suivant")!.disabled).toBe(true);
+  });
+
   it("titre vide : « Suivant » est bloqué", () => {
     expect(button("Suivant")!.disabled).toBe(true);
   });
