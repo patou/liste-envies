@@ -84,7 +84,7 @@ describe("RatingComponent", () => {
   it("mode édition : 5 boutons, clic = valeur émise ; croix = valeur effacée", () => {
     const f = render<RatingComponent>(RatingComponent, { value: 2 });
     const spy = vi.fn();
-    f.componentInstance.valueChange.subscribe(spy);
+    f.componentInstance.valueModel.subscribe(spy);
     const buttons = el(f).querySelectorAll("button");
     expect(buttons.length).toBe(5);
     (buttons[3] as HTMLElement).click();
@@ -100,7 +100,7 @@ describe("RatingComponent", () => {
     expect(el(f).querySelectorAll("button").length).toBe(0);
     expect(el(f).querySelector("mat-icon")!.getAttribute("fonticon")).toBe("fa-heart");
     const spy = vi.fn();
-    f.componentInstance.valueChange.subscribe(spy);
+    f.componentInstance.valueModel.subscribe(spy);
     f.componentInstance.selectStar(1);
     expect(spy).not.toHaveBeenCalled();
     expect(f.componentInstance.value).toBe(5);

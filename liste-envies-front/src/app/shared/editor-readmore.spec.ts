@@ -11,11 +11,12 @@ import { ReadMoreComponent } from "./read-more/read-more.component";
 describe("HtmlEditorComponent : rendu réel (Quill) dans un formulaire réactif", () => {
   @Component({
     imports: [HtmlEditorComponent, ReactiveFormsModule],
-    template: `<app-html-editor [formControl]="ctrl" [type]="type()"></app-html-editor>`
+    template: `<app-html-editor [formControl]="ctrl" [type]="type()" [required]="required()"></app-html-editor>`
   })
   class Host {
     ctrl = new FormControl<string | null>("<p>Bonjour</p>");
     type = signal<HtmlEditorType>(HtmlEditorType.FULL);
+    required = signal(false);
   }
 
   async function mount(type = HtmlEditorType.FULL) {
@@ -79,7 +80,9 @@ describe("HtmlEditorComponent : rendu réel (Quill) dans un formulaire réactif"
     editor.writeValue("");
     expect(editor.empty).toBe(true);
     expect(editor.shouldLabelFloat).toBe(false);
-    editor.required = true as any;
+    expect(editor.required).toBe(false);
+    f.componentInstance.required.set(true);
+    f.detectChanges();
     expect(editor.required).toBe(true);
     f.destroy();
   });

@@ -31,13 +31,8 @@ describe("AddUpdateListComponent : rendu réel en ÉDITION d'une liste existante
   const button = (text: string) =>
     Array.from(root().querySelectorAll("button")).find(b => b.textContent!.includes(text)) as HTMLButtonElement | undefined;
   // Défaut préexistant toléré (voir add-update-list.render.spec : list.name non gardé dans l'aperçu)
-  const detect = () => {
-    try {
-      fixture.detectChanges();
-    } catch (e: any) {
-      if (!/reading 'name'/.test(String(e && e.message))) throw e;
-    }
-  };
+  // Détection de changements stricte : plus aucune erreur tolérée (l'ancien défaut `reading 'name'` est corrigé).
+  const detect = () => fixture.detectChanges();
   // Contournement de fixture : tabPanel factice (erreur Material dev-only, idem Material 21)
   const original = MatTabNav.prototype.ngAfterViewInit;
 

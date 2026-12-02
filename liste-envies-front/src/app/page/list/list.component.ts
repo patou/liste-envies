@@ -1,12 +1,12 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
-  OnChanges,
   OnInit,
-  SimpleChanges,
+  effect,
   input,
-  inject
+  model,
+  inject,
+  untracked
 } from "@angular/core";
 
 import { WishListApiService } from "../../service/wish-list-api.service";
@@ -112,7 +112,7 @@ import { MomentModule } from "ngx-moment";
     MomentModule
   ]
 })
-export class ListComponent implements OnInit, OnChanges {
+export class ListComponent implements OnInit {
   private wishService = inject(WishService);
   private wishListApiService = inject(WishListApiService);
   private demoWishService = inject(DemoService);
@@ -135,8 +135,9 @@ export class ListComponent implements OnInit, OnChanges {
 
   backgroundImage: string;
 
-  @Input()
-  list: WishList;
+  // Liste reçue en entrée (aperçu en édition de liste) ; en affichage normal elle est
+  // remplacée par la liste du store Akita (model : modifiable, écrasée si l'entrée change).
+  readonly list = model<WishList>();
 
   readonly items = input<Observable<WishItem[]>>(undefined);
 
@@ -165,7 +166,7 @@ export class ListComponent implements OnInit, OnChanges {
       .pipe(
         distinct(),
         tap(wishList => {
-          this.list = wishList;
+          this.list.set(wishList);
         })
       )
       .subscribe(() => {
@@ -213,26 +214,24 @@ export class ListComponent implements OnInit, OnChanges {
       });
   }
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes.list && changes.list.currentValue) {
-      if (this.demo()) {
-        // Mode aperçu (édition de liste) : pas de store Akita. On ne met à jour
-        // que le fond et les couleurs, sans assigner this.list : l'objet reçu du
-        // formulaire est partiel et réveillerait les bindings du template
-        // (list.type, list.owners, ...) sur des champs absents.
-        const picture =
-          changes.list.currentValue && changes.list.currentValue.picture;
-        const url = picture
-          ? picture.startsWith("http")
-            ? picture
-            : `assets/${picture}`
-          : "assets/img/default.jpg";
-        this.backgroundImage = `url(${url})`;
-        this.colorManagementService.setColorFromUrl(url);
-      } else {
-        this.whishList$ = changes.list.currentValue;
-      }
-    }
+  constructor() {
+    // Aperçu (édition de liste) : pas de store Akita, on ne met à jour que le fond et
+    // les couleurs à chaque nouvel objet reçu en entrée.
+    effect(() => {
+      const list = this.list();
+      untracked(() => {
+        if (list && this.demo()) {
+          const picture = list.picture;
+          const url = picture
+            ? picture.startsWith("http")
+              ? picture
+              : `assets/${picture}`
+            : "assets/img/default.jpg";
+          this.backgroundImage = `url(${url})`;
+          this.colorManagementService.setColorFromUrl(url);
+        }
+      });
+    });
   }
 
   listBackgroundImg() {
@@ -241,28 +240,28 @@ export class ListComponent implements OnInit, OnChanges {
 
   getUrlImage() {
     if (
-      this.list &&
-      this.list.picture &&
-      this.list.picture.startsWith("http")
+      this.list() &&
+      this.list().picture &&
+      this.list().picture.startsWith("http")
     ) {
-      return this.list.picture;
-    } else if (this.list && this.list.picture) {
-      return `assets/${this.list.picture}`;
+      return this.list().picture;
+    } else if (this.list() && this.list().picture) {
+      return `assets/${this.list().picture}`;
     }
     return "assets/img/default.jpg";
   }
 
   archiveList() {
     // todo add a confirm dialog.
-    this.wishesListService.archiveWishList(this.list.name).subscribe(
+    this.wishesListService.archiveWishList(this.list().name).subscribe(
       value => {
-        this.snackBar.open(`Votre liste ${this.list.name} a été archivé `);
+        this.snackBar.open(`Votre liste ${this.list().name} a été archivé `);
         this.router.navigate(["/"]);
       },
       error => {
         console.error(error);
         this.snackBar.open(
-          `Erreur de l'archivage de la liste ${this.list.name}`
+          `Erreur de l'archivage de la liste ${this.list().name}`
         );
       }
     );
