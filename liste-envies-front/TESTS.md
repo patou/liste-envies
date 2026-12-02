@@ -42,6 +42,7 @@ Node 26, TypeScript 6, Angular 22.
 | Notifications | Rendu | `notifications.component.spec` | |
 | Page About | Rendu, liens (`/connect`, `/`), absence de lien externe ou `javascript:`, images avec source | `about-page.component.spec` | Le slider tiers (script legacy externe) n'est pas testé |
 | Non-régression Angular 22 | `ngModel` interne de Quill ne s'enregistre pas dans le formulaire parent (NG01354), valeur toujours liée | `editor-readmore.spec` | |
+| Fournisseurs globaux et routes (sans NgModule) | Fournisseurs de `app.config.ts` (routeur, adaptateur de dates Moment, config Quill, options des notifications) ; aucune route `loadChildren`, chaque route chargée à la demande donne un composant | `app.config.spec` | Démarrage réel (`main.ts`, Firebase) non testé |
 | Backend Java | Non touché (9 classes de test existantes) | | |
 
 ## Contournements de fixture (ne sont pas des comportements testés)

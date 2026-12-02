@@ -1,5 +1,4 @@
-import { NgModule } from "@angular/core";
-import { RouterModule, Routes } from "@angular/router";
+import { Routes } from "@angular/router";
 
 import { WishListGuard } from "./service/wishListResolve";
 import { WishListItemsResolver } from "./service/wishListItemsResolve";
@@ -11,7 +10,7 @@ import { WishListItemsArchivedResolver } from "./service/wishListItemsArchivedRe
 
 import { WishListItemsReceivedResolver } from "./service/wishListItemsReceivedResolve";
 
-const routes: Routes = [
+export const routes: Routes = [
   {
     path: "",
     loadComponent: () =>
@@ -32,8 +31,10 @@ const routes: Routes = [
       },
       {
         path: "about",
-        loadChildren: () =>
-          import("./page/about/about.module").then(m => m.AboutModule)
+        loadComponent: () =>
+          import("./page/about/about-page.component").then(
+            m => m.AboutPageComponent
+          )
       },
       {
         path: "connect",
@@ -45,9 +46,9 @@ const routes: Routes = [
       },
       {
         path: "notExist",
-        loadChildren: () =>
-          import("./page/not-exists/not-exists.module").then(
-            m => m.NotExistsModule
+        loadComponent: () =>
+          import("./page/not-exists/not-exists.component").then(
+            m => m.NotExistsComponent
           )
       },
       {
@@ -97,9 +98,3 @@ const routes: Routes = [
     ]
   }
 ];
-
-@NgModule({
-  imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
-})
-export class AppRoutingModule {}

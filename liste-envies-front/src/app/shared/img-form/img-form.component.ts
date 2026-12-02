@@ -1,10 +1,4 @@
-import {
-  Component,
-  OnInit,
-  input,
-  output,
-  viewChild
-} from "@angular/core";
+import { Component, OnInit, input, output, viewChild } from "@angular/core";
 import {
   MatFormField,
   MatLabel,
@@ -16,7 +10,20 @@ import {
 import { FormsModule } from "@angular/forms";
 import { MatIcon } from "@angular/material/icon";
 import { MatMiniFabButton } from "@angular/material/button";
-import { FilePondModule } from "ngx-filepond";
+import { FilePondModule, registerPlugin } from "ngx-filepond";
+import FilePondPluginImageExifOrientation from "filepond-plugin-image-exif-orientation";
+import FilePondPluginFileEncode from "filepond-plugin-file-encode";
+import FilePondPluginImageResize from "filepond-plugin-image-resize";
+import FilePondPluginImageTransform from "filepond-plugin-image-transform";
+import FilePondPluginFileValidateType from "filepond-plugin-file-validate-type";
+
+registerPlugin(
+  FilePondPluginImageExifOrientation,
+  FilePondPluginFileValidateType,
+  FilePondPluginImageResize,
+  FilePondPluginImageTransform,
+  FilePondPluginFileEncode
+);
 import { MatGridList, MatGridTile } from "@angular/material/grid-list";
 
 @Component({
