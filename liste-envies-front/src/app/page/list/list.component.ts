@@ -4,8 +4,8 @@ import {
   OnInit,
   effect,
   input,
+  model,
   inject,
-  linkedSignal,
   untracked
 } from "@angular/core";
 
@@ -136,9 +136,8 @@ export class ListComponent implements OnInit {
   backgroundImage: string;
 
   // Liste reçue en entrée (aperçu en édition de liste) ; en affichage normal elle est
-  // remplacée par la liste du store Akita (linkedSignal : réinitialisée si l'entrée change).
-  readonly listInput = input<WishList>(undefined, { alias: "list" });
-  readonly list = linkedSignal<WishList>(() => this.listInput());
+  // remplacée par la liste du store Akita (model : modifiable, écrasée si l'entrée change).
+  readonly list = model<WishList>();
 
   readonly items = input<Observable<WishItem[]>>(undefined);
 
@@ -219,7 +218,7 @@ export class ListComponent implements OnInit {
     // Aperçu (édition de liste) : pas de store Akita, on ne met à jour que le fond et
     // les couleurs à chaque nouvel objet reçu en entrée.
     effect(() => {
-      const list = this.listInput();
+      const list = this.list();
       untracked(() => {
         if (list && this.demo()) {
           const picture = list.picture;
