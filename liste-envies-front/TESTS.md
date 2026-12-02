@@ -46,15 +46,14 @@ Node 26, TypeScript 6, Angular 22.
 ## Contournements de fixture (ne sont pas des comportements testés)
 
 - Panneau factice pour `mat-tab-nav-bar` (rendus de la page liste et de la création/édition de liste) : `list.component.html` utilise `<nav mat-tab-nav-bar>` sans `[tabPanel]`, ce qui lève une erreur Material en mode développement uniquement. Le contrôle existe aussi avec Material 21.
-- Tolérance ciblée de l'erreur `reading 'name'` dans les rendus de création et d'édition de liste (défaut préexistant, voir ci-dessous). Toute autre erreur est relancée.
 - Doublures : `AuthService` dans les rendus de pages (l'authentification réelle est testée à part), `ColorManagementService` (dépend du global `tinycolor` chargé par script), `MatDialog`, `MatSnackBar`, `LoginPopUpService`.
 - jsdom n'a pas de mise en page : hauteurs simulées pour « voir plus ». FilePond est simulé.
 - `WishService` est espionné dans le rendu de `wish-card` pour vérifier les appels d'action.
 
 ## Défauts préexistants constatés (non corrigés, non affirmés comme voulus)
 
-- `list.component.html` évalue `list.name` dans `<mat-menu>` hors du `@if (list)` : en mode aperçu (`/addList`), `list` n'est pas assignée et une erreur `reading 'name'` est levée à chaque détection de changements. Identique sur `develop`.
-- Création de liste : `stepControl` n'est jamais affecté et `isLinear` vaut `false` : un nom d'URL invalide ne bloque ni « Suivant » ni « Créer » et aucun message d'erreur n'est affiché. Identique sur `develop`.
+Corrigés et couverts par des tests de non-régression (`add-update-list.render.spec`) : erreur `reading 'name'` dans l'aperçu de liste, validation du nom d'URL qui ne bloquait pas le formulaire, éditeur de description (Quill) non initialisé sur `/addList`.
+
 - `list-type-icon` : `RETIREMENT` affiche l'icône « home » alors que `getIconClassName` prévoit « globe ».
 
 ## Compatibilité avec la branche Signals / OnPush

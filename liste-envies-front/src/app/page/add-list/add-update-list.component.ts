@@ -47,8 +47,10 @@ import {
   MatInput,
   MatPrefix,
   MatSuffix,
-  MatHint
+  MatHint,
+  MatError
 } from "@angular/material/input";
+import { ErrorStateMatcher } from "@angular/material/core";
 import { MatSelect, MatSelectTrigger } from "@angular/material/select";
 import { ListTypeIcon } from "../../shared/list-type-icon/list-type-icon.component";
 import { MatOption } from "@angular/material/autocomplete";
@@ -67,6 +69,15 @@ import { MatGridList, MatGridTile } from "@angular/material/grid-list";
 import { MatDivider } from "@angular/material/list";
 import { MatProgressBar } from "@angular/material/progress-bar";
 import { ListComponent } from "../list/list.component";
+
+// Le nom d'URL est déduit du titre pendant la saisie : on affiche l'erreur dès qu'il est
+// invalide et non vide, sans attendre que le champ soit touché (sinon le bouton « Suivant »
+// serait désactivé sans explication).
+class NameErrorStateMatcher implements ErrorStateMatcher {
+  isErrorState(control: { invalid: boolean; value: unknown } | null): boolean {
+    return !!control && control.invalid && !!control.value;
+  }
+}
 
 @UntilDestroy()
 @Component({
@@ -93,6 +104,7 @@ import { ListComponent } from "../list/list.component";
     MatDatepicker,
     HtmlEditorComponent,
     MatHint,
+    MatError,
     MatButton,
     MatStepperNext,
     MatRadioGroup,
@@ -120,6 +132,7 @@ export class AddUpdateListComponent implements OnInit {
   private cd = inject(ChangeDetectorRef);
   private route = inject(ActivatedRoute);
 
+  readonly nameErrorStateMatcher = new NameErrorStateMatcher();
   isLinear = false;
   nameFormGroup: UntypedFormGroup;
   secondFormGroup: UntypedFormGroup;
@@ -154,6 +167,13 @@ export class AddUpdateListComponent implements OnInit {
   private lastServerUsers: UserShare[] = [];
   private usersDirty: boolean = false;
 
+  // Titre et nom d'URL valides : conditionne « Suivant » (étape 1) et la création / mise à jour.
+  // En édition le nom est en lecture seule et déjà enregistré : seul le titre est contrôlé.
+  get identityInvalid(): boolean {
+    const controls = this.wishListFormGroup.controls;
+    return controls.title.invalid || (!this.edit && controls.name.invalid);
+  }
+
   get wishListTypePicture(): any[] {
     return !!this.wishList.type
       ? WishListTypePicture.filter(value => value.type === this.wishList.type)
@@ -164,7 +184,7 @@ export class AddUpdateListComponent implements OnInit {
     this.wishListFormGroup = this._formBuilder.group({
       title: ["", Validators.required],
       type: [null],
-      name: ["", [Validators.required, Validators.pattern("[a-z-_]+")]],
+      name: ["", [Validators.required, Validators.pattern("[a-z0-9_-]+")]],
       picture: [""],
       description: [""],
       privacy: ["PRIVATE"],
