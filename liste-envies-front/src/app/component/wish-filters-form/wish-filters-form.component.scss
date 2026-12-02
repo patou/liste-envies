@@ -39,6 +39,15 @@ app-wish-filters-form {
     }
   }
 
+  // L'indicateur de selection (coche) est masque : l'etat selectionne est
+  // montre par un fond teinte et une bordure accentuee
+  mat-button-toggle-group.filterWishToggle
+    mat-button-toggle.mat-button-toggle-checked
+    button.mat-button-toggle-button {
+    background-color: rgba(25, 118, 210, 0.12);
+    border-bottom: 0.2em solid rgb(25, 118, 210);
+  }
+
   // Les deux groupes de boutons (type + commentaires) restent sur une seule ligne ;
   // recherche et tri chacun sur leur propre ligne en mobile
   .filter-toggles {
