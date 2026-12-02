@@ -56,7 +56,6 @@ import {
 } from "@angular/material/list";
 import { NgTemplateOutlet } from "@angular/common";
 import { AvatarComponent } from "../avatar/avatar.component";
-import { MatLine } from "@angular/material/grid-list";
 
 @UntilDestroy()
 @Component({
@@ -93,7 +92,6 @@ import { MatLine } from "@angular/material/grid-list";
     MatListItemLine,
     MatListItemMeta,
     AvatarComponent,
-    MatLine,
     MatIconButton
   ]
 })

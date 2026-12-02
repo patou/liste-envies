@@ -11,7 +11,6 @@ import { Observable } from "rxjs";
 import { MatListItem } from "@angular/material/list";
 import { RouterLink } from "@angular/router";
 import { ListTypeIcon } from "../list-type-icon/list-type-icon.component";
-import { MatLine } from "@angular/material/grid-list";
 import { AvatarComponent } from "../avatar/avatar.component";
 import { MatTooltip } from "@angular/material/tooltip";
 import { MatIcon } from "@angular/material/icon";
@@ -27,7 +26,6 @@ import { AsyncPipe } from "@angular/common";
     MatListItem,
     RouterLink,
     ListTypeIcon,
-    MatLine,
     AvatarComponent,
     MatTooltip,
     MatIcon,
