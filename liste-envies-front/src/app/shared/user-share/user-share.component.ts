@@ -2,11 +2,15 @@ import {
   Component,
   ElementRef,
   HostBinding,
-  Input,
   OnDestroy,
   OnInit,
   ViewEncapsulation,
-  inject
+  booleanAttribute,
+  effect,
+  inject,
+  input,
+  linkedSignal,
+  untracked
 } from "@angular/core";
 import {
   MatAutocompleteSelectedEvent,
@@ -131,6 +135,19 @@ export class UserShareComponent
   );
 
   constructor() {
+    // Les changements d'entrées préviennent le MatFormField, comme les anciens setters.
+    effect(() => {
+      this.disabledInput();
+      this.placeholderInput();
+      this.requiredInput();
+      this.stateChanges.next();
+    });
+    effect(() => {
+      const val = this.valueInput();
+      if (val !== undefined) {
+        untracked(() => (this.value = val));
+      }
+    });
     const fm = this.fm;
     const elRef = this.elRef;
 
@@ -148,15 +165,19 @@ export class UserShareComponent
     }
   }
 
-  private _disabled = false;
-
-  @Input()
+  // Les entrées sont des signaux ; les accesseurs existent car MatFormFieldControl exige
+  // des propriétés simples. disabled est aussi modifié par le formulaire (linkedSignal).
+  readonly disabledInput = input(false, {
+    alias: "disabled",
+    transform: booleanAttribute
+  });
+  private readonly disabledState = linkedSignal(() => this.disabledInput());
   get disabled(): boolean {
-    return this._disabled;
+    return this.disabledState();
   }
 
   set disabled(value: boolean) {
-    this._disabled = coerceBooleanProperty(value);
+    this.disabledState.set(booleanAttribute(value));
     this.stateChanges.next();
   }
 
@@ -164,30 +185,20 @@ export class UserShareComponent
     return !this._value || !this._value.length;
   }
 
-  private _placeholder: string =
-    "Entrez une adresse mail, ou plusieurs séparé par une virgule";
-
-  @Input()
+  readonly placeholderInput = input<string>(
+    "Entrez une adresse mail, ou plusieurs séparé par une virgule",
+    { alias: "placeholder" }
+  );
   get placeholder() {
-    return this._placeholder;
+    return this.placeholderInput();
   }
 
-  set placeholder(plh) {
-    this._placeholder = plh;
-    this.stateChanges.next();
-  }
-
-  private _required = false;
-
-  @Input()
+  readonly requiredInput = input(false, {
+    alias: "required",
+    transform: booleanAttribute
+  });
   get required(): boolean {
-    return this._required;
-  }
-  //endregion
-
-  set required(value: boolean) {
-    this._required = coerceBooleanProperty(value);
-    this.stateChanges.next();
+    return this.requiredInput();
   }
 
   get shouldLabelFloat() {
@@ -196,7 +207,11 @@ export class UserShareComponent
 
   private _value: UserShare[] | null;
 
-  @Input()
+  // La liste est aussi modifiée en place et par le formulaire : propriété simple,
+  // alimentée par l'entrée `value` (effect dans le constructeur).
+  readonly valueInput = input<UserShare[] | null>(undefined, {
+    alias: "value"
+  });
   get value(): UserShare[] | null {
     return this._value;
   }
