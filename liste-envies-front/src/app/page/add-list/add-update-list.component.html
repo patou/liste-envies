@@ -36,6 +36,12 @@
                 formControlName="name"
                 #urlName
               />
+              @if (wishListFormGroup.controls.name.hasError("pattern")) {
+                <mat-error
+                  >Uniquement des minuscules sans accent, des chiffres,
+                  «&nbsp;-&nbsp;» et «&nbsp;_&nbsp;».</mat-error
+                >
+              }
             </mat-form-field>
 
             <mat-form-field class="col-7" appearance="outline">
@@ -92,7 +98,13 @@
           </div>
         </div>
         <div>
-          <button mat-button matStepperNext mat-raised-button color="accent">
+          <button
+            mat-button
+            matStepperNext
+            mat-raised-button
+            color="accent"
+            [disabled]="identityInvalid"
+          >
             Suivant
           </button>
           @if (edit) {
@@ -100,7 +112,7 @@
               mat-raised-button
               color="primary"
               (click)="createorUpdateList()"
-              [disabled]="sending"
+              [disabled]="sending || identityInvalid"
             >
               Mettre à jour la liste
             </button>
@@ -200,7 +212,7 @@
           <button
             mat-raised-button
             (click)="createorUpdateList()"
-            [disabled]="sending"
+            [disabled]="sending || identityInvalid"
           >
             Mettre à jour la liste
           </button>
@@ -252,7 +264,7 @@
           mat-raised-button
           color="accent"
           (click)="createorUpdateList()"
-          [disabled]="sending"
+          [disabled]="sending || identityInvalid"
         >
           @if (edit) {
             <span>Mettre à jour la liste</span>

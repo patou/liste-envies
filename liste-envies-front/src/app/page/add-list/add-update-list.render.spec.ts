@@ -27,17 +27,8 @@ describe("AddUpdateListComponent : rendu réel du formulaire (API simulée, aucu
   const navigate = vi.fn();
   let fixture: any;
   let http: HttpTestingController;
-  // Défaut PRÉEXISTANT constaté (identique sur develop) : l'aperçu <app-list [demo]> évalue
-  // list.name dans <mat-menu> hors de @if (list), alors que list n'est pas assignée en mode
-  // aperçu -> TypeError "reading 'name'" à chaque détection de changements (c'est l'erreur
-  // console vue sur /addList). L'appli continue de s'afficher ; on tolère uniquement cette erreur.
-  const detect = () => {
-    try {
-      fixture.detectChanges();
-    } catch (e: any) {
-      if (!/reading 'name'/.test(String(e && e.message))) throw e;
-    }
-  };
+  // Détection de changements stricte : plus aucune erreur tolérée (l'ancien défaut `reading 'name'` est corrigé).
+  const detect = () => fixture.detectChanges();
   const stepper = () => fixture.debugElement.query(By.directive(MatStepper)).componentInstance as MatStepper;
   const root = () => fixture.nativeElement as HTMLElement;
   const input = (name: string) => root().querySelector(`input[formcontrolname="${name}"]`) as HTMLInputElement;
@@ -104,8 +95,40 @@ describe("AddUpdateListComponent : rendu réel du formulaire (API simulée, aucu
     detect();
     expect(fixture.componentInstance.wishListFormGroup.get("name").valid).toBe(false);
     expect(input("name").classList.contains("ng-invalid")).toBe(true);
-    // Constat, non asserté : aucun message d'erreur n'est affiché et le stepper n'est pas bloqué
-    // (isLinear=false, stepControl non affecté), identique sur develop.
+    // Non-régression : le nom invalide bloque « Suivant » et « Créer », et un message d'erreur est affiché.
+    expect(root().querySelector("mat-error")!.textContent).toContain("minuscules");
+    expect(button("Suivant")!.disabled).toBe(true);
+    type(input("name"), "nom_valide-2026");
+    expect(fixture.componentInstance.wishListFormGroup.get("name").valid).toBe(true);
+    expect(root().querySelector("mat-error")).toBeNull();
+    expect(button("Suivant")!.disabled).toBe(false);
+  });
+
+  it("nom d'URL invalide : l'étape ne change pas au clic sur « Suivant » et la création est impossible", async () => {
+    type(input("title"), "Noël");
+    type(input("name"), "Nom Invalide");
+    button("Suivant")!.click();
+    detect();
+    await fixture.whenStable();
+    detect();
+    expect(stepper().selectedIndex).toBe(0);
+    stepper().selectedIndex = 2;
+    detect();
+    const create = Array.from(root().querySelectorAll("button")).find(b => /Créer/.test(b.textContent!)) as HTMLButtonElement;
+    expect(create.disabled).toBe(true);
+    create.click();
+    http.expectNone(r => r.method === "POST");
+  });
+
+  it("titre vide : « Suivant » est bloqué", () => {
+    expect(button("Suivant")!.disabled).toBe(true);
+  });
+
+  it("éditeur de description : Quill est initialisé dès l'ouverture de la page de création", async () => {
+    await fixture.whenStable();
+    detect();
+    expect(root().querySelector("app-html-editor .ql-container")).toBeTruthy();
+    expect(root().querySelector("app-html-editor .ql-editor")).toBeTruthy();
   });
 
   it("navigation : titre + nom valides -> étape suivante accessible", async () => {

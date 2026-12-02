@@ -47,7 +47,8 @@ import {
   MatInput,
   MatPrefix,
   MatSuffix,
-  MatHint
+  MatHint,
+  MatError
 } from "@angular/material/input";
 import { MatSelect, MatSelectTrigger } from "@angular/material/select";
 import { ListTypeIcon } from "../../shared/list-type-icon/list-type-icon.component";
@@ -93,6 +94,7 @@ import { ListComponent } from "../list/list.component";
     MatDatepicker,
     HtmlEditorComponent,
     MatHint,
+    MatError,
     MatButton,
     MatStepperNext,
     MatRadioGroup,
@@ -154,6 +156,13 @@ export class AddUpdateListComponent implements OnInit {
   private lastServerUsers: UserShare[] = [];
   private usersDirty: boolean = false;
 
+  // Titre et nom d'URL valides : conditionne « Suivant » (étape 1) et la création / mise à jour.
+  // En édition le nom est en lecture seule et déjà enregistré : seul le titre est contrôlé.
+  get identityInvalid(): boolean {
+    const controls = this.wishListFormGroup.controls;
+    return controls.title.invalid || (!this.edit && controls.name.invalid);
+  }
+
   get wishListTypePicture(): any[] {
     return !!this.wishList.type
       ? WishListTypePicture.filter(value => value.type === this.wishList.type)
@@ -164,7 +173,7 @@ export class AddUpdateListComponent implements OnInit {
     this.wishListFormGroup = this._formBuilder.group({
       title: ["", Validators.required],
       type: [null],
-      name: ["", [Validators.required, Validators.pattern("[a-z-_]+")]],
+      name: ["", [Validators.required, Validators.pattern("[a-z0-9_-]+")]],
       picture: [""],
       description: [""],
       privacy: ["PRIVATE"],
