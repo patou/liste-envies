@@ -17,6 +17,12 @@ export async function creerCompte(request: APIRequestContext, nom: string) {
   return compte;
 }
 
+export async function seDeconnecter(page: Page) {
+  await page.locator("button.avatar-menu-button").click();
+  await page.getByRole("menuitem", { name: "Déconnexion" }).click();
+  await expect(page.getByRole("button", { name: "Connexion" })).toBeVisible();
+}
+
 export async function seConnecter(page: Page, compte: { email: string; password: string }) {
   await page.goto("/");
   await page.getByRole("button", { name: "Connexion" }).click();
