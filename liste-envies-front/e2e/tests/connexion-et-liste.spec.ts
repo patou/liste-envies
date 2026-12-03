@@ -48,13 +48,12 @@ test("connexion via l'émulateur puis création d'une liste", async ({ page }) =
   const edition = page.getByRole("dialog");
   await edition.getByLabel("Titre").fill(envie);
   await edition.getByLabel("Prix").fill("59");
+  // On attend la réponse de l'API avant tout rechargement : l'envie s'affiche avant d'être enregistrée.
+  const ajout = page.waitForResponse(r => r.request().method() !== "GET" && r.url().includes("/api/wishes/"));
   await edition.getByRole("button", { name: "Ajouter", exact: true }).click();
+  expect((await ajout).ok()).toBeTruthy();
   await expect(page.getByText(envie).and(page.locator(":visible")).first()).toBeVisible();
-  // Après rechargement l'envie manque parfois au premier affichage (instabilité observée, voir PR) :
-  // on recharge jusqu'à 3 fois avant de conclure.
-  await expect(async () => {
-    await page.reload();
-    await expect(page.getByText(envie).and(page.locator(":visible")).first()).toBeVisible({ timeout: 8000 });
-  }).toPass({ timeout: 30_000 });
+  await page.reload();
+  await expect(page.getByText(envie).and(page.locator(":visible")).first()).toBeVisible();
   await page.screenshot({ path: "e2e/.run/shots/envie-ajoutee.png" });
 });
