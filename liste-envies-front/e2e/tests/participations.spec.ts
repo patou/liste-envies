@@ -155,7 +155,7 @@ test("un visiteur anonyme crée un compte pour offrir sur une liste publique", a
   await expect(pageAnon.getByRole("button", { name: BOUTON_ANNULER })).toBeVisible();
   await pageAnon.reload();
   await expect(pageAnon.getByRole("button", { name: BOUTON_ANNULER })).toBeVisible();
-  await expect(visible(pageAnon, donateur)).toBeVisible();
+  await expect(pageAnon.getByRole("button", { name: donateur })).toBeVisible();
   await pageAnon.screenshot({ path: "e2e/.run/shots/don-avec-creation-compte.png" });
 
   await ctxProprio.close();

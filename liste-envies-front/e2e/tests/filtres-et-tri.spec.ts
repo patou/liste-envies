@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ajouterEnvie, creerCompte, creerListe, seConnecter, unique, visible } from "./helpers";
+import { ajouterEnvie, creerCompte, creerListe, seConnecter, ouvrirFiltres, unique, visible } from "./helpers";
 
 // Parcours 15 du plan : filtrer par statut, trier par prix, réinitialiser.
 test("filtres par statut, tri par prix et réinitialisation", async ({ browser, request }) => {
@@ -34,16 +34,16 @@ test("filtres par statut, tri par prix et réinitialisation", async ({ browser, 
 
   // Le propriétaire ouvre le panneau des filtres.
   await page.reload();
-  await page.locator('button[mattooltip="Afficher / cacher les détails de la liste et les filtres"]').click();
+  await ouvrirFiltres(page);
 
   // Filtre par statut.
-  await page.getByRole("button", { name: "Offert", exact: true }).click();
+  await page.getByRole("radio", { name: "Offert", exact: true }).click();
   await expect(visible(page, beta)).toBeVisible();
   await expect(page.getByText(alpha)).toHaveCount(0);
-  await page.getByRole("button", { name: "A offrir", exact: true }).click();
+  await page.getByRole("radio", { name: "A offrir", exact: true }).click();
   await expect(visible(page, alpha)).toBeVisible();
   await expect(page.getByText(beta)).toHaveCount(0);
-  await page.getByRole("button", { name: "Tous", exact: true }).click();
+  await page.getByRole("radio", { name: "Tous", exact: true }).click();
   await expect(visible(page, alpha)).toBeVisible();
   await expect(visible(page, beta)).toBeVisible();
 
@@ -56,7 +56,7 @@ test("filtres par statut, tri par prix et réinitialisation", async ({ browser, 
   await expect(page.locator("app-wish-card").first()).toContainText(beta);
 
   // Réinitialisation : le filtre actif apparaît en puce, on la retire.
-  await page.getByRole("button", { name: "Offert", exact: true }).click();
+  await page.getByRole("radio", { name: "Offert", exact: true }).click();
   await expect(page.getByText(alpha)).toHaveCount(0);
   const puce = page.locator("mat-chip-option");
   await expect(puce.first()).toBeVisible();

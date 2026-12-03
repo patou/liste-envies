@@ -60,3 +60,36 @@ export async function ajouterEnvie(page: Page, titre: string, prix: string) {
   await edition.getByRole("button", { name: "Ajouter", exact: true }).click();
   await expect(visible(page, titre)).toBeVisible();
 }
+
+/** Ouvre la page d'édition et attend que le formulaire soit chargé depuis le serveur. */
+export async function ouvrirEdition(page: Page, nom: string) {
+  await page.goto(`/${nom}/edit`);
+  await expect(page.getByRole("heading", { name: /Editer/ })).toBeVisible();
+  await expect(page.getByLabel("Titre")).not.toHaveValue("");
+  await page.waitForLoadState("networkidle");
+}
+
+/** Partage la liste à un email depuis la page d'édition. */
+export async function partagerAvec(page: Page, nom: string, email: string) {
+  await ouvrirEdition(page, nom);
+  await page.getByRole("button", { name: "Suivant" }).click();
+  await page.getByLabel("Emails").fill(email);
+  await page
+    .locator('app-user-share button:has(mat-icon:text-is("person_add"))')
+    .click();
+  await expect(page.getByText(email).first()).toBeVisible();
+  const maj = page.waitForResponse(
+    r => r.request().method() === "POST" && r.url().endsWith(`/api/list/${nom}`)
+  );
+  await page.getByRole("button", { name: "Mettre à jour la liste" }).click();
+  expect((await maj).ok()).toBeTruthy();
+  await expect(page).toHaveURL(new RegExp(`/${nom}/toOffer$`));
+}
+
+/** Ouvre le panneau des filtres s'il est fermé. */
+export async function ouvrirFiltres(page: Page) {
+  if (!(await page.getByRole("radiogroup").first().isVisible())) {
+    await page.locator('button:has(mat-icon:text-is("keyboard_arrow_down"))').first().click();
+  }
+  await expect(page.getByRole("radiogroup").first()).toBeVisible();
+}

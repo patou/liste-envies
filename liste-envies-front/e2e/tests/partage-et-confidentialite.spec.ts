@@ -1,23 +1,5 @@
 import { expect, Page, test } from "@playwright/test";
-import { ajouterEnvie, creerCompte, creerListe, seConnecter, unique, visible } from "./helpers";
-
-/** Ouvre la page d'édition, passe à l'étape du partage et ajoute un email. */
-async function partagerAvec(page: Page, nom: string, email: string) {
-  await page.goto(`/${nom}/edit`);
-  await expect(page.getByRole("heading", { name: /Editer/ })).toBeVisible();
-  await page.getByRole("button", { name: "Suivant" }).click();
-  await page.getByLabel("Emails").fill(email);
-  await page
-    .locator('app-user-share button:has(mat-icon:text-is("person_add"))')
-    .click();
-  await expect(page.getByText(email).first()).toBeVisible();
-  const maj = page.waitForResponse(
-    r => r.request().method() === "POST" && r.url().endsWith(`/api/list/${nom}`)
-  );
-  await page.getByRole("button", { name: "Mettre à jour la liste" }).click();
-  expect((await maj).ok()).toBeTruthy();
-  await expect(page).toHaveURL(new RegExp(`/${nom}/toOffer$`));
-}
+import { ajouterEnvie, creerCompte, creerListe, seConnecter, partagerAvec, ouvrirEdition, ouvrirFiltres, unique, visible } from "./helpers";
 
 // Parcours 6 du plan : le propriétaire invite un proche par email ; le proche
 // rejoint la liste par le lien et voit les envies.
@@ -104,7 +86,7 @@ test("renommer une liste ; la page d'édition est refusée au non-propriétaire"
 
   // Renommage depuis la page d'édition.
   const nouveauTitre = `Liste renommee ${id}`;
-  await pageProprio.goto(`/${nom}/edit`);
+  await ouvrirEdition(pageProprio, nom);
   await pageProprio.getByLabel("Titre").fill(nouveauTitre);
   await pageProprio.getByRole("button", { name: "Suivant" }).click();
   const maj = pageProprio.waitForResponse(
