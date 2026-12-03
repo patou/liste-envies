@@ -42,7 +42,7 @@ describe("AddUpdateListComponent (logique du formulaire, sans rendu)", () => {
   it("création : formulaire valide seulement avec titre et nom d'URL conformes", () => {
     cmp.ngOnInit();
     const f = cmp.wishListFormGroup;
-    expect(cmp.edit).toBe(false);
+    expect(cmp.edit()).toBe(false);
     expect(f.valid).toBe(false);
     f.patchValue({ title: "Noël", name: "noel" });
     expect(f.valid).toBe(true);
@@ -128,7 +128,7 @@ describe("AddUpdateListComponent (logique du formulaire, sans rendu)", () => {
     store.set([{ name: "noel", title: "Noël", users: [], privacy: "OPEN" }] as any);
     store.setActive("noel");
     cmp.ngOnInit();
-    expect(cmp.edit).toBe(true);
+    expect(cmp.edit()).toBe(true);
     expect(cmp.wishListFormGroup.get("title")!.value).toBe("Noël");
     expect(cmp.wishListFormGroup.get("privacy")!.value).toBe("OPEN");
   });

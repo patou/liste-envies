@@ -138,7 +138,7 @@ describe("LinksFormComponent", () => {
     const f = render<LinksFormComponent>(LinksFormComponent, { urls });
     f.componentInstance.addLink("http://b.fr", "b");
     expect(urls.length).toBe(1);
-    expect(f.componentInstance.newUrls.length).toBe(2);
+    expect(f.componentInstance.newUrls().length).toBe(2);
   });
 
   it("ajout : émet la liste, vide les champs ; url vide ignorée", () => {
@@ -147,22 +147,24 @@ describe("LinksFormComponent", () => {
     f.componentInstance.onChange.subscribe(spy);
     f.componentInstance.addLink("", "x");
     expect(spy).not.toHaveBeenCalled();
-    f.componentInstance.addUrl = { name: "n", url: "http://b.fr" };
+    f.componentInstance.addUrlName.set("n");
+    f.componentInstance.addUrlValue.set("http://b.fr");
     f.componentInstance.addLink("http://b.fr", "n");
     expect(spy).toHaveBeenCalledWith([{ name: "n", url: "http://b.fr" }]);
-    expect(f.componentInstance.addUrl).toEqual({ name: "", url: "" });
+    expect(f.componentInstance.addUrlName()).toBe("");
+    expect(f.componentInstance.addUrlValue()).toBe("");
   });
 
   it("nom déduit de l'hôte (sans www), sans écraser un nom saisi", () => {
     const f = render<LinksFormComponent>(LinksFormComponent, {});
     const c = f.componentInstance;
     c.onChangeUrl("https://www.amazon.fr/dp/1");
-    expect(c.addUrl.name).toBe("amazon.fr");
+    expect(c.addUrlName()).toBe("amazon.fr");
     c.onChangeUrl("https://autre.com/x");
-    expect(c.addUrl.name).toBe("amazon.fr");
-    c.addUrl.name = "";
+    expect(c.addUrlName()).toBe("amazon.fr");
+    c.addUrlName.set("");
     c.onChangeUrl("pas une url");
-    expect(c.addUrl.name).toBe("");
+    expect(c.addUrlName()).toBe("");
   });
 
   it("suppression d'un lien : émet la liste restante", () => {
@@ -202,10 +204,10 @@ describe("ImgFormComponent", () => {
     c.onChange.subscribe(spy);
     c.addImg("");
     expect(spy).not.toHaveBeenCalled();
-    c.addImage = "http://i/2.png";
+    c.addImage.set("http://i/2.png");
     c.addImg("http://i/2.png");
     expect(spy).toHaveBeenLastCalledWith(["http://i/1.png", "http://i/2.png"]);
-    expect(c.addImage).toBe("");
+    expect(c.addImage()).toBe("");
     expect(imgs.length).toBe(1);
     c.removeImg(0);
     expect(spy).toHaveBeenLastCalledWith(["http://i/2.png"]);
@@ -213,9 +215,9 @@ describe("ImgFormComponent", () => {
 
   it("ajout sans liste initiale", () => {
     const f = render<ImgFormComponent>(ImgFormComponent, {});
-    f.componentInstance.newImages = undefined as any;
+    f.componentInstance.newImages.set(undefined as any);
     f.componentInstance.addImg("http://i/x.png");
-    expect(f.componentInstance.newImages).toEqual(["http://i/x.png"]);
+    expect(f.componentInstance.newImages()).toEqual(["http://i/x.png"]);
   });
 
   it("fichier envoyé (FilePond) : encodé en data URL puis retiré de la zone d'envoi", () => {

@@ -1,4 +1,10 @@
-import { Component, Input, OnInit, inject } from "@angular/core";
+import {
+  Component,
+  Input,
+  OnInit,
+  inject,
+  ChangeDetectionStrategy
+} from "@angular/core";
 import { UrlsEntity, WishItem } from "../../models/WishItem";
 import {
   MAT_DIALOG_DATA,
@@ -25,6 +31,7 @@ import { LinksFormComponent } from "../../shared/links-form/links-form.component
 import { MatButton } from "@angular/material/button";
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: "app-wish-edit",
   templateUrl: "./wish-edit.component.html",
   styleUrls: ["./wish-edit.component.scss"],

@@ -1,4 +1,9 @@
-import { Component, OnInit, inject } from "@angular/core";
+import {
+  Component,
+  OnInit,
+  inject,
+  ChangeDetectionStrategy
+} from "@angular/core";
 import { AuthService } from "../../service/auth.service";
 import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
 import { UserState } from "../../state/app/user.store";
@@ -12,6 +17,7 @@ import { MatIcon } from "@angular/material/icon";
 
 @UntilDestroy()
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: "app-connect",
   templateUrl: "./connect.component.html",
   styleUrls: ["./connect.component.scss"],

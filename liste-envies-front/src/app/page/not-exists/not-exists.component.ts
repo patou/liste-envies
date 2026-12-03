@@ -1,4 +1,9 @@
-import { Component, OnInit, inject } from "@angular/core";
+import {
+  Component,
+  OnInit,
+  inject,
+  ChangeDetectionStrategy
+} from "@angular/core";
 import { AuthService } from "../../service/auth.service";
 import { Observable } from "rxjs";
 import type { User } from "firebase/auth";
@@ -10,6 +15,7 @@ import { MatDivider } from "@angular/material/list";
 import { AsyncPipe } from "@angular/common";
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: "app-not-exists",
   templateUrl: "./not-exists.component.html",
   styleUrls: ["./not-exists.component.scss"],

@@ -1,6 +1,12 @@
-import { Component, input } from "@angular/core";
+import {
+  Component,
+  input,
+  signal,
+  ChangeDetectionStrategy
+} from "@angular/core";
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: "app-avatar",
   imports: [],
   template: `
@@ -11,8 +17,8 @@ import { Component, input } from "@angular/core";
       [style.height.px]="size()"
       [style.font-size.px]="size() / 2"
     >
-      @if (imageUrl && !imageFailed) {
-        <img [src]="imageUrl" [alt]="name()" (error)="imageFailed = true" />
+      @if (imageUrl && !imageFailed()) {
+        <img [src]="imageUrl" [alt]="name()" (error)="imageFailed.set(true)" />
       } @else {
         <span class="initials">{{ initials }}</span>
       }
@@ -58,7 +64,7 @@ export class AvatarComponent {
   readonly src = input<string>("");
   readonly size = input<number>(40);
   readonly round = input<boolean>(false);
-  imageFailed = false;
+  readonly imageFailed = signal(false);
 
   get imageUrl(): string {
     const src = this.src();

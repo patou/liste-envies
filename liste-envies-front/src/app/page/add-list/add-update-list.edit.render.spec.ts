@@ -113,7 +113,7 @@ describe("AddUpdateListComponent : rendu réel en ÉDITION d'une liste existante
     http.expectOne(r => r.method === "GET" && /\/list\/noel$/.test(r.url)).flush("err", { status: 500, statusText: "Server Error" });
     await fixture.whenStable();
     http.expectNone(r => r.method === "POST");
-    expect(fixture.componentInstance.sending).toBe(false);
+    expect(fixture.componentInstance.sending()).toBe(false);
     expect(navigate).not.toHaveBeenCalled();
   });
 });

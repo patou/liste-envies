@@ -11,7 +11,9 @@ import {
   input,
   linkedSignal,
   output,
-  untracked
+  untracked,
+  ChangeDetectionStrategy,
+  signal
 } from "@angular/core";
 import { MatFormFieldControl } from "@angular/material/form-field";
 import {
@@ -31,6 +33,7 @@ export enum HtmlEditorType {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: "app-html-editor",
   templateUrl: "./html-editor.component.html",
   styleUrls: ["./html-editor.component.scss"],
@@ -70,7 +73,10 @@ export class HtmlEditorComponent
     return this.hideToolbarInput();
   }
 
-  focused = false;
+  private readonly focusedState = signal(false);
+  get focused(): boolean {
+    return this.focusedState();
+  }
   errorState = false;
   controlType = "html-editor-input";
   describedBy = "";
@@ -123,7 +129,13 @@ export class HtmlEditorComponent
   get placeholder() {
     return this.placeholderInput();
   }
-  public _placeholderCurrent: string = "";
+  private readonly placeholderCurrentState = signal("");
+  get _placeholderCurrent(): string {
+    return this.placeholderCurrentState();
+  }
+  set _placeholderCurrent(value: string) {
+    this.placeholderCurrentState.set(value);
+  }
 
   /** custom params **/
   // Dernier texte normalise emis vers le parent : si le parent le renvoie tel quel
@@ -232,7 +244,7 @@ export class HtmlEditorComponent
     const elRef = this.elRef;
 
     fm.monitor(elRef, true).subscribe(origin => {
-      this.focused = !!origin;
+      this.focusedState.set(!!origin);
       if (origin == null) {
         this._placeholderCurrent = "";
       } else {

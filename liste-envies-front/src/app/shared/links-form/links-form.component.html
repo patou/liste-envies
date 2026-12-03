@@ -5,8 +5,8 @@
       matInput="url"
       placeholder="Url du lien"
       #url
-      [(ngModel)]="addUrl.url"
-      (change)="onChangeUrl(addUrl.url)"
+      [(ngModel)]="addUrlValue"
+      (change)="onChangeUrl(addUrlValue())"
     />
     <mat-icon matSuffix>link</mat-icon>
   </mat-form-field>
@@ -17,31 +17,31 @@
       matInput="text"
       placeholder="Nom du lien"
       #name
-      [(ngModel)]="addUrl.name"
+      [(ngModel)]="addUrlName"
     />
   </mat-form-field>
   <button mat-mini-fab (click)="addLink(url.value, name.value)" class="add-btn" aria-label="Ajouter le lien">
     <mat-icon>add</mat-icon>
   </button>
 </div>
-@if (addUrl.url) {
+@if (addUrlValue()) {
 <mat-error> Cliquez sur l'icone + pour ajouter le lien </mat-error>
-} @if ((newUrls && newUrls.length > 0) || addUrl.url) {
+} @if ((newUrls() && newUrls().length > 0) || addUrlValue()) {
 <div>
   <mat-chip-listbox>
-    @if (newUrls.length === 1) {
+    @if (newUrls().length === 1) {
     <span>Lien :</span>
-    } @else { Liens : } @for (url of newUrls; track url; let i = $index) {
+    } @else { Liens : } @for (url of newUrls(); track url; let i = $index) {
     <mat-chip-option [removable]="true" (removed)="removeLink(i)"
       ><a [href]="url.url" target="_blank" [matTooltip]="url.url">{{
         url.name ? url.name : "lien"
       }}</a>
       <mat-icon matChipRemove>cancel</mat-icon>
     </mat-chip-option>
-    } @if (addUrl.url) {
+    } @if (addUrlValue()) {
     <mat-chip-option [removable]="false"
-      ><a [href]="addUrl.url" target="_blank" [matTooltip]="addUrl.url">{{
-        addUrl.name ? addUrl.name : "lien"
+      ><a [href]="addUrlValue()" target="_blank" [matTooltip]="addUrlValue()">{{
+        addUrlName() ? addUrlName() : "lien"
       }}</a>
       <mat-icon matChipRemove>hourglass_empty</mat-icon>
     </mat-chip-option>

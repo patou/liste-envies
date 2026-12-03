@@ -2,8 +2,8 @@
   <div class="preview-img">
     <img
       [src]="
-        addImage
-          ? addImage
+        addImage()
+          ? addImage()
           : 'https://placeholder.pics/svg/154x150/F4F4F4/BFBFBF-FFFFFF/image'
       "
       class="fixed"
@@ -53,10 +53,10 @@
   >
 </div>
 
-@if ((newImages && newImages.length > 0) || addImage) {
+@if ((newImages() && newImages().length > 0) || addImage()) {
   <div>
     <mat-grid-list cols="4" rowHeight="2:1" gutterSize="3" class="list-img">
-      @for (img of newImages; track img; let i = $index) {
+      @for (img of newImages(); track img; let i = $index) {
         <mat-grid-tile (click)="removeImg(i)">
           <img [src]="img" class="border fixed" />
           <mat-icon class="remove-img">cancel</mat-icon>

@@ -1,4 +1,12 @@
-import { Component, OnInit, input, output, viewChild } from "@angular/core";
+import {
+  Component,
+  OnInit,
+  input,
+  output,
+  viewChild,
+  ChangeDetectionStrategy,
+  signal
+} from "@angular/core";
 import {
   MatFormField,
   MatLabel,
@@ -27,6 +35,7 @@ registerPlugin(
 import { MatGridList, MatGridTile } from "@angular/material/grid-list";
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: "app-img-form",
   templateUrl: "./img-form.component.html",
   styleUrls: ["./img-form.component.scss"],
@@ -48,11 +57,11 @@ import { MatGridList, MatGridTile } from "@angular/material/grid-list";
 export class ImgFormComponent implements OnInit {
   public readonly imgs = input<string[]>(undefined);
 
-  public newImages: string[];
+  public readonly newImages = signal<string[]>([]);
 
   public readonly onChange = output<string[]>();
 
-  public addImage = "";
+  public readonly addImage = signal("");
 
   readonly myPond = viewChild<any>("myPond");
 
@@ -77,28 +86,24 @@ export class ImgFormComponent implements OnInit {
 
   ngOnInit() {
     const imgs = this.imgs();
-    this.newImages = imgs ? imgs.slice(0) : [];
+    this.newImages.set(imgs ? imgs.slice(0) : []);
   }
 
   public addImg(name: string) {
     if (name.length > 0) {
-      if (this.newImages) {
-        this.newImages.push(name);
-      } else {
-        this.newImages = [name];
-      }
+      this.newImages.update(images => [...(images ?? []), name]);
 
       this.emitChange();
-      this.addImage = "";
+      this.addImage.set("");
     }
   }
 
   private emitChange() {
-    this.onChange.emit(this.newImages);
+    this.onChange.emit(this.newImages());
   }
 
   public removeImg(index: number) {
-    this.newImages.splice(index, 1);
+    this.newImages.update(images => images.filter((_, i) => i !== index));
     this.emitChange();
   }
 
