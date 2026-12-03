@@ -1,0 +1,5 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>
+<groupId>e2e</groupId><artifactId>launcher</artifactId><version>1</version>
+<dependencies>
+<dependency><groupId>org.eclipse.jetty.ee10</groupId><artifactId>jetty-ee10-webapp</artifactId><version>12.1.15</version></dependency>
+</dependencies></project>
