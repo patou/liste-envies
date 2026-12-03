@@ -53,6 +53,7 @@ test("filtres par statut, tri par prix et réinitialisation", async ({ browser, 
   await expect(page.locator("app-wish-card").first()).toContainText(alpha);
   await page.locator("mat-select").click();
   await page.getByRole("option", { name: "Prix - plus cher" }).click();
+  await expect(page.locator("mat-select")).toContainText("Prix - plus cher");
   await expect(page.locator("app-wish-card").first()).toContainText(beta);
 
   // Réinitialisation : le filtre actif apparaît en puce, on la retire.

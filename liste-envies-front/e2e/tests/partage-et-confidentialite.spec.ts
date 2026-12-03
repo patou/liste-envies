@@ -18,6 +18,9 @@ test("le propriétaire partage sa liste privée à un proche", async ({ browser,
   await partagerAvec(pageProprio, nom, proche.email);
   await pageProprio.screenshot({ path: "e2e/.run/shots/liste-partagee.png" });
 
+  await pageProprio.reload();
+  await expect(visible(pageProprio, envie)).toBeVisible();
+
   // Le proche ouvre le lien de la liste : il voit l'envie et peut l'offrir.
   const ctxProche = await browser.newContext({ locale: "fr-FR" });
   const pageProche = await ctxProche.newPage();
@@ -25,9 +28,13 @@ test("le propriétaire partage sa liste privée à un proche", async ({ browser,
   const liste = pageProche.waitForResponse(
     r => r.request().method() === "GET" && /\/api\/wishes\/[^/]+$/.test(r.url())
   );
+  const detailRep = pageProche.waitForResponse(
+    r => r.request().method() === "GET" && r.url().endsWith(`/api/list/${nom}`)
+  );
   await pageProche.goto(`/${nom}/toOffer`);
   const rep = await liste;
-  expect(`${rep.status()} ${(await rep.text()).slice(0, 400)}`).toContain(envie);
+  const detail = (await (await detailRep).text()).slice(0, 700);
+  expect(`${rep.status()} ${(await rep.text()).slice(0, 300)} LISTE=${detail}`).toContain(envie);
   await expect(visible(pageProche, envie)).toBeVisible();
   await expect(pageProche.getByRole("button", { name: "je souhaite l'offrir" })).toBeVisible();
 
