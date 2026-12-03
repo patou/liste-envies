@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
-      contents: read
+      contents: write # publication du rapport sur la branche gh-pages (PR du depot uniquement)
       pull-requests: write
     steps:
       - uses: actions/checkout@v7
@@ -68,6 +68,29 @@ jobs:
             liste-envies-front/test-results
           retention-days: 14
           if-no-files-found: warn
+      - name: Publier le rapport sur GitHub Pages (branche gh-pages)
+        id: pages
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        continue-on-error: true
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -e
+          [ -d liste-envies-front/playwright-report ] || exit 0
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone --depth 1 --branch gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" /tmp/pages
+          for i in 1 2 3; do
+            rm -rf "/tmp/pages/pr-$PR"
+            mkdir -p "/tmp/pages/pr-$PR"
+            cp -r liste-envies-front/playwright-report/. "/tmp/pages/pr-$PR/"
+            touch /tmp/pages/.nojekyll
+            git -C /tmp/pages add -A
+            git -C /tmp/pages commit -m "Rapport e2e de la PR #$PR (${GITHUB_SHA::7})" || true
+            git -C /tmp/pages push && break
+            git -C /tmp/pages pull --rebase
+          done
+          echo "url=https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/pr-$PR/" >> "$GITHUB_OUTPUT"
       - name: Resume du run
         if: always()
         run: |
@@ -76,6 +99,7 @@ jobs:
             echo
             echo "Rapport Playwright (HTML, traces, captures) : [artefact playwright-report](${{ steps.report.outputs.artifact-url }})"
             echo
+            [ -n "${{ steps.pages.outputs.url }}" ] && echo "Rapport en ligne (GitHub Pages) : ${{ steps.pages.outputs.url }}" && echo
             echo "Pour l'ouvrir : telecharger l'artefact, le decompresser, puis \`npx playwright show-report playwright-report\`."
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Commentaire sur la PR
@@ -85,6 +109,7 @@ jobs:
         env:
           RESULT: ${{ steps.e2e.outcome }}
           ARTIFACT_URL: ${{ steps.report.outputs.artifact-url }}
+          PAGES_URL: ${{ steps.pages.outputs.url }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         with:
           script: |
@@ -92,6 +117,7 @@ jobs:
             const icon = process.env.RESULT === 'success' ? '✅' : '❌';
             const body = `${marker}\n${icon} **Tests e2e** : ${process.env.RESULT}\n\n` +
               `- [Run GitHub Actions](${process.env.RUN_URL}) (résumé en bas de page)\n` +
+              (process.env.PAGES_URL ? `- [Rapport Playwright en ligne (GitHub Pages, sans téléchargement)](${process.env.PAGES_URL})\n` : '') +
               `- [Rapport Playwright (artefact, traces et captures)](${process.env.ARTIFACT_URL})\n\n` +
               `Commit \`${context.sha.slice(0, 7)}\`.`;
             const { owner, repo } = context.repo;
