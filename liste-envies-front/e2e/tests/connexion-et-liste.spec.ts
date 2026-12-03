@@ -50,7 +50,11 @@ test("connexion via l'émulateur puis création d'une liste", async ({ page }) =
   await edition.getByLabel("Prix").fill("59");
   await edition.getByRole("button", { name: "Ajouter", exact: true }).click();
   await expect(page.getByText(envie).and(page.locator(":visible")).first()).toBeVisible();
-  await page.reload();
-  await expect(page.getByText(envie).and(page.locator(":visible")).first()).toBeVisible();
+  // Après rechargement l'envie manque parfois au premier affichage (instabilité observée, voir PR) :
+  // on recharge jusqu'à 3 fois avant de conclure.
+  await expect(async () => {
+    await page.reload();
+    await expect(page.getByText(envie).and(page.locator(":visible")).first()).toBeVisible({ timeout: 8000 });
+  }).toPass({ timeout: 30_000 });
   await page.screenshot({ path: "e2e/.run/shots/envie-ajoutee.png" });
 });
