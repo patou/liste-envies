@@ -17,7 +17,11 @@
     "test:deps": "node scripts/check-firebase-deps.mjs",
     "lint": "ng lint",
     "compodoc": "./node_modules/.bin/compodoc -p src/tsconfig.app.json",
-    "prepare": "husky"
+    "prepare": "husky",
+    "build-e2e": "ng build --configuration e2e",
+    "e2e:stack": "bash e2e/start-stack.sh",
+    "e2e:stop": "bash e2e/stop-stack.sh",
+    "e2e": "playwright test"
   },
   "private": true,
   "dependencies": {
@@ -68,6 +72,7 @@
     "@angular/compiler-cli": "^22.3.0",
     "@angular/language-service": "^22.3.0",
     "@compodoc/compodoc": "1.2.1",
+    "@playwright/test": "^1.65.2",
     "@schuchard/prettier": "5.1.0",
     "@types/node": "25.1.0",
     "akita-schematics": "2.0.1",

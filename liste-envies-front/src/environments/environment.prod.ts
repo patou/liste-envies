@@ -1,5 +1,7 @@
 export const environment = {
   production: true,
+  // URL de l’émulateur Firebase Auth (tests e2e uniquement), absente en dev, recette et prod.
+  authEmulatorUrl: undefined as string | undefined,
   firebaseConfig: {
     apiKey: "AIzaSyAF9dNJPzt0cu8azSICko5XnyiosM1YQL8",
     authDomain: "liste-envies.firebaseapp.com",

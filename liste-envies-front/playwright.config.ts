@@ -1,0 +1,20 @@
+import { defineConfig, devices } from "@playwright/test";
+
+// Tests e2e : la pile locale (Datastore + Auth émulés, backend, front construit) est démarrée
+// par `yarn e2e:stack` avant `yarn e2e`. Voir e2e/README.md.
+export default defineConfig({
+  testDir: "./e2e/tests",
+  fullyParallel: false,
+  workers: 1,
+  retries: 0,
+  timeout: 60_000,
+  expect: { timeout: 10_000 },
+  reporter: [["list"], ["html", { open: "never" }]],
+  use: {
+    baseURL: process.env.E2E_BASE_URL ?? "http://localhost:8090",
+    locale: "fr-FR",
+    trace: "on",
+    screenshot: "on"
+  },
+  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }]
+});

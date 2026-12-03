@@ -11,7 +11,7 @@ import { provideFirebaseApp } from "@angular/fire/app";
 import { getApps, initializeApp, getApp } from "firebase/app";
 import { configureAkita } from "./app/akita-config";
 import { provideAuth } from "@angular/fire/auth";
-import { getAuth } from "firebase/auth";
+import { connectAuthEmulator, getAuth } from "firebase/auth";
 import { provideFirestore } from "@angular/fire/firestore";
 import { getFirestore } from "firebase/firestore";
 import { HTTP_INTERCEPTORS } from "@angular/common/http";
@@ -44,7 +44,13 @@ bootstrapApplication(AppComponent, {
     uiProviders,
     AuthService,
     provideFirebaseApp(() => app),
-    provideAuth(() => getAuth(app)),
+    provideAuth(() => {
+      const auth = getAuth(app);
+      if (environment.authEmulatorUrl) {
+        connectAuthEmulator(auth, environment.authEmulatorUrl, { disableWarnings: true });
+      }
+      return auth;
+    }),
     provideFirestore(() => getFirestore(app)),
     {
       provide: HTTP_INTERCEPTORS,
