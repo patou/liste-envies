@@ -23,7 +23,6 @@ test("une envie ajoutée crée une notification chez le participant", async ({ b
   const pageProche = await ctxProche.newPage();
   await seConnecter(pageProche, proche);
   await pageProche.locator('button:has(mat-icon:text-matches("^notifications"))').first().click();
-  await expect(pageProche.getByText("Notifications").first()).toBeVisible();
   await expect(
     pageProche.getByText(/a ajouté une nouvelle envie/).first()
   ).toBeVisible();

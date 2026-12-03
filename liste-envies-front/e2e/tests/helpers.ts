@@ -86,10 +86,13 @@ export async function partagerAvec(page: Page, nom: string, email: string) {
   await expect(page).toHaveURL(new RegExp(`/${nom}/toOffer$`));
 }
 
-/** Ouvre le panneau des filtres s'il est fermé. */
+/** Ouvre le panneau des filtres s'il n'est pas déjà ouvert (il l'est par défaut). */
 export async function ouvrirFiltres(page: Page) {
-  if (!(await page.getByRole("radiogroup").first().isVisible())) {
+  const groupe = page.getByRole("radiogroup").first();
+  try {
+    await groupe.waitFor({ state: "visible", timeout: 5000 });
+  } catch {
     await page.locator('button:has(mat-icon:text-is("keyboard_arrow_down"))').first().click();
   }
-  await expect(page.getByRole("radiogroup").first()).toBeVisible();
+  await expect(groupe).toBeVisible();
 }
