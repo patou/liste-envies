@@ -1,0 +1,69 @@
+import { expect, test } from "@playwright/test";
+import { ajouterEnvie, creerCompte, creerListe, seConnecter, unique, visible } from "./helpers";
+
+// Parcours 15 du plan : filtrer par statut, trier par prix, réinitialiser.
+test("filtres par statut, tri par prix et réinitialisation", async ({ browser, request }) => {
+  const id = unique();
+  const alpha = `Alpha ${id}`;
+  const beta = `Beta ${id}`;
+  const proprio = await creerCompte(request, "Proprietaire E2E");
+  const visiteur = await creerCompte(request, "Visiteur E2E");
+
+  const ctxProprio = await browser.newContext({ locale: "fr-FR" });
+  const page = await ctxProprio.newPage();
+  await seConnecter(page, proprio);
+  const nom = await creerListe(page, `Liste tri ${id}`, "Ouvert / Connecté");
+  await ajouterEnvie(page, alpha, "10");
+  await ajouterEnvie(page, beta, "100");
+
+  // Un visiteur offre Beta : il passe dans les « Offert ».
+  const ctxVisiteur = await browser.newContext({ locale: "fr-FR" });
+  const pageVisiteur = await ctxVisiteur.newPage();
+  await seConnecter(pageVisiteur, visiteur);
+  await pageVisiteur.goto(`/${nom}/toOffer`);
+  const don = pageVisiteur.waitForResponse(
+    r => r.request().method() !== "GET" && r.url().includes("/give/")
+  );
+  await pageVisiteur
+    .locator("app-wish-card")
+    .filter({ hasText: beta })
+    .getByRole("button", { name: "je souhaite l'offrir" })
+    .click();
+  expect((await don).ok()).toBeTruthy();
+  await ctxVisiteur.close();
+
+  // Le propriétaire ouvre le panneau des filtres.
+  await page.reload();
+  await page.locator('button[mattooltip="Afficher / cacher les détails de la liste et les filtres"]').click();
+
+  // Filtre par statut.
+  await page.getByRole("button", { name: "Offert", exact: true }).click();
+  await expect(visible(page, beta)).toBeVisible();
+  await expect(page.getByText(alpha)).toHaveCount(0);
+  await page.getByRole("button", { name: "A offrir", exact: true }).click();
+  await expect(visible(page, alpha)).toBeVisible();
+  await expect(page.getByText(beta)).toHaveCount(0);
+  await page.getByRole("button", { name: "Tous", exact: true }).click();
+  await expect(visible(page, alpha)).toBeVisible();
+  await expect(visible(page, beta)).toBeVisible();
+
+  // Tri par prix.
+  await page.locator("mat-select").click();
+  await page.getByRole("option", { name: "Prix - moins cher" }).click();
+  await expect(page.locator("app-wish-card").first()).toContainText(alpha);
+  await page.locator("mat-select").click();
+  await page.getByRole("option", { name: "Prix - plus cher" }).click();
+  await expect(page.locator("app-wish-card").first()).toContainText(beta);
+
+  // Réinitialisation : le filtre actif apparaît en puce, on la retire.
+  await page.getByRole("button", { name: "Offert", exact: true }).click();
+  await expect(page.getByText(alpha)).toHaveCount(0);
+  const puce = page.locator("mat-chip-option");
+  await expect(puce.first()).toBeVisible();
+  await puce.first().locator("mat-icon").click();
+  await expect(visible(page, alpha)).toBeVisible();
+  await expect(visible(page, beta)).toBeVisible();
+  await page.screenshot({ path: "e2e/.run/shots/filtres-et-tri.png" });
+
+  await ctxProprio.close();
+});
