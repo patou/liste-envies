@@ -143,7 +143,7 @@ test("un visiteur anonyme crée un compte pour offrir sur une liste publique", a
     .filter({ has: pageAnon.getByLabel("Nom") });
   await panneau.getByLabel("Nom").fill(donateur);
   await panneau.getByLabel("Email").fill(`e2e-${unique()}@example.test`);
-  await panneau.getByLabel("Mot de passe").fill("Passw0rd!e2e");
+  await panneau.getByPlaceholder("Mot de passe").fill("Passw0rd!e2e");
   const don = pageAnon.waitForResponse(
     r => r.request().method() !== "GET" && r.url().includes("/give/")
   );
