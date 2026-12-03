@@ -22,7 +22,12 @@ test("le propriétaire partage sa liste privée à un proche", async ({ browser,
   const ctxProche = await browser.newContext({ locale: "fr-FR" });
   const pageProche = await ctxProche.newPage();
   await seConnecter(pageProche, proche);
+  const liste = pageProche.waitForResponse(
+    r => r.request().method() === "GET" && /\/api\/wishes\/[^/]+$/.test(r.url())
+  );
   await pageProche.goto(`/${nom}/toOffer`);
+  const rep = await liste;
+  expect(`${rep.status()} ${(await rep.text()).slice(0, 400)}`).toContain(envie);
   await expect(visible(pageProche, envie)).toBeVisible();
   await expect(pageProche.getByRole("button", { name: "je souhaite l'offrir" })).toBeVisible();
 
@@ -95,6 +100,7 @@ test("renommer une liste ; la page d'édition est refusée au non-propriétaire"
   await pageProprio.getByRole("button", { name: "Mettre à jour la liste" }).click();
   expect((await maj).ok()).toBeTruthy();
   await expect(pageProprio).toHaveURL(new RegExp(`/${nom}/toOffer$`));
+  await pageProprio.reload();
   await expect(visible(pageProprio, nouveauTitre)).toBeVisible();
   // Le nouveau titre est aussi sur l'accueil.
   await pageProprio.goto("/");
