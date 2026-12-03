@@ -1,4 +1,10 @@
-import { Component, OnInit, output, inject } from "@angular/core";
+import {
+  Component,
+  OnInit,
+  output,
+  inject,
+  ChangeDetectionStrategy
+} from "@angular/core";
 import { ID } from "@datorama/akita";
 import { Observable } from "rxjs";
 import { NotificationsService } from "../../state/app/notifications.service";
@@ -24,6 +30,7 @@ import { TruncatePipe } from "../../shared/pipes/truncate.pipe";
 import { MomentModule } from "ngx-moment";
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: "app-notifications",
   templateUrl: "./notifications.component.html",
   styleUrls: ["./notifications.component.scss"],

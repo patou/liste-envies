@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import "./legacy-globals";
 import "./js/n2-j.min.js";
 import "./js/nextend-gsap.min.js";
@@ -1280,6 +1280,7 @@ N2R("documentReady", function ($) {
 });
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: "app-about-page",
   templateUrl: "./about-page.component.html",
   styleUrls: ["./about-page.component.scss"]

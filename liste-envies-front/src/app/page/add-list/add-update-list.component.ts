@@ -1,4 +1,10 @@
-import { ChangeDetectorRef, Component, OnInit, inject } from "@angular/core";
+import {
+  Component,
+  OnInit,
+  inject,
+  ChangeDetectionStrategy,
+  signal
+} from "@angular/core";
 import {
   UntypedFormBuilder,
   UntypedFormControl,
@@ -81,6 +87,7 @@ class NameErrorStateMatcher implements ErrorStateMatcher {
 
 @UntilDestroy()
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: "app-add-update-list",
   templateUrl: "./add-update-list.component.html",
   styleUrls: ["./add-update-list.component.scss"],
@@ -129,7 +136,6 @@ export class AddUpdateListComponent implements OnInit {
   private wishQuery = inject(WishQuery);
   private user = inject(UserQuery);
   private router = inject(Router);
-  private cd = inject(ChangeDetectorRef);
   private route = inject(ActivatedRoute);
 
   readonly nameErrorStateMatcher = new NameErrorStateMatcher();
@@ -137,7 +143,7 @@ export class AddUpdateListComponent implements OnInit {
   nameFormGroup: UntypedFormGroup;
   secondFormGroup: UntypedFormGroup;
   addUsers = new UntypedFormControl([]);
-  wishList: WishList = {
+  readonly wishList = signal<WishList>({
     title: "",
     name: "",
     picture: "",
@@ -148,16 +154,18 @@ export class AddUpdateListComponent implements OnInit {
     users: [],
     owners: [],
     forceAnonymous: false
-  };
-  demoList: WishList;
+  });
+  readonly demoList = signal<WishList | undefined>(undefined);
   wishListLabel = WishListTypeLabel;
   wishListTypeLabelOrder = WishListTypeLabelOrder;
   previewAs: "OWNER" | "REGISTRER" | "PUBLIC" = "OWNER";
   demoWhishs: Subject<WishItem[]> = new Subject<WishItem[]>();
   startDate = moment({ month: 1 });
-  public sending: boolean;
+  public readonly sending = signal(false);
   public wishListFormGroup: UntypedFormGroup;
-  public edit: boolean = false;
+  public readonly edit = signal(false);
+  // Incrémenté à chaque évènement du formulaire : rend réactives les lectures de son état.
+  private readonly formVersion = signal(0);
   // true une fois que la liste complete (avec ses membres) a ete chargee :
   // le resume issu de l'index des listes ne porte pas les utilisateurs (users=null)
   private usersLoadedFromServer: boolean = false;
@@ -171,12 +179,19 @@ export class AddUpdateListComponent implements OnInit {
   // En édition le nom est en lecture seule et déjà enregistré : seul le titre est contrôlé.
   get identityInvalid(): boolean {
     const controls = this.wishListFormGroup.controls;
-    return controls.title.invalid || (!this.edit && controls.name.invalid);
+    this.formVersion();
+    return controls.title.invalid || (!this.edit() && controls.name.invalid);
+  }
+
+  get selectedType(): string | null {
+    this.formVersion();
+    return this.wishListFormGroup.controls.type.value;
   }
 
   get wishListTypePicture(): any[] {
-    return !!this.wishList.type
-      ? WishListTypePicture.filter(value => value.type === this.wishList.type)
+    const type = this.selectedType;
+    return !!type
+      ? WishListTypePicture.filter(value => value.type === type)
       : WishListTypePicture;
   }
 
@@ -194,10 +209,13 @@ export class AddUpdateListComponent implements OnInit {
       forceAnonymous: [false]
     });
 
-    this.wishListFormGroup.setValue(this.wishList);
+    this.wishListFormGroup.setValue(this.wishList());
+    this.wishListFormGroup.events
+      .pipe(untilDestroyed(this))
+      .subscribe(() => this.formVersion.update(version => version + 1));
 
     if (this.wishesListQuery.hasActive()) {
-      this.edit = true;
+      this.edit.set(true);
 
       this.wishesListQuery
         .selectActive()
@@ -214,9 +232,9 @@ export class AddUpdateListComponent implements OnInit {
           this.onChanges(wishlist);
         });
 
-      this.wishListFormGroup.get("users").setValue(this.wishList.users || []);
+      this.wishListFormGroup.get("users").setValue(this.wishList().users || []);
     } else {
-      this.edit = false;
+      this.edit.set(false);
 
       const owner = this.getOwner();
       if (owner) {
@@ -227,7 +245,7 @@ export class AddUpdateListComponent implements OnInit {
         this.wishListFormGroup.get("users").setValue(users);
       }
 
-      this.wishListFormGroup.setValue(this.wishList);
+      this.wishListFormGroup.setValue(this.wishList());
 
       const subscribeTitle = this.wishListFormGroup
         .get("title")
@@ -247,7 +265,7 @@ export class AddUpdateListComponent implements OnInit {
         });
     }
 
-    if (!this.edit) {
+    if (!this.edit()) {
       this.user
         .select()
         .pipe(untilDestroyed(this))
@@ -313,9 +331,8 @@ export class AddUpdateListComponent implements OnInit {
   }
 
   public onChanges(wishList) {
-    this.wishList = wishList;
-    this.demoList = { ...this.wishList };
-    this.cd.markForCheck();
+    this.wishList.set(wishList);
+    this.demoList.set({ ...wishList });
   }
 
   public onChangePreview($event) {
@@ -329,11 +346,10 @@ export class AddUpdateListComponent implements OnInit {
 
   createorUpdateList() {
     saveListPreservingShares({
-      edit: this.edit,
+      edit: this.edit(),
       usersLoadedFromServer: this.usersLoadedFromServer,
       setSending: sending => {
-        this.sending = sending;
-        this.cd.markForCheck();
+        this.sending.set(sending);
       },
       loadFullList: () =>
         this.wishService.getWishListFullInfos(
@@ -369,7 +385,7 @@ export class AddUpdateListComponent implements OnInit {
     this.wishListFormGroup
       .get("users")
       .setValue(result.users, { emitEvent: false });
-    this.cd.markForCheck();
+    this.formVersion.update(version => version + 1);
   }
 
   private getOwner() {

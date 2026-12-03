@@ -1,4 +1,10 @@
-import { Component, OnInit, signal, inject } from "@angular/core";
+import {
+  Component,
+  OnInit,
+  signal,
+  inject,
+  ChangeDetectionStrategy
+} from "@angular/core";
 import {
   MAT_DIALOG_DATA,
   MatDialogRef,
@@ -44,6 +50,7 @@ import { MatProgressSpinner } from "@angular/material/progress-spinner";
 import { MatDivider } from "@angular/material/list";
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: "app-login-dialog",
   templateUrl: "./login-dialog.component.html",
   styleUrls: ["./login-dialog.component.scss"],
@@ -86,8 +93,8 @@ export class LoginDialogComponent implements OnInit {
   registerForm: FormGroup;
   isResetMode = signal(false);
   isLoading = signal(false);
-  hidePassword = true;
-  hideRegisterPassword = true;
+  hidePassword = signal(true);
+  hideRegisterPassword = signal(true);
 
   // Erreurs pour chaque champ
   emailError = signal<string | null>(null);

@@ -1,9 +1,4 @@
-import {
-  Component,
-  OnInit,
-  input,
-  output
-} from "@angular/core";
+import { Component, OnInit, input, output, ChangeDetectionStrategy, signal } from "@angular/core";
 import { UrlsEntity } from "../../models/WishItem";
 import {
   MatFormField,
@@ -23,6 +18,7 @@ import {
 import { MatTooltip } from "@angular/material/tooltip";
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: "app-links-form",
   templateUrl: "./links-form.component.html",
   styleUrls: ["./links-form.component.scss"],
@@ -44,37 +40,36 @@ import { MatTooltip } from "@angular/material/tooltip";
 export class LinksFormComponent implements OnInit {
   public readonly urls = input<UrlsEntity[]>(undefined);
 
-  public newUrls: UrlsEntity[];
+  public readonly newUrls = signal<UrlsEntity[]>([]);
 
   public readonly onChange = output<UrlsEntity[]>();
 
-  public addUrl: UrlsEntity = { name: "", url: "" };
+  public readonly addUrlValue = signal("");
+  public readonly addUrlName = signal("");
 
   constructor() {}
 
   ngOnInit() {
     const urls = this.urls();
-    this.newUrls = urls ? urls.slice(0) : [];
-    if (!this.newUrls) {
-      this.newUrls = [];
-    }
+    this.newUrls.set(urls ? urls.slice(0) : []);
   }
 
   public addLink(url: string, name: string) {
     if (url.length > 0) {
-      this.newUrls.push({ name: name, url: url });
-      this.onChange.emit(this.newUrls);
-      this.addUrl = { name: "", url: "" };
+      this.newUrls.update(urls => [...urls, { name: name, url: url }]);
+      this.onChange.emit(this.newUrls());
+      this.addUrlName.set("");
+      this.addUrlValue.set("");
     }
   }
   public removeLink(index: number) {
-    this.newUrls.splice(index, 1);
-    this.onChange.emit(this.newUrls);
+    this.newUrls.update(urls => urls.filter((_, i) => i !== index));
+    this.onChange.emit(this.newUrls());
   }
 
   onChangeUrl(url: string) {
-    if (this.addUrl.name === "") {
-      this.addUrl.name = this.getHostName(url);
+    if (this.addUrlName() === "") {
+      this.addUrlName.set(this.getHostName(url));
     }
   }
 

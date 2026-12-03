@@ -10,7 +10,9 @@ import {
   inject,
   input,
   linkedSignal,
-  untracked
+  signal,
+  untracked,
+  ChangeDetectionStrategy
 } from "@angular/core";
 import {
   MatAutocompleteSelectedEvent,
@@ -63,6 +65,7 @@ import { AvatarComponent } from "../avatar/avatar.component";
 
 @UntilDestroy()
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: "app-user-share",
   templateUrl: "./user-share.component.html",
   styleUrls: ["./user-share.component.scss"],
@@ -119,7 +122,11 @@ export class UserShareComponent
   //endregion
   readonly controlType = "user-share-input";
   readonly errorState: boolean;
-  focused: boolean;
+  private readonly valueState = signal<UserShare[] | null>(undefined);
+  private readonly focusedState = signal(false);
+  get focused(): boolean {
+    return this.focusedState();
+  }
   @HostBinding() id = `html-editor-input-${UserShareComponent.nextId++}`;
   readonly stateChanges: Subject<void> = new Subject<void>();
   describedBy = "";
@@ -129,7 +136,10 @@ export class UserShareComponent
   );
   addOwnersControl: UntypedFormControl = new UntypedFormControl(false);
   displayedColumns: string[] = ["infos", "type", "action"];
-  users: UserShare[] = [];
+  private readonly usersState = signal<UserShare[]>([]);
+  get users(): UserShare[] {
+    return this.usersState();
+  }
   public datasource: MatTableDataSource<UserShare> = new MatTableDataSource(
     this.value
   );
@@ -154,7 +164,7 @@ export class UserShareComponent
     fm.monitor(elRef, true)
       .pipe(untilDestroyed(this))
       .subscribe(origin => {
-        this.focused = !!origin;
+        this.focusedState.set(!!origin);
         this.stateChanges.next();
       });
 
@@ -182,7 +192,8 @@ export class UserShareComponent
   }
 
   get empty() {
-    return !this._value || !this._value.length;
+    const value = this.valueState();
+    return !value || !value.length;
   }
 
   readonly placeholderInput = input<string>(
@@ -205,19 +216,17 @@ export class UserShareComponent
     return this.focused || !this.empty;
   }
 
-  private _value: UserShare[] | null;
-
   // La liste est aussi modifiée en place et par le formulaire : propriété simple,
   // alimentée par l'entrée `value` (effect dans le constructeur).
   readonly valueInput = input<UserShare[] | null>(undefined, {
     alias: "value"
   });
   get value(): UserShare[] | null {
-    return this._value;
+    return this.valueState();
   }
 
   set value(val: UserShare[] | null) {
-    this._value = val;
+    this.valueState.set(val);
     this.triggerChangeValue();
   }
 
@@ -235,7 +244,7 @@ export class UserShareComponent
 
   selectedUsers(autocomplete: MatAutocompleteSelectedEvent) {
     const user: any = autocomplete.option.value;
-    this.value.push(this.createUserShare(user.email, user.name));
+    this.value = [...this.value, this.createUserShare(user.email, user.name)];
     this.afterAddUsers();
   }
 
@@ -256,8 +265,8 @@ export class UserShareComponent
 
   //region Lifecycle Function
   ngOnInit() {
-    if (!this._value) {
-      this._value = [];
+    if (!this.valueState()) {
+      this.valueState.set([]);
     }
 
     this.wishlistQuery
@@ -275,7 +284,7 @@ export class UserShareComponent
           },
           []
         );
-        this.users = _.uniqBy(allUsers, "email");
+        this.usersState.set(_.uniqBy(allUsers, "email"));
       });
   }
 
@@ -333,10 +342,7 @@ export class UserShareComponent
 
   //endregion
   removeUser(element: UserShare) {
-    const elementToRemove = this.value.indexOf(element);
-    this.value = [...this.value];
-    this.value.splice(elementToRemove, 1);
-    this.triggerChangeValue();
+    this.value = this.value.filter(user => user !== element);
   }
 
   private afterAddUsers() {

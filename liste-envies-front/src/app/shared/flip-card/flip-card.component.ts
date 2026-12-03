@@ -1,6 +1,12 @@
-import { Component, OnInit, input } from "@angular/core";
+import {
+  Component,
+  OnInit,
+  input,
+  ChangeDetectionStrategy
+} from "@angular/core";
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: "app-flip-card",
   templateUrl: "./flip-card.component.html",
   styleUrls: ["./flip-card.component.scss"]
