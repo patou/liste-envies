@@ -1,0 +1,105 @@
+name: E2E
+
+# Tests de bout en bout (Playwright) sur chaque PR : vrai front, vrai backend Java, émulateurs
+# Firebase Auth et Datastore. Aucun secret, aucun service Google réel, aucun déploiement.
+# Le rapport Playwright (traces, captures) est publié en artefact, avec un résumé sur la page du run
+# et un commentaire sur la PR qui renvoie vers eux. Voir liste-envies-front/e2e/README.md.
+on:
+  pull_request:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: yarn
+          cache-dependency-path: liste-envies-front/yarn.lock
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+          cache-dependency-path: liste-envies-war/pom.xml
+      - name: Installer les dependances
+        working-directory: liste-envies-front
+        run: yarn install --frozen-lockfile
+      - name: Installer Chromium
+        working-directory: liste-envies-front
+        run: npx playwright install --with-deps chromium
+      - name: Build du front pour les e2e (Auth emulator)
+        working-directory: liste-envies-front
+        run: yarn build-e2e
+      - name: Demarrer la pile (Datastore, Auth, backend)
+        working-directory: liste-envies-front
+        run: yarn e2e:stack
+      - name: Tests e2e
+        id: e2e
+        working-directory: liste-envies-front
+        run: yarn e2e
+      - name: Journaux de la pile en cas d'echec
+        if: failure()
+        working-directory: liste-envies-front
+        run: tail -n 80 e2e/.run/*.log || true
+      - name: Rapport Playwright (artefact)
+        id: report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            liste-envies-front/playwright-report
+            liste-envies-front/test-results
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Resume du run
+        if: always()
+        run: |
+          {
+            echo "## Tests e2e : ${{ steps.e2e.outcome }}"
+            echo
+            echo "Rapport Playwright (HTML, traces, captures) : [artefact playwright-report](${{ steps.report.outputs.artifact-url }})"
+            echo
+            echo "Pour l'ouvrir : telecharger l'artefact, le decompresser, puis \`npx playwright show-report playwright-report\`."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commentaire sur la PR
+        if: always() && github.event_name == 'pull_request'
+        continue-on-error: true # PR depuis un fork : jeton en lecture seule, le resume du run suffit
+        uses: actions/github-script@v7
+        env:
+          RESULT: ${{ steps.e2e.outcome }}
+          ARTIFACT_URL: ${{ steps.report.outputs.artifact-url }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        with:
+          script: |
+            const marker = '<!-- e2e-report -->';
+            const icon = process.env.RESULT === 'success' ? '✅' : '❌';
+            const body = `${marker}\n${icon} **Tests e2e** : ${process.env.RESULT}\n\n` +
+              `- [Run GitHub Actions](${process.env.RUN_URL}) (résumé en bas de page)\n` +
+              `- [Rapport Playwright (artefact, traces et captures)](${process.env.ARTIFACT_URL})\n\n` +
+              `Commit \`${context.sha.slice(0, 7)}\`.`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const previous = comments.find(c => c.body && c.body.includes(marker));
+            if (previous) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: previous.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }

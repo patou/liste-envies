@@ -9,7 +9,10 @@ export default defineConfig({
   retries: 0,
   timeout: 60_000,
   expect: { timeout: 10_000 },
-  reporter: [["list"], ["html", { open: "never" }]],
+  reporter: process.env.CI
+    ? [["github"], ["list"], ["html", { open: "never" }]]
+    : [["list"], ["html", { open: "never" }]],
+  forbidOnly: !!process.env.CI,
   use: {
     baseURL: process.env.E2E_BASE_URL ?? "http://localhost:8090",
     locale: "fr-FR",
