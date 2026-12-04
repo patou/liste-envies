@@ -71,6 +71,7 @@
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
     "@angular/language-service": "^22.3.0",
+    "@axe-core/playwright": "^4.14.1",
     "@compodoc/compodoc": "1.2.1",
     "@playwright/test": "^1.65.2",
     "@schuchard/prettier": "5.1.0",
