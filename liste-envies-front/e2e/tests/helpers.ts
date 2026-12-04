@@ -96,24 +96,3 @@ export async function ouvrirFiltres(page: Page) {
   }
   await expect(groupe).toBeVisible();
 }
-
-/** Recharge la page jusqu'à ce que le texte apparaisse (lecture parfois en retard après une écriture). */
-export async function visibleApresRechargement(page: Page, texte: string, essais = 5) {
-  const traces: string[] = [];
-  const ecoute = async (r: import("@playwright/test").Response) => {
-    if (r.url().includes("/api/list") && r.request().method() === "GET") {
-      traces.push(`${r.status()} ${r.url()} ${(await r.text().catch(() => "")).slice(0, 400)}`);
-    }
-  };
-  page.on("response", ecoute);
-  try {
-    for (let i = 0; i < essais; i++) {
-      await page.reload();
-      if (await visible(page, texte).isVisible({ timeout: 4000 }).catch(() => false)) return;
-    }
-    console.log("DIAG reponses /api/list apres rechargements:\n" + traces.join("\n"));
-    await expect(visible(page, texte)).toBeVisible();
-  } finally {
-    page.off("response", ecoute);
-  }
-}
