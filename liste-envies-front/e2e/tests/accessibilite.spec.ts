@@ -17,6 +17,11 @@ async function scanner(page: Page, nom: string, testInfo: import("@playwright/te
     ),
     contentType: "application/json"
   });
+  for (const v of resultat.violations.filter(x => x.impact === "critical")) {
+    for (const n of v.nodes.slice(0, 6)) {
+      console.log(`AXE ${nom} ${v.id} ${n.target.join(" ")} :: ${n.html.slice(0, 220).replace(/\s+/g, " ")} :: ${(n.any[0]?.message ?? n.failureSummary ?? "").slice(0, 120)}`);
+    }
+  }
   const critiques = resultat.violations.filter(v => v.impact === "critical" && !connues.includes(v.id)).map(v => `${v.id} (${v.nodes.length})`);
   expect(critiques, `violations critiques sur ${nom}`).toEqual([]);
 }

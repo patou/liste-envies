@@ -14,6 +14,12 @@ test("bug connu : une envie survit au partage fait après son ajout", async ({ p
   await seConnecter(page, await creerCompte(request, "Proprietaire E2E"));
   const nom = await creerListe(page, `Liste edition ${id}`, "Ouvert / Connecté");
   await ajouterEnvie(page, envie, "12");
+  page.on("response", async r => {
+    const u = r.url();
+    if (u.includes("/api/list") || u.includes("/api/wishes")) {
+      console.log(`DIAGBUG ${r.request().method()} ${u} ${r.status()} req=${(r.request().postData() ?? "").slice(0, 500)} res=${(await r.text().catch(() => "")).slice(0, 300)}`);
+    }
+  });
   await partagerAvec(page, nom, proche.email);
   await page.reload();
   await expect(page.locator("app-wish-card")).toHaveCount(1);
