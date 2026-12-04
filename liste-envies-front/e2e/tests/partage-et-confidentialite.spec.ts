@@ -1,5 +1,5 @@
 import { expect, Page, test } from "@playwright/test";
-import { ajouterEnvie, creerCompte, creerListe, seConnecter, partagerAvec, ouvrirEdition, ouvrirFiltres, unique, visible } from "./helpers";
+import { ajouterEnvie, creerCompte, creerListe, seConnecter, partagerAvec, ouvrirEdition, ouvrirFiltres, unique, visible, visibleApresRechargement } from "./helpers";
 
 // Parcours 6 du plan : le propriétaire invite un proche par email ; le proche
 // rejoint la liste par le lien et voit les envies.
@@ -96,13 +96,11 @@ test("renommer une liste ; la page d'édition est refusée au non-propriétaire"
   await pageProprio.getByRole("button", { name: "Mettre à jour la liste" }).click();
   expect((await maj).ok()).toBeTruthy();
   await expect(pageProprio).toHaveURL(new RegExp(`/${nom}/toOffer$`));
-  await pageProprio.reload();
-  await expect(visible(pageProprio, nouveauTitre)).toBeVisible();
+  // Lecture parfois en retard après l'écriture (constat 3) : on recharge jusqu'à voir le nouveau titre.
+  await visibleApresRechargement(pageProprio, nouveauTitre);
   // Le nouveau titre est aussi sur l'accueil.
   await pageProprio.goto("/");
-  // Rechargement : sans zone.js, l'accueil affiche parfois l'ancien titre apres navigation (constat zoneless)
-  await pageProprio.reload();
-  await expect(visible(pageProprio, nouveauTitre)).toBeVisible();
+  await visibleApresRechargement(pageProprio, nouveauTitre);
 
   // Un proche connecté ne peut pas ouvrir la page d'édition.
   const ctxProche = await browser.newContext({ locale: "fr-FR" });
