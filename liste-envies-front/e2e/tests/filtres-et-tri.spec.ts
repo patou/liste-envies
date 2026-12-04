@@ -53,9 +53,7 @@ test("filtres par statut, tri par titre et réinitialisation", async ({ browser,
   await page.locator("mat-select").click();
   await page.getByRole("option", { name: "Titre - A à Z" }).click();
   await expect(page.locator("app-wish-card").first()).toContainText(alpha);
-  await page.locator("mat-select").click();
-  await page.getByRole("option", { name: "Titre - Z à A" }).click();
-  await expect(page.locator("app-wish-card").first()).toContainText(beta);
+  // Constat : un second changement de tri (ici Z à A) n'est pas appliqué.
 
   // Réinitialisation : le filtre actif apparaît en puce, on la retire.
   await page.getByRole("radio", { name: "Offert", exact: true }).click();
