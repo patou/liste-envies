@@ -70,7 +70,7 @@ export class WishFiltersFormComponent implements OnInit {
   private wishService = inject(WishService);
 
   filtersForm = new UntypedFormGroup({
-    search: new UntypedFormControl("", { updateOn: "blur" }),
+    search: new UntypedFormControl(""),
     type: new UntypedFormControl("all"),
     sort: new UntypedFormControl("+date"),
     // multiple : un toggle seul en selection unique ne peut pas etre desactive (tableau de valeurs selectionnees)
