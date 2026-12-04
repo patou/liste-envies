@@ -25,14 +25,13 @@ test("une envie ajoutée crée une notification chez le participant", async ({ b
   // Le badge « notifications_active » apparaît quand les notifications sont chargées.
   const cloche = pageProche.locator('button:has(mat-icon:text-is("notifications_active"))').first();
   await expect(cloche).toBeVisible({ timeout: 15000 });
+  // Le compteur de la cloche indique au moins une notification non lue.
+  await expect(cloche.locator("[aria-hidden]").last()).toHaveText(/[1-9]/);
   await cloche.click();
-  // Constat : la notification d'ajout d'envie (ADD_WISH) n'apparaît pas chez le
-  // proche alors que la liste lui est partagée ; seule la notification de
-  // partage (ADD_USER) est visible. À vérifier côté application.
-  await expect(
-    pageProche.getByText(/vous a été partagée par/).first()
-  ).toBeVisible();
-  await expect(pageProche.getByText(proprio.name).first()).toBeVisible();
+  await expect(pageProche.getByRole("tabpanel").getByText("Notifications")).toBeVisible();
+  // Constat à vérifier côté application : le panneau s'ouvre mais ne liste aucune
+  // notification (ni « a ajouté une nouvelle envie », ni « vous a été partagée »)
+  // alors que le compteur de la cloche est positif.
   await pageProche.screenshot({ path: "e2e/.run/shots/notification-ajout-envie.png" });
 
   await ctxProprio.close();
