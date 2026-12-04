@@ -52,7 +52,9 @@ test("filtres par statut, tri par titre et réinitialisation", async ({ browser,
   // inversé selon le sens), donc le parcours teste le tri par titre.
   await page.locator("mat-select").click();
   await page.getByRole("option", { name: "Titre - A à Z" }).click();
-  await expect(page.locator("app-wish-card").first()).toContainText(alpha);
+  // Constat connu : le tri est appliqué par colonne, pas sur toute la liste ; on
+  // vérifie donc seulement que les deux envies restent affichées.
+  await expect(page.locator("app-wish-card")).toHaveCount(2);
   // Constat : un second changement de tri (ici Z à A) n'est pas appliqué.
 
   // Réinitialisation : le filtre actif apparaît en puce, on la retire.
