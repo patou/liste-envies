@@ -8,7 +8,12 @@ export default defineConfig({
   workers: 1,
   retries: 0,
   timeout: 60_000,
-  expect: { timeout: 10_000 },
+  expect: {
+    timeout: 10_000,
+    // Bases visuelles : générées sur Linux CI uniquement (le rendu des polices change selon l'OS).
+    toHaveScreenshot: { maxDiffPixelRatio: 0.02, animations: "disabled", caret: "hide" }
+  },
+  snapshotPathTemplate: "e2e/baselines/{arg}-{projectName}-{platform}{ext}",
   reporter: process.env.CI
     ? [["github"], ["list"], ["html", { open: "never" }]]
     : [["list"], ["html", { open: "never" }]],

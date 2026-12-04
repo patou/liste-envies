@@ -22,3 +22,15 @@ Prérequis : JDK 25, Maven, Node 26. Ne pas lancer le build Angular pendant que 
 - `AuthFilter` lit `src/main/resources/firebase.json` : `start-stack.sh` en génère un factice (ignoré par git) si absent. Avec `FIREBASE_AUTH_EMULATOR_HOST`, le SDK Admin accepte les jetons non signés de l'émulateur.
 - Datastore : `LocalDatastoreHelper` (comme les tests Java), `DATASTORE_EMULATOR_HOST`.
 - Le front construit est servi par le même Jetty (même origine, pas de proxy), avec le repli `HistoryApiFallbackFilter` de production.
+
+## Captures de référence (visuel.spec.ts)
+
+- Horloge figée avec `page.clock.setFixedTime`, dates relatives et avatars masqués, tolérance `maxDiffPixelRatio` 2 % (`playwright.config.ts`).
+- Les bases `e2e/baselines/*-chromium-linux.png` se génèrent sur la CI, pas en local (polices différentes selon l'OS). Pour les créer ou les renouveler : supprimer les images concernées, pousser, télécharger l'artefact `visual-baselines` du run (le run échoue la première fois, c'est normal), le copier dans `e2e/baselines/`, committer.
+- Un écart visuel produit les images attendue / obtenue / différence dans le rapport Playwright.
+
+## Tests « constat connu »
+
+- `edition-liste-bug.spec.ts` utilise `test.fail()` : il reste vert tant que le bug applicatif existe et devient rouge à la correction (retirer alors `test.fail`).
+- `accessibilite.spec.ts` tolère trois règles axe critiques listées dans `CONNUES`; les retirer au fur et à mesure des corrections.
+- Le démarrage de la pile est relancé automatiquement jusqu'à 3 fois (erreur Maven transitoire).
