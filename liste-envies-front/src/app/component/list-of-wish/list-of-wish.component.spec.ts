@@ -89,4 +89,22 @@ describe("ListOfWishComponent + WishCard (rendu des envies et actions, API simul
     expect(loginPopUp.openLoginPopUp).toHaveBeenCalled();
     http.expectNone(r => r.url.includes("/give/"));
   });
+
+  it("le tri s'applique à toute la liste, pas colonne par colonne (titre A-Z puis Z-A)", async () => {
+    await render({ displayName: "Moi", email: "m@x.fr" });
+    const wishService = TestBed.inject(WishService);
+    const titres = () => cards().map(c => c.querySelector(".wish-title")!.textContent!.trim());
+    const rafraichir = async () => {
+      fixture.detectChanges();
+      await fixture.whenStable();
+      fixture.detectChanges();
+    };
+    wishService.setOrderBy("label", "+");
+    await rafraichir();
+    // 3 colonnes : l'ordre de lecture colonne par colonne est l'ordre du tri
+    expect(titres()).toEqual(["Casque", "Livre", "Vélo bleu"]);
+    wishService.setOrderBy("label", "-");
+    await rafraichir();
+    expect(titres()).toEqual(["Vélo bleu", "Livre", "Casque"]);
+  });
 });

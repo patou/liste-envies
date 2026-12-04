@@ -107,6 +107,24 @@ describe("AddUpdateListComponent : rendu réel en ÉDITION d'une liste existante
     http.verify();
   });
 
+  it("renommage : le titre saisi n'est pas écrasé par le détail chargé au moment de la mise à jour", async () => {
+    const title = root().querySelector('input[formcontrolname="title"]') as HTMLInputElement;
+    title.value = "Noël chez Camille";
+    title.dispatchEvent(new Event("input"));
+    detect();
+    button("Mettre à jour la liste")!.click();
+    await fixture.whenStable();
+    http
+      .expectOne(r => r.method === "GET" && /\/list\/noel$/.test(r.url))
+      .flush({ ...summary, users: [owner, friend], owners: [owner] });
+    await fixture.whenStable();
+    const post = http.expectOne(r => r.method === "POST" && /\/list\/noel$/.test(r.url));
+    expect(post.request.body.title).toBe("Noël chez Camille");
+    post.flush({ ...summary, title: "Noël chez Camille", users: [owner, friend] });
+    await fixture.whenStable();
+    http.verify();
+  });
+
   it("échec du chargement du détail : aucun POST (ne risque pas d'effacer les partages), bouton réactivé", async () => {
     button("Mettre à jour la liste")!.click();
     await fixture.whenStable();
