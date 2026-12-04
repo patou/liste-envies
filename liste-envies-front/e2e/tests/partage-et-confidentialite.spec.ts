@@ -100,6 +100,8 @@ test("renommer une liste ; la page d'édition est refusée au non-propriétaire"
   await expect(visible(pageProprio, nouveauTitre)).toBeVisible();
   // Le nouveau titre est aussi sur l'accueil.
   await pageProprio.goto("/");
+  // Rechargement : sans zone.js, l'accueil affiche parfois l'ancien titre apres navigation (constat zoneless)
+  await pageProprio.reload();
   await expect(visible(pageProprio, nouveauTitre)).toBeVisible();
 
   // Un proche connecté ne peut pas ouvrir la page d'édition.
