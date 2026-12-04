@@ -47,15 +47,22 @@ test("filtres par statut, tri par titre et réinitialisation", async ({ browser,
   await expect(visible(page, alpha)).toBeVisible();
   await expect(visible(page, beta)).toBeVisible();
 
-  // Tri par titre. Constat à vérifier côté application : le tri « Prix » ne
-  // classe pas par prix (Alpha 10 € et Beta 100 € restent dans l'ordre des dates,
-  // inversé selon le sens), donc le parcours teste le tri par titre.
-  await page.locator("mat-select").click();
-  await page.getByRole("option", { name: "Titre - A à Z" }).click();
-  // Constat connu : le tri est appliqué par colonne, pas sur toute la liste ; on
-  // vérifie donc seulement que les deux envies restent affichées.
-  await expect(page.locator("app-wish-card")).toHaveCount(2);
-  // Constat : un second changement de tri (ici Z à A) n'est pas appliqué.
+  // Tris : titre A-Z puis Z-A, prix croissant puis décroissant (Alpha 10 €, Beta 100 €).
+  const trier = async (option: string) => {
+    await page.locator("mat-select").click();
+    await page.getByRole("option", { name: option }).click();
+  };
+  const cartes = page.locator("app-wish-card");
+  await trier("Titre - A à Z");
+  await expect(cartes.first()).toContainText(alpha);
+  await trier("Titre - Z à A");
+  await expect(cartes.first()).toContainText(beta);
+  await trier("Prix - moins cher");
+  await expect(cartes.first()).toContainText(alpha);
+  await trier("Prix - plus cher");
+  await expect(cartes.first()).toContainText(beta);
+  await trier("Titre - A à Z");
+  await expect(cartes.first()).toContainText(alpha);
 
   // Réinitialisation : le filtre actif apparaît en puce, on la retire.
   await page.getByRole("radio", { name: "Offert", exact: true }).click();
