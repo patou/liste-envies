@@ -55,6 +55,7 @@ Prérequis : JDK 25, Maven, Node 26. La pile est lente à démarrer en local : l
 - Un test = un parcours, avec les vraies règles métier. La règle centrale « le propriétaire ne voit pas qui offre quoi » se teste avec deux sessions de navigateur (deux `browser.newContext`).
 - Données uniques par test (`unique()` dans les titres) : les tests partagent la même base et ne se nettoient pas.
 - Sélecteurs : rôles et libellés visibles (`getByRole`, `getByLabel`) d'abord. Pas d'attente fixe pour attendre une donnée : attendre la réponse réseau (`waitForResponse`) ou un état visible.
+- Après une action qui enregistre (ajout d'envie, création de liste), attendre la réponse du POST avant de naviguer : une navigation annule la requête en cours (`ajouterEnvie` le fait déjà).
 - Bug connu : `test.fail()` avec un commentaire qui explique le bug. Le test redevient rouge à la correction, il faut alors retirer `test.fail()`.
 - Accessibilité : `accessibilite.spec.ts` scanne les écrans avec axe (WCAG A et AA). Les violations critiques font échouer le test, sauf celles listées dans `CONNUES` (à vider au fil des corrections).
 - Captures de référence : `visuel.spec.ts`, horloge figée, contenus variables masqués. Les images `e2e/baselines/*-chromium-linux.png` sont générées par la CI Linux, jamais en local (procédure dans `e2e/README.md`).

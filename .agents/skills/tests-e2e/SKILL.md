@@ -18,7 +18,7 @@ Depuis `liste-envies-front/` : `yarn install`, `npx playwright install chromium`
 - Règle de visibilité (le propriétaire ne voit pas qui offre quoi) : deux sessions avec deux `browser.newContext()`.
 - Sélecteurs : `getByRole`, `getByLabel`, `getByPlaceholder` d'abord. `visible(page, texte)` quand un texte existe en double masqué. Les libellés ambigus (le champ « Mot de passe » et son bouton afficher/masquer) se ciblent par placeholder ou `{ exact: true }`.
 - Attentes : sur la réponse réseau (`page.waitForResponse`) ou un état visible, jamais une pause fixe pour attendre une donnée. Attendre la réponse de l'API avant de recharger la page.
-- Partager une liste avant d'y ajouter des envies, tant que le bug de partage (liste avec envies) n'est pas corrigé : voir `edition-liste-bug.spec.ts`.
+- Après une action qui enregistre (ajout d'envie, création de liste), attendre la réponse du POST avant de naviguer : une navigation annule la requête en cours. `ajouterEnvie` le fait déjà ; voir `partage-liste-avec-envies.spec.ts` (une envie ajoutée avant le partage reste après).
 - Bug connu non corrigé : `test.fail()` plus un commentaire qui explique le bug. Il devient rouge à la correction, retirer alors `test.fail()`.
 
 ## Accessibilité (axe)

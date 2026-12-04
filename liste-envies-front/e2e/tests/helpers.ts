@@ -57,8 +57,14 @@ export async function ajouterEnvie(page: Page, titre: string, prix: string) {
   const edition = page.getByRole("dialog");
   await edition.getByLabel("Titre").fill(titre);
   await edition.getByLabel("Prix").fill(prix);
+  const enregistre = page.waitForResponse(
+    r => r.request().method() === "POST" && /\/api\/wishes\//.test(r.url())
+  );
   await edition.getByRole("button", { name: "Ajouter", exact: true }).click();
-  await expect(visible(page, titre)).toBeVisible();
+  // Le titre du dialogue reprend le texte saisi : il faut attendre l'enregistrement
+  // puis la carte, sinon une navigation immédiate annule la requête.
+  expect((await enregistre).ok()).toBe(true);
+  await expect(page.locator("app-wish-card").filter({ hasText: titre }).first()).toBeVisible();
 }
 
 /** Ouvre la page d'édition et attend que le formulaire soit chargé depuis le serveur. */

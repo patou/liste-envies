@@ -31,6 +31,7 @@ Prérequis : JDK 25, Maven, Node 26. Ne pas lancer le build Angular pendant que 
 
 ## Tests « constat connu »
 
-- `edition-liste-bug.spec.ts` utilise `test.fail()` : il reste vert tant que le bug applicatif existe et devient rouge à la correction (retirer alors `test.fail`).
+- Il n'y a plus de test `test.fail()`. Pour un futur bug connu : `test.fail()` plus un commentaire, il devient rouge à la correction (retirer alors `test.fail`).
+- `ajouterEnvie` attend la réponse du POST de l'envie puis la carte : le titre du dialogue reprend le texte saisi, donc voir le titre ne prouve pas que l'envie est enregistrée (une navigation immédiate annulerait la requête).
 - `accessibilite.spec.ts` tolère trois règles axe critiques listées dans `CONNUES`; les retirer au fur et à mesure des corrections.
 - Le démarrage de la pile est relancé automatiquement jusqu'à 3 fois (erreur Maven transitoire).
