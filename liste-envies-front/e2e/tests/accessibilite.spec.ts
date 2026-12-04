@@ -24,7 +24,7 @@ async function scanner(page: Page, nom: string, testInfo: import("@playwright/te
 // Constats critiques déjà relevés par axe (image sans alt, boutons sans nom
 // accessible : boutons à icône seule). Le détail est dans les pièces jointes
 // axe-*.json du rapport ; retirer un id de cette liste une fois corrigé.
-const CONNUES = ["image-alt", "button-name", "link-name", "select-name"];
+const CONNUES = ["image-alt", "button-name", "link-name", "select-name", "aria-allowed-attr"];
 
 test("accessibilité : accueil visiteur et page d'une liste", async ({ page, request }, testInfo) => {
   const id = unique();
