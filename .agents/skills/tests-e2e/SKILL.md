@@ -29,12 +29,12 @@ Depuis `liste-envies-front/` : `yarn install`, `npx playwright install chromium`
 
 ## CI et rapport
 - `e2e.yml` sur chaque PR : rapport Playwright en artefact et sur `https://patou.github.io/liste-envies/pr-<numéro>/` (traces, captures, vidéo de chaque étape). Le démarrage de la pile est relancé jusqu'à 3 fois (erreur Maven transitoire).
-- `e2e-zoneless.yml` : même suite sans zone.js, chaque nuit. Un échec ici et pas dans `e2e.yml` signale un composant qui ne se rafraîchit plus sans zone.js.
+- L'application est zoneless : `e2e.yml` teste ce mode. Un test e2e qui échoue parce qu'un texte ne se met pas à jour signale souvent un composant sans signal, `async` ni `markForCheck`.
 - Un nouveau commit annule le run e2e en cours de la même branche (groupe de concurrence).
 - Lire les journaux du job (`DIAG`, erreurs Playwright) avant de relancer. Un rerun qui passe n'explique rien : chercher la cause (course entre une réponse réseau et un formulaire, texte masqué en double, attente manquante).
 
 ## Avant de finir
 - [ ] Le parcours est testé de bout en bout, avec les règles métier.
-- [ ] `e2e.yml` vert et `e2e-zoneless.yml` non cassé.
+- [ ] `e2e.yml` vert.
 - [ ] Axe : pas de nouvelle violation critique.
 - [ ] Documentation à jour si une convention change.
