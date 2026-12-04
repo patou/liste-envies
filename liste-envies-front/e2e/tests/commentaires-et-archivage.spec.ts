@@ -27,9 +27,10 @@ test("un commentaire est visible entre proches mais pas du propriétaire", async
   const pageProprio = await ctxProprio.newPage();
   await seConnecter(pageProprio, proprio);
   const nom = await creerListe(pageProprio, `Liste commentaires ${id}`, "Limité / Privé");
-  await ajouterEnvie(pageProprio, envie, "25");
+  // Partages avant l'envie (voir edition-liste-bug.spec.ts).
   await partagerAvec(pageProprio, nom, procheA.email);
   await partagerAvec(pageProprio, nom, procheB.email);
+  await ajouterEnvie(pageProprio, envie, "25");
 
   // Le proche A commente l'envie.
   const ctxA = await browser.newContext({ locale: "fr-FR" });
