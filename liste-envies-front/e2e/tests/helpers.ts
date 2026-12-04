@@ -96,3 +96,12 @@ export async function ouvrirFiltres(page: Page) {
   }
   await expect(groupe).toBeVisible();
 }
+
+/** Recharge la page jusqu'à ce que le texte apparaisse (lecture parfois en retard après une écriture). */
+export async function visibleApresRechargement(page: Page, texte: string, essais = 5) {
+  for (let i = 0; i < essais; i++) {
+    await page.reload();
+    if (await visible(page, texte).isVisible({ timeout: 4000 }).catch(() => false)) return;
+  }
+  await expect(visible(page, texte)).toBeVisible();
+}
