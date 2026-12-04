@@ -89,12 +89,16 @@ test("renommer une liste ; la page d'édition est refusée au non-propriétaire"
   const nouveauTitre = `Liste renommee ${id}`;
   await ouvrirEdition(pageProprio, nom);
   await pageProprio.getByLabel("Titre").fill(nouveauTitre);
+  await pageProprio.waitForTimeout(500);
+  await expect(pageProprio.getByLabel("Titre")).toHaveValue(nouveauTitre); // le formulaire ne doit pas etre ecrase par un chargement tardif
   await pageProprio.getByRole("button", { name: "Suivant" }).click();
   const maj = pageProprio.waitForResponse(
     r => r.request().method() === "POST" && r.url().endsWith(`/api/list/${nom}`)
   );
   await pageProprio.getByRole("button", { name: "Mettre à jour la liste" }).click();
-  expect((await maj).ok()).toBeTruthy();
+  const reponseMaj = await maj;
+  expect(reponseMaj.ok()).toBeTruthy();
+  console.log("DIAG POST renommage:", (reponseMaj.request().postData() ?? "").slice(0, 300));
   await expect(pageProprio).toHaveURL(new RegExp(`/${nom}/toOffer$`));
   // Lecture parfois en retard après l'écriture (constat 3) : on recharge jusqu'à voir le nouveau titre.
   await visibleApresRechargement(pageProprio, nouveauTitre);
