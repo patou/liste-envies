@@ -57,7 +57,16 @@ jobs:
         run: yarn build-e2e
       - name: Demarrer la pile (Datastore, Auth, backend)
         working-directory: liste-envies-front
-        run: yarn e2e:stack
+        run: |
+          # Echec transitoire connu (Maven : "No plugin found for prefix"): jusqu'a 3 essais
+          for i in 1 2 3; do
+            yarn e2e:stack && exit 0
+            echo "Demarrage de la pile en echec (essai $i/3)"
+            tail -n 20 e2e/.run/*.log || true
+            bash e2e/stop-stack.sh
+            sleep 5
+          done
+          exit 1
       - name: Tests e2e (sans zone.js)
         working-directory: liste-envies-front
         run: yarn e2e
