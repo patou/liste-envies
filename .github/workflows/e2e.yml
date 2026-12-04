@@ -64,7 +64,10 @@ jobs:
       - name: Tests e2e
         id: e2e
         working-directory: liste-envies-front
-        run: yarn e2e
+        run: |
+          # Presence de e2e/baselines/.generer : (re)generer les bases visuelles au lieu de comparer
+          [ -f e2e/baselines/.generer ] && export E2E_BASELINES_UPDATE=1
+          yarn e2e
       - name: Journaux de la pile en cas d'echec
         if: failure()
         working-directory: liste-envies-front

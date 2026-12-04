@@ -26,7 +26,7 @@ Prérequis : JDK 25, Maven, Node 26. Ne pas lancer le build Angular pendant que 
 ## Captures de référence (visuel.spec.ts)
 
 - Horloge figée avec `page.clock.setFixedTime`, dates relatives et avatars masqués, tolérance `maxDiffPixelRatio` 2 % (`playwright.config.ts`).
-- Les bases `e2e/baselines/*-chromium-linux.png` se génèrent sur la CI, pas en local (polices différentes selon l'OS). Pour les créer ou les renouveler : supprimer les images concernées, pousser, télécharger l'artefact `visual-baselines` du run (le run échoue la première fois, c'est normal), le copier dans `e2e/baselines/`, committer.
+- Les bases `e2e/baselines/*-chromium-linux.png` se génèrent sur la CI, pas en local (polices différentes selon l'OS). Pour les créer ou les renouveler : créer le fichier vide `e2e/baselines/.generer` et pousser (la CI régénère au lieu de comparer et reste verte), télécharger l'artefact `visual-baselines` du run, copier les images dans `e2e/baselines/`, supprimer `.generer`, committer.
 - Un écart visuel produit les images attendue / obtenue / différence dans le rapport Playwright.
 
 ## Tests « constat connu »
