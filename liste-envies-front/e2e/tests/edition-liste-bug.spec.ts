@@ -10,11 +10,12 @@ test("bug connu : une envie survit au partage fait après son ajout", async ({ p
   test.fail();
   const id = unique();
   const envie = `Diag ${id}`;
-  page.on("response", async r => {
-    const u = r.url();
-    if (u.includes("/api/list") || u.includes("/api/wishes")) {
-      console.log(`DIAGBUG ${r.request().method()} ${u} ${r.status()} req=${(r.request().postData() ?? "").slice(0, 500)} res=${(await r.text().catch(() => "")).slice(0, 300)}`);
-    }
+  page.on("request", r => {
+    if (r.url().includes("/api/wishes") || r.url().includes("/api/list")) console.log(`DIAGBUG req ${r.method()} ${r.url()} ${(r.postData() ?? "").slice(0, 400)}`);
+  });
+  page.on("requestfailed", r => console.log(`DIAGBUG failed ${r.method()} ${r.url()} ${r.failure()?.errorText}`));
+  page.on("response", r => {
+    if (r.url().includes("/api/wishes")) console.log(`DIAGBUG res ${r.request().method()} ${r.url()} ${r.status()}`);
   });
   const proche = await creerCompte(request, `Proche ${id}`);
   await seConnecter(page, await creerCompte(request, "Proprietaire E2E"));

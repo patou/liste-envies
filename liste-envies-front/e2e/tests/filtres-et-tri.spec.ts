@@ -52,7 +52,7 @@ test("filtres par statut, tri par titre et réinitialisation", async ({ browser,
     await page.locator("mat-select").click();
     await page.getByRole("option", { name: option }).click();
     // attendre la fermeture du panneau avant le prochain clic (sinon le clic referme le panneau)
-    await expect(page.getByRole("listbox")).toBeHidden();
+    await expect(page.locator(".mat-mdc-select-panel")).toBeHidden();
   };
   const cartes = page.locator("app-wish-card");
   await trier("Titre - A à Z");
