@@ -5,12 +5,19 @@ name: E2E zoneless
 # composants qui ne se rafraichissent plus sans zone.js avant la migration.
 # Nocturne et declenchable a la main ; ne bloque pas les PR.
 on:
+  # Valide le workflow lui-meme quand il change (la PR l'ajoute ; a retirer ensuite si on veut).
+  pull_request:
+    paths: [".github/workflows/e2e-zoneless.yml"]
   schedule:
     - cron: "17 2 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: e2e-zoneless-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   e2e-zoneless:
