@@ -22,7 +22,10 @@ test("une envie ajoutée crée une notification chez le participant", async ({ b
   const ctxProche = await browser.newContext({ locale: "fr-FR" });
   const pageProche = await ctxProche.newPage();
   await seConnecter(pageProche, proche);
-  await pageProche.locator('button:has(mat-icon:text-matches("^notifications"))').first().click();
+  // Le badge « notifications_active » apparaît quand les notifications sont chargées.
+  const cloche = pageProche.locator('button:has(mat-icon:text-is("notifications_active"))').first();
+  await expect(cloche).toBeVisible({ timeout: 15000 });
+  await cloche.click();
   await expect(
     pageProche.getByText(/a ajouté une nouvelle envie/).first()
   ).toBeVisible();
