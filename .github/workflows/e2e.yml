@@ -69,6 +69,14 @@ jobs:
         if: failure()
         working-directory: liste-envies-front
         run: tail -n 80 e2e/.run/*.log || true
+      - name: Bases visuelles generees (artefact)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-baselines
+          path: liste-envies-front/e2e/baselines
+          retention-days: 14
+          if-no-files-found: ignore
       - name: Rapport Playwright (artefact)
         id: report
         if: always()
