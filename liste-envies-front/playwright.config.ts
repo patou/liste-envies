@@ -13,6 +13,7 @@ export default defineConfig({
     // Bases visuelles : générées sur Linux CI uniquement (le rendu des polices change selon l'OS).
     toHaveScreenshot: { maxDiffPixelRatio: 0.02, animations: "disabled", caret: "hide" }
   },
+  updateSnapshots: process.env.E2E_BASELINES_UPDATE ? "all" : "missing",
   snapshotPathTemplate: "e2e/baselines/{arg}-{projectName}-{platform}{ext}",
   reporter: process.env.CI
     ? [["github"], ["list"], ["html", { open: "never" }]]
