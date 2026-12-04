@@ -43,6 +43,9 @@ jobs:
       - name: Installer Chromium
         working-directory: liste-envies-front
         run: npx playwright install --with-deps chromium
+      - name: Ecrire les informations de build (branche @ commit)
+        working-directory: liste-envies-front
+        run: BUILD_LABEL="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME} @ ${GITHUB_SHA:0:7}" BUILD_COMMIT="$GITHUB_SHA" node scripts/write-build-info.mjs
       - name: Retirer zone.js du front (zoneless)
         working-directory: liste-envies-front
         run: |
