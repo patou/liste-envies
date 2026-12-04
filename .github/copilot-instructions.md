@@ -1,0 +1,1 @@
+Suivre les instructions de `AGENTS.md` à la racine du dépôt, en particulier la règle : toute nouvelle feature ou correction de bug vient avec ses tests unitaires et, si l'utilisateur voit la différence, un test e2e Playwright. Les tests sont décrits dans `TESTING.md`.
