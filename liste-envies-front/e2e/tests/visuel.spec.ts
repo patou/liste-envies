@@ -3,6 +3,7 @@ import { ajouterEnvie, creerCompte, creerListe, seConnecter } from "./helpers";
 
 // Étape 4 du plan : captures de référence. Horloge figée (page.clock), contenus variables masqués
 // (dates relatives, avatars), tolérance maxDiffPixelRatio (playwright.config.ts).
+// La page À propos n'est pas capturée : son diaporama (Smart Slider) s'anime en continu.
 // Les bases e2e/baselines/*-linux.png sont générées par la CI (artefact "visual-baselines"),
 // jamais en local. Voir e2e/README.md.
 const HORLOGE = new Date("2026-06-15T10:00:00Z");
@@ -19,14 +20,6 @@ test.describe("captures de référence", () => {
     await expect(page.getByText("La liste de toutes vos envies de cadeaux")).toBeVisible();
     await pret(page);
     await expect(page).toHaveScreenshot("accueil-visiteur.png");
-  });
-
-  test("page à propos", async ({ page }) => {
-    await stable(page);
-    await page.goto("/about");
-    await expect(page.getByText(/liste d'envie/).first()).toBeVisible();
-    await pret(page);
-    await expect(page).toHaveScreenshot("a-propos.png");
   });
 
   test("boîte de connexion", async ({ page }) => {
