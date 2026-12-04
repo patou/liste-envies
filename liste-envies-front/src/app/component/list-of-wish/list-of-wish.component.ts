@@ -13,6 +13,7 @@ import { bounceInLeft, fadeInUp } from "ng-animate";
 import { MatDialog } from "@angular/material/dialog";
 import { WishListApiService } from "../../service/wish-list-api.service";
 import { Observable } from "rxjs";
+import { map } from "rxjs/operators";
 import { WishQuery } from "../../state/wishes/wish.query";
 import { DemoQuery } from "../../state/wishes/demo/demo.query";
 import { WishService } from "../../state/wishes/wish.service";
@@ -73,12 +74,14 @@ export class ListOfWishComponent implements OnInit, OnChanges {
         });
       }
     } else {
+      // Filtres et tri s'appliquent d'abord à toute la liste, puis on répartit en colonnes.
+      // (Avant : chaque colonne triait ses propres envies, le tri n'était donc valable que par colonne.)
+      const all$ = this.wishService.selectAllByFilters({}) as Observable<WishItem[]>;
       this.columns = [];
       for (let i = 0; i < this.nbrColumns(); i++) {
-        this.columns[i] = this.wishService.selectAllByFilters({
-          filterBy: (wish: WishItem, index: number) =>
-            index % this.nbrColumns() === i
-        }) as Observable<WishItem[]>;
+        this.columns[i] = all$.pipe(
+          map(items => items.filter((_, index) => index % this.nbrColumns() === i))
+        );
       }
     }
   }

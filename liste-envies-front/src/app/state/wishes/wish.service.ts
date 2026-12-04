@@ -31,6 +31,26 @@ import { UserAPIService } from "../../service/user-api.service";
 import { LoginPopUpService } from "../../service/login-pop-up.service";
 import type { UserInfo } from "firebase/auth";
 
+/** Premier nombre d'un prix saisi librement ; null s'il n'y en a pas. */
+export function priceValue(price?: string | null): number | null {
+  const m = /\d+(?:[.,]\d+)?/.exec((price ?? "").replace(/\s/g, ""));
+  return m ? parseFloat(m[0].replace(",", ".")) : null;
+}
+
+/** Comparateur de prix : les envies sans prix restent en fin de liste, quel que soit le sens. */
+export function priceComparator(order: Order) {
+  const fn = (a: WishItem, b: WishItem) => {
+    const pa = priceValue(a.price);
+    const pb = priceValue(b.price);
+    if (pa === null && pb === null) return 0;
+    if (pa === null) return 1;
+    if (pb === null) return -1;
+    return order === Order.ASC ? pa - pb : pb - pa;
+  };
+  (fn as any).sortKey = "price";
+  return fn;
+}
+
 @Injectable({ providedIn: "root" })
 export class WishService extends AkitaFiltersPlugin<WishState> {
   private wishStore = inject(WishStore);
@@ -297,9 +317,11 @@ export class WishService extends AkitaFiltersPlugin<WishState> {
   }
 
   setOrderBy(by: any, order: string | "+" | "-") {
+    const ordre = order === "+" ? Order.ASC : Order.DESC;
     this.setSortBy({
-      sortBy: by,
-      sortByOrder: order === "+" ? Order.ASC : Order.DESC
+      // Le prix est un texte libre ("14,99 €", "Entre 10 et 20 €") : tri sur le premier nombre.
+      sortBy: by === "price" ? priceComparator(ordre) : by,
+      sortByOrder: ordre
     });
   }
 
@@ -307,6 +329,9 @@ export class WishService extends AkitaFiltersPlugin<WishState> {
     const sortValue = this.getSortValue();
     if (!sortValue) return "+date";
     const order: string = sortValue.sortByOrder === Order.ASC ? "+" : "-";
+    if (typeof sortValue.sortBy === "function") {
+      return order + ((sortValue.sortBy as any).sortKey ?? "date");
+    }
     return sortValue.sortBy ? order + sortValue.sortBy.toString() : "+date";
   }
 
