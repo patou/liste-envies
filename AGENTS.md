@@ -12,7 +12,13 @@ Une feature ou une correction de bug n'est pas terminée tant qu'elle n'a pas :
 4. La CI verte : `ci.yml` (tests unitaires, build) et `e2e.yml`. Le rapport e2e de la PR est sur GitHub Pages.
 5. La documentation à jour : `TESTING.md`, `liste-envies-front/TESTS.md` ou `e2e/README.md` si une convention change.
 
-La checklist détaillée est dans la skill `.agents/skills/feature-ready/SKILL.md` (aussi visible sous `.claude/skills/`). La lire avant de déclarer une feature prête.
+Skills du projet (dans `.agents/skills/`, aussi visibles sous `.claude/skills/`) :
+
+- `feature-ready` : checklist à parcourir avant de déclarer une feature prête.
+- `tests-unitaires` : écrire et lancer les tests Vitest (front) et JUnit (back).
+- `tests-e2e` : écrire, déboguer et maintenir les tests Playwright, l'accessibilité axe et les captures de référence.
+
+Les lire avant d'écrire un test ou de déclarer une feature prête.
 
 ## Conventions de travail
 

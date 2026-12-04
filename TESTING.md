@@ -64,3 +64,7 @@ Prérequis : JDK 25, Maven, Node 26. La pile est lente à démarrer en local : l
 - `e2e.yml` : sur chaque PR, build, pile, tests. Le rapport Playwright est joint au run (artefact), publié sur GitHub Pages (`https://patou.github.io/liste-envies/pr-<numéro>/`) et résumé dans un commentaire de la PR. Le démarrage de la pile est relancé jusqu'à 3 fois (erreur Maven transitoire).
 - `e2e-zoneless.yml` : la même suite sur un front construit sans zone.js, chaque nuit et quand son propre fichier change. Filet de sécurité avant la migration zoneless.
 - Un échec e2e se lit dans le rapport (trace, capture, vidéo de chaque étape) : ouvrir le lien de la PR plutôt que de relancer à l'aveugle.
+
+## Skills pour les assistants
+
+Trois skills dans `.agents/skills/` (visibles aussi sous `.claude/skills/`) : `feature-ready` (checklist), `tests-unitaires`, `tests-e2e`. La règle « chaque feature vient avec ses tests » est dans `AGENTS.md`.

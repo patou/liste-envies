@@ -5,6 +5,8 @@ description: Checklist « feature prête » du projet liste d'envies. À utilise
 
 # Feature prête : checklist
 
+Skills liées : `tests-unitaires` (comment écrire et lancer les tests unitaires), `tests-e2e` (comment écrire et déboguer les tests Playwright).
+
 À parcourir avant de dire qu'une feature ou un correctif est prêt. Chaque case se prouve (commande lancée, lien du run CI), elle ne se coche pas de mémoire.
 
 ## 1. Tests unitaires
