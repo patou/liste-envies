@@ -32,7 +32,7 @@ Skills liées : `tests-unitaires` (comment écrire et lancer les tests unitaires
 ## 5. CI et rapport
 - [ ] `ci.yml` vert (tests unitaires front et back, build).
 - [ ] `e2e.yml` vert. Ouvrir le rapport de la PR (`https://patou.github.io/liste-envies/pr-<numéro>/`) en cas d'échec.
-- [ ] `e2e-zoneless.yml` non cassé si la feature touche la détection de changements (signaux, `markForCheck`, abonnements).
+- [ ] Application zoneless : toute donnée qui change après un appel réseau, un minuteur ou une bibliothèque tierce doit passer par un signal, le pipe `async` ou `markForCheck()` (sinon l'écran ne se met pas à jour).
 
 ## 6. Hygiène
 - [ ] `yarn lint` propre.

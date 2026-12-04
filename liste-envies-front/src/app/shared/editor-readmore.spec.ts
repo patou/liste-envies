@@ -26,7 +26,12 @@ describe("HtmlEditorComponent : rendu réel (Quill) dans un formulaire réactif"
     f.componentInstance.type.set(type);
     f.detectChanges();
     await f.whenStable();
-    f.detectChanges();
+    // Quill se charge et s'initialise de façon asynchrone, hors du suivi de stabilité
+    // de l'application (sans zone.js, whenStable ne l'attend pas) : on attend l'éditeur.
+    await vi.waitFor(() => {
+      f.detectChanges();
+      expect(f.nativeElement.querySelector(".ql-editor")).toBeTruthy();
+    });
     const editor = f.debugElement.children[0].componentInstance as HtmlEditorComponent;
     return { f, editor, root: f.nativeElement as HTMLElement };
   }

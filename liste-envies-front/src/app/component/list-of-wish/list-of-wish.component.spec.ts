@@ -5,6 +5,7 @@ import { TestBed } from "@angular/core/testing";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
+import { NEVER } from "rxjs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LoginPopUpService } from "../../service/login-pop-up.service";
 import { UserAPIService } from "../../service/user-api.service";
@@ -82,7 +83,7 @@ describe("ListOfWishComponent + WishCard (rendu des envies et actions, API simul
   });
 
   it("clic sur « je souhaite l'offrir » (non connecté) : demande la connexion sans appel API", async () => {
-    loginPopUp.openLoginPopUp.mockReturnValue({ subscribe: () => {}, pipe: () => ({ subscribe: () => {} }) });
+    loginPopUp.openLoginPopUp.mockReturnValue(NEVER);
     await render(null);
     const give = buttonByText("je souhaite l'offrir");
     give!.click();
