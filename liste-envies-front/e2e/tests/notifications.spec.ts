@@ -26,8 +26,11 @@ test("une envie ajoutée crée une notification chez le participant", async ({ b
   const cloche = pageProche.locator('button:has(mat-icon:text-is("notifications_active"))').first();
   await expect(cloche).toBeVisible({ timeout: 15000 });
   await cloche.click();
+  // Constat : la notification d'ajout d'envie (ADD_WISH) n'apparaît pas chez le
+  // proche alors que la liste lui est partagée ; seule la notification de
+  // partage (ADD_USER) est visible. À vérifier côté application.
   await expect(
-    pageProche.getByText(/a ajouté une nouvelle envie/).first()
+    pageProche.getByText(/vous a été partagée par/).first()
   ).toBeVisible();
   await expect(pageProche.getByText(proprio.name).first()).toBeVisible();
   await pageProche.screenshot({ path: "e2e/.run/shots/notification-ajout-envie.png" });

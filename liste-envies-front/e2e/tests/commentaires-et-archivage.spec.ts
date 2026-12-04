@@ -1,6 +1,11 @@
 import { expect, Page, test } from "@playwright/test";
 import { ajouterEnvie, creerCompte, creerListe, seConnecter, partagerAvec, ouvrirEdition, ouvrirFiltres, unique, visible } from "./helpers";
 
+/** Déplie les commentaires de la première envie (ils sont repliés au chargement). */
+async function deplierCommentaires(page: Page) {
+  await page.locator("mat-expansion-panel.comments mat-expansion-panel-header").first().click();
+}
+
 /** Ajoute un commentaire sur la première envie affichée. */
 async function ajouterCommentaire(page: Page, texte: string) {
   await page.locator("mat-expansion-panel.comments").first().click();
@@ -39,6 +44,7 @@ test("un commentaire est visible entre proches mais pas du propriétaire", async
   await pageA.goto(`/${nom}/toOffer`);
   await ajouterCommentaire(pageA, commentaire);
   await pageA.reload();
+  await deplierCommentaires(pageA);
   await expect(pageA.locator(".comment_text").getByText(commentaire)).toBeVisible();
 
   // Le proche B voit le commentaire et son auteur.
@@ -46,6 +52,7 @@ test("un commentaire est visible entre proches mais pas du propriétaire", async
   const pageB = await ctxB.newPage();
   await seConnecter(pageB, procheB);
   await pageB.goto(`/${nom}/toOffer`);
+  await deplierCommentaires(pageB);
   await expect(pageB.locator(".comment_text").getByText(commentaire)).toBeVisible();
   await expect(pageB.locator(".comment_meta").getByText(procheA.name)).toBeVisible();
   await pageB.screenshot({ path: "e2e/.run/shots/commentaire-entre-proches.png" });
