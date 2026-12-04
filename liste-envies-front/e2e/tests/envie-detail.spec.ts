@@ -35,7 +35,7 @@ test("ajouter une envie avec prix, lien et description riche, puis la modifier",
   const verifierCarte = async (titreAttendu: string, prix: string) => {
     const carte = page.locator("app-wish-card").filter({ hasText: titreAttendu }).first();
     await expect(carte).toBeVisible();
-    await expect(carte.getByText(prix)).toBeVisible();
+    await expect(carte.locator(".wish-price")).toContainText(prix);
     await expect(carte.getByText("Modele ferme")).toBeVisible();
     await expect(carte.locator("strong", { hasText: "noir mat" })).toBeVisible();
     const lien = carte.getByRole("link", { name: /Boutique E2E/ });

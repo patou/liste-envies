@@ -59,8 +59,11 @@ test.describe("captures de référence", () => {
     const carte = page.locator("app-wish-card").filter({ hasText: "Casque visuel" }).first();
     await expect(carte).toBeVisible();
     await pret(page);
-    await expect(carte).toHaveScreenshot("carte-envie.png", {
-      mask: [carte.locator(".wish-subtitle")]
+    const mat = carte.locator("mat-card").first();
+    await expect(mat).toBeVisible();
+    await page.waitForTimeout(800); // fin de l'animation d'apparition de la carte
+    await expect(mat).toHaveScreenshot("carte-envie.png", {
+      mask: [mat.locator(".wish-subtitle")]
     });
   });
 });
