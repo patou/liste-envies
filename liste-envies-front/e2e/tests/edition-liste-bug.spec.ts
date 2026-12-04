@@ -11,7 +11,7 @@ test("bug connu : une envie survit au partage fait après son ajout", async ({ p
   const id = unique();
   const envie = `Diag ${id}`;
   page.on("request", r => {
-    if (r.url().includes("/api/wishes") || r.url().includes("/api/list")) console.log(`DIAGBUG req ${r.method()} ${r.url()} ${(r.postData() ?? "").slice(0, 400)}`);
+    if (r.method() !== "GET" || r.url().includes("/api/wishes")) console.log(`DIAGBUG req ${r.method()} ${r.url()} ${(r.postData() ?? "").slice(0, 400)}`);
   });
   page.on("requestfailed", r => console.log(`DIAGBUG failed ${r.method()} ${r.url()} ${r.failure()?.errorText}`));
   page.on("response", r => {
@@ -20,7 +20,9 @@ test("bug connu : une envie survit au partage fait après son ajout", async ({ p
   const proche = await creerCompte(request, `Proche ${id}`);
   await seConnecter(page, await creerCompte(request, "Proprietaire E2E"));
   const nom = await creerListe(page, `Liste edition ${id}`, "Ouvert / Connecté");
+  console.log(`DIAGBUG avant ajouterEnvie url=${page.url()}`);
   await ajouterEnvie(page, envie, "12");
+  console.log(`DIAGBUG apres ajouterEnvie url=${page.url()} cartes=${await page.locator("app-wish-card").count()}`);
   await partagerAvec(page, nom, proche.email);
   await page.reload();
   await expect(page.locator("app-wish-card")).toHaveCount(1);
