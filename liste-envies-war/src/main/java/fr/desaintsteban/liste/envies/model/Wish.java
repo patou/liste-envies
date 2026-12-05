@@ -55,6 +55,8 @@ public class Wish {
 
     private String price;
     private List<String> pictures;
+    /** Emoji choisi par le proprietaire pour une envie sans photo (null = choix automatique). */
+    private String emoji;
     private Date date;
 
     private int rating;
@@ -86,6 +88,7 @@ public class Wish {
         setDescription(wish.getDescription());
         setPrice(wish.getPrice());
         setPictures(wish.getPictures());
+        setEmoji(wish.getEmoji());
         setDate(wish.getDate());
         setUrls(cleanUrl(wish.getUrls()));
         setRating(wish.getRating());
@@ -119,6 +122,7 @@ public class Wish {
         wish.setDescription(getDescription());
         wish.setPrice(getPrice());
         wish.setPictures(getPictures());
+        wish.setEmoji(getEmoji());
         wish.setDate(getDate());
         wish.setRating(getRating());
         wish.setUrls(cleanUrl(getUrls()));
@@ -253,6 +257,14 @@ public class Wish {
 
     public void setUrls(List<Link> urls) {
         this.urls = urls;
+    }
+
+    public String getEmoji() {
+        return emoji;
+    }
+
+    public void setEmoji(String emoji) {
+        this.emoji = emoji;
     }
 
     public int getRating() {

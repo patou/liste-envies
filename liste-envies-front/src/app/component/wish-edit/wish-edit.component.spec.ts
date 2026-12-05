@@ -77,4 +77,24 @@ describe("WishEditComponent (ajout et édition d'une envie, rendu et interaction
       urls: [{ url: "https://x.fr", name: "x" }]
     });
   });
+  it("emoji : « Automatique » par défaut, le choix manuel est renvoyé avec l'envie, et « Automatique » le retire", async () => {
+    const f = await render({ id: 4, label: "Vélo" });
+    const choix = () => Array.from(f.nativeElement.querySelectorAll("button.emoji-choice")) as HTMLButtonElement[];
+    expect(choix()[0].textContent).toContain("Automatique");
+    expect(choix()[0].classList.contains("selected")).toBe(true);
+    const chien = choix().find(b => b.textContent!.includes("🐶"))!;
+    chien.click();
+    f.detectChanges();
+    expect(f.componentInstance.wishItem.emoji).toBe("🐶");
+    expect(chien.classList.contains("selected")).toBe(true);
+    byText(f, "Modifier").click();
+    expect(dialogRef.close.mock.calls[0][0]).toMatchObject({ id: 4, emoji: "🐶" });
+    choix()[0].click();
+    expect(f.componentInstance.wishItem.emoji).toBeNull();
+  });
+
+  it("emoji : une envie existante sans emoji reste sans emoji (rien n'est imposé)", async () => {
+    const f = await render({ id: 9, label: "Livre" });
+    expect(f.componentInstance.wishItem.emoji).toBeUndefined();
+  });
 });
