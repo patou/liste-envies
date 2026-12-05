@@ -189,27 +189,43 @@ const INDEX_MOTS_COMPOSES: [string, string][] = MOTS.flatMap(([emoji, liste]) =>
   liste.map(k => normaliser(k)).filter(n => n.includes(" ")).map(n => [n, emoji] as [string, string])
 ).sort((a, b) => b[0].length - a[0].length);
 
-function chercher(texteNormalise: string): string | null {
-  if (!texteNormalise) return null;
+/** Tous les emojis du dictionnaire qui correspondent, dans l'ordre de priorité (le premier est le choix de `chercher`). */
+function chercherTous(texteNormalise: string): string[] {
+  if (!texteNormalise) return [];
   const entoure = ` ${texteNormalise} `;
   const contient = (expr: string) =>
     entoure.includes(` ${expr} `) || entoure.includes(` ${expr}s `) || entoure.includes(` ${expr}x `);
+  const trouves: string[] = [];
   for (const [expr, emoji] of INDEX_EXPRESSIONS) {
-    if (contient(expr)) return emoji;
+    if (contient(expr)) trouves.push(emoji);
   }
   for (const [expr, emoji] of INDEX_MOTS_COMPOSES) {
-    if (contient(expr)) return emoji;
+    if (contient(expr)) trouves.push(emoji);
   }
   for (const mot of formes(texteNormalise)) {
     const emoji = INDEX_MOTS.get(singulier(mot));
-    if (emoji) return emoji;
+    if (emoji) trouves.push(emoji);
   }
-  return null;
+  return trouves;
+}
+
+function chercher(texteNormalise: string): string | null {
+  return chercherTous(texteNormalise)[0] ?? null;
+}
+
+/**
+ * Emojis du dictionnaire proches du texte saisi, sans doublon : ceux du titre d'abord,
+ * puis ceux de la description. Le premier est toujours le choix de `emojiAutomatique`.
+ */
+export function emojisDuDictionnaire(titre?: string | null, description?: string | null): string[] {
+  return Array.from(new Set([...chercherTous(normaliser(titre)), ...chercherTous(normaliser(description))]));
 }
 
 /** Emoji choisi automatiquement : titre d'abord, puis description, sinon 🎁. */
 export function emojiAutomatique(titre?: string | null, description?: string | null): string {
-  return chercher(normaliser(titre)) ?? chercher(normaliser(description)) ?? EMOJI_PAR_DEFAUT;
+  // 🎁 dans le dictionnaire veut dire « cadeau en général » (coffret, cadeau...) : un mot plus précis passe devant.
+  const precis = (t: string) => chercherTous(normaliser(t)).find(e => e !== EMOJI_PAR_DEFAUT);
+  return (titre ? precis(titre) : undefined) ?? (description ? precis(description) : undefined) ?? EMOJI_PAR_DEFAUT;
 }
 
 /** Emoji affiché : le choix manuel du propriétaire s'il existe, sinon le choix automatique. */
