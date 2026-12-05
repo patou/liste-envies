@@ -29,6 +29,7 @@ import { HtmlEditorComponent } from "../../shared/html-editor/html-editor.compon
 import { ImgFormComponent } from "../../shared/img-form/img-form.component";
 import { LinksFormComponent } from "../../shared/links-form/links-form.component";
 import { MatButton } from "@angular/material/button";
+import { EMOJIS_PROPOSES } from "../../shared/wish-emoji/wish-emoji";
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -61,6 +62,7 @@ export class WishEditComponent implements OnInit {
 
   public wishItem: WishItem;
   public isAddWhish: boolean;
+  public readonly emojisProposes = EMOJIS_PROPOSES;
 
   ngOnInit() {
     if (this.data) {
@@ -93,6 +95,11 @@ export class WishEditComponent implements OnInit {
 
   updateEditWish() {
     this.dialogRef.close(this.wishItem);
+  }
+
+  /** null = choix automatique. */
+  choisirEmoji(emoji: string | null) {
+    this.wishItem.emoji = emoji;
   }
 
   updatesPictures($event: string[]) {

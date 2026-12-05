@@ -61,6 +61,31 @@
       (onChange)="updatesPictures($event)"
     />
   </div>
+  <div class="emoji-picker">
+    <h5>Emoji (affiché à la place de la photo, si l'envie n'a pas d'image)</h5>
+    <div class="emoji-picker-list" role="group" aria-label="Choix de l'emoji">
+      <button
+        type="button"
+        class="emoji-choice emoji-auto"
+        [class.selected]="!wishItem.emoji"
+        [attr.aria-pressed]="!wishItem.emoji"
+        (click)="choisirEmoji(null)"
+      >
+        Automatique
+      </button>
+      @for (e of emojisProposes; track e) {
+        <button
+          type="button"
+          class="emoji-choice"
+          [class.selected]="wishItem.emoji === e"
+          [attr.aria-pressed]="wishItem.emoji === e"
+          (click)="choisirEmoji(e)"
+        >
+          {{ e }}
+        </button>
+      }
+    </div>
+  </div>
   <div>
     <h5>Liens</h5>
     <app-links-form [urls]="wishItem.urls" (onChange)="updatesLinks($event)" />

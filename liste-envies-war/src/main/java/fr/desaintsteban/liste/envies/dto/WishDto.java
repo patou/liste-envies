@@ -40,6 +40,8 @@ public class WishDto {
 
     private int rating;
 
+    private String emoji;
+
     public WishDto() {
     }
 
@@ -170,6 +172,14 @@ public class WishDto {
 
     public void setComments(List<CommentDto> comments) {
         this.comments = comments;
+    }
+
+    public String getEmoji() {
+        return emoji;
+    }
+
+    public void setEmoji(String emoji) {
+        this.emoji = emoji;
     }
 
     public int getRating() {
