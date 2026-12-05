@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { RevealOnScrollDirective } from "./reveal-on-scroll.directive";
+import { RevealOnScrollDirective, reinitialiserLot } from "./reveal-on-scroll.directive";
 
 @Component({ imports: [RevealOnScrollDirective], template: `<div appRevealOnScroll>x</div>` })
 class HoteComponent {}
@@ -52,6 +52,7 @@ describe("RevealOnScrollDirective", () => {
     expect(div.classList.contains("reveal-pending")).toBe(false);
   });
   it("cartes révélées dans le même lot : décalage croissant, plafonné", () => {
+    reinitialiserLot();
     const rappels: any[] = [];
     vi.stubGlobal("matchMedia", () => ({ matches: false }));
     vi.stubGlobal("IntersectionObserver", class { constructor(c: any) { rappels.push(c); } observe() {} disconnect() {} });
