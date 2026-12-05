@@ -184,10 +184,17 @@ export class EmojiPickerDialogComponent implements OnInit {
     }
   }
 
+  /** Sections mémorisées entre deux événements de défilement, recalculées si le DOM change (chargement du catalogue). */
+  private sectionsEnCache: HTMLElement[] = [];
+
   surDefilement() {
     const zone = this.defilement()?.nativeElement;
     if (!zone || this.recherche()) return;
-    const sections = Array.from(zone.querySelectorAll<HTMLElement>("section[data-cle]"));
+    // Un querySelectorAll à chaque événement de défilement coûte cher ; les sections ne changent qu'au chargement.
+    if (this.sectionsEnCache.length === 0 || !this.sectionsEnCache[0].isConnected) {
+      this.sectionsEnCache = Array.from(zone.querySelectorAll<HTMLElement>("section[data-cle]"));
+    }
+    const sections = this.sectionsEnCache;
     let courante = sections[0]?.dataset["cle"] ?? "";
     for (const s of sections) {
       if (s.offsetTop <= zone.scrollTop + 8) courante = s.dataset["cle"] ?? courante;

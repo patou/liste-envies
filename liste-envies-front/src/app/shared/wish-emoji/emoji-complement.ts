@@ -45,6 +45,10 @@ function charger(): Promise<EntreeEmoji[]> {
       return donnees
         .filter(e => e.group !== undefined && GROUPES_UTILES.has(e.group))
         .map(e => ({ emoji: e.unicode, order: e.order, label: new Set(mots(e.label)), tags: new Set((e.tags ?? []).flatMap(t => mots(t))) }));
+    }).catch(err => {
+      // En cas d'échec du chargement, la promesse rejetée n'est pas conservée : les appels suivants réessaient.
+      index = null;
+      throw err;
     });
   }
   return index;
@@ -73,7 +77,6 @@ export async function emojiComplement(
     }
     return meilleur && meilleurScore >= SEUIL ? meilleur.emoji : null;
   } catch {
-    index = null;
     return null;
   }
 }
@@ -112,7 +115,6 @@ export async function candidatsComplement(
       l.sort((a, b) => b.score - a.score || a.e.order - b.e.order).map(x => x.e.emoji);
     return { stricts: trier(stricts), larges: trier(larges) };
   } catch {
-    index = null;
     return { stricts: [], larges: [] };
   }
 }

@@ -170,11 +170,16 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   constructor() {
-    effect(() => {
+    effect(onCleanup => {
       const envie = this.wishItem();
       // L'emoji est affiché au début du titre de toutes les cartes : le complément emojibase sert donc aussi aux cartes avec photo.
       if (!envie?.emoji?.trim() && this.emojiBase() === EMOJI_PAR_DEFAUT) {
-        emojiComplement(envie?.label, envie?.description).then(e => this.emojiDonnees.set(e));
+        // Si l'envie change avant la fin du chargement, le résultat obsolète est ignoré.
+        let obsolete = false;
+        onCleanup(() => (obsolete = true));
+        emojiComplement(envie?.label, envie?.description).then(e => {
+          if (!obsolete) this.emojiDonnees.set(e);
+        });
       } else {
         this.emojiDonnees.set(null);
       }
