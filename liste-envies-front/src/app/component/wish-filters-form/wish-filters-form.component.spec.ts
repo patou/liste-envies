@@ -77,6 +77,18 @@ describe("WishFiltersFormComponent (filtres et tri sur les vraies envies du stor
     expect((await visible()).length).toBe(3);
   });
 
+  it("recherche : filtre dès la saisie dans le champ, sans attendre la perte du focus", async () => {
+    const input: HTMLInputElement = fixture.nativeElement.querySelector(
+      'input[formControlName="search"]'
+    );
+    input.value = "vélo";
+    input.dispatchEvent(new Event("input"));
+    expect(await visible()).toEqual([1]);
+    input.value = "";
+    input.dispatchEvent(new Event("input"));
+    expect((await visible()).length).toBe(3);
+  });
+
   it("tri : change l'ordre et l'état du service", async () => {
     cmp.filtersForm.controls.sort.setValue("-date");
     expect(wishService.getSort()).toBe("-date");
