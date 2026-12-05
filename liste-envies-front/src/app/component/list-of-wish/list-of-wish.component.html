@@ -1,9 +1,9 @@
-<div class="row list-of-wish">
-  @for (colItems of columns; track trackColumn($index, colItems)) {
-    <div class="col-4 wishitems-columns">
-      @for (wishItem of colItems | async; track trackByFn($index, wishItem)) {
-        <app-wish-card [wishItem]="wishItem" [readOnly]="demo()" />
-      }
-    </div>
+<div class="wish-grid" data-testid="wish-grid">
+  @for (wishItem of items$ | async; track trackByFn($index, wishItem)) {
+    <app-wish-card
+      class="wish-grid-item"
+      [wishItem]="wishItem"
+      [readOnly]="demo()"
+    />
   }
 </div>

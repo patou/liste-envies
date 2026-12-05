@@ -1,58 +1,49 @@
-.dynamic-grid {
-  position: relative;
-  display: block;
-}
-.dynamic-grid.angular-grid {
-  display: block;
-}
-.grid {
-  border: 1px solid #cccccc;
-  //position: absolute;
-  list-style: none;
-  //background: #ffffff;
-  box-sizing: border-box;
-  -moz-box-sizing: border-box;
-  -webkit-transition: all 0.6s ease-out;
-  transition: all 0.6s ease-out;
-  overflow: hidden;
-  width: 300px;
-  height: 600px;
-}
-.grid-img {
-  width: 100%;
-  vertical-align: middle;
-  -webkit-transition: opacity 0.6s ease-out;
-  transition: opacity 0.6s ease-out;
-  background-color: #fff;
-  opacity: 0;
-  visibility: hidden;
-}
-.grid-img.img-loaded {
-  visibility: visible;
-  opacity: 1;
-}
+// Grille masonry : une seule grille, les tuiles se rangent dans la colonne la plus courte.
+// Natif : `display: grid-lanes` (Safari 26.4+). Ailleurs : polyfill (voir shared/grid-lanes),
+// et, sans JavaScript, repli en colonnes CSS.
+$gap: 16px;
 
-.wishitems-columns {
-  padding: 10px;
-}
-
-.wishitems-columns:first-child {
-  padding-left: 0;
-}
-
-.wishitems-columns:last-child {
-  padding-right: 0;
-}
-
-.list-of-wish {
+.wish-grid {
   margin-top: 10px;
-}
-// responsive
-@import "wire.css/src/scss/_config";
-@import "wire.css/src/scss/base/_mixins";
+  --grid-lanes-polyfill: 1;
+  // l'espace vertical vient déjà de la marge basse de la carte (20px)
+  column-gap: $gap;
+  row-gap: 0;
+  grid-template-columns: repeat(5, 1fr);
 
-@include mq(small) {
-  .wishitems-columns {
-    padding: 0;
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(3, 1fr);
   }
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@supports (display: grid-lanes) {
+  .wish-grid {
+    display: grid-lanes;
+  }
+}
+
+// Repli : colonnes CSS, tant que le polyfill n'a pas pris la main.
+@supports not (display: grid-lanes) {
+  .wish-grid:not([data-grid-lanes-polyfilled]) {
+    display: block;
+    column-count: 5;
+    column-gap: $gap;
+    @media (max-width: 1200px) {
+      column-count: 3;
+    }
+    @media (max-width: 640px) {
+      column-count: 1;
+    }
+    .wish-grid-item {
+      break-inside: avoid;
+    }
+  }
+}
+
+.wish-grid-item {
+  display: block;
+  min-width: 0;
 }
