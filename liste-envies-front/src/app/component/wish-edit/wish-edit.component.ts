@@ -2,6 +2,8 @@ import {
   Component,
   Input,
   OnInit,
+  OnDestroy,
+  signal,
   inject,
   ChangeDetectionStrategy
 } from "@angular/core";
@@ -29,6 +31,8 @@ import { HtmlEditorComponent } from "../../shared/html-editor/html-editor.compon
 import { ImgFormComponent } from "../../shared/img-form/img-form.component";
 import { LinksFormComponent } from "../../shared/links-form/links-form.component";
 import { MatButton } from "@angular/material/button";
+import { EMOJIS_PROPOSES } from "../../shared/wish-emoji/wish-emoji";
+import { suggestionsEmoji, suggestionsEmojiRapides } from "../../shared/wish-emoji/emoji-suggestions";
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -55,12 +59,18 @@ import { MatButton } from "@angular/material/button";
     MatButton
   ]
 })
-export class WishEditComponent implements OnInit {
+export class WishEditComponent implements OnInit, OnDestroy {
   dialogRef = inject<MatDialogRef<WishEditComponent>>(MatDialogRef);
   data = inject(MAT_DIALOG_DATA);
 
   public wishItem: WishItem;
   public isAddWhish: boolean;
+  public readonly emojisProposes = EMOJIS_PROPOSES;
+  /** Emojis proches du texte saisi : le premier est le choix automatique. Mis à jour à la frappe. */
+  public readonly suggestions = signal<string[]>([]);
+  public readonly plusOuvert = signal(false);
+  private minuteurSuggestions: ReturnType<typeof setTimeout> | undefined;
+  private versionSuggestions = 0;
 
   ngOnInit() {
     if (this.data) {
@@ -85,6 +95,32 @@ export class WishEditComponent implements OnInit {
         rating: 0
       };
     }
+    this.majSuggestions();
+  }
+
+  ngOnDestroy() {
+    clearTimeout(this.minuteurSuggestions);
+    this.versionSuggestions++;
+  }
+
+  /** Recalcule les suggestions : tout de suite avec le dictionnaire, puis avec emojibase (chargé à la demande). */
+  majSuggestions() {
+    const titre = this.wishItem.label;
+    const description = this.wishItem.description;
+    const version = ++this.versionSuggestions;
+    this.suggestions.set(suggestionsEmojiRapides(titre, description));
+    clearTimeout(this.minuteurSuggestions);
+    this.minuteurSuggestions = setTimeout(async () => {
+      const liste = await suggestionsEmoji(titre, description);
+      if (version === this.versionSuggestions) this.suggestions.set(liste);
+    }, 250);
+  }
+
+  /** Suggestions, plus le choix manuel actuel s'il n'en fait pas partie (il reste visible et modifiable). */
+  listeAffichee(): string[] {
+    const liste = this.suggestions();
+    const choix = this.wishItem.emoji;
+    return choix && !liste.includes(choix) ? [...liste, choix] : liste;
   }
 
   cancelEditWish() {
@@ -93,6 +129,11 @@ export class WishEditComponent implements OnInit {
 
   updateEditWish() {
     this.dialogRef.close(this.wishItem);
+  }
+
+  /** null = choix automatique. */
+  choisirEmoji(emoji: string | null) {
+    this.wishItem.emoji = emoji;
   }
 
   updatesPictures($event: string[]) {

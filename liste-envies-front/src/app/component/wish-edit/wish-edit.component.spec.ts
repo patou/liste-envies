@@ -77,4 +77,52 @@ describe("WishEditComponent (ajout et édition d'une envie, rendu et interaction
       urls: [{ url: "https://x.fr", name: "x" }]
     });
   });
+  it("emoji : le premier choix est « Automatique », un autre choix est renvoyé avec l'envie, et « Automatique » le retire", async () => {
+    const f = await render({ id: 4, label: "Chien de traîneau" });
+    const choix = () => Array.from(f.nativeElement.querySelectorAll(".emoji-picker-list button.emoji-choice")) as HTMLButtonElement[];
+    expect(choix()[0].textContent).toContain("Automatique");
+    expect(choix()[0].textContent).toContain("🐶");
+    expect(choix()[0].classList.contains("selected")).toBe(true);
+    // « Plus d'emojis » ouvre la liste complète
+    (f.nativeElement.querySelector("button.emoji-plus") as HTMLButtonElement).click();
+    f.detectChanges();
+    const musique = choix().find(b => b.textContent!.trim() === "🎵")!;
+    musique.click();
+    f.detectChanges();
+    expect(f.componentInstance.wishItem.emoji).toBe("🎵");
+    expect(musique.classList.contains("selected")).toBe(true);
+    byText(f, "Modifier").click();
+    expect(dialogRef.close.mock.calls[0][0]).toMatchObject({ id: 4, emoji: "🎵" });
+    choix()[0].click();
+    expect(f.componentInstance.wishItem.emoji).toBeNull();
+  });
+
+  it("emoji : les suggestions suivent le titre saisi, le premier reste le choix automatique", async () => {
+    vi.useFakeTimers();
+    try {
+      const f = await render(null);
+      f.componentInstance.wishItem.label = "Raquette de tennis";
+      f.componentInstance.majSuggestions();
+      expect(f.componentInstance.suggestions()[0]).toBe("🎾");
+      f.componentInstance.wishItem.label = "Guitare électrique";
+      f.componentInstance.majSuggestions();
+      expect(f.componentInstance.suggestions()[0]).toBe("🎸");
+      await vi.advanceTimersByTimeAsync(400);
+      expect(f.componentInstance.suggestions()[0]).toBe("🎸");
+      expect(new Set(f.componentInstance.suggestions()).size).toBe(f.componentInstance.suggestions().length);
+      expect(f.componentInstance.suggestions().length).toBeLessThanOrEqual(10);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("emoji : le choix manuel absent des suggestions reste affiché et sélectionné", async () => {
+    const f = await render({ id: 5, label: "Vélo", emoji: "🔥" });
+    expect(f.componentInstance.listeAffichee()).toContain("🔥");
+  });
+
+  it("emoji : une envie existante sans emoji reste sans emoji (rien n'est imposé)", async () => {
+    const f = await render({ id: 9, label: "Livre" });
+    expect(f.componentInstance.wishItem.emoji).toBeUndefined();
+  });
 });

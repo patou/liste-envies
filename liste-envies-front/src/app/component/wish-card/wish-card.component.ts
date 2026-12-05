@@ -9,7 +9,10 @@ import {
   OnInit,
   SimpleChanges,
   ViewChild,
-  input
+  input,
+  computed,
+  effect,
+  signal
 } from "@angular/core";
 import { WishItem } from "../../models/WishItem";
 import { register as registerSwiper } from "swiper/element/bundle";
@@ -71,6 +74,12 @@ import {
 import { HtmlEditorComponent } from "../../shared/html-editor/html-editor.component";
 import { MomentModule } from "ngx-moment";
 import { TruncatePipe } from "../../shared/pipes/truncate.pipe";
+import {
+  couleurFond,
+  EMOJI_PAR_DEFAUT,
+  emojiPourEnvie
+} from "../../shared/wish-emoji/wish-emoji";
+import { emojiComplement } from "../../shared/wish-emoji/emoji-complement";
 
 @Component({
   selector: "app-wish-card",
@@ -139,6 +148,24 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   public readonly wishItem = input<WishItem>(undefined);
 
   readonly readOnly = input<boolean>(undefined);
+
+  /** Emoji de la tuile des envies sans photo : choix manuel, sinon dictionnaire, sinon données emojibase. */
+  private readonly emojiDonnees = signal<string | null>(null);
+  readonly emojiBase = computed(() => emojiPourEnvie(this.wishItem() ?? {}));
+  readonly emojiTuile = computed(() => this.emojiDonnees() ?? this.emojiBase());
+  readonly couleurTuile = computed(() => couleurFond(this.wishItem()?.label));
+
+  constructor() {
+    effect(() => {
+      const envie = this.wishItem();
+      const sansPhoto = !envie?.pictures || envie.pictures.length === 0;
+      if (sansPhoto && !envie?.emoji?.trim() && this.emojiBase() === EMOJI_PAR_DEFAUT) {
+        emojiComplement(envie?.label, envie?.description).then(e => this.emojiDonnees.set(e));
+      } else {
+        this.emojiDonnees.set(null);
+      }
+    });
+  }
   //@Input() public wishID: number;
   edit = false;
 

@@ -133,6 +133,15 @@
           class="border"
         />
       </div>
+    } @else {
+      <div
+        class="emoji-tile"
+        role="img"
+        [attr.aria-label]="'Illustration : ' + emojiTuile()"
+        [style.background]="couleurTuile()"
+      >
+        <span aria-hidden="true">{{ emojiTuile() }}</span>
+      </div>
     }
   }
 

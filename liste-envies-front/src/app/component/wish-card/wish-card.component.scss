@@ -657,3 +657,14 @@ div.material-icons.form-control-feedback {
     }
   }
 }
+
+// Envie sans photo : emoji sur fond coloré (stable, dérivé du titre).
+.wish-card .emoji-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 140px;
+  font-size: 72px;
+  line-height: 1;
+  user-select: none;
+}
