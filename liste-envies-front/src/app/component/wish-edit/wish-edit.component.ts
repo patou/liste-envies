@@ -7,10 +7,12 @@ import {
   inject,
   ChangeDetectionStrategy
 } from "@angular/core";
+import { EmojiPickerDialogComponent } from "../emoji-picker-dialog/emoji-picker-dialog.component";
 import { UrlsEntity, WishItem } from "../../models/WishItem";
 import {
   MAT_DIALOG_DATA,
   MatDialogRef,
+  MatDialog,
   MatDialogTitle,
   MatDialogContent,
   MatDialogActions
@@ -31,7 +33,7 @@ import { HtmlEditorComponent } from "../../shared/html-editor/html-editor.compon
 import { ImgFormComponent } from "../../shared/img-form/img-form.component";
 import { LinksFormComponent } from "../../shared/links-form/links-form.component";
 import { MatButton } from "@angular/material/button";
-import { EMOJIS_PROPOSES, EMOJIS_GENERIQUES } from "../../shared/wish-emoji/wish-emoji";
+import { EMOJIS_GENERIQUES } from "../../shared/wish-emoji/wish-emoji";
 import { suggestionsEmoji, suggestionsEmojiRapides } from "../../shared/wish-emoji/emoji-suggestions";
 
 @Component({
@@ -65,10 +67,9 @@ export class WishEditComponent implements OnInit, OnDestroy {
 
   public wishItem: WishItem;
   public isAddWhish: boolean;
-  public readonly emojisProposes = EMOJIS_PROPOSES;
   /** Emojis proches du texte saisi : le premier est le choix automatique. Mis à jour à la frappe. */
   public readonly suggestions = signal<string[]>([]);
-  public readonly plusOuvert = signal(false);
+  private readonly dialog = inject(MatDialog);
   private minuteurSuggestions: ReturnType<typeof setTimeout> | undefined;
   private versionSuggestions = 0;
 
@@ -144,6 +145,22 @@ export class WishEditComponent implements OnInit, OnDestroy {
 
   updateEditWish() {
     this.dialogRef.close(this.wishItem);
+  }
+
+  /** Ouvre le sélecteur complet (recherche, catégories) dans une fenêtre flottante. */
+  ouvrirSelecteur() {
+    this.dialog
+      .open(EmojiPickerDialogComponent, {
+        data: { selection: this.wishItem.emoji ?? null },
+        width: "420px",
+        maxWidth: "96vw",
+        autoFocus: false,
+        ariaLabel: "Choisir un emoji"
+      })
+      .afterClosed()
+      .subscribe((emoji?: string) => {
+        if (emoji) this.choisirEmoji(emoji);
+      });
   }
 
   /** null = choix automatique. */

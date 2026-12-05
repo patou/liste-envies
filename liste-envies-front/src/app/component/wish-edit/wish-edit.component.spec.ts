@@ -1,3 +1,4 @@
+import { of } from "rxjs";
 import "../../testing/dom-polyfills";
 import { TestBed } from "@angular/core/testing";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
@@ -84,14 +85,12 @@ describe("WishEditComponent (ajout et édition d'une envie, rendu et interaction
     expect(choix()[0].textContent!.trim()).toBe("🐶");
     expect(choix()[0].getAttribute("aria-pressed")).toBe("true");
     expect(choix()[0].classList.contains("selected")).toBe(true);
-    // « Plus d'emojis » ouvre la liste complète
+    // le bouton ouvre le sélecteur complet ; le choix revient dans l'envie
+    const ouvrir = vi.spyOn((f.componentInstance as any).dialog, "open").mockReturnValue({ afterClosed: () => of("🎵") } as any);
     (f.nativeElement.querySelector("button.emoji-plus") as HTMLButtonElement).click();
     f.detectChanges();
-    const musique = choix().find(b => b.textContent!.trim() === "🎵")!;
-    musique.click();
-    f.detectChanges();
+    expect(ouvrir).toHaveBeenCalled();
     expect(f.componentInstance.wishItem.emoji).toBe("🎵");
-    expect(musique.classList.contains("selected")).toBe(true);
     byText(f, "Modifier").click();
     expect(dialogRef.close.mock.calls[0][0]).toMatchObject({ id: 4, emoji: "🎵" });
     choix()[0].click();

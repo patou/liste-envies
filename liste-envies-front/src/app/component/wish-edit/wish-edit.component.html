@@ -92,27 +92,12 @@
         class="emoji-plus"
         aria-label="Choisir un autre emoji"
         title="Choisir un autre emoji"
-        [attr.aria-expanded]="plusOuvert()"
-        (click)="plusOuvert.set(!plusOuvert())"
+        aria-haspopup="dialog"
+        (click)="ouvrirSelecteur()"
       >
         <mat-icon>add_reaction</mat-icon>
       </button>
     </div>
-    @if (plusOuvert()) {
-      <div class="emoji-picker-list emoji-picker-plus" role="group" aria-label="Autres emojis">
-        @for (e of emojisProposes; track e) {
-          <button
-            type="button"
-            class="emoji-choice"
-            [class.selected]="wishItem.emoji === e"
-            [attr.aria-pressed]="wishItem.emoji === e"
-            (click)="choisirEmoji(e)"
-          >
-            {{ e }}
-          </button>
-        }
-      </div>
-    }
   </div>
   <div>
     <h5>Liens</h5>
