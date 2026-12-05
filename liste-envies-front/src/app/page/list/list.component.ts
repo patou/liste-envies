@@ -127,7 +127,6 @@ export class ListComponent implements OnInit {
   private snackBar = inject(MatSnackBar);
   private breakpointObserver = inject(BreakpointObserver);
 
-  listItems: Observable<WishItem[]>;
 
   whishList$: Observable<WishList>;
 
@@ -154,7 +153,6 @@ export class ListComponent implements OnInit {
     this.userAuth = this.auth.user;
 
     if (this.demo()) {
-      this.listItems = this.demoWishQuery.selectAll();
       this.loading$ = this.demoWishQuery.selectLoading();
 
       return;
@@ -177,7 +175,6 @@ export class ListComponent implements OnInit {
         }
       });
 
-    this.listItems = this.wishQuery.selectAll();
     this.loading$ = this.wishQuery.selectLoading();
 
     this.userAuth.pipe(skip(1), untilDestroyed(this)).subscribe(value => {

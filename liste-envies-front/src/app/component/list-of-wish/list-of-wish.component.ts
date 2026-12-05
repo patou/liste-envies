@@ -43,8 +43,6 @@ export class ListOfWishComponent implements OnInit, OnChanges {
   animateItems: any;
   animateColumn: any;
 
-  public readonly list = input<Observable<WishItem[]>>(undefined);
-
   public readonly nbrColumns = input(3);
   public columns: Observable<WishItem[]>[];
 

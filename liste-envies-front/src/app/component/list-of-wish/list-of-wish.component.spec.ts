@@ -52,7 +52,6 @@ describe("ListOfWishComponent + WishCard (rendu des envies et actions, API simul
     const wishService = TestBed.inject(WishService);
     wishService.displayActive();
     fixture = TestBed.createComponent(ListOfWishComponent);
-    fixture.componentRef.setInput("list", wishService.selectAllByFilters({} as any));
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
