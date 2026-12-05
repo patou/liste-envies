@@ -30,7 +30,7 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, MatIconModule],
   template: `
-    <div class="ep" role="dialog" aria-label="Choisir un emoji">
+    <div class="ep">
       <div class="ep-recherche">
         <mat-icon aria-hidden="true">search</mat-icon>
         <input
