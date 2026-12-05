@@ -9,6 +9,13 @@ export const DECALAGE_MAX_MS = 600;
 let rangDansLeLot = 0;
 let minuteurLot: ReturnType<typeof setTimeout> | undefined;
 
+/** Remet le lot à zéro (utile aux tests). */
+export function reinitialiserLot() {
+  rangDansLeLot = 0;
+  if (minuteurLot) clearTimeout(minuteurLot);
+  minuteurLot = undefined;
+}
+
 function prochainDelai(): number {
   const delai = Math.min(rangDansLeLot * DECALAGE_MS, DECALAGE_MAX_MS);
   rangDansLeLot++;
