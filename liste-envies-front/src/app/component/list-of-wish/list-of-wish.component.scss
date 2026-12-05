@@ -44,6 +44,9 @@ $gap: 16px;
 }
 
 .wish-grid-item {
+  // la propriété personnalisée est héritée : sans cette remise à zéro, le polyfill
+  // traiterait aussi les descendants (boutons, etc.) comme des grilles.
+  --grid-lanes-polyfill: 0;
   display: block;
   min-width: 0;
 }
