@@ -133,7 +133,11 @@ describe("AddUpdateListComponent : rendu réel du formulaire (API simulée, aucu
 
   it("éditeur de description : Quill est initialisé dès l'ouverture de la page de création", async () => {
     await fixture.whenStable();
-    detect();
+    // Quill s'initialise de façon asynchrone, hors du suivi de stabilité (sans zone.js).
+    await vi.waitFor(() => {
+      detect();
+      expect(root().querySelector("app-html-editor .ql-container")).toBeTruthy();
+    });
     expect(root().querySelector("app-html-editor .ql-container")).toBeTruthy();
     expect(root().querySelector("app-html-editor .ql-editor")).toBeTruthy();
   });
