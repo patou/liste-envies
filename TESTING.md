@@ -6,7 +6,7 @@ Trois niveaux de tests, tous exécutés par la CI GitHub Actions.
 | --- | --- | --- | --- |
 | Unitaires front | `liste-envies-front/src/**/*.spec.ts` | Vitest via `ng test` (jsdom) | `ci.yml`, à chaque push |
 | Unitaires back | `liste-envies-war/src/test/java/` | JUnit, émulateur Datastore local | `ci.yml`, à chaque push (`mvn clean test`) |
-| Bout en bout (e2e) | `liste-envies-front/e2e/tests/*.spec.ts` | Playwright (Chromium) | `e2e.yml` sur chaque PR, `e2e-zoneless.yml` chaque nuit |
+| Bout en bout (e2e) | `liste-envies-front/e2e/tests/*.spec.ts` | Playwright (Chromium) | `e2e.yml` sur chaque PR |
 
 ## Tests unitaires du front
 
@@ -63,7 +63,7 @@ Prérequis : JDK 25, Maven, Node 26. La pile est lente à démarrer en local : l
 ### CI et rapport
 
 - `e2e.yml` : sur chaque PR, build, pile, tests. Le rapport Playwright est joint au run (artefact), publié sur GitHub Pages (`https://patou.github.io/liste-envies/pr-<numéro>/`) et résumé dans un commentaire de la PR. Le démarrage de la pile est relancé jusqu'à 3 fois (erreur Maven transitoire).
-- `e2e-zoneless.yml` : la même suite sur un front construit sans zone.js, chaque nuit et quand son propre fichier change. Filet de sécurité avant la migration zoneless.
+- L'application est zoneless (plus de zone.js, `provideZonelessChangeDetection`) : `e2e.yml` teste donc directement ce mode. Une donnée qui change sans que l'écran se mette à jour est un bug de détection de changements (signal, `async`, `markForCheck`).
 - Un échec e2e se lit dans le rapport (trace, capture, vidéo de chaque étape) : ouvrir le lien de la PR plutôt que de relancer à l'aveugle.
 
 ## Skills pour les assistants

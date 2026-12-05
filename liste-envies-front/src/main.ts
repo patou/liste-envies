@@ -1,6 +1,6 @@
 import {
   enableProdMode,
-  provideZoneChangeDetection,
+  provideZonelessChangeDetection,
   LOCALE_ID,
   provideAppInitializer,
   inject
@@ -40,7 +40,7 @@ if (environment.production) {
 
 bootstrapApplication(AppComponent, {
   providers: [
-    provideZoneChangeDetection(),
+    provideZonelessChangeDetection(),
     uiProviders,
     AuthService,
     provideFirebaseApp(() => app),
