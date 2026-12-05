@@ -90,7 +90,7 @@ import {
             </section>
           }
           @for (g of groupes(); track g.cle) {
-            <section class="ep-section ep-section-lourde" [attr.data-cle]="g.cle">
+            <section class="ep-section" [attr.data-cle]="g.cle">
               <h6>{{ g.titre }}</h6>
               <div class="ep-grille" role="group" [attr.aria-label]="g.titre">
                 @for (e of g.emojis; track e.emoji) {
@@ -111,11 +111,10 @@ import {
       .ep-input { flex: 1; min-width: 0; border: 0; outline: 0; font-size: 16px; background: transparent; }
       .ep-fermer { border: 0; background: transparent; cursor: pointer; display: inline-flex; padding: 4px; border-radius: 50%; }
       .ep-categories { display: flex; justify-content: space-between; padding: 4px 12px 0; border-bottom: 1px solid #e0e0e0; flex: none; }
-      .ep-cat { flex: 1; height: 44px; font-size: 20px; border: 0; border-bottom: 3px solid transparent; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; filter: grayscale(0.7); }
+      .ep-cat { flex: 1 1 0; min-width: 0; padding: 0; height: 44px; font-size: 18px; border: 0; border-bottom: 3px solid transparent; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; filter: grayscale(0.7); }
       .ep-cat.actif { border-bottom-color: #1976d2; filter: none; }
       .ep-liste { flex: 1; overflow-y: auto; padding: 0 12px 12px; position: relative; }
       .ep-section h6 { margin: 12px 0 6px; font-size: 12px; font-weight: 600; color: #5f6368; text-transform: uppercase; position: sticky; top: 0; background: #fff; padding: 4px 0; z-index: 1; }
-      .ep-section-lourde { content-visibility: auto; contain-intrinsic-size: auto 600px; }
       .ep-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 2px; }
       .ep-emoji { height: 40px; font-size: 24px; line-height: 1; border: 2px solid transparent; border-radius: 8px; background: transparent; cursor: pointer; padding: 0; }
       .ep-emoji:hover, .ep-emoji:focus-visible { background: #eee; outline: 0; }
