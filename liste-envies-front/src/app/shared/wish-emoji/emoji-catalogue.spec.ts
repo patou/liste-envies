@@ -25,4 +25,13 @@ describe("emoji-catalogue", () => {
     expect(rechercherEmojis(g, "  ")).toEqual([]);
     expect(rechercherEmojis(g, "zzzqqq")).toEqual([]);
   });
+  it("accents : avec ou sans accent, même résultat (école, été, ÉCOLE, bébé)", async () => {
+    const g = await chargerCatalogue();
+    const liste = (q: string) => rechercherEmojis(g, q).map(e => e.emoji);
+    for (const [avec, sans] of [["école", "ecole"], ["été", "ete"], ["ÉCOLE", "ecole"], ["bébé", "bebe"], ["  École  ", "ecole"]]) {
+      expect(liste(avec).length).toBeGreaterThan(0);
+      expect(liste(avec)).toEqual(liste(sans));
+    }
+    expect(liste("école")).toContain("🏫");
+  });
 });
