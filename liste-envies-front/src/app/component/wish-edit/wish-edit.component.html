@@ -71,41 +71,31 @@
   <div class="emoji-picker">
     <h5>Emoji (affiché à la place de la photo, si l'envie n'a pas d'image)</h5>
     <p class="emoji-aide">
-      Proposés d'après ce que vous écrivez. Le premier est choisi
-      automatiquement, touchez-en un autre pour le changer.
+      Proposés d'après ce que vous écrivez. Le premier est choisi d'office,
+      touchez-en un autre pour le changer.
     </p>
     <div class="emoji-picker-list" role="group" aria-label="Emojis proposés">
       @for (e of listeAffichee(); track e; let i = $index) {
-        @if (i === 0) {
-          <button
-            type="button"
-            class="emoji-choice emoji-auto"
-            [class.selected]="!wishItem.emoji"
-            [attr.aria-pressed]="!wishItem.emoji"
-            (click)="choisirEmoji(null)"
-          >
-            <span class="emoji-grand">{{ e }}</span>
-            <span class="emoji-etiquette">Automatique</span>
-          </button>
-        } @else {
-          <button
-            type="button"
-            class="emoji-choice"
-            [class.selected]="wishItem.emoji === e"
-            [attr.aria-pressed]="wishItem.emoji === e"
-            (click)="choisirEmoji(e)"
-          >
-            {{ e }}
-          </button>
-        }
+        <button
+          type="button"
+          class="emoji-choice"
+          [class.selected]="estSelectionne(e, i)"
+          [attr.aria-pressed]="estSelectionne(e, i)"
+          [attr.aria-label]="i === 0 ? 'Choix automatique : ' + e : null"
+          (click)="choisirDansListe(e, i)"
+        >
+          {{ e }}
+        </button>
       }
       <button
         type="button"
         class="emoji-plus"
+        aria-label="Choisir un autre emoji"
+        title="Choisir un autre emoji"
         [attr.aria-expanded]="plusOuvert()"
         (click)="plusOuvert.set(!plusOuvert())"
       >
-        {{ plusOuvert() ? "Moins" : "Plus d'emojis" }}
+        <mat-icon>add_reaction</mat-icon>
       </button>
     </div>
     @if (plusOuvert()) {

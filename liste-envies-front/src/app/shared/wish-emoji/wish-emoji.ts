@@ -133,6 +133,9 @@ const MOTS: [string, string[]][] = [
 ];
 
 /** Emoji proposés dans le sélecteur du propriétaire. */
+/** Emojis génériques proposés à la suite des suggestions. */
+export const EMOJIS_GENERIQUES: string[] = ["🎁", "🎉", "⭐", "❤️"];
+
 export const EMOJIS_PROPOSES: string[] = [
   "🎁", "📚", "🎬", "🎵", "🎧", "🎸", "🎨", "📷",
   "🎮", "🎲", "🧩", "🧸", "🍼", "🚗", "🚴", "⚽",

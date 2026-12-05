@@ -158,8 +158,8 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   constructor() {
     effect(() => {
       const envie = this.wishItem();
-      const sansPhoto = !envie?.pictures || envie.pictures.length === 0;
-      if (sansPhoto && !envie?.emoji?.trim() && this.emojiBase() === EMOJI_PAR_DEFAUT) {
+      // L'emoji est affiché au début du titre de toutes les cartes : le complément emojibase sert donc aussi aux cartes avec photo.
+      if (!envie?.emoji?.trim() && this.emojiBase() === EMOJI_PAR_DEFAUT) {
         emojiComplement(envie?.label, envie?.description).then(e => this.emojiDonnees.set(e));
       } else {
         this.emojiDonnees.set(null);

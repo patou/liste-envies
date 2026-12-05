@@ -31,7 +31,7 @@ import { HtmlEditorComponent } from "../../shared/html-editor/html-editor.compon
 import { ImgFormComponent } from "../../shared/img-form/img-form.component";
 import { LinksFormComponent } from "../../shared/links-form/links-form.component";
 import { MatButton } from "@angular/material/button";
-import { EMOJIS_PROPOSES } from "../../shared/wish-emoji/wish-emoji";
+import { EMOJIS_PROPOSES, EMOJIS_GENERIQUES } from "../../shared/wish-emoji/wish-emoji";
 import { suggestionsEmoji, suggestionsEmojiRapides } from "../../shared/wish-emoji/emoji-suggestions";
 
 @Component({
@@ -116,11 +116,26 @@ export class WishEditComponent implements OnInit, OnDestroy {
     }, 250);
   }
 
-  /** Suggestions, plus le choix manuel actuel s'il n'en fait pas partie (il reste visible et modifiable). */
+  /**
+   * Suggestions suivies de quelques emojis génériques, plus le choix manuel actuel s'il n'en fait pas partie
+   * (il reste visible et modifiable). Le premier est le choix automatique.
+   */
   listeAffichee(): string[] {
-    const liste = this.suggestions();
+    const liste = [...this.suggestions()];
+    for (const e of EMOJIS_GENERIQUES) if (!liste.includes(e)) liste.push(e);
     const choix = this.wishItem.emoji;
-    return choix && !liste.includes(choix) ? [...liste, choix] : liste;
+    if (choix && !liste.includes(choix)) liste.push(choix);
+    return liste;
+  }
+
+  /** Le premier emoji est sélectionné d'office tant que rien d'autre n'est choisi. */
+  estSelectionne(emoji: string, index: number): boolean {
+    return index === 0 ? !this.wishItem.emoji : this.wishItem.emoji === emoji;
+  }
+
+  /** Le premier = choix automatique (aucun choix enregistré), les autres sont enregistrés. */
+  choisirDansListe(emoji: string, index: number) {
+    this.choisirEmoji(index === 0 ? null : emoji);
   }
 
   cancelEditWish() {

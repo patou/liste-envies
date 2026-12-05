@@ -77,11 +77,12 @@ describe("WishEditComponent (ajout et édition d'une envie, rendu et interaction
       urls: [{ url: "https://x.fr", name: "x" }]
     });
   });
-  it("emoji : le premier choix est « Automatique », un autre choix est renvoyé avec l'envie, et « Automatique » le retire", async () => {
+  it("emoji : le premier emoji est sélectionné d'office (sans libellé), un autre choix est renvoyé avec l'envie, et « Automatique » le retire", async () => {
     const f = await render({ id: 4, label: "Chien de traîneau" });
     const choix = () => Array.from(f.nativeElement.querySelectorAll(".emoji-picker-list button.emoji-choice")) as HTMLButtonElement[];
-    expect(choix()[0].textContent).toContain("Automatique");
-    expect(choix()[0].textContent).toContain("🐶");
+    expect(choix()[0].textContent).not.toContain("Automatique");
+    expect(choix()[0].textContent!.trim()).toBe("🐶");
+    expect(choix()[0].getAttribute("aria-pressed")).toBe("true");
     expect(choix()[0].classList.contains("selected")).toBe(true);
     // « Plus d'emojis » ouvre la liste complète
     (f.nativeElement.querySelector("button.emoji-plus") as HTMLButtonElement).click();
@@ -114,6 +115,16 @@ describe("WishEditComponent (ajout et édition d'une envie, rendu et interaction
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("emoji : des emojis génériques (🎁 🎉 ⭐ ❤️) suivent les suggestions, sans doublon", async () => {
+    const f = await render({ id: 6, label: "Raquette de tennis" });
+    const liste = f.componentInstance.listeAffichee();
+    expect(liste[0]).toBe("🎾");
+    expect(liste.slice(-4)).toEqual(["🎁", "🎉", "⭐", "❤️"]);
+    expect(new Set(liste).size).toBe(liste.length);
+    const sans = await render({ id: 7, label: "Zzzz qqqq" });
+    expect(sans.componentInstance.listeAffichee()).toEqual(["🎁", "🎉", "⭐", "❤️"]);
   });
 
   it("emoji : le choix manuel absent des suggestions reste affiché et sélectionné", async () => {

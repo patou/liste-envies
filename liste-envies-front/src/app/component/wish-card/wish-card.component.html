@@ -20,6 +20,9 @@
           wishItem().label?.length >= 20 && wishItem().label?.length < 60
         "
         [class.wish-title-big]="wishItem().label?.length >= 60"
+        ><span class="titre-emoji" aria-hidden="true" data-testid="titre-emoji">{{
+          emojiTuile()
+        }}</span
         >{{ wishItem().label }}</span
       >
       <span>

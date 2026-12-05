@@ -157,4 +157,12 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
     expect(root().querySelector(".emoji-tile")).toBeNull();
     expect(root().querySelector("img.border, img.fixed")).not.toBeNull();
   });
+
+  it("l'emoji est au début du titre, avec ou sans photo, et le choix manuel l'emporte", async () => {
+    await show({ ...base, label: "Raquette de tennis", pictures: ["http://i/1.png"] });
+    expect(root().querySelector("[data-testid=titre-emoji]")!.textContent).toContain("🎾");
+    expect(root().querySelector(".wish-title")!.textContent).toContain("Raquette de tennis");
+    await show({ ...base, label: "Raquette de tennis", pictures: undefined, emoji: "🎵" });
+    expect(root().querySelector("[data-testid=titre-emoji]")!.textContent).toContain("🎵");
+  });
 });
