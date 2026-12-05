@@ -263,7 +263,13 @@
       width: 14px;
     }
 
+    // Titre (emoji compris) et boutons d'action sur une seule ligne :
+    // le titre prend la place restante, les boutons ne passent jamais dessous.
     .wish-title {
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: none;
+      overflow-wrap: anywhere;
       font-weight: bold;
       &.wish-title-sort {
         font-size: 24px;
@@ -671,4 +677,11 @@ div.material-icons.form-control-feedback {
 
 .titre-emoji {
   margin-right: 0.3em;
+}
+
+.wish-card mat-card-header [class*="header-"] > span:not(.wish-title) {
+  display: inline-flex;
+  flex: none;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
