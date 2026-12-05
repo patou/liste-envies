@@ -1,5 +1,6 @@
 import { emojiAutomatique, emojisDuDictionnaire, EMOJI_PAR_DEFAUT } from "./wish-emoji";
 import { candidatsComplement } from "./emoji-complement";
+import { emojiSupporte } from "./emoji-support";
 
 export const NB_SUGGESTIONS = 10;
 
@@ -18,7 +19,9 @@ export async function suggestionsEmoji(
   const { stricts, larges } = await candidatsComplement(titre, description);
   const automatique = emojiAutomatique(titre, description);
   const choixAuto = automatique !== EMOJI_PAR_DEFAUT ? automatique : (stricts[0] ?? EMOJI_PAR_DEFAUT);
-  return Array.from(new Set([choixAuto, ...dictionnaire, ...stricts, ...larges])).slice(0, max);
+  return Array.from(new Set([choixAuto, ...dictionnaire, ...stricts, ...larges]))
+    .filter(emojiSupporte)
+    .slice(0, max);
 }
 
 /** Version immédiate (dictionnaire seul), affichée pendant que emojibase se charge. */
@@ -28,5 +31,7 @@ export function suggestionsEmojiRapides(titre?: string | null, description?: str
       emojiAutomatique(titre, description),
       ...emojisDuDictionnaire(titre, description).filter(e => e !== EMOJI_PAR_DEFAUT)
     ])
-  ).slice(0, max);
+  )
+    .filter(emojiSupporte)
+    .slice(0, max);
 }

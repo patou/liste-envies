@@ -11,6 +11,7 @@ import {
 import { FormsModule } from "@angular/forms";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { MatIconModule } from "@angular/material/icon";
+import { emojiSupporte } from "../../shared/wish-emoji/emoji-support";
 import {
   EmojiCatalogue,
   GroupeEmoji,
@@ -135,7 +136,7 @@ export class EmojiPickerDialogComponent implements OnInit {
   readonly charge = signal(false);
   readonly erreur = signal(false);
   readonly requete = signal("");
-  readonly recents = signal<string[]>(lireRecents());
+  readonly recents = signal<string[]>(lireRecents().filter(emojiSupporte));
   readonly active = signal<string>("");
 
   readonly recherche = computed(() => this.requete().trim().length > 0);
@@ -146,7 +147,12 @@ export class EmojiPickerDialogComponent implements OnInit {
   ngOnInit() {
     chargerCatalogue()
       .then(g => {
-        this.groupes.set(g);
+        // Les emojis que l'appareil ne sait pas dessiner (carré barré) ne sont pas proposés.
+        this.groupes.set(
+          g
+            .map(groupe => ({ ...groupe, emojis: groupe.emojis.filter(e => emojiSupporte(e.emoji)) }))
+            .filter(groupe => groupe.emojis.length > 0)
+        );
         this.charge.set(true);
         this.active.set(this.recents().length ? "recents" : (g[0]?.cle ?? ""));
       })

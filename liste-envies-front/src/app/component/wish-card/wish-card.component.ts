@@ -80,6 +80,7 @@ import {
   emojiPourEnvie
 } from "../../shared/wish-emoji/wish-emoji";
 import { emojiComplement } from "../../shared/wish-emoji/emoji-complement";
+import { emojiSupporte } from "../../shared/wish-emoji/emoji-support";
 
 @Component({
   selector: "app-wish-card",
@@ -152,7 +153,10 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   /** Emoji de la tuile des envies sans photo : choix manuel, sinon dictionnaire, sinon données emojibase. */
   private readonly emojiDonnees = signal<string | null>(null);
   readonly emojiBase = computed(() => emojiPourEnvie(this.wishItem() ?? {}));
-  readonly emojiTuile = computed(() => this.emojiDonnees() ?? this.emojiBase());
+  readonly emojiTuile = computed(() => {
+    const e = this.emojiDonnees() ?? this.emojiBase();
+    return emojiSupporte(e) ? e : EMOJI_PAR_DEFAUT;
+  });
   readonly couleurTuile = computed(() => couleurFond(this.wishItem()?.label));
 
   /** Images qui n'ont pas pu se charger : elles sont retirées, et l'emoji prend la place s'il n'en reste aucune. */

@@ -34,6 +34,7 @@ import { ImgFormComponent } from "../../shared/img-form/img-form.component";
 import { LinksFormComponent } from "../../shared/links-form/links-form.component";
 import { MatButton } from "@angular/material/button";
 import { EMOJIS_GENERIQUES } from "../../shared/wish-emoji/wish-emoji";
+import { emojiSupporte } from "../../shared/wish-emoji/emoji-support";
 import { suggestionsEmoji, suggestionsEmojiRapides } from "../../shared/wish-emoji/emoji-suggestions";
 
 @Component({
@@ -126,7 +127,7 @@ export class WishEditComponent implements OnInit, OnDestroy {
    */
   listeAffichee(): string[] {
     const liste = [...this.suggestions()];
-    for (const e of EMOJIS_GENERIQUES) if (!liste.includes(e)) liste.push(e);
+    for (const e of EMOJIS_GENERIQUES) if (!liste.includes(e) && emojiSupporte(e)) liste.push(e);
     const choix = this.choixEmoji();
     if (choix && !liste.includes(choix)) liste.push(choix);
     return liste;
