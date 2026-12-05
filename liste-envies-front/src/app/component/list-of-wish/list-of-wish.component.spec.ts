@@ -57,10 +57,15 @@ describe("ListOfWishComponent + WishCard (rendu des envies et actions, API simul
     fixture.detectChanges();
   }
 
-  it("affiche une carte par envie active, répartie en 3 colonnes", async () => {
+  it("affiche une carte par envie active, dans une seule grille masonry, dans l'ordre de la liste", async () => {
     await render({ displayName: "Moi", email: "m@x.fr" });
     expect(cards().length).toBe(3);
-    expect(el().querySelectorAll(".wishitems-columns").length).toBe(3);
+    expect(el().querySelectorAll(".wish-grid").length).toBe(1);
+    expect(el().querySelectorAll(".wishitems-columns").length).toBe(0);
+    const grille = el().querySelector(".wish-grid")!;
+    expect(Array.from(grille.children).map(c => c.tagName.toLowerCase())).toEqual(Array(3).fill("app-wish-card"));
+    // ordre de la liste (date décroissante) conservé, y compris sur mobile
+    expect(Array.from(grille.children).map(c => c.textContent!.match(/Vélo bleu|Livre|Casque/)?.[0])).toEqual(["Vélo bleu", "Livre", "Casque"]);
     const text = el().textContent!;
     expect(text).toContain("Vélo bleu");
     expect(text).toContain("Casque");
