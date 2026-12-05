@@ -155,6 +155,16 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   readonly emojiTuile = computed(() => this.emojiDonnees() ?? this.emojiBase());
   readonly couleurTuile = computed(() => couleurFond(this.wishItem()?.label));
 
+  /** Images qui n'ont pas pu se charger : elles sont retirées, et l'emoji prend la place s'il n'en reste aucune. */
+  private readonly imagesEnErreur = signal<ReadonlySet<string>>(new Set());
+  readonly images = computed(() =>
+    (this.wishItem()?.pictures ?? []).filter(p => !this.imagesEnErreur().has(p))
+  );
+
+  imageEnErreur(url: string) {
+    if (!this.imagesEnErreur().has(url)) this.imagesEnErreur.set(new Set([...this.imagesEnErreur(), url]));
+  }
+
   constructor() {
     effect(() => {
       const envie = this.wishItem();

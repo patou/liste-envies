@@ -173,7 +173,7 @@ export class EmojiPickerDialogComponent implements OnInit {
     const zone = this.defilement()?.nativeElement;
     const section = zone?.querySelector<HTMLElement>(`[data-cle="${cle}"]`);
     if (zone && section) {
-      zone.scrollTo({ top: section.offsetTop - zone.offsetTop, behavior: "auto" });
+      zone.scrollTo({ top: section.offsetTop, behavior: "auto" });
       this.active.set(cle);
     }
   }
@@ -184,7 +184,7 @@ export class EmojiPickerDialogComponent implements OnInit {
     const sections = Array.from(zone.querySelectorAll<HTMLElement>("section[data-cle]"));
     let courante = sections[0]?.dataset["cle"] ?? "";
     for (const s of sections) {
-      if (s.offsetTop - zone.offsetTop <= zone.scrollTop + 8) courante = s.dataset["cle"] ?? courante;
+      if (s.offsetTop <= zone.scrollTop + 8) courante = s.dataset["cle"] ?? courante;
     }
     this.active.set(courante);
   }

@@ -165,4 +165,23 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
     await show({ ...base, label: "Raquette de tennis", pictures: undefined, emoji: "🎵" });
     expect(root().querySelector("[data-testid=titre-emoji]")!.textContent).toContain("🎵");
   });
+
+  it("image qui ne charge pas : elle disparaît et la tuile emoji prend sa place", async () => {
+    await show({ ...base, label: "Raquette de tennis", pictures: ["http://i/cassee.png"] });
+    const img = root().querySelector("img.border") as HTMLImageElement;
+    expect(root().querySelector(".emoji-tile")).toBeNull();
+    img.dispatchEvent(new Event("error"));
+    fixture.detectChanges();
+    expect(root().querySelector("img.border, img.fixed")).toBeNull();
+    expect(root().querySelector(".emoji-tile")!.textContent).toContain("🎾");
+  });
+
+  it("plusieurs images : seule celle qui est cassée est retirée", async () => {
+    await show({ ...base, pictures: ["http://i/1.png", "http://i/2.png", "http://i/3.png"] });
+    const imgs = () => Array.from(root().querySelectorAll("img.fixed")) as HTMLImageElement[];
+    expect(imgs().length).toBe(3);
+    imgs()[1].dispatchEvent(new Event("error"));
+    fixture.detectChanges();
+    expect(imgs().map(i => i.getAttribute("src"))).toEqual(["http://i/1.png", "http://i/3.png"]);
+  });
 });
