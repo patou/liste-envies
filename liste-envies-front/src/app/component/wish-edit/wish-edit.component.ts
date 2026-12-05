@@ -69,6 +69,8 @@ export class WishEditComponent implements OnInit, OnDestroy {
   public isAddWhish: boolean;
   /** Emojis proches du texte saisi : le premier est le choix automatique. Mis à jour à la frappe. */
   public readonly suggestions = signal<string[]>([]);
+  /** Choix d'emoji manuel (null = automatique) : signal pour que la liste se mette à jour dès le choix, y compris depuis la fenêtre flottante. */
+  public readonly choixEmoji = signal<string | null | undefined>(undefined);
   private readonly dialog = inject(MatDialog);
   private minuteurSuggestions: ReturnType<typeof setTimeout> | undefined;
   private versionSuggestions = 0;
@@ -96,6 +98,7 @@ export class WishEditComponent implements OnInit, OnDestroy {
         rating: 0
       };
     }
+    this.choixEmoji.set(this.wishItem.emoji);
     this.majSuggestions();
   }
 
@@ -124,14 +127,14 @@ export class WishEditComponent implements OnInit, OnDestroy {
   listeAffichee(): string[] {
     const liste = [...this.suggestions()];
     for (const e of EMOJIS_GENERIQUES) if (!liste.includes(e)) liste.push(e);
-    const choix = this.wishItem.emoji;
+    const choix = this.choixEmoji();
     if (choix && !liste.includes(choix)) liste.push(choix);
     return liste;
   }
 
   /** Le premier emoji est sélectionné d'office tant que rien d'autre n'est choisi. */
   estSelectionne(emoji: string, index: number): boolean {
-    return index === 0 ? !this.wishItem.emoji : this.wishItem.emoji === emoji;
+    return index === 0 ? !this.choixEmoji() : this.choixEmoji() === emoji;
   }
 
   /** Le premier = choix automatique (aucun choix enregistré), les autres sont enregistrés. */
@@ -151,7 +154,7 @@ export class WishEditComponent implements OnInit, OnDestroy {
   ouvrirSelecteur() {
     this.dialog
       .open(EmojiPickerDialogComponent, {
-        data: { selection: this.wishItem.emoji ?? null },
+        data: { selection: this.choixEmoji() ?? null },
         width: "420px",
         maxWidth: "96vw",
         autoFocus: false,
@@ -165,6 +168,7 @@ export class WishEditComponent implements OnInit, OnDestroy {
 
   /** null = choix automatique. */
   choisirEmoji(emoji: string | null) {
+    this.choixEmoji.set(emoji);
     this.wishItem.emoji = emoji;
   }
 

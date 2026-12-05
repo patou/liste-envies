@@ -97,6 +97,22 @@ describe("WishEditComponent (ajout et édition d'une envie, rendu et interaction
     expect(f.componentInstance.wishItem.emoji).toBeNull();
   });
 
+  it("emoji : un choix dans le sélecteur complet apparaît aussitôt dans la liste, en état sélectionné", async () => {
+    const f = await render({ id: 4, label: "Chien de traîneau" });
+    const choix = () => Array.from(f.nativeElement.querySelectorAll(".emoji-picker-list button.emoji-choice")) as HTMLButtonElement[];
+    expect(choix().some(b => b.textContent!.includes("🎵"))).toBe(false);
+    vi.spyOn((f.componentInstance as any).dialog, "open").mockReturnValue({ afterClosed: () => of("🎵") } as any);
+    (f.nativeElement.querySelector("button.emoji-plus") as HTMLButtonElement).click();
+    f.detectChanges();
+    await f.whenStable();
+    f.detectChanges();
+    const bouton = choix().find(b => b.textContent!.includes("🎵"))!;
+    expect(bouton).toBeDefined();
+    expect(bouton.classList.contains("selected")).toBe(true);
+    expect(bouton.getAttribute("aria-pressed")).toBe("true");
+    expect(choix()[0].getAttribute("aria-pressed")).toBe("false");
+  });
+
   it("emoji : les suggestions suivent le titre saisi, le premier reste le choix automatique", async () => {
     vi.useFakeTimers();
     try {
