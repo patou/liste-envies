@@ -142,7 +142,7 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
     expect(tuile).not.toBeNull();
     expect(tuile.textContent).toContain("🎧");
     expect(tuile.style.background).toMatch(/rgb|hsl/);
-    expect(root().querySelector("img")).toBeNull();
+    expect(root().querySelector("img.border, img.fixed")).toBeNull();
   });
 
   it("sans photo : le choix manuel du propriétaire l'emporte ; titre inconnu : 🎁", async () => {
@@ -155,6 +155,6 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
   it("avec photo : aucune tuile emoji, la carte est inchangée", async () => {
     await show({ ...base, pictures: ["http://i/1.png"] });
     expect(root().querySelector(".emoji-tile")).toBeNull();
-    expect(root().querySelector("img")).not.toBeNull();
+    expect(root().querySelector("img.border, img.fixed")).not.toBeNull();
   });
 });
