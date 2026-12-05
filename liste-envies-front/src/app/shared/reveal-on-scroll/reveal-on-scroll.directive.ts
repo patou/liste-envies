@@ -1,5 +1,25 @@
 import { Directive, ElementRef, OnDestroy, OnInit, inject } from "@angular/core";
 
+/** Décalage entre deux cartes révélées dans le même lot (ms), plafonné pour ne pas ralentir. */
+export const DECALAGE_MS = 70;
+export const DECALAGE_MAX_MS = 600;
+
+// Rang de la carte dans le lot en cours : les cartes révélées au même moment (chargement, gros
+// scroll) apparaissent l'une après l'autre au lieu de toutes ensemble.
+let rangDansLeLot = 0;
+let minuteurLot: ReturnType<typeof setTimeout> | undefined;
+
+function prochainDelai(): number {
+  const delai = Math.min(rangDansLeLot * DECALAGE_MS, DECALAGE_MAX_MS);
+  rangDansLeLot++;
+  if (minuteurLot) clearTimeout(minuteurLot);
+  minuteurLot = setTimeout(() => {
+    rangDansLeLot = 0;
+    minuteurLot = undefined;
+  }, 120);
+  return delai;
+}
+
 /**
  * Fait apparaître l'élément en fondu léger quand il entre dans l'écran (au scroll).
  *
@@ -42,6 +62,7 @@ export class RevealOnScrollDirective implements OnInit, OnDestroy {
   }
 
   private reveal() {
+    this.el.style.transitionDelay = `${prochainDelai()}ms`;
     this.el.classList.remove("reveal-pending");
     this.el.classList.add("reveal-done");
     this.cleanup();

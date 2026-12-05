@@ -51,4 +51,18 @@ describe("RevealOnScrollDirective", () => {
     vi.advanceTimersByTime(3100);
     expect(div.classList.contains("reveal-pending")).toBe(false);
   });
+  it("cartes révélées dans le même lot : décalage croissant, plafonné", () => {
+    const rappels: any[] = [];
+    vi.stubGlobal("matchMedia", () => ({ matches: false }));
+    vi.stubGlobal("IntersectionObserver", class { constructor(c: any) { rappels.push(c); } observe() {} disconnect() {} });
+    const delais: number[] = [];
+    for (let i = 0; i < 12; i++) {
+      const { div } = monter();
+      rappels[i]([{ isIntersecting: true }]);
+      delais.push(parseInt(div.style.transitionDelay, 10));
+    }
+    expect(delais.slice(0, 4)).toEqual([0, 70, 140, 210]);
+    expect(Math.max(...delais)).toBe(600);
+    expect(delais).toEqual([...delais].sort((a, b) => a - b));
+  });
 });
