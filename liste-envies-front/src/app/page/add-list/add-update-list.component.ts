@@ -225,7 +225,14 @@ export class AddUpdateListComponent implements OnInit {
           // jamais laisser un tel resume vider le champ des partages, sinon la
           // sauvegarde planterait (users null) ou effacerait les partages.
           const { users, ...rest } = wishlist;
-          this.wishListFormGroup.patchValue(rest);
+          // Ne jamais écraser un champ que l'utilisateur est en train de modifier : le détail de la
+          // liste, chargé au moment de « Mettre à jour », ré-émet la liste du serveur (ancien titre).
+          Object.entries(rest).forEach(([champ, valeur]) => {
+            const control = this.wishListFormGroup.get(champ);
+            if (control && !control.dirty) {
+              control.patchValue(valeur);
+            }
+          });
           if (shouldApplyServerUsers(users)) {
             this.applyServerUsers(users);
           }

@@ -21,17 +21,17 @@ async function scanner(page: Page, nom: string, testInfo: import("@playwright/te
   expect(critiques, `violations critiques sur ${nom}`).toEqual([]);
 }
 
-// Constats critiques déjà relevés par axe (image sans alt, boutons sans nom
-// accessible : boutons à icône seule). Le détail est dans les pièces jointes
-// axe-*.json du rapport ; retirer un id de cette liste une fois corrigé.
-const CONNUES = ["image-alt", "button-name", "link-name", "select-name", "aria-allowed-attr", "aria-required-children"];
+// Constats critiques restants : ils viennent du composant mat-chip-listbox
+// d'Angular Material (panneau des filtres), pas des gabarits du projet. Le détail
+// est dans les pièces jointes axe-*.json du rapport ; retirer un id une fois corrigé.
+const CONNUES = ["aria-allowed-attr", "aria-required-children"];
 
 test("accessibilité : accueil visiteur et page d'une liste", async ({ page, request }, testInfo) => {
   const id = unique();
   await page.goto("/");
   await expect(page.getByRole("button", { name: "Connexion" })).toBeVisible();
   // Constat : image-alt (une image sans texte alternatif sur l'accueil visiteur).
-  await scanner(page, "accueil-visiteur", testInfo, ["image-alt"]);
+  await scanner(page, "accueil-visiteur", testInfo, []);
 
   await seConnecter(page, await creerCompte(request, "Proprietaire E2E"));
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
