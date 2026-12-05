@@ -23,6 +23,10 @@ Application web pour créer sa liste d'envies et la partager avec sa famille et 
 - JDK 25 et Maven
 - Un fichier `liste-envies-war/src/main/resources/firebase.json` : clé privée JSON du compte de service Firebase Admin du projet utilisé. Il est ignoré par git, ne jamais le committer.
 
+## Tests et contribution
+
+Tous les tests (unitaires, e2e, CI, rapport) sont décrits dans `TESTING.md`. Toute nouvelle feature vient avec ses tests unitaires et e2e : voir `AGENTS.md` et `CONTRIBUTING.md`.
+
 ## Frontend
 
 Dans `liste-envies-front/` :
@@ -31,7 +35,7 @@ Dans `liste-envies-front/` :
 yarn install
 yarn start        # http://localhost:4200, API proxifiée vers un backend local sur localhost:8080
 yarn run serve    # http://localhost:4242, API proxifiée vers le backend de test (proxy-config.dist.json)
-yarn test         # tests unitaires (Karma)
+yarn test         # tests unitaires (Vitest)
 yarn lint
 yarn run build-recette   # build pour le projet de test
 yarn run build-prod      # build pour la prod

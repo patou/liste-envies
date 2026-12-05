@@ -14,3 +14,7 @@ dataSources.local.xml
 /.idea/httpRequests/
 rest-client.private.env.json
 http-client.private.env.json
+e2e/.run/
+playwright-report/
+test-results/
+e2e/firebase-debug.log
