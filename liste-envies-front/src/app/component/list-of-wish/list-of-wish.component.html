@@ -2,6 +2,7 @@
   @for (wishItem of items$ | async; track trackByFn($index, wishItem)) {
     <app-wish-card
       class="wish-grid-item"
+      appRevealOnScroll
       [wishItem]="wishItem"
       [readOnly]="demo()"
     />

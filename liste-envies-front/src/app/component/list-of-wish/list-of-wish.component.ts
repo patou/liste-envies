@@ -10,6 +10,7 @@ import { Observable } from "rxjs";
 import { DemoQuery } from "../../state/wishes/demo/demo.query";
 import { WishService } from "../../state/wishes/wish.service";
 import { WishCardComponent } from "../wish-card/wish-card.component";
+import { RevealOnScrollDirective } from "../../shared/reveal-on-scroll/reveal-on-scroll.directive";
 import { AsyncPipe } from "@angular/common";
 import { chargerPolyfillGridLanes } from "../../shared/grid-lanes/grid-lanes";
 
@@ -18,7 +19,7 @@ import { chargerPolyfillGridLanes } from "../../shared/grid-lanes/grid-lanes";
   templateUrl: "./list-of-wish.component.html",
   styleUrls: ["./list-of-wish.component.scss"],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [WishCardComponent, AsyncPipe]
+  imports: [WishCardComponent, AsyncPipe, RevealOnScrollDirective]
 })
 export class ListOfWishComponent implements OnInit {
   wishService = inject(WishService);
