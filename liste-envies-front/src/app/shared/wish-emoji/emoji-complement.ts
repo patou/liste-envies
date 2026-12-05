@@ -10,6 +10,7 @@ interface EntreeEmoji {
   emoji: string;
   order: number;
   label: Set<string>;
+  tags: Set<string>;
 }
 
 const MOTS_VIDES = new Set(
@@ -39,10 +40,11 @@ function charger(): Promise<EntreeEmoji[]> {
         label: string;
         order: number;
         group?: number;
+        tags?: string[];
       }[];
       return donnees
         .filter(e => e.group !== undefined && GROUPES_UTILES.has(e.group))
-        .map(e => ({ emoji: e.unicode, order: e.order, label: new Set(mots(e.label)) }));
+        .map(e => ({ emoji: e.unicode, order: e.order, label: new Set(mots(e.label)), tags: new Set((e.tags ?? []).flatMap(t => mots(t))) }));
     });
   }
   return index;
@@ -73,5 +75,44 @@ export async function emojiComplement(
   } catch {
     index = null;
     return null;
+  }
+}
+
+/**
+ * Candidats pour la liste de suggestions : d'abord les emojis dont le libellé contient un mot du texte
+ * (strict, comme `emojiComplement`), puis ceux dont un mot-clé associé correspond (plus large, plus bruité).
+ * Chaque groupe est trié par score décroissant puis par ordre Unicode.
+ */
+export async function candidatsComplement(
+  titre: string | null | undefined,
+  description?: string | null
+): Promise<{ stricts: string[]; larges: string[] }> {
+  const motsTitre = mots(titre);
+  const motsDescription = mots(description);
+  if (motsTitre.length === 0 && motsDescription.length === 0) return { stricts: [], larges: [] };
+  try {
+    const entrees = await charger();
+    const stricts: { e: EntreeEmoji; score: number }[] = [];
+    const larges: { e: EntreeEmoji; score: number }[] = [];
+    for (const e of entrees) {
+      let strict = 0;
+      let large = 0;
+      for (const m of motsTitre) {
+        if (e.label.has(m)) strict += 6;
+        else if (e.tags.has(m)) large += 4;
+      }
+      for (const m of motsDescription) {
+        if (e.label.has(m)) strict += 3;
+        else if (e.tags.has(m)) large += 2;
+      }
+      if (strict >= SEUIL) stricts.push({ e, score: strict });
+      else if (large + strict > 0) larges.push({ e, score: large + strict });
+    }
+    const trier = (l: { e: EntreeEmoji; score: number }[]) =>
+      l.sort((a, b) => b.score - a.score || a.e.order - b.e.order).map(x => x.e.emoji);
+    return { stricts: trier(stricts), larges: trier(larges) };
+  } catch {
+    index = null;
+    return { stricts: [], larges: [] };
   }
 }
