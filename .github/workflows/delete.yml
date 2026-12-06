@@ -1,21 +1,23 @@
 name: Supression d'une branche
 
-# Lance depuis la branche de base (develop), sans recuperer le code de la PR.
+# Lance a la suppression d'une branche, depuis la branche par defaut (develop).
+# Avant : pull_request_target sur la fermeture de PR, que GitHub bloque desormais dans les
+# depots publics (politique d'evenements par defaut, appliquee depuis le 2 decembre 2026).
+# Le depot supprime automatiquement la branche d'une PR fusionnee : l'evenement delete couvre
+# ce cas, et aussi les branches supprimees sans PR ou sans fusion.
 on:
-  pull_request_target:
-    types: [closed]
+  delete
 
 permissions:
-  contents: read
-  id-token: write
+  contents: write # pousse le nettoyage des rapports sur la branche gh-pages
+  id-token: write # authentification GCP (Workload Identity)
+  pull-requests: read # retrouve la ou les PR d'une branche supprimee
 
 jobs:
   removeversion:
     name: Suppression d'une branche
     runs-on: ubuntu-latest
-    if: >-
-      github.event.pull_request.merged == true &&
-      github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event.ref_type == 'branch'
     steps:
       - name: Verifier la configuration
         env:
@@ -28,25 +30,60 @@ jobs:
           [ -n "$GCP_SERVICE_ACCOUNT_TEST" ] || missing="$missing variable:GCP_SERVICE_ACCOUNT_TEST"
           [ -n "$GCP_PROJECT_TEST" ] || missing="$missing variable:GCP_PROJECT_TEST"
           if [ -n "$missing" ]; then echo "::error::Configuration manquante :$missing"; exit 1; fi
-      # Aucun code de la PR n'est recupere ici (pull_request_target): seul le workflow de la branche de base s'execute.
+      - name: Branche a nettoyer
+        id: branche
+        env:
+          REF: ${{ github.event.ref }}
+        run: |
+          # Branches protegees (les branches master, beta/** et preprod/** sont deployees en prod par .github/workflows/ci.yml)
+          case "$REF" in
+            master|develop|beta*|preprod|preprod/*) echo "Branche protegee, rien supprime"; exit 0 ;;
+          esac
+          # Meme nom que dans .github/workflows/ci.yml (job deploy-test)
+          BRANCHE="${REF//[^a-zA-Z0-9]/-}"
+          VERSION="${BRANCHE:0:63}"
+          [ -n "$VERSION" ] || { echo "Nom de version vide, rien supprime"; exit 0; }
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
       - uses: google-github-actions/auth@v3
+        if: steps.branche.outputs.version != ''
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER_TEST }}
           service_account: ${{ vars.GCP_SERVICE_ACCOUNT_TEST }}
       - uses: google-github-actions/setup-gcloud@v3
+        if: steps.branche.outputs.version != ''
       - name: Suppression de la version App Engine
+        if: steps.branche.outputs.version != ''
         env:
-          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          APP_VERSION: ${{ steps.branche.outputs.version }}
           GCP_PROJECT_TEST: ${{ vars.GCP_PROJECT_TEST }}
         run: |
-          # Meme nom que dans .github/workflows/ci.yml (job deploy-test)
-          BRANCH="${HEAD_REF//[^a-zA-Z0-9]/-}"
-          APP_VERSION="${BRANCH:0:63}"
-          # Branches protegees (liste de noms, les branches master, beta/** et preprod/** sont deployees en prod par .github/workflows/ci.yml)
-          case "$HEAD_REF" in
-            master|develop|beta*|preprod|preprod/*) echo "Branche protegee, rien supprime"; exit 0 ;;
-          esac
-          [ -n "$APP_VERSION" ] || { echo "Nom de version vide, rien supprime"; exit 0; }
           echo "Delete version ${APP_VERSION}"
-          # gcloud refuse de supprimer une version qui recoit du trafic
-          gcloud app versions delete --quiet --project "$GCP_PROJECT_TEST" "${APP_VERSION}"
+          # gcloud refuse de supprimer une version qui recoit du trafic ; une branche jamais deployee n'a pas de version
+          gcloud app versions delete --quiet --project "$GCP_PROJECT_TEST" "${APP_VERSION}" || echo "Version ${APP_VERSION} absente ou non supprimable, rien supprime"
+      - name: Suppression du rapport e2e dans gh-pages
+        if: steps.branche.outputs.version != ''
+        env:
+          BRANCHE: ${{ github.event.ref }}
+          GH_TOKEN: ${{ github.token }}
+          DEPOT: ${{ github.repository }}
+          PROPRIO: ${{ github.repository_owner }}
+        run: |
+          set -e
+          # Les rapports e2e sont publies dans pr-<numero> par .github/workflows/e2e.yml
+          PRS=$(gh api --method GET "repos/$DEPOT/pulls" -f state=all -f "head=$PROPRIO:$BRANCHE" -f per_page=100 --jq '.[].number')
+          if [ -z "$PRS" ]; then echo "Aucune PR pour la branche $BRANCHE, rien supprime"; exit 0; fi
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone --depth 1 --branch gh-pages "https://x-access-token:${{ github.token }}@github.com/$DEPOT.git" /tmp/pages
+          for PR in $PRS; do
+            echo "Suppression du rapport de la PR #$PR"
+            rm -rf "/tmp/pages/pr-$PR"
+          done
+          touch /tmp/pages/.nojekyll
+          git -C /tmp/pages add -A
+          if git -C /tmp/pages diff --cached --quiet; then echo "Aucun rapport a supprimer"; exit 0; fi
+          git -C /tmp/pages commit -m "Suppression des rapports e2e de la branche $BRANCHE"
+          for i in 1 2 3; do
+            git -C /tmp/pages push && break
+            git -C /tmp/pages pull --rebase
+          done
