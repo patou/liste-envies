@@ -45,7 +45,6 @@ export class ReceivedComponent implements OnInit {
   private wishQuery = inject(WishQuery);
   private colorManagementService = inject(ColorManagementService);
 
-  listItems: Observable<WishItem[]>;
 
   loading$: Observable<boolean>;
 
@@ -57,7 +56,6 @@ export class ReceivedComponent implements OnInit {
     this.colorManagementService.applyDefaultColor();
     this.userAuth = this.auth.user;
 
-    this.listItems = this.wishQuery.selectAll();
     this.loading$ = this.wishQuery.selectLoading();
 
     this.userAuth.pipe(untilDestroyed(this)).subscribe(value => {
