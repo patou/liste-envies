@@ -22,7 +22,7 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /** Récapitulatif par e-mail : seulement le nouveau, des types choisis, visibilité respectée, aucun envoi réel. */
-public class DigestServiceTest extends BaseDatastoreTest {
+public class DigestServiceTest extends IsolatedDatastoreTest {
     private static final String BASE = "https://liste.example.test";
     private static final String SECRET = "secret-de-test";
 
