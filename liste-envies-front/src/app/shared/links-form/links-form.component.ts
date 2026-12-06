@@ -1,4 +1,4 @@
-import { Component, OnInit, input, output, ChangeDetectionStrategy, signal } from "@angular/core";
+import { Component, OnInit, input, output, ChangeDetectionStrategy, signal, effect } from "@angular/core";
 import { UrlsEntity } from "../../models/WishItem";
 import {
   MatFormField,
@@ -47,7 +47,13 @@ export class LinksFormComponent implements OnInit {
   public readonly addUrlValue = signal("");
   public readonly addUrlName = signal("");
 
-  constructor() {}
+  constructor() {
+    // Le parent peut changer la liste de l'extérieur (ex. aperçu d'un lien collé) : le formulaire la suit.
+    effect(() => {
+      const urls = this.urls();
+      this.newUrls.set(urls ? urls.slice(0) : []);
+    });
+  }
 
   ngOnInit() {
     const urls = this.urls();

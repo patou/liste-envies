@@ -180,6 +180,21 @@ describe("WishEditComponent (ajout et édition d'une envie, rendu et interaction
       });
     });
 
+    it("affiche l'image et le lien dans le formulaire dès le remplissage, sans doublon", async () => {
+      api.apercuLien.mockReturnValue(of({ url: "https://www.mathon.fr/p", title: "Set", image: "https://img.example.com/a.jpg", siteName: "Mathon" }));
+      const f = await render(null);
+      await saisirLien(f, "https://www.mathon.fr/p");
+      f.detectChanges();
+      await f.whenStable();
+      f.detectChanges();
+      const img = f.nativeElement.querySelector("app-img-form");
+      const liens = f.nativeElement.querySelector("app-links-form");
+      expect(img.innerHTML).toContain("https://img.example.com/a.jpg");
+      expect(liens.textContent).toContain("Mathon");
+      expect(f.componentInstance.wishItem.pictures).toEqual(["https://img.example.com/a.jpg"]);
+      expect(f.componentInstance.wishItem.urls).toHaveLength(1);
+    });
+
     it("raccourcit un titre trop long à 30 caractères", async () => {
       api.apercuLien.mockReturnValue(of({ title: "A".repeat(80) }));
       const f = await render(null);

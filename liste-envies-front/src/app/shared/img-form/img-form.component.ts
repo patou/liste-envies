@@ -5,7 +5,8 @@ import {
   output,
   viewChild,
   ChangeDetectionStrategy,
-  signal
+  signal,
+  effect
 } from "@angular/core";
 import {
   MatFormField,
@@ -82,7 +83,13 @@ export class ImgFormComponent implements OnInit {
 
   pondFiles = [];
 
-  constructor() {}
+  constructor() {
+    // Le parent peut changer la liste de l'extérieur (ex. aperçu d'un lien collé) : le formulaire la suit.
+    effect(() => {
+      const imgs = this.imgs();
+      this.newImages.set(imgs ? imgs.slice(0) : []);
+    });
+  }
 
   ngOnInit() {
     const imgs = this.imgs();
