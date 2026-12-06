@@ -151,7 +151,7 @@ export class WishEditComponent implements OnInit, OnDestroy {
 
   /** Lit la page du lien et préremplit les champs encore vides (ce qui est déjà saisi n'est jamais écrasé). */
   lireLien() {
-    const url = this.lienProduit.trim();
+    const url = (this.lienProduit ?? "").trim();
     if (!url || this.lectureLienEnCours()) return;
     this.lectureLienEnCours.set(true);
     this.messageLien.set(null);
@@ -170,7 +170,8 @@ export class WishEditComponent implements OnInit, OnDestroy {
 
   private appliquerApercu(url: string, apercu: ApercuLien) {
     const w = this.wishItem;
-    if (!w.label && apercu.title) w.label = apercu.title.length > 30 ? apercu.title.slice(0, 29).trimEnd() + "…" : apercu.title;
+    const titre = apercu.title?.trim();
+    if (!w.label && titre) w.label = titre.length > 30 ? titre.slice(0, 29).trimEnd() + "…" : titre;
     if (!w.description && apercu.description) w.description = apercu.description;
     if (!w.price && apercu.price) w.price = this.prixAffiche(apercu);
     // L'image reste chez le site d'origine : on garde le lien tel quel (repli sur l'emoji si elle ne charge pas).
@@ -184,9 +185,10 @@ export class WishEditComponent implements OnInit, OnDestroy {
   }
 
   private prixAffiche(apercu: ApercuLien): string {
+    if (!apercu.price) return "";
     const symboles: Record<string, string> = { EUR: "€", USD: "$", GBP: "£" };
     const devise = apercu.currency ? (symboles[apercu.currency] ?? apercu.currency) : "";
-    return devise ? `${apercu.price} ${devise}` : (apercu.price ?? "");
+    return devise ? `${apercu.price} ${devise}` : apercu.price;
   }
 
   private ajouterLien(url: string, nom: string | undefined) {

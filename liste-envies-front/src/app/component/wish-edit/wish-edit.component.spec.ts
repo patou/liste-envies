@@ -204,6 +204,14 @@ describe("WishEditComponent (ajout et édition d'une envie, rendu et interaction
       expect(f.componentInstance.wishItem.urls).toEqual([{ url: "https://a.example.com/p", name: "https://a.example.com/p" }]);
     });
 
+    it("devise sans prix : pas de « undefined € », titre nettoyé des espaces", async () => {
+      api.apercuLien.mockReturnValue(of({ title: "  Casque  ", currency: "EUR" }));
+      const f = await render(null);
+      await saisirLien(f, "https://a.example.com/p");
+      expect(f.componentInstance.wishItem.label).toBe("Casque");
+      expect(f.componentInstance.wishItem.price).toBe("");
+    });
+
     it("pas de champ lien en édition", async () => {
       const f = await render({ id: 4, label: "Vélo" });
       expect(f.nativeElement.querySelector('input[name="lien-produit"]')).toBeNull();

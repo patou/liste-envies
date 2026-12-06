@@ -26,7 +26,7 @@
           mat-button
           type="button"
           class="lien-produit-lire"
-          [disabled]="!lienProduit.trim() || lectureLienEnCours()"
+          [disabled]="!lienProduit?.trim() || lectureLienEnCours()"
           (click)="lireLien()"
         >
           {{ lectureLienEnCours() ? "Lecture..." : "Remplir" }}
