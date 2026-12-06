@@ -177,6 +177,41 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
     (AuthService as any).currentUser = undefined;
   });
 
+  async function ouvrirCommentaires() {
+    (root().querySelector("mat-expansion-panel-header") as HTMLElement).click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  }
+  const choix = () =>
+    Array.from(root().querySelectorAll(".comment-audience mat-radio-button")).map(r => libelleSansIcone(r));
+  /** Texte d'un choix sans le nom de l'icône (mat-icon) qui le précède. */
+  const libelleSansIcone = (el: Element) => {
+    const copie = el.cloneNode(true) as Element;
+    copie.querySelectorAll("mat-icon").forEach(i => i.remove());
+    return copie.textContent!.replace(/\s+/g, " ").trim();
+  };
+
+  it("sélecteur d'audience d'un bénéficiaire : seulement « membres et bénéficiaires » et « juste les bénéficiaires », par défaut membres et bénéficiaires", async () => {
+    await show({ ...base, canComment: true, canParticipate: false, comments: [] });
+    await ouvrirCommentaires();
+    expect(choix()).toEqual(["Les membres et les bénéficiaires", "Juste les bénéficiaires"]);
+    expect(choix()).not.toContain("Juste les membres");
+    const coche = root().querySelector(".comment-audience mat-radio-button.mat-mdc-radio-checked");
+    expect(libelleSansIcone(coche!)).toBe("Les membres et les bénéficiaires");
+    // une audience « juste les membres » restée en mémoire ne s'applique pas à un bénéficiaire
+    fixture.componentInstance.audienceCommentaire = "PRIVATE";
+    expect(fixture.componentInstance.audienceChoisie()).toBe("OWNER");
+  });
+
+  it("sélecteur d'audience d'un membre : les trois choix, par défaut juste les membres", async () => {
+    await show({ ...base, canComment: true, canParticipate: true, comments: [] });
+    await ouvrirCommentaires();
+    expect(choix()).toEqual(["Juste les membres", "Les membres et les bénéficiaires", "Juste les bénéficiaires"]);
+    const coche = root().querySelector(".comment-audience mat-radio-button.mat-mdc-radio-checked");
+    expect(libelleSansIcone(coche!)).toBe("Juste les membres");
+  });
+
   it("sans photo : emoji sur fond coloré (choix automatique d'après le titre), pas d'image", async () => {
     await show({ ...base, label: "Casque audio", pictures: [] });
     const tuile = root().querySelector(".emoji-tile") as HTMLElement;
