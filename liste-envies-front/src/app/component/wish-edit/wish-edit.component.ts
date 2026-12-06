@@ -160,8 +160,12 @@ export class WishEditComponent implements OnInit, OnDestroy {
         this.appliquerApercu(url, apercu);
         this.lectureLienEnCours.set(false);
       },
-      error: () => {
-        this.messageLien.set("Impossible de lire ce lien. Le lien est ajouté, complète le reste à la main.");
+      error: (err: { error?: { message?: string } }) => {
+        // Le serveur explique la cause (site, code HTTP, protection anti-robots...) : on l'affiche telle quelle.
+        const cause = err?.error?.message;
+        this.messageLien.set(
+          (cause ?? "Impossible de lire ce lien.") + " Le lien est ajouté, complète le reste à la main."
+        );
         this.ajouterLien(url, undefined);
         this.lectureLienEnCours.set(false);
       }

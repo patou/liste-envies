@@ -204,6 +204,16 @@ describe("WishEditComponent (ajout et édition d'une envie, rendu et interaction
       expect(f.componentInstance.wishItem.urls).toEqual([{ url: "https://a.example.com/p", name: "https://a.example.com/p" }]);
     });
 
+    it("en cas de blocage : affiche le message précis du serveur", async () => {
+      api.apercuLien.mockReturnValue(
+        throwError(() => ({ error: { message: "decathlon.fr a refusé la lecture (HTTP 403), protection Cloudflare." } }))
+      );
+      const f = await render(null);
+      await saisirLien(f, "https://a.example.com/p");
+      expect(f.componentInstance.messageLien()).toContain("decathlon.fr a refusé la lecture (HTTP 403)");
+      expect(f.componentInstance.messageLien()).toContain("complète le reste à la main");
+    });
+
     it("devise sans prix : pas de « undefined € », titre nettoyé des espaces", async () => {
       api.apercuLien.mockReturnValue(of({ title: "  Casque  ", currency: "EUR" }));
       const f = await render(null);
