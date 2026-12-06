@@ -271,10 +271,28 @@
                       </span>
                     }
                   </p>
+                  @if (comment.audience) {
+                    <span class="comment_scope" data-testid="comment-scope">
+                      <mat-icon inline="true">lock</mat-icon>
+                      {{ audienceLabel(comment) }} · vu par
+                      {{ comment.viewerCount }}
+                      {{ comment.viewerCount === 1 ? "personne" : "personnes" }}
+                    </span>
+                  }
                   <div
                     class="comment_text"
                     [innerHTML]="$safeNavigationMigration(comment?.text)"
                   ></div>
+                  @if (canReply(comment)) {
+                    <button
+                      type="button"
+                      class="comment_reply"
+                      data-testid="comment-reply"
+                      (click)="reply(comment)"
+                    >
+                      Répondre
+                    </button>
+                  }
                 </div>
               </div>
               @if (!last) {
@@ -309,7 +327,7 @@
                   matTooltip="Envoyer le commentaire"
                   class="button-add-comment"
                   (click)="sendComment(addComment, wishItem())"
-                  [disabled]="readOnly()"
+                  [disabled]="readOnly() || audienceInvalide()"
                 >
                   <mat-icon aria-label="Envoyer le commentaire"
                     >add_comment
@@ -317,14 +335,45 @@
                 </button>
                 <mat-hint>{{ aideCommentaire() }}</mat-hint>
               </mat-form-field>
-              @if (!reponseBeneficiaire()) {
-                <mat-checkbox
-                  class="comment-visible-owner"
-                  [checked]="visibleParBeneficiaires"
-                  (change)="visibleParBeneficiaires = $event.checked"
-                >
-                  Visible par les bénéficiaires de la liste
-                </mat-checkbox>
+              @if (replyingTo) {
+                <div class="reply-banner" data-testid="reply-banner">
+                  Réponse à <b>{{ replyingTo.from?.name }}</b>
+                  @if (replyingTo.audience) {
+                    · vu par {{ replyingTo.viewerCount }}
+                    {{ replyingTo.viewerCount === 1 ? "personne" : "personnes" }}
+                  }
+                  <button type="button" class="comment_reply" (click)="cancelReply()">
+                    Annuler
+                  </button>
+                </div>
+              } @else if (!reponseBeneficiaire()) {
+                <div class="audience-chips" role="radiogroup" aria-label="Qui voit ce commentaire">
+                  <button type="button" class="c-chip" role="radio" data-testid="aud-default"
+                    [class.on]="audienceChoice === 'DEFAULT'" [attr.aria-checked]="audienceChoice === 'DEFAULT'"
+                    (click)="chooseAudience('DEFAULT')">Participants</button>
+                  <button type="button" class="c-chip" role="radio" data-testid="aud-with-owners"
+                    [class.on]="audienceChoice === 'WITH_OWNERS'" [attr.aria-checked]="audienceChoice === 'WITH_OWNERS'"
+                    (click)="chooseAudience('WITH_OWNERS')">Aussi les bénéficiaires</button>
+                  <button type="button" class="c-chip" role="radio" data-testid="aud-owners"
+                    [class.on]="audienceChoice === 'OWNERS'" [attr.aria-checked]="audienceChoice === 'OWNERS'"
+                    (click)="chooseAudience('OWNERS')">Bénéficiaires seulement</button>
+                  <button type="button" class="c-chip" role="radio" data-testid="aud-offerers"
+                    [class.on]="audienceChoice === 'OFFERERS'" [attr.aria-checked]="audienceChoice === 'OFFERERS'"
+                    [disabled]="!hasOfferers()" (click)="chooseAudience('OFFERERS')">Ceux qui offrent</button>
+                  <button type="button" class="c-chip" role="radio" data-testid="aud-selected"
+                    [class.on]="audienceChoice === 'SELECTED'" [attr.aria-checked]="audienceChoice === 'SELECTED'"
+                    (click)="chooseAudience('SELECTED')">Personnes choisies</button>
+                </div>
+                @if (audienceChoice === "SELECTED") {
+                  <div class="audience-people">
+                    @for (member of choosableMembers(); track member.email) {
+                      <mat-checkbox
+                        [checked]="selectedRecipients.includes(member.email)"
+                        (change)="toggleRecipient(member.email, $event.checked)"
+                        >{{ member.name }}</mat-checkbox>
+                    }
+                  </div>
+                }
               }
               <!-- </div> -->
             </mat-action-row>

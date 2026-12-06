@@ -42,7 +42,17 @@ export interface WishComment {
   from?: Person;
   text: string;
   type?: "PRIVATE" | "PUBLIC" | "OWNER";
+  /** Audience restreinte (absente pour un commentaire classique). */
+  id?: string;
+  audience?: CommentAudience;
+  /** En envoi : personnes choisies (SELECTED). En lecture : renseigné pour l'auteur seulement. */
+  recipients?: string[];
+  replyTo?: string;
+  /** Nombre de personnes qui voient le commentaire (auteur compris), pour un commentaire restreint. */
+  viewerCount?: number;
 }
+
+export type CommentAudience = "MEMBERS" | "OWNERS" | "OFFERERS" | "SELECTED";
 
 export enum WishItemState {
   DRAFT = "DRAFT",

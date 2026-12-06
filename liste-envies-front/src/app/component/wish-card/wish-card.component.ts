@@ -14,7 +14,9 @@ import {
   effect,
   signal
 } from "@angular/core";
-import { WishItem } from "../../models/WishItem";
+import { CommentAudience, WishComment, WishItem } from "../../models/WishItem";
+import { UserQuery } from "../../state/app/user.query";
+import { WishesListQuery } from "../../state/wishes/wishes-list.query";
 import { register as registerSwiper } from "swiper/element/bundle";
 
 registerSwiper();
@@ -144,6 +146,8 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   wishApi = inject(WishListApiService);
   wishQuery = inject(WishQuery);
   private wishService = inject(WishService);
+  private wishesListQuery = inject(WishesListQuery);
+  private userQuery = inject(UserQuery);
 
   animateWishCard: any;
 
@@ -214,6 +218,82 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   /** Commentaire destiné aussi aux bénéficiaires de la liste (caché par défaut, pour garder la surprise). */
   public visibleParBeneficiaires: boolean = false;
 
+  /** Choix du public du commentaire : classique (participants seuls ou avec les bénéficiaires) ou restreint. */
+  public audienceChoice: "DEFAULT" | "WITH_OWNERS" | CommentAudience = "DEFAULT";
+  /** Emails choisis quand l'audience est « personnes choisies ». */
+  public selectedRecipients: string[] = [];
+  /** Commentaire auquel on répond (la réponse reprend son audience, calculée par le serveur). */
+  public replyingTo: WishComment | null = null;
+
+  /** Membres de la liste que l'on peut choisir (hors soi-même). */
+  choosableMembers(): { email: string; name: string }[] {
+    const wish = this.wishItem();
+    const me = this.me();
+    const list = wish?.listId ? this.wishesListQuery.getEntity(wish.listId) : undefined;
+    return (list?.users ?? [])
+      .filter(u => !!u.email && u.email !== me)
+      .map(u => ({ email: u.email as string, name: u.name || (u.email as string) }));
+  }
+
+  private me(): string | undefined {
+    return this.userQuery.getValue().user?.email ?? undefined;
+  }
+
+  hasOfferers(): boolean {
+    return (this.wishItem()?.userTake?.length ?? 0) > 0;
+  }
+
+  toggleRecipient(email: string, checked: boolean) {
+    this.selectedRecipients = checked
+      ? [...this.selectedRecipients, email]
+      : this.selectedRecipients.filter(e => e !== email);
+  }
+
+  chooseAudience(choice: "DEFAULT" | "WITH_OWNERS" | CommentAudience) {
+    this.audienceChoice = choice;
+    this.visibleParBeneficiaires = choice === "WITH_OWNERS";
+  }
+
+  reply(comment: WishComment) {
+    this.replyingTo = comment;
+  }
+
+  cancelReply() {
+    this.replyingTo = null;
+  }
+
+  /** Vrai si le commentaire peut recevoir une réponse (il a un identifiant). */
+  canReply(comment: WishComment): boolean {
+    return !!comment?.id && this.commentairesAffiches();
+  }
+
+  /** Libellé du public d'un commentaire restreint, pour la bulle. */
+  audienceLabel(comment: WishComment): string {
+    switch (comment.audience) {
+      case "OWNERS":
+        return "Bénéficiaires seulement";
+      case "OFFERERS":
+        return "Ceux qui offrent";
+      case "SELECTED":
+        return "Personnes choisies";
+      case "MEMBERS":
+        return "Participants";
+      default:
+        return "";
+    }
+  }
+
+  /** Envoi impossible : personnes choisies sans personne cochée, ou « ceux qui offrent » sans offrant. */
+  audienceInvalide(): boolean {
+    if (this.replyingTo || this.reponseBeneficiaire()) {
+      return false;
+    }
+    return (
+      (this.audienceChoice === "SELECTED" && this.selectedRecipients.length === 0) ||
+      (this.audienceChoice === "OFFERERS" && !this.hasOfferers())
+    );
+  }
+
   /** Un bénéficiaire ne participe pas, mais peut commenter : son commentaire est visible des bénéficiaires et des membres. */
   reponseBeneficiaire(wish: WishItem = this.wishItem()): boolean {
     return wish?.canComment === true && !wish?.canParticipate;
@@ -221,6 +301,18 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
 
   /** Texte d'aide sous le champ de commentaire (sans espaces parasites au début). */
   aideCommentaire(): string {
+    if (this.replyingTo) {
+      return "la réponse reste visible des seules personnes qui voient le commentaire";
+    }
+    if (this.audienceChoice === "OWNERS") {
+      return "visible par les bénéficiaires seulement";
+    }
+    if (this.audienceChoice === "OFFERERS") {
+      return "visible par ceux qui offrent cette envie";
+    }
+    if (this.audienceChoice === "SELECTED") {
+      return "visible par les personnes cochées seulement";
+    }
     if (this.reponseBeneficiaire()) {
       return "votre commentaire sera visible par les bénéficiaires et les membres de la liste";
     }
@@ -305,21 +397,33 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
     if (!value || !value.trim()) {
       return;
     }
+    if (this.audienceInvalide()) {
+      return;
+    }
     const type =
       this.reponseBeneficiaire(wishItem) || this.visibleParBeneficiaires
         ? "OWNER"
         : "PRIVATE";
+    const comment: WishComment = { text: value, type };
+    if (this.replyingTo?.id) {
+      comment.replyTo = this.replyingTo.id;
+    } else if (!this.reponseBeneficiaire(wishItem)) {
+      if (this.audienceChoice === "SELECTED") {
+        comment.audience = "SELECTED";
+        comment.recipients = this.selectedRecipients;
+      } else if (
+        this.audienceChoice === "OWNERS" ||
+        this.audienceChoice === "OFFERERS"
+      ) {
+        comment.audience = this.audienceChoice;
+      }
+    }
     this.addComment = "";
     this.visibleParBeneficiaires = false;
-    this.wishService.comment(
-      wishItem.listId,
-      wishItem.id,
-      {
-        text: value,
-        type
-      },
-      wishItem
-    );
+    this.audienceChoice = "DEFAULT";
+    this.selectedRecipients = [];
+    this.replyingTo = null;
+    this.wishService.comment(wishItem.listId, wishItem.id, comment, wishItem);
   }
 
   ngOnChanges(changes: SimpleChanges): void {}

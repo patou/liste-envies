@@ -705,3 +705,56 @@ div.material-icons.form-control-feedback {
   flex-wrap: nowrap;
   white-space: nowrap;
 }
+
+.audience-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 4px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.c-chip {
+  border: 1px solid #bbb;
+  background: transparent;
+  color: inherit;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  &.on {
+    background: #7b3fa8;
+    border-color: #7b3fa8;
+    color: #fff;
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+.audience-people {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+}
+.comment_scope {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  opacity: 0.75;
+}
+.comment_reply {
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  font-size: 12px;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: underline;
+}
+.reply-banner {
+  width: 100%;
+  font-size: 12px;
+  padding: 6px 4px 0;
+}

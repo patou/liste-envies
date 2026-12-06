@@ -10,7 +10,7 @@ async function deplierCommentaires(page: Page) {
 async function ajouterCommentaire(page: Page, texte: string, visibleBeneficiaires = false) {
   await page.locator("mat-expansion-panel.comments").first().click();
   if (visibleBeneficiaires) {
-    await page.locator("mat-checkbox.comment-visible-owner").first().click();
+    await page.locator("[data-testid=aud-with-owners]").first().click();
   }
   const envoi = page.waitForResponse(
     r => r.request().method() === "POST" && r.url().includes("/addComment")
@@ -143,7 +143,7 @@ for (const [nomFormat, largeur, hauteur] of [["mobile", 390, 800], ["ordinateur"
     await page.goto(`/${nom}/toOffer`);
     await page.locator("mat-expansion-panel.comments").first().click();
     const champ = page.locator("mat-expansion-panel.comments mat-form-field").first();
-    const case_ = page.locator("mat-checkbox.comment-visible-owner").first();
+    const case_ = page.locator(".audience-chips").first();
     await expect(case_).toBeVisible();
     const boiteChamp = (await champ.boundingBox())!;
     const boiteCase = (await case_.boundingBox())!;

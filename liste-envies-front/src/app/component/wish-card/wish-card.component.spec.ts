@@ -72,6 +72,40 @@ describe("WishCardComponent (logique de la carte d'envie, sans rendu)", () => {
     expect(cmp.visibleParBeneficiaires).toBe(false);
   });
 
+  it("sendComment : audience « bénéficiaires seulement »", () => {
+    cmp.chooseAudience("OWNERS");
+    cmp.sendComment("Pour toi seul", wish);
+    expect(wishService.comment).toHaveBeenCalledWith(
+      "noel", 7, { text: "Pour toi seul", type: "PRIVATE", audience: "OWNERS" }, wish);
+    expect(cmp.audienceChoice).toBe("DEFAULT");
+  });
+
+  it("sendComment : personnes choisies, refusé tant que personne n'est coché", () => {
+    cmp.chooseAudience("SELECTED");
+    cmp.sendComment("Entre nous", wish);
+    expect(wishService.comment).not.toHaveBeenCalled();
+    cmp.toggleRecipient("a@x.fr", true);
+    cmp.toggleRecipient("b@x.fr", true);
+    cmp.toggleRecipient("a@x.fr", false);
+    cmp.sendComment("Entre nous", wish);
+    expect(wishService.comment).toHaveBeenCalledWith(
+      "noel", 7, { text: "Entre nous", type: "PRIVATE", audience: "SELECTED", recipients: ["b@x.fr"] }, wish);
+    expect(cmp.selectedRecipients).toEqual([]);
+  });
+
+  it("répondre : envoie replyTo sans audience (le serveur la reprend), puis quitte le mode réponse", () => {
+    cmp.chooseAudience("OWNERS");
+    cmp.reply({ id: "c1", text: "Salut", audience: "SELECTED", viewerCount: 2 });
+    cmp.sendComment("Re", wish);
+    expect(wishService.comment).toHaveBeenCalledWith("noel", 7, { text: "Re", type: "PRIVATE", replyTo: "c1" }, wish);
+    expect(cmp.replyingTo).toBeNull();
+  });
+
+  it("ceux qui offrent : refusé quand personne n'a offert", () => {
+    cmp.chooseAudience("OFFERERS");
+    expect(cmp.audienceInvalide()).toBe(true);
+  });
+
   it("sendComment ignore un commentaire vide ou fait d'espaces", () => {
     cmp.sendComment("   ", wish);
     cmp.sendComment("", wish);
