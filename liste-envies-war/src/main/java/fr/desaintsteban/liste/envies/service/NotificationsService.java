@@ -98,6 +98,21 @@ public final class NotificationsService {
 	}
 
 	/**
+	 * Curseur effectif d'une liste sans rien initialiser ni enregistrer (utilisé par le récapitulatif) :
+	 * null si l'utilisateur n'a encore aucun curseur, donc tout est « non lu ».
+	 */
+	public static Date seenCursorFor(AppUser user, String listId) {
+		Date cursor = user.getLastNotificationsSeen();
+		if (listId != null) {
+			Date parListe = user.getLastNotificationsSeenByList().get(listId);
+			if (parListe != null && (cursor == null || parListe.after(cursor))) {
+				cursor = parListe;
+			}
+		}
+		return cursor;
+	}
+
+	/**
 	 * Marque comme lues les notifications jusqu'à {@code upTo} (la plus récente affichée par le client), sans
 	 * jamais reculer le curseur ni dépasser l'instant présent. Sans {@code upTo}, tout est marqué lu.
 	 * Avec {@code listId}, seul le curseur de cette liste avance : les autres listes gardent leurs non lues.
