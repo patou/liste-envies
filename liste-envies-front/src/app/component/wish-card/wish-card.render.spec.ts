@@ -1,3 +1,4 @@
+import { ChangeDetectorRef } from "@angular/core";
 import "../../testing/dom-polyfills";
 import { provideHttpClient } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
@@ -229,8 +230,20 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
     await fixture.whenStable();
     fixture.detectChanges();
   }
-  const choix = () =>
-    Array.from(root().querySelectorAll(".comment-audience mat-radio-button")).map(r => libelleSansIcone(r));
+  /** Ouvre le select « Visible par », lit ses options (dans l'overlay), puis le referme. */
+  const choix = async () => {
+    (root().querySelector(".comment-audience .mat-mdc-select-trigger") as HTMLElement).click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const options = Array.from(document.querySelectorAll("mat-option")).map(o => libelleSansIcone(o));
+    (document.querySelector(".cdk-overlay-backdrop") as HTMLElement | null)?.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    return options;
+  };
+  /** Valeur affichée dans le select (icône et libellé du choix en cours). */
+  const valeurAffichee = () => root().querySelector(".comment-audience .mat-mdc-select-value") as HTMLElement;
   /** Texte d'un choix sans le nom de l'icône (mat-icon) qui le précède. */
   const libelleSansIcone = (el: Element) => {
     const copie = el.cloneNode(true) as Element;
@@ -241,10 +254,11 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
   it("sélecteur d'audience d'un bénéficiaire : seulement « membres et bénéficiaires » et « juste les bénéficiaires », par défaut membres et bénéficiaires", async () => {
     await show({ ...base, canComment: true, canParticipate: false, comments: [] });
     await ouvrirCommentaires();
-    expect(choix()).toEqual(["Les membres et les bénéficiaires", "Juste les bénéficiaires"]);
-    expect(choix()).not.toContain("Juste les membres");
-    const coche = root().querySelector(".comment-audience mat-radio-button.mat-mdc-radio-checked");
-    expect(libelleSansIcone(coche!)).toBe("Les membres et les bénéficiaires");
+    expect(await choix()).toEqual(["Les membres et les bénéficiaires", "Juste les bénéficiaires"]);
+    expect(await choix()).not.toContain("Juste les membres");
+    expect(libelleSansIcone(valeurAffichee())).toBe("Les membres et les bénéficiaires");
+    // l'icône du choix est aussi dans la valeur affichée
+    expect(valeurAffichee().querySelector("mat-icon")!.textContent!.trim()).toBe("groups");
     // une audience « juste les membres » restée en mémoire ne s'applique pas à un bénéficiaire
     fixture.componentInstance.audienceCommentaire = "PARTICIPANTS";
     expect(fixture.componentInstance.audienceChoisie()).toBe("ALL");
@@ -253,15 +267,15 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
   it("sélecteur d'audience d'un membre : les trois choix, par défaut juste les membres", async () => {
     await show({ ...base, canComment: true, canParticipate: true, comments: [] });
     await ouvrirCommentaires();
-    expect(choix()).toEqual(["Juste les membres", "Les membres et les bénéficiaires", "Juste les bénéficiaires"]);
-    const coche = root().querySelector(".comment-audience mat-radio-button.mat-mdc-radio-checked");
-    expect(libelleSansIcone(coche!)).toBe("Juste les membres");
+    expect(await choix()).toEqual(["Juste les membres", "Les membres et les bénéficiaires", "Juste les bénéficiaires"]);
+    expect(libelleSansIcone(valeurAffichee())).toBe("Juste les membres");
+    expect(valeurAffichee().querySelector("mat-icon")!.textContent!.trim()).toBe("lock");
   });
 
   it("sélecteur : « Juste ceux qui offrent » seulement pour un membre qui offre cette envie, jamais pour un bénéficiaire", async () => {
     await show({ ...base, canComment: true, canParticipate: true, userGiven: true, comments: [] });
     await ouvrirCommentaires();
-    expect(choix()).toEqual([
+    expect(await choix()).toEqual([
       "Juste les membres",
       "Les membres et les bénéficiaires",
       "Juste les bénéficiaires",
@@ -270,11 +284,52 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
     // un membre qui n'offre pas ne voit pas l'option
     await show({ ...base, canComment: true, canParticipate: true, userGiven: false, comments: [] });
     await ouvrirCommentaires();
-    expect(choix()).not.toContain("Juste ceux qui offrent");
+    expect(await choix()).not.toContain("Juste ceux qui offrent");
     // un bénéficiaire non plus, même si userGiven est vrai
     await show({ ...base, canComment: true, canParticipate: false, userGiven: true, comments: [] });
     await ouvrirCommentaires();
-    expect(choix()).not.toContain("Juste ceux qui offrent");
+    expect(await choix()).not.toContain("Juste ceux qui offrent");
+  });
+
+  it("avertissement bien visible quand le commentaire sera aussi vu des bénéficiaires, et icône de visibilité près du champ", async () => {
+    await show({ ...base, canComment: true, canParticipate: true, comments: [] });
+    await ouvrirCommentaires();
+    const cmp = fixture.componentInstance;
+    // composant OnPush : on le marque modifié après chaque changement direct de propriété
+    const maj = () => {
+      fixture.componentRef.injector.get(ChangeDetectorRef).markForCheck();
+      fixture.detectChanges();
+    };
+    const avertissement = () => root().querySelector("[data-testid=avertissement-beneficiaires]") as HTMLElement | null;
+    const icone = () => root().querySelector("[data-testid=audience-icone]")!.textContent!.trim();
+    // par défaut « juste les membres » : pas d'avertissement, icône cadenas
+    expect(avertissement()).toBeNull();
+    expect(icone()).toBe("lock");
+    // membres et bénéficiaires : avertissement + icône groups
+    cmp.audienceCommentaire = "ALL";
+    maj();
+    expect(avertissement()).not.toBeNull();
+    expect(avertissement()!.textContent).toContain("les bénéficiaires de la liste verront ce commentaire");
+    expect(avertissement()!.getAttribute("role")).toBe("alert");
+    expect(icone()).toBe("groups");
+    // juste les bénéficiaires et juste ceux qui offrent : pas d'avertissement
+    cmp.audienceCommentaire = "OWNERS";
+    maj();
+    expect(avertissement()).toBeNull();
+    expect(icone()).toBe("person");
+    // une réponse à un commentaire visible des bénéficiaires avertit aussi, avec l'icône du parent
+    cmp.audienceCommentaire = null;
+    cmp.reply({ id: "p1", text: "Salut", type: "ALL" } as any);
+    maj();
+    expect(avertissement()).not.toBeNull();
+    expect(icone()).toBe("groups");
+  });
+
+  it("un bénéficiaire n'a jamais l'avertissement (il est lui-même le bénéficiaire)", async () => {
+    await show({ ...base, canComment: true, canParticipate: false, comments: [] });
+    await ouvrirCommentaires();
+    expect(root().querySelector("[data-testid=avertissement-beneficiaires]")).toBeNull();
+    expect(root().querySelector("[data-testid=audience-icone]")!.textContent!.trim()).toBe("groups");
   });
 
   it("sans photo : emoji sur fond coloré (choix automatique d'après le titre), pas d'image", async () => {

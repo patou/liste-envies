@@ -563,10 +563,37 @@
           }
         }
 
-        .comment-audience-choix {
-          display: flex;
-          flex-direction: column;
-          align-items: flex-start;
+        .comment-audience-champ {
+          width: auto;
+          min-width: 260px;
+          max-width: 100%;
+        }
+      }
+
+      .comment-audience-icone {
+        margin: 0 8px 0 16px;
+        align-self: center;
+        opacity: 0.8;
+      }
+
+      /* Avertissement bien visible : fond ambre, texte foncé (contraste AA). */
+      .comment-avertissement {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 10px 16px 0;
+        padding: 8px 12px;
+        border: 1px solid #b26a00;
+        border-left-width: 5px;
+        border-radius: 6px;
+        background: #fff3cd;
+        color: #4a2f00;
+        font-size: 13px;
+        text-align: left;
+
+        mat-icon {
+          flex-shrink: 0;
+          color: #b26a00;
         }
       }
 

@@ -47,7 +47,8 @@ import {
   MatButton
 } from "@angular/material/button";
 import { MatIcon } from "@angular/material/icon";
-import { MatRadioButton, MatRadioGroup } from "@angular/material/radio";
+import { MatSelect, MatSelectTrigger } from "@angular/material/select";
+import { MatOption } from "@angular/material/core";
 import { MatTooltip } from "@angular/material/tooltip";
 import { MatMenuTrigger, MatMenu, MatMenuItem } from "@angular/material/menu";
 import { AvatarComponent } from "../../shared/avatar/avatar.component";
@@ -70,6 +71,7 @@ import { MatBadge } from "@angular/material/badge";
 import {
   MatFormField,
   MatLabel,
+  MatPrefix,
   MatSuffix,
   MatHint
 } from "@angular/material/input";
@@ -133,13 +135,15 @@ export function audienceCourante(type?: string | null): string | undefined {
     MatExpansionPanelTitle,
     MatBadge,
     MatExpansionPanelContent,
-    MatRadioGroup,
-    MatRadioButton,
+    MatSelect,
+    MatSelectTrigger,
+    MatOption,
     MatExpansionPanelActionRow,
     MatFormField,
     MatLabel,
     HtmlEditorComponent,
     MatMiniFabButton,
+    MatPrefix,
     MatSuffix,
     MatHint,
     MatCardActions,
@@ -278,6 +282,28 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
     if (this.reponseBeneficiaire(wish)) return choix === "OWNERS" ? "OWNERS" : "ALL";
     if (choix === "OFFERS" && !this.peutEcrireAuxOffrants(wish)) return "PARTICIPANTS";
     return choix ?? "PARTICIPANTS";
+  }
+
+  /** Libellé complet d'un choix d'audience (celui du sélecteur). */
+  libelleChoix(valeur?: string): string {
+    return (
+      this.audiencesDisponibles().find(a => a.valeur === valeur)?.libelle ?? this.etiquetteVisibilite(valeur).texte
+    );
+  }
+
+  /** Audience qui s'appliquera : celle du commentaire cité pour une réponse, sinon le choix du sélecteur. */
+  audienceEnCours(): string {
+    return this.replyingTo ? (audienceCourante(this.replyingTo.type) ?? "PARTICIPANTS") : this.audienceChoisie();
+  }
+
+  /**
+   * Avertir quand le commentaire sera visible aussi par les bénéficiaires (membres et bénéficiaires, ou tout le
+   * monde) : le plus souvent on ne le veut pas, pour garder la surprise. Inutile pour un bénéficiaire.
+   */
+  avertirBeneficiaires(): boolean {
+    if (this.reponseBeneficiaire()) return false;
+    const audience = this.audienceEnCours();
+    return audience === "ALL" || audience === "PUBLIC";
   }
 
   /** Un bénéficiaire ne participe pas, mais peut commenter. */

@@ -327,6 +327,13 @@
                             (submit)="sendComment(addComment.value)"
                           ></textarea>
                           -->
+                <mat-icon
+                  matPrefix
+                  class="comment-audience-icone"
+                  data-testid="audience-icone"
+                  [matTooltip]="libelleChoix(audienceEnCours())"
+                  >{{ etiquetteVisibilite(audienceEnCours()).icone }}</mat-icon
+                >
                 <app-html-editor
                   [content]="addComment"
                   (contentChange)="addComment = $event"
@@ -347,24 +354,40 @@
                 </button>
                 <mat-hint>{{ aideCommentaire() }}</mat-hint>
               </mat-form-field>
+              @if (avertirBeneficiaires()) {
+                <div class="comment-avertissement" role="alert" data-testid="avertissement-beneficiaires">
+                  <mat-icon aria-hidden="true">warning</mat-icon>
+                  <span>
+                    <b>Attention :</b> les bénéficiaires de la liste verront ce commentaire.
+                  </span>
+                </div>
+              }
               @if (!replyingTo) {
               <div class="comment-audience">
-                <span class="comment-audience-titre" id="audience-{{ wishItem().id }}">Visible par</span>
-                <mat-radio-group
-                  class="comment-audience-choix"
-                  [attr.aria-labelledby]="'audience-' + wishItem().id"
-                  [value]="audienceChoisie()"
-                  (change)="audienceCommentaire = $event.value"
-                >
-                  @for (a of audiencesDisponibles(); track a.valeur) {
-                    <mat-radio-button [value]="a.valeur">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="comment-audience-champ">
+                  <mat-label>Visible par</mat-label>
+                  <mat-select
+                    class="comment-audience-select"
+                    data-testid="audience-select"
+                    [value]="audienceChoisie()"
+                    (selectionChange)="audienceCommentaire = $event.value"
+                  >
+                    <mat-select-trigger>
                       <span class="comment-audience-option">
-                        <mat-icon aria-hidden="true">{{ etiquetteVisibilite(a.valeur).icone }}</mat-icon>
-                        {{ a.libelle }}
+                        <mat-icon aria-hidden="true">{{ etiquetteVisibilite(audienceChoisie()).icone }}</mat-icon>
+                        {{ libelleChoix(audienceChoisie()) }}
                       </span>
-                    </mat-radio-button>
-                  }
-                </mat-radio-group>
+                    </mat-select-trigger>
+                    @for (a of audiencesDisponibles(); track a.valeur) {
+                      <mat-option [value]="a.valeur">
+                        <span class="comment-audience-option">
+                          <mat-icon aria-hidden="true">{{ etiquetteVisibilite(a.valeur).icone }}</mat-icon>
+                          {{ a.libelle }}
+                        </span>
+                      </mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
               </div>
               }
               <!-- </div> -->
