@@ -50,3 +50,9 @@
   background: rgba(26, 115, 232, 0.12);
   border-left: 4px solid #1a73e8;
 }
+
+.notification-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 4px 16px;
+}

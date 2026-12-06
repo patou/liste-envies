@@ -42,6 +42,27 @@ export class NotificationsService {
     }
   }
 
+  /**
+   * Consulter une liste marque lues ses notifications, pas celles des autres listes : la pastille ne tient
+   * plus compte de cette liste et le serveur mémorise un curseur propre à la liste.
+   */
+  markListSeen(listId: string) {
+    if (!listId) return;
+    const unread = this.notificationsQuery
+      .getAll()
+      .filter(n => n.unread && n.listId === listId);
+    if (unread.length === 0) return;
+    const upTo = Math.max(...unread.map(n => +new Date(n.date)));
+    this.notificationsStore.update(
+      n => !!n.unread && n.listId === listId && +new Date(n.date) <= upTo,
+      { unread: false }
+    );
+    const email = this.userQuery.getValue()?.user?.email;
+    if (email) {
+      this.api.notificationsSeen(email, upTo, listId).subscribe({ error: () => {} });
+    }
+  }
+
   update(id, notification: Partial<Notification>) {
     this.notificationsStore.update(id, notification);
   }

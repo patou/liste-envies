@@ -13,6 +13,7 @@ import fr.desaintsteban.liste.envies.model.WishList;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import static java.util.stream.Collectors.toList;
 
@@ -51,21 +52,51 @@ public final class NotificationsService {
 
 	/** Notifications de l'utilisateur, chacune marquée lue ou non lue d'après son curseur de lecture. */
 	public static List<NotificationDto> listWithReadState(AppUser user) {
-		final Date cursor = readCursor(user);
+		readCursor(user);
 		return list(user).stream().map(n -> {
 			NotificationDto dto = n.toDto();
-			dto.setUnread(n.getDate() != null && n.getDate().after(cursor));
+			dto.setUnread(n.getDate() != null && n.getDate().after(readCursorFor(user, n.getListId())));
 			return dto;
 		}).collect(toList());
 	}
 
 	/**
+	 * Curseur effectif pour une liste : le plus récent du curseur global et du curseur propre à la liste
+	 * (consulter une liste marque lues ses notifications, pas celles des autres listes).
+	 */
+	public static Date readCursorFor(AppUser user, String listId) {
+		Date cursor = readCursor(user);
+		if (listId != null) {
+			Date parListe = user.getLastNotificationsSeenByList().get(listId);
+			if (parListe != null && parListe.after(cursor)) {
+				cursor = parListe;
+			}
+		}
+		return cursor;
+	}
+
+	/**
 	 * Marque comme lues les notifications jusqu'à {@code upTo} (la plus récente affichée par le client), sans
 	 * jamais reculer le curseur ni dépasser l'instant présent. Sans {@code upTo}, tout est marqué lu.
+	 * Avec {@code listId}, seul le curseur de cette liste avance : les autres listes gardent leurs non lues.
 	 */
 	public static Date markSeen(AppUser user, Date upTo) {
+		return markSeen(user, upTo, null);
+	}
+
+	public static Date markSeen(AppUser user, Date upTo, String listId) {
 		final Date now = new Date();
 		Date target = (upTo == null || upTo.after(now)) ? now : upTo;
+		if (listId != null && !listId.isBlank()) {
+			Map<String, Date> parListe = user.getLastNotificationsSeenByList();
+			Date current = parListe.get(listId);
+			if (current == null || target.after(current)) {
+				parListe.put(listId, target);
+				user.setLastNotificationsSeenByList(parListe);
+				OfyService.ofy().save().entity(user).now();
+			}
+			return parListe.get(listId);
+		}
 		Date current = user.getLastNotificationsSeen();
 		if (current == null || target.after(current)) {
 			user.setLastNotificationsSeen(target);

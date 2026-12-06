@@ -1,6 +1,19 @@
 <ng-template #loading>Loading...</ng-template>
 <mat-nav-list (click)="onSelect.emit()">
   @if (vue$ | async; as vue) {
+  @if (vue.nouvelles.size > 0) {
+    <div class="notification-actions">
+      <button
+        mat-stroked-button
+        type="button"
+        data-testid="tout-marquer-lu"
+        (click)="toutMarquerCommeLu($event)"
+      >
+        <mat-icon>done_all</mat-icon>
+        Tout marquer comme lu
+      </button>
+    </div>
+  }
   @for (notification of vue.items; track notification.date; let i = $index) {
     @if (vue.nouvelles.size > 0 && i === 0) {
       <div class="notification-titre" data-testid="notifications-nouvelles">Nouvelles ({{ vue.nouvelles.size }})</div>

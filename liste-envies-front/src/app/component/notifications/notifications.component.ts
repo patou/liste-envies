@@ -8,7 +8,7 @@ import {
   ChangeDetectionStrategy
 } from "@angular/core";
 import { ID } from "@datorama/akita";
-import { Observable, combineLatest } from "rxjs";
+import { BehaviorSubject, Observable, combineLatest } from "rxjs";
 import { toObservable } from "@angular/core/rxjs-interop";
 import { map, tap } from "rxjs/operators";
 import { NotificationsService } from "../../state/app/notifications.service";
@@ -27,6 +27,7 @@ import {
 } from "@angular/material/list";
 import { RouterLink } from "@angular/router";
 import { MatIcon } from "@angular/material/icon";
+import { MatButton } from "@angular/material/button";
 import { MatTooltip } from "@angular/material/tooltip";
 import { AsyncPipe, DatePipe } from "@angular/common";
 import { StripTagsPipe } from "../../shared/pipes/strip-tags.pipe";
@@ -43,6 +44,7 @@ import { MomentModule } from "ngx-moment";
     MatListItem,
     RouterLink,
     MatIcon,
+    MatButton,
     MatListItemIcon,
     MatListItemTitle,
     MatListItemLine,
@@ -65,6 +67,8 @@ export class NotificationsComponent implements OnInit {
   vue$: Observable<{ items: Notification[]; nouvelles: Set<number> }>;
   /** Notifications non lues à l'ouverture du panneau : elles restent mises en avant pendant cette visite. */
   private nouvelles = new Set<number>();
+  /** Réémet la vue quand « Tout marquer comme lu » retire la mise en avant sans changement du store. */
+  private rafraichir$ = new BehaviorSubject<void>(undefined);
   isLoading$: Observable<boolean>;
 
   readonly onSelect = output<void>();
@@ -75,7 +79,8 @@ export class NotificationsComponent implements OnInit {
   ngOnInit() {
     this.vue$ = combineLatest([
       this.notificationsQuery.selectAll(),
-      toObservable(this.ouvert, { injector: this.injector })
+      toObservable(this.ouvert, { injector: this.injector }),
+      this.rafraichir$
     ]).pipe(
       tap(([list, ouvert]) => {
         if (!ouvert) {
@@ -93,5 +98,13 @@ export class NotificationsComponent implements OnInit {
       map(([items]) => ({ items, nouvelles: new Set(this.nouvelles) }))
     );
     this.isLoading$ = this.notificationsQuery.selectLoading();
+  }
+
+  /** « Tout marquer comme lu » : la mise en avant disparaît tout de suite, le curseur de lecture est déjà à jour. */
+  toutMarquerCommeLu(event: Event) {
+    event.stopPropagation();
+    this.nouvelles.clear();
+    this.notificationsService.markAllSeen();
+    this.rafraichir$.next();
   }
 }

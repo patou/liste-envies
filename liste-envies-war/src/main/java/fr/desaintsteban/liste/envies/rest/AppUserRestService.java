@@ -76,12 +76,12 @@ public class AppUserRestService {
         return NotificationsService.listWithReadState(user);
     }
 
-    /** Marque les notifications comme lues (jusqu'à {@code upTo}, en millisecondes, ou tout si absent). */
+    /** Marque les notifications comme lues (jusqu'à {@code upTo}, en millisecondes, ou tout si absent ; avec {@code listId}, seulement celles de cette liste). */
     @POST
     @Path("/{email}/notifications/seen")
-    public void markNotificationsSeen(@PathParam("email") String email, @QueryParam("upTo") Long upTo) {
+    public void markNotificationsSeen(@PathParam("email") String email, @QueryParam("upTo") Long upTo, @QueryParam("listId") String listId) {
         final AppUser user = ServletUtils.getUserConnected();
-        NotificationsService.markSeen(user, upTo == null ? null : new java.util.Date(upTo));
+        NotificationsService.markSeen(user, upTo == null ? null : new java.util.Date(upTo), listId);
     }
 
 

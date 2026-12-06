@@ -207,6 +207,33 @@ describe("NotificationsService", () => {
     http.expectNone(() => true);
   });
 
+  it("markListSeen : seules les notifications de la liste consultée sont lues, le serveur reçoit upTo et listId", async () => {
+    TestBed.inject(UserStore).update({ user: { email: "camille@exemple.fr" } as any });
+    const http = TestBed.inject(HttpTestingController);
+    service.add([
+      { ...n(100, "noel"), unread: true },
+      { ...n(200, "anniv"), unread: true },
+      { ...n(300, "noel"), unread: true }
+    ]);
+    service.markListSeen("noel");
+    // reste seulement la notification de l'autre liste
+    expect(await firstValueFrom(query.selectUnreadCount())).toBe(1);
+    expect(query.getAll().find(x => x.date === 200)?.unread).toBe(true);
+    const req = http.expectOne(
+      r => r.urlWithParams === "/api/utilisateur/camille@exemple.fr/notifications/seen?upTo=300&listId=noel"
+    );
+    expect(req.request.method).toBe("POST");
+    req.flush(null);
+    http.verify();
+  });
+
+  it("markListSeen sur une liste sans non lue : aucun appel serveur", () => {
+    const http = TestBed.inject(HttpTestingController);
+    service.add([{ ...n(1, "noel"), unread: false }]);
+    service.markListSeen("noel");
+    http.expectNone(() => true);
+  });
+
   it("reset vide la liste (resettable activé comme dans app.module.ts)", () => {
     service.add([n(1)]);
     service.reset();

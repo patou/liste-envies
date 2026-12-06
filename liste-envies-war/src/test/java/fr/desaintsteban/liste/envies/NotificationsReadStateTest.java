@@ -14,7 +14,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /** Notifications lues / non lues d'après un curseur de lecture par utilisateur. */
-public class NotificationsReadStateTest extends IsolatedDatastoreTest {
+public class NotificationsReadStateTest extends BaseDatastoreTest {
 
     private AppUser user(String email) {
         AppUser u = new AppUser(email, "Camille");
@@ -23,10 +23,14 @@ public class NotificationsReadStateTest extends IsolatedDatastoreTest {
     }
 
     private void notif(String message, String... users) {
+        notifDans("noel", "Noël", message, users);
+    }
+
+    private void notifDans(String listId, String listName, String message, String... users) {
         Notification n = new Notification();
         n.setType(NotificationType.ADD_WISH);
-        n.setListId("noel");
-        n.setListName("Noël");
+        n.setListId(listId);
+        n.setListName(listName);
         n.setMessage(message);
         n.setDate(new Date());
         n.setUser(List.of(users));
@@ -117,5 +121,53 @@ public class NotificationsReadStateTest extends IsolatedDatastoreTest {
         NotificationsService.markSeen(camille, jusque);
         assertThat(NotificationsService.listWithReadState(camille))
                 .filteredOn(NotificationDto::isUnread).extracting("message").containsExactly("arrivee-pendant-la-lecture");
+    }
+
+    @Test
+    public void visiterUneListeNeMarqueLuesQueSesNotifications() throws Exception {
+        AppUser camille = user("camille@x.fr");
+        NotificationsService.listWithReadState(camille);
+        pause();
+        notifDans("noel", "Noël", "dans-noel", "camille@x.fr");
+        pause();
+        notifDans("anniv", "Anniversaire", "dans-anniv", "camille@x.fr");
+        pause();
+        assertThat(NotificationsService.listWithReadState(camille)).allMatch(NotificationDto::isUnread);
+
+        // Camille consulte la liste « noel » : seules ses notifications sont lues
+        NotificationsService.markSeen(camille, null, "noel");
+        List<NotificationDto> apres = NotificationsService.listWithReadState(camille);
+        assertThat(apres).filteredOn(NotificationDto::isUnread).extracting("message").containsExactly("dans-anniv");
+        assertThat(apres).filteredOn(n -> !n.isUnread()).extracting("message").containsExactly("dans-noel");
+
+        // Une nouveauté sur « noel » redevient non lue, « anniv » reste non lue
+        pause();
+        notifDans("noel", "Noël", "nouveau-noel", "camille@x.fr");
+        assertThat(NotificationsService.listWithReadState(camille))
+                .filteredOn(NotificationDto::isUnread).extracting("message")
+                .containsExactlyInAnyOrder("dans-anniv", "nouveau-noel");
+    }
+
+    @Test
+    public void leCurseurParListeNeReculeJamaisEtToutMarquerLuCouvreToutesLesListes() throws Exception {
+        AppUser camille = user("camille@x.fr");
+        NotificationsService.listWithReadState(camille);
+        pause();
+        notifDans("noel", "Noël", "n1", "camille@x.fr");
+        pause();
+
+        NotificationsService.markSeen(camille, null, "noel");
+        Date curseurNoel = camille.getLastNotificationsSeenByList().get("noel");
+        assertThat(curseurNoel).isNotNull();
+
+        // un marquage plus ancien ne recule pas le curseur de la liste
+        NotificationsService.markSeen(camille, new Date(curseurNoel.getTime() - 3600_000), "noel");
+        assertThat(camille.getLastNotificationsSeenByList().get("noel")).isEqualTo(curseurNoel);
+
+        // « tout marquer comme lu » (curseur global) couvre aussi les listes déjà lues par liste
+        pause();
+        notifDans("anniv", "Anniversaire", "a1", "camille@x.fr");
+        NotificationsService.markSeen(camille, null);
+        assertThat(NotificationsService.listWithReadState(camille)).allMatch(n -> !n.isUnread());
     }
 }

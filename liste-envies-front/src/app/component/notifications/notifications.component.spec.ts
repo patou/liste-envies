@@ -135,4 +135,26 @@ describe("NotificationsComponent (rendu)", () => {
     expect(fixture.nativeElement.querySelector(".notification-nouvelle")).toBeNull();
     http.expectNone(() => true);
   });
+
+  it("« Tout marquer comme lu » retire la mise en avant et le bouton disparaît, sans fermer le panneau", () => {
+    TestBed.inject(UserStore).update({ user: { email: "camille@exemple.fr" } as any });
+    const http = TestBed.inject(HttpTestingController);
+    service.add([{ ...notif(Notification_type.ADD_WISH, 5, "Récente"), unread: true }]);
+    fixture.detectChanges();
+    http.expectOne(r => r.urlWithParams.includes("/notifications/seen")).flush(null);
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelectorAll(".notification-nouvelle").length).toBe(1);
+    const bouton = el.querySelector<HTMLButtonElement>("[data-testid=tout-marquer-lu]");
+    expect(bouton).toBeTruthy();
+    let emitted = 0;
+    fixture.componentInstance.onSelect.subscribe(() => emitted++);
+    bouton!.click();
+    fixture.detectChanges();
+    expect(el.querySelector(".notification-nouvelle")).toBeNull();
+    expect(el.querySelector("[data-testid=tout-marquer-lu]")).toBeNull();
+    expect(el.querySelector("[data-testid=notifications-nouvelles]")).toBeNull();
+    // le clic sur le bouton ne ferme pas le panneau
+    expect(emitted).toBe(0);
+  });
 });
