@@ -61,9 +61,14 @@ public class WishRules {
     public static List<WishDto> applyRules(AppUser user, WishList wishList, List<Wish> wishes) {
         WishOptionType type = computeWishOptionsType(user, wishList);
         boolean owner = computeWishListState(user, wishList) == WishListState.OWNER;
-        List<WishDto> wishDtos = computePermissions(filterWishList(wishes.stream().map(Wish::toDto).collect(toList()), type, owner), user, wishList);
+        List<WishDto> brutes = wishes.stream().map(Wish::toDto).collect(toList());
+        // Ceux qui offrent chaque envie, relevés avant que les règles de la liste ne masquent les offrants.
+        final java.util.Map<WishDto, java.util.Set<String>> offrants = new java.util.IdentityHashMap<>();
+        brutes.forEach(dto -> offrants.put(dto, emailsOffrants(dto)));
+        List<WishDto> wishDtos = computePermissions(filterWishList(brutes, type, owner), user, wishList);
         if (wishList != null) {
-            wishDtos.forEach(wishDto -> restrictComments(wishDto, user, wishList));
+            wishDtos.forEach(wishDto -> restrictComments(wishDto, user, wishList,
+                    offrants.getOrDefault(wishDto, emailsOffrants(wishDto))));
         }
         if (wishList == null) {
             fillListTitle(wishDtos);
@@ -79,9 +84,11 @@ public class WishRules {
 
     public static WishDto applyRules(AppUser user, WishList wishList, Wish wish) {
         WishOptionType type = computeWishOptionsType(user, wishList);
-        WishDto wishDto = cleanWish(wish.toDto(), type, computeWishListState(user, wishList) == WishListState.OWNER);
+        WishDto brute = wish.toDto();
+        final java.util.Set<String> offrants = emailsOffrants(brute);
+        WishDto wishDto = cleanWish(brute, type, computeWishListState(user, wishList) == WishListState.OWNER);
         computePermissions(wishDto, user, wishList, computeWishListState(user, wishList));
-        restrictComments(wishDto, user, wishList);
+        restrictComments(wishDto, user, wishList, offrants);
         return wishDto;
     }
 
@@ -91,6 +98,24 @@ public class WishRules {
      * À appliquer sur toute envie renvoyée à un utilisateur, y compris les pages « j'offre » et « reçues ».
      */
     public static WishDto restrictComments(WishDto wishDto, AppUser user, WishList wishList) {
+        return restrictComments(wishDto, user, wishList, emailsOffrants(wishDto));
+    }
+
+    /** Emails de ceux qui offrent l'envie (vide si la liste des offrants est masquée). */
+    public static java.util.Set<String> emailsOffrants(WishDto wishDto) {
+        final java.util.Set<String> emails = new java.util.HashSet<>();
+        if (wishDto != null && wishDto.getUserTake() != null) {
+            wishDto.getUserTake().forEach(p -> {
+                if (p != null && p.getEmail() != null && !p.getEmail().isEmpty()) {
+                    emails.add(p.getEmail());
+                }
+            });
+        }
+        return emails;
+    }
+
+    /** @param offrants emails de ceux qui offrent l'envie : seuls eux (et l'auteur) lisent un commentaire OFFERS */
+    public static WishDto restrictComments(WishDto wishDto, AppUser user, WishList wishList, java.util.Set<String> offrants) {
         if (ListUtils.isNotEmpty(wishDto.getComments())) {
             final WishListState state = computeWishListState(user, wishList);
             final String email = user != null ? user.getEmail() : null;
@@ -103,7 +128,7 @@ public class WishRules {
             }
             wishDto.setComments(wishDto.getComments().stream()
                     .filter(comment -> isCommentVisible(comment, state, email,
-                            comment.getReplyTo() != null ? authors.get(comment.getReplyTo()) : null))
+                            comment.getReplyTo() != null ? authors.get(comment.getReplyTo()) : null, offrants))
                     .collect(toList()));
         }
         return wishDto;
@@ -118,6 +143,11 @@ public class WishRules {
      *                          il voit toujours la réponse, même si son rôle ne suffirait pas.
      */
     public static boolean isCommentVisible(CommentDto comment, WishListState state, String email, String parentAuthorEmail) {
+        return isCommentVisible(comment, state, email, parentAuthorEmail, java.util.Collections.emptySet());
+    }
+
+    public static boolean isCommentVisible(CommentDto comment, WishListState state, String email, String parentAuthorEmail,
+            java.util.Set<String> offrants) {
         if (email != null && comment.getFrom() != null && email.equals(comment.getFrom().getEmail())) {
             return true;
         }
@@ -132,6 +162,9 @@ public class WishRules {
                 return state == WishListState.SHARED || state == WishListState.OWNER;
             case OWNERS:
                 return state == WishListState.OWNER;
+            case OFFERS:
+                // Jamais un bénéficiaire, même si son email figurait parmi les offrants.
+                return state != WishListState.OWNER && email != null && offrants != null && offrants.contains(email);
             case PARTICIPANTS:
             default:
                 return state == WishListState.SHARED;
@@ -410,7 +443,7 @@ public class WishRules {
         List<CommentDto> comments = wish.getComments();
         cleanWish(wish, type);
         if (owner && ListUtils.isNotEmpty(comments)) {
-            wish.setComments(comments.stream().filter(comment -> comment.getType() != CommentType.PARTICIPANTS).collect(toList()));
+            wish.setComments(comments.stream().filter(comment -> comment.getType() != CommentType.PARTICIPANTS && comment.getType() != CommentType.OFFERS).collect(toList()));
         }
         return wish;
     }
@@ -422,7 +455,7 @@ public class WishRules {
                 wish.setUserTake(null);
                 wish.setGiven(wish.getAllreadyGiven());
                 if (ListUtils.isNotEmpty(wish.getComments())) {
-                    wish.setComments(wish.getComments().stream().filter(comment -> comment.getType() != CommentType.PARTICIPANTS).collect(toList()));
+                    wish.setComments(wish.getComments().stream().filter(comment -> comment.getType() != CommentType.PARTICIPANTS && comment.getType() != CommentType.OFFERS).collect(toList()));
                 }
                 break;
             case ANONYMOUS:

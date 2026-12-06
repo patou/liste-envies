@@ -4,6 +4,7 @@ public enum CommentType {
     PARTICIPANTS, // Vu seulement par les membres de la liste (participants), caché aux bénéficiaires
     ALL, // Vu par les membres et par les bénéficiaires de la liste
     OWNERS, // Vu seulement par les bénéficiaires de la liste (et l'auteur du commentaire)
+    OFFERS, // Vu seulement par ceux qui offrent cette envie (et l'auteur), jamais par les bénéficiaires
     PUBLIC, // Vu par tout le monde
 
     /** Ancien nom de PARTICIPANTS, encore lu dans les commentaires déjà enregistrés. */

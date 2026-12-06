@@ -231,7 +231,7 @@ public final class WishesService {
                     throw new NotAllowedException();
                 }
                 type = demande == CommentType.OWNERS ? CommentType.OWNERS : CommentType.ALL;
-            } else if (demande == CommentType.ALL || demande == CommentType.OWNERS) {
+            } else if (demande == CommentType.ALL || demande == CommentType.OWNERS || demande == CommentType.OFFERS) {
                 type = demande;
             } else {
                 type = CommentType.PARTICIPANTS;
@@ -240,6 +240,12 @@ public final class WishesService {
                 Objectify ofy1 = OfyService.ofy();
                 Wish saved = ofy1.load().key(Key.create(parent, Wish.class, itemId)).now();
                 Saver saver = ofy1.save();
+
+                // OFFERS : réservé à ceux qui ont indiqué qu'ils offrent cette envie (et jamais un bénéficiaire).
+                final java.util.Set<String> offrants = WishRules.emailsOffrants(saved.toDto());
+                if (comment.getReplyTo() == null && type == CommentType.OFFERS && !offrants.contains(user.getEmail())) {
+                    throw new NotAllowedException();
+                }
 
                 Comment commentToAdd = Comment.fromDto(comment, true);
                 commentToAdd.setFrom(new Person(user, true));
@@ -254,7 +260,7 @@ public final class WishesService {
                             .filter(c -> comment.getReplyTo().equals(c.getIdOrLegacy())).findFirst().orElse(null);
                     if (parentComment == null || !WishRules.isCommentVisible(parentComment.toDto(),
                             isOwner ? WishListState.OWNER : wishList.containsUser(user.getEmail()) ? WishListState.SHARED : WishListState.LOGGED,
-                            user.getEmail())) {
+                            user.getEmail(), null, offrants)) {
                         throw new IllegalArgumentException("Parent comment not found");
                     }
                     finalType = parentComment.getType();
@@ -270,7 +276,8 @@ public final class WishesService {
                 // Seuls les destinataires du commentaire sont notifiés, jamais une personne qui ne peut pas le lire.
                 NotificationsService.notify(NotificationType.ADD_NOTE, user, wishList,
                         userShare -> userShare.getEmail().equals(notifParentAuthor)
-                                || (notifType == CommentType.OWNERS ? userShare.getType() == UserShareType.OWNER
+                                || (notifType == CommentType.OFFERS ? offrants.contains(userShare.getEmail())
+                                : notifType == CommentType.OWNERS ? userShare.getType() == UserShareType.OWNER
                                 : notifType == CommentType.ALL || notifType == CommentType.PUBLIC
                                         || userShare.getType() != UserShareType.OWNER),
                         comment.getText(), itemId);
