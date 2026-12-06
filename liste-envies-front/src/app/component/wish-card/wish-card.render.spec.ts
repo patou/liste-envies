@@ -196,8 +196,9 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
     fixture.detectChanges();
     const bandeau = root().querySelector("[data-testid=reply-banner]") as HTMLElement;
     expect(bandeau).not.toBeNull();
-    // le bandeau est dans le champ (mat-form-field), pas en dessous
-    expect(bandeau.closest("mat-form-field")).not.toBeNull();
+    // le bandeau est juste au-dessus du champ (pas dedans, pour garder toute la largeur et ne pas toucher le bouton d'envoi)
+    expect(bandeau.closest("mat-form-field")).toBeNull();
+    expect(bandeau.nextElementSibling?.tagName.toLowerCase()).toBe("mat-form-field");
     expect(bandeau.textContent).toContain("Réponse à");
     expect(bandeau.textContent).toContain("Léa");
     expect(bandeau.textContent).toContain("Ancien");
