@@ -214,18 +214,15 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   /** Commentaire destiné aussi aux bénéficiaires de la liste (caché par défaut, pour garder la surprise). */
   public visibleParBeneficiaires: boolean = false;
 
-  /** Un bénéficiaire ne peut que répondre : il ne participe pas, mais peut commenter. */
+  /** Un bénéficiaire ne participe pas, mais peut commenter : son commentaire est visible des bénéficiaires et des membres. */
   reponseBeneficiaire(wish: WishItem = this.wishItem()): boolean {
     return wish.canComment === true && !wish.canParticipate;
   }
 
-  /** Participants : toujours. Bénéficiaire : seulement s'il y a un commentaire auquel répondre. */
+  /** Participants et bénéficiaires peuvent commenter ; l'envie déjà offerte n'a plus de commentaires. */
   commentairesAffiches(): boolean {
     const wish = this.wishItem();
-    return (
-      !!wish.canParticipate ||
-      (this.reponseBeneficiaire() && !!wish.comments && wish.comments.length > 0)
-    );
+    return !!wish.canParticipate || this.reponseBeneficiaire(wish);
   }
   public isActive$: Observable<boolean>;
 

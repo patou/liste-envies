@@ -89,11 +89,17 @@ test("un commentaire visible des bénéficiaires reçoit une réponse vue par le
   await partagerAvec(pageProprio, nom, procheB.email);
   await ajouterEnvie(pageProprio, envie, "30");
 
-  // Le proche A pose une question visible des bénéficiaires.
+  // Le bénéficiaire peut commenter spontanément : le proche A le voit.
+  const spontane = `Merci de votre aide ${id}`;
+  await ajouterCommentaire(pageProprio, spontane);
+
+  // Le proche A voit ce commentaire, puis pose une question visible des bénéficiaires.
   const ctxA = await browser.newContext({ locale: "fr-FR" });
   const pageA = await ctxA.newPage();
   await seConnecter(pageA, procheA);
   await pageA.goto(`/${nom}/toOffer`);
+  await deplierCommentaires(pageA);
+  await expect(pageA.locator(".comment_text").getByText(spontane)).toBeVisible();
   await ajouterCommentaire(pageA, question, true);
 
   // Le propriétaire la voit et répond.
