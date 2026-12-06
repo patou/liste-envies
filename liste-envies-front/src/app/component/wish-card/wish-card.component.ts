@@ -28,6 +28,7 @@ import {
   useAnimation
 } from "@angular/animations";
 import { WishListApiService } from "../../service/wish-list-api.service";
+import { AuthService } from "../../service/auth.service";
 import { bounceInUp } from "ng-animate";
 import { WishService } from "../../state/wishes/wish.service";
 import { WishQuery } from "../../state/wishes/wish.query";
@@ -280,6 +281,31 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
         return "les membres et les owners de la liste verront ce commentaire";
       default:
         return "seuls les membres de la liste (et vous) verront ce commentaire, pas les owners";
+    }
+  }
+
+  /** Le commentaire est-il de l'utilisateur connecté ? (ses bulles sont à droite) */
+  estMonCommentaire(comment: WishComment): boolean {
+    const moi = AuthService.currentUser?.email;
+    return !!moi && comment?.from?.email === moi;
+  }
+
+  /** Couleur de la bulle : « prive » si le bénéficiaire ne peut pas lire, sinon « visible ». */
+  couleurBulle(type?: string): "prive" | "visible" {
+    return type === "PRIVATE" ? "prive" : "visible";
+  }
+
+  /** Étiquette explicite de visibilité affichée dans la bulle. */
+  etiquetteVisibilite(type?: string): { texte: string; icone: string } {
+    switch (type) {
+      case "PRIVATE":
+        return { texte: "Juste les membres", icone: "lock" };
+      case "OWNER":
+        return { texte: "Membres et owners", icone: "visibility" };
+      case "OWNERS":
+        return { texte: "Juste les owners", icone: "person" };
+      default:
+        return { texte: "Tout le monde", icone: "public" };
     }
   }
 

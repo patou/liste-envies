@@ -10,6 +10,7 @@ import { of } from "rxjs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LoginPopUpService } from "../../service/login-pop-up.service";
 import { UserAPIService } from "../../service/user-api.service";
+import { AuthService } from "../../service/auth.service";
 import { WishListApiService } from "../../service/wish-list-api.service";
 import { WishService } from "../../state/wishes/wish.service";
 import { WishCardComponent } from "./wish-card.component";
@@ -136,6 +137,46 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
     expect(text()).toContain("Léa");
     expect(root().querySelector("app-html-editor")).not.toBeNull();
   });
+  it("commentaires : étiquette de visibilité dans la bulle, nom, date et « Répondre » en dessous, mes messages à droite", async () => {
+    (AuthService as any).currentUser = { email: "moi@x.fr" };
+    await show({
+      ...base,
+      canParticipate: true,
+      canComment: true,
+      comments: [
+        { id: "c1", text: "Entre nous", type: "PRIVATE", from: { name: "Léa", email: "l@x.fr" }, date: 1700000000000 },
+        { id: "c2", text: "Pour Marie aussi", type: "OWNER", from: { name: "Moi", email: "moi@x.fr" }, date: 1700000100000 },
+        { id: "c3", text: "Entre owners", type: "OWNERS", from: { name: "Marie", email: "m@x.fr" }, date: 1700000200000 }
+      ]
+    });
+    (root().querySelector("mat-expansion-panel-header") as HTMLElement).click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const items = Array.from(root().querySelectorAll(".comment_item")) as HTMLElement[];
+    expect(items.map(i => i.querySelector("[data-testid=comment-label]")!.textContent!.trim())).toEqual([
+      "lock Juste les membres",
+      "visibility Membres et owners",
+      "person Juste les owners"
+    ]);
+    // deux couleurs : privé (membres seuls) et visible (les bénéficiaires lisent)
+    expect(items.map(i => i.dataset["couleur"])).toEqual(["prive", "visible", "visible"]);
+    // mes messages à droite
+    expect(items.map(i => i.classList.contains("mine"))).toEqual([false, true, false]);
+    // le nom, la date et « Répondre » sont sous la bulle, pas dedans
+    for (const item of items) {
+      const bulle = item.querySelector(".comment_content")!;
+      const pied = item.querySelector(".comment_meta")!;
+      expect(bulle.contains(pied)).toBe(false);
+      expect(bulle.querySelector(".comment_author")).toBeNull();
+      expect(pied.querySelector(".comment_author")).not.toBeNull();
+      expect(pied.querySelector("app-avatar")).not.toBeNull();
+      expect(pied.querySelector("[data-testid=comment-reply]")).not.toBeNull();
+    }
+    expect(items[0].querySelector(".comment_meta")!.textContent).toContain("Léa");
+    (AuthService as any).currentUser = undefined;
+  });
+
   it("sans photo : emoji sur fond coloré (choix automatique d'après le titre), pas d'image", async () => {
     await show({ ...base, label: "Casque audio", pictures: [] });
     const tuile = root().querySelector(".emoji-tile") as HTMLElement;

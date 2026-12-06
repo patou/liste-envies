@@ -238,42 +238,17 @@
               track comment;
               let last = $last
             ) {
-              <div class="comment_item">
-                <app-avatar
-                  class="comment_avatar"
-                  [name]="comment.from?.name || comment.from?.email"
-                  [gravatarId]="$safeNavigationMigration(comment.from?.email)"
-                  size="32"
-                  [round]="true"
-                  [matTooltip]="$safeNavigationMigration(comment?.from?.name)"
-                />
+              <div
+                class="comment_item"
+                [class.mine]="estMonCommentaire(comment)"
+                [attr.data-couleur]="couleurBulle(comment?.type)"
+                [attr.data-type]="comment?.type"
+              >
                 <div class="comment_content">
-                  <p class="comment_meta">
-                    de
-                    <b
-                      [matTooltip]="
-                        $safeNavigationMigration(comment?.from?.email)
-                      "
-                      >{{ comment?.from?.name }}</b
-                    >
-                    @if (libelleAudience(comment?.type); as audience) {
-                      <span class="comment_audience">vu par {{ audience }}</span>
-                    }
-                    @if (comment?.date) {
-                      <span
-                        class="comment_date"
-                        [matTooltip]="
-                          $safeNavigationMigration(comment?.date) | date: 'long'
-                        "
-                      >
-                        {{
-                          $safeNavigationMigration(comment?.date)
-                            | amLocal: "fr"
-                            | amTimeAgo
-                        }}
-                      </span>
-                    }
-                  </p>
+                  <span class="comment_label" data-testid="comment-label">
+                    <mat-icon>{{ etiquetteVisibilite(comment?.type).icone }}</mat-icon>
+                    {{ etiquetteVisibilite(comment?.type).texte }}
+                  </span>
                   @if (parentOf(comment); as parent) {
                     <blockquote class="comment_quote" data-testid="comment-quote">
                       <b>{{ parent.from?.name }}</b> : {{ extrait(parent) }}
@@ -283,6 +258,29 @@
                     class="comment_text"
                     [innerHTML]="$safeNavigationMigration(comment?.text)"
                   ></div>
+                </div>
+                <div class="comment_meta">
+                  <app-avatar
+                    class="comment_avatar"
+                    [name]="comment.from?.name || comment.from?.email"
+                    [gravatarId]="$safeNavigationMigration(comment.from?.email)"
+                    size="22"
+                    [round]="true"
+                    [matTooltip]="$safeNavigationMigration(comment?.from?.name)"
+                  />
+                  <b
+                    class="comment_author"
+                    [matTooltip]="$safeNavigationMigration(comment?.from?.email)"
+                    >{{ comment?.from?.name }}</b
+                  >
+                  @if (comment?.date) {
+                    <span
+                      class="comment_date"
+                      [matTooltip]="$safeNavigationMigration(comment?.date) | date: 'long'"
+                    >
+                      {{ $safeNavigationMigration(comment?.date) | amLocal: "fr" | amTimeAgo }}
+                    </span>
+                  }
                   @if (canReply(comment)) {
                     <button type="button" class="comment_reply" data-testid="comment-reply" (click)="reply(comment)">
                       Répondre

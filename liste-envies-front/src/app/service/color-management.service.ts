@@ -27,6 +27,7 @@ export class ColorManagementService {
   setColors(primary, accent) {
     this._applyColor("primary", primary);
     this._applyColor("accent", accent);
+    this._applyCommentColors(primary);
   }
 
   setColorFromUrl(url: string) {
@@ -57,6 +58,43 @@ export class ColorManagementService {
         : "white";
       document.documentElement.style.setProperty(key1, value1);
       document.documentElement.style.setProperty(key2, value2);
+    }
+  }
+
+  /**
+   * Couleurs des bulles de commentaires, calculées depuis la couleur de la liste avec les mêmes
+   * déclinaisons que la palette (lighten / darken) :
+   * - « visible » (le bénéficiaire peut lire) : la couleur de la liste ;
+   * - « privé » (entre membres) : sa couleur complémentaire.
+   * Le texte est choisi pour rester lisible (contraste WCAG) sur chaque fond.
+   */
+  private _applyCommentColors(primary: string) {
+    const style = document.documentElement.style;
+    const groups: [string, string][] = [
+      ["visible", tinycolor(primary).toHexString()],
+      ["prive", tinycolor(primary).complement().toHexString()]
+    ];
+    for (const [name, base] of groups) {
+      const step = (n: number) => tinycolor(base).lighten(n);
+      const dark = (n: number) => tinycolor(base).darken(n);
+      const ink = tinycolor.mix(base, "#000", 88);
+      const text = (bg: any) =>
+        tinycolor.mostReadable(bg, [ink, "#fff"], { includeFallbackColors: true }).toHexString();
+      const bubbles: Record<string, any> = {
+        bg: step(30),
+        border: step(0),
+        "mine-bg": dark(12),
+        "mine-border": dark(18),
+        "label-bg": step(26),
+        "mine-label-bg": dark(24)
+      };
+      for (const [key, color] of Object.entries(bubbles)) {
+        style.setProperty(`--comment-${name}-${key}`, tinycolor(color).toHexString());
+      }
+      style.setProperty(`--comment-${name}-fg`, text(bubbles["bg"]));
+      style.setProperty(`--comment-${name}-mine-fg`, text(bubbles["mine-bg"]));
+      style.setProperty(`--comment-${name}-label-fg`, text(bubbles["label-bg"]));
+      style.setProperty(`--comment-${name}-mine-label-fg`, text(bubbles["mine-label-bg"]));
     }
   }
 

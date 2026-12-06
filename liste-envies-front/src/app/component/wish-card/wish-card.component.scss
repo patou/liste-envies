@@ -372,38 +372,138 @@
       margin-right: 15px;
     }
     .comments-list {
-      .comment_item {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 8px 4px;
 
-        .comment_avatar {
-          flex-shrink: 0;
+      mat-divider {
+        display: none;
+      }
+
+      /* Une ligne = une bulle, puis en dessous l'avatar, le nom, la date et « Répondre ».
+         Les couleurs viennent de la couleur de la liste (--comment-*, voir ColorManagementService). */
+      .comment_item {
+        --c-bg: var(--comment-visible-bg);
+        --c-fg: var(--comment-visible-fg);
+        --c-border: var(--comment-visible-border);
+        --c-label-bg: var(--comment-visible-label-bg);
+        --c-label-fg: var(--comment-visible-label-fg);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 0;
+
+        &[data-couleur="prive"] {
+          --c-bg: var(--comment-prive-bg);
+          --c-fg: var(--comment-prive-fg);
+          --c-border: var(--comment-prive-border);
+          --c-label-bg: var(--comment-prive-label-bg);
+          --c-label-fg: var(--comment-prive-label-fg);
+        }
+
+        &.mine {
+          align-items: flex-end;
+          --c-bg: var(--comment-visible-mine-bg);
+          --c-fg: var(--comment-visible-mine-fg);
+          --c-border: var(--comment-visible-mine-border);
+          --c-label-bg: var(--comment-visible-mine-label-bg);
+          --c-label-fg: var(--comment-visible-mine-label-fg);
+
+          &[data-couleur="prive"] {
+            --c-bg: var(--comment-prive-mine-bg);
+            --c-fg: var(--comment-prive-mine-fg);
+            --c-border: var(--comment-prive-mine-border);
+            --c-label-bg: var(--comment-prive-mine-label-bg);
+            --c-label-fg: var(--comment-prive-mine-label-fg);
+          }
+          .comment_meta {
+            flex-direction: row-reverse;
+          }
         }
 
         .comment_content {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 3px;
+          max-width: 86%;
           min-width: 0;
+          box-sizing: border-box;
+          padding: 6px 12px 8px;
           text-align: left;
+          border: 1px solid var(--c-border);
+          border-radius: 18px;
+          background: var(--c-bg);
+          color: var(--c-fg);
+        }
+        &:not(.mine) .comment_content {
+          border-bottom-left-radius: 4px;
+        }
+        &.mine .comment_content {
+          border-bottom-right-radius: 4px;
+        }
 
-          .comment_meta {
-            margin: 0 0 2px;
-            font-size: 11px;
-            font-style: italic;
+        .comment_label {
+          display: inline-flex;
+          align-items: center;
+          gap: 3px;
+          padding: 1px 8px 1px 5px;
+          border-radius: 999px;
+          background: var(--c-label-bg);
+          color: var(--c-label-fg);
+          font-size: 10px;
+          font-weight: 600;
+          letter-spacing: 0.2px;
+          text-transform: uppercase;
 
-            .comment_audience {
-              margin-left: 4px;
-              opacity: 0.8;
-            }
+          mat-icon {
+            width: 12px;
+            height: 12px;
+            font-size: 12px;
+            line-height: 12px;
+          }
+        }
 
-            .comment_date {
-              margin-left: 4px;
-            }
+        .comment_text {
+          font-size: 14px;
+          line-height: 1.35;
+          overflow-wrap: break-word;
+
+          p {
+            margin: 0;
+          }
+        }
+
+        .comment_quote {
+          border-left-color: currentColor;
+          opacity: 0.85;
+        }
+
+        .comment_meta {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          margin: 0;
+          font-size: 11px;
+          font-style: normal;
+          max-width: 100%;
+          flex-wrap: wrap;
+
+          .comment_author,
+          .comment_date {
+            white-space: nowrap;
           }
 
-          .comment_text {
-            font-size: 14px;
-            overflow-wrap: break-word;
+          .comment_avatar {
+            flex-shrink: 0;
+          }
+          .comment_date {
+            opacity: 0.7;
+          }
+          .comment_reply {
+            margin-left: 4px;
           }
         }
       }
