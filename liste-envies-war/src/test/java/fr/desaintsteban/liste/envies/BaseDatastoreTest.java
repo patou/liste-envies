@@ -16,37 +16,26 @@ import java.io.Closeable;
 import java.io.IOException;
 
 /**
- * Base class for tests that need Datastore emulator.
- * Manages a single shared LocalDatastoreHelper instance across all test
- * classes.
+ * Base des tests qui ont besoin d'un émulateur Datastore. Chaque classe de test démarre le sien et réinitialise
+ * Objectify dessus (comme WishServiceTest) : un émulateur partagé entre classes entre en conflit avec ceux que
+ * d'autres classes démarrent dans la même JVM (erreurs « Datastore I/O error » selon l'ordre d'exécution).
  */
 public abstract class BaseDatastoreTest {
     private static LocalDatastoreHelper datastoreHelper;
-    private static boolean initialized = false;
     protected Closeable closable;
 
     @BeforeAll
     public static synchronized void setUpDatastore() throws IOException, InterruptedException {
-        if (!initialized) {
-            System.setProperty("GOOGLE_CLOUD_PROJECT", "test-project");
-
-            // Start local Datastore emulator
-            datastoreHelper = LocalDatastoreHelper.create(1.0);
-            datastoreHelper.start();
-
-            // Configure Objectify to use the local emulator
-            System.setProperty("DATASTORE_EMULATOR_HOST", "localhost:" + datastoreHelper.getPort());
-            System.setProperty("DATASTORE_PROJECT_ID", "test-project");
-
-            // Initialize Objectify
-            ObjectifyService.init();
-            ObjectifyService.factory().register(AppUser.class);
-            ObjectifyService.factory().register(Wish.class);
-            ObjectifyService.factory().register(WishList.class);
-            ObjectifyService.factory().register(Notification.class);
-
-            initialized = true;
-        }
+        System.setProperty("GOOGLE_CLOUD_PROJECT", "test-project");
+        datastoreHelper = LocalDatastoreHelper.create(1.0);
+        datastoreHelper.start();
+        System.setProperty("DATASTORE_EMULATOR_HOST", "localhost:" + datastoreHelper.getPort());
+        System.setProperty("DATASTORE_PROJECT_ID", "test-project");
+        ObjectifyService.init();
+        ObjectifyService.factory().register(AppUser.class);
+        ObjectifyService.factory().register(Wish.class);
+        ObjectifyService.factory().register(WishList.class);
+        ObjectifyService.factory().register(Notification.class);
     }
 
     @BeforeEach
@@ -69,7 +58,9 @@ public abstract class BaseDatastoreTest {
     @AfterAll
     public static synchronized void tearDownDatastore()
             throws IOException, InterruptedException, java.util.concurrent.TimeoutException {
-        // Don't stop the emulator - let it run for all test classes
-        // It will be cleaned up when the JVM exits
+        if (datastoreHelper != null) {
+            datastoreHelper.stop();
+            datastoreHelper = null;
+        }
     }
 }
