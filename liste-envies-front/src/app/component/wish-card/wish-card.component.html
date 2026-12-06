@@ -298,6 +298,25 @@
           @if (commentairesAffiches()) {
             <mat-action-row class="add_comment">
               <!-- <div> -->
+              @if (replyingTo) {
+                <div class="reply-in-field" data-testid="reply-banner">
+                  <mat-icon aria-hidden="true" class="reply-in-field-icone">reply</mat-icon>
+                  <span class="reply-in-field-texte">
+                    <span class="reply-in-field-titre">Réponse à <b>{{ replyingTo.from?.name }}</b></span>
+                    <span class="reply-in-field-extrait">« {{ extrait(replyingTo, 80) }} »</span>
+                    <span class="reply-in-field-audience">vu par {{ libelleAudience(replyingTo.type) }}</span>
+                  </span>
+                  <button
+                    type="button"
+                    class="reply-in-field-annuler"
+                    aria-label="Annuler la réponse"
+                    matTooltip="Annuler la réponse"
+                    (click)="cancelReply()"
+                  >
+                    <mat-icon>close</mat-icon>
+                  </button>
+                </div>
+              }
               <mat-form-field appearance="fill" subscriptSizing="dynamic">
                 <mat-label>Ajouter un commentaire</mat-label>
                 <!--
@@ -308,24 +327,6 @@
                             (submit)="sendComment(addComment.value)"
                           ></textarea>
                           -->
-                @if (replyingTo) {
-                  <div class="reply-in-field" data-testid="reply-banner">
-                    <mat-icon aria-hidden="true" class="reply-in-field-icone">reply</mat-icon>
-                    <span class="reply-in-field-texte">
-                      Réponse à <b>{{ replyingTo.from?.name }}</b> : « {{ extrait(replyingTo, 60) }} »
-                      <span class="comment_audience">vu par {{ libelleAudience(replyingTo.type) }}</span>
-                    </span>
-                    <button
-                      type="button"
-                      class="reply-in-field-annuler"
-                      aria-label="Annuler la réponse"
-                      matTooltip="Annuler la réponse"
-                      (click)="cancelReply()"
-                    >
-                      <mat-icon>close</mat-icon>
-                    </button>
-                  </div>
-                }
                 <app-html-editor
                   [content]="addComment"
                   (contentChange)="addComment = $event"

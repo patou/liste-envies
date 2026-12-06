@@ -428,7 +428,7 @@
           flex-direction: column;
           align-items: flex-start;
           gap: 3px;
-          max-width: 86%;
+          max-width: 94%;
           min-width: 0;
           box-sizing: border-box;
           padding: 6px 12px 8px;
@@ -457,6 +457,12 @@
           font-weight: 600;
           letter-spacing: 0.2px;
           text-transform: uppercase;
+          /* une seule ligne : la bulle s'élargit, et le texte est tronqué seulement si la carte est trop étroite */
+          white-space: nowrap;
+          max-width: 100%;
+          box-sizing: border-box;
+          overflow: hidden;
+          text-overflow: ellipsis;
 
           mat-icon {
             width: 12px;
@@ -848,27 +854,48 @@ div.material-icons.form-control-feedback {
 }
 .reply-in-field {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
   width: 100%;
   box-sizing: border-box;
-  margin: 22px 0 6px; /* sous le libellé « Ajouter un commentaire » */
-  padding: 4px 4px 4px 8px;
+  margin: 0 0 10px;
+  padding: 6px 4px 6px 10px;
   border-left: 3px solid var(--comment-visible-border, currentColor);
   border-radius: 4px;
   background: rgba(0, 0, 0, 0.06);
   font-size: 12px;
+  line-height: 1.35;
+  text-align: left;
 
   .reply-in-field-icone {
     flex-shrink: 0;
     width: 16px;
     height: 16px;
     font-size: 16px;
+    margin-top: 1px;
   }
+  /* Trois lignes lisibles : à qui, l'extrait, la visibilité. Un mot n'est coupé que s'il dépasse la largeur. */
   .reply-in-field-texte {
     flex: 1;
     min-width: 0;
-    overflow-wrap: anywhere;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: none;
+  }
+  .reply-in-field-extrait {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    opacity: 0.85;
+  }
+  .reply-in-field-audience {
+    font-size: 11px;
+    opacity: 0.7;
   }
   .reply-in-field-annuler {
     flex-shrink: 0;
