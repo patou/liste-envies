@@ -310,7 +310,8 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
 
   /** Couleur de la bulle : « prive » si le bénéficiaire ne peut pas lire, sinon « visible ». */
   couleurBulle(type?: string): "prive" | "visible" {
-    return audienceCourante(type) === "PARTICIPANTS" ? "prive" : "visible";
+    const audience = audienceCourante(type);
+    return audience === "PARTICIPANTS" || audience === "OFFERS" ? "prive" : "visible";
   }
 
   /** Étiquette explicite de visibilité affichée dans la bulle. */
@@ -318,6 +319,8 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
     switch (audienceCourante(type)) {
       case "PARTICIPANTS":
         return { texte: "Juste les membres", icone: "lock" };
+      case "OFFERS":
+        return { texte: "Juste ceux qui offrent", icone: "redeem" };
       case "ALL":
         return { texte: "Membres et bénéficiaires", icone: "groups" };
       case "OWNERS":

@@ -207,6 +207,22 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
     expect(root().querySelector("[data-testid=reply-banner]")).toBeNull();
   });
 
+  it("commentaire OFFERS : étiquette « Juste ceux qui offrent », couleur de bulle réservée aux membres", async () => {
+    (AuthService as any).currentUser = { email: "moi@x.fr" };
+    await show({
+      ...base,
+      canParticipate: true,
+      canComment: true,
+      userGiven: true,
+      comments: [{ id: "o1", text: "On se partage ?", type: "OFFERS", from: { name: "Léa", email: "l@x.fr" }, date: 1700000000000 }]
+    });
+    await ouvrirCommentaires();
+    const item = root().querySelector(".comment_item") as HTMLElement;
+    expect(item.querySelector("[data-testid=comment-label]")!.textContent!.trim()).toBe("redeem Juste ceux qui offrent");
+    expect(item.dataset["couleur"]).toBe("prive");
+    expect(item.querySelector("[data-testid=comment-reply]")).not.toBeNull();
+  });
+
   async function ouvrirCommentaires() {
     (root().querySelector("mat-expansion-panel-header") as HTMLElement).click();
     fixture.detectChanges();
