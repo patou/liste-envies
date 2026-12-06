@@ -219,6 +219,16 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
     return wish?.canComment === true && !wish?.canParticipate;
   }
 
+  /** Texte d'aide sous le champ de commentaire (sans espaces parasites au début). */
+  aideCommentaire(): string {
+    if (this.reponseBeneficiaire()) {
+      return "votre commentaire sera visible par les bénéficiaires et les membres de la liste";
+    }
+    return this.visibleParBeneficiaires
+      ? "le commentaire sera visible par les bénéficiaires de la liste"
+      : "le commentaire ne sera pas visible pour les bénéficiaires de la liste";
+  }
+
   /** Participants et bénéficiaires peuvent commenter ; l'envie déjà offerte n'a plus de commentaires. */
   commentairesAffiches(): boolean {
     const wish = this.wishItem();
