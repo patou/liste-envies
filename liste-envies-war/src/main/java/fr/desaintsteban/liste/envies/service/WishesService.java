@@ -10,6 +10,7 @@ import com.googlecode.objectify.cmd.Saver;
 import fr.desaintsteban.liste.envies.dto.CommentDto;
 import fr.desaintsteban.liste.envies.dto.WishDto;
 import fr.desaintsteban.liste.envies.enums.CommentType;
+import fr.desaintsteban.liste.envies.enums.UserShareType;
 import fr.desaintsteban.liste.envies.enums.NotificationType;
 import fr.desaintsteban.liste.envies.enums.SharingPrivacyType;
 import fr.desaintsteban.liste.envies.enums.WishState;
@@ -215,11 +216,18 @@ public final class WishesService {
             if (comment == null) {
                 throw new IllegalArgumentException("Comment cannot be null");
             }
-            // Un bénéficiaire ne peut que répondre : sa réponse est visible par les bénéficiaires et les membres.
-            // Un participant choisit : commentaire caché des bénéficiaires (défaut) ou visible par eux.
-            final CommentType type = isOwner || comment.getType() == CommentType.OWNER
-                    ? CommentType.OWNER
-                    : CommentType.PRIVATE;
+            // Audience choisie par l'auteur : PRIVATE (juste les membres), OWNER (membres et owners),
+            // OWNERS (juste les owners). L'auteur voit toujours son commentaire. Un bénéficiaire ne peut pas
+            // écrire « juste les membres » : sa réponse va aux owners ou à toute la liste.
+            final CommentType demande = comment.getType();
+            final CommentType type;
+            if (isOwner) {
+                type = demande == CommentType.OWNERS ? CommentType.OWNERS : CommentType.OWNER;
+            } else if (demande == CommentType.OWNER || demande == CommentType.OWNERS) {
+                type = demande;
+            } else {
+                type = CommentType.PRIVATE;
+            }
             return OfyService.ofy().transact(() -> {
                 Objectify ofy1 = OfyService.ofy();
                 Wish saved = ofy1.load().key(Key.create(parent, Wish.class, itemId)).now();
@@ -231,8 +239,10 @@ public final class WishesService {
                 saved.addComment(commentToAdd);
                 saver.entity(saved);
 
-                // Un commentaire caché des bénéficiaires ne les notifie pas.
-                NotificationsService.notify(NotificationType.ADD_NOTE, user, wishList, type == CommentType.PRIVATE,
+                // Seuls les destinataires du commentaire sont notifiés, jamais une personne qui ne peut pas le lire.
+                NotificationsService.notify(NotificationType.ADD_NOTE, user, wishList,
+                        userShare -> type == CommentType.OWNERS ? userShare.getType() == UserShareType.OWNER
+                                : type == CommentType.OWNER || userShare.getType() != UserShareType.OWNER,
                         comment.getText(), itemId);
 
                 return WishRules.applyRules(user, wishList, saved);

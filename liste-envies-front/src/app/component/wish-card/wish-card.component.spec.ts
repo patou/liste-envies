@@ -65,11 +65,14 @@ describe("WishCardComponent (logique de la carte d'envie, sans rendu)", () => {
     expect(cmp.addComment).toBe("");
   });
 
-  it("sendComment : visible par les bénéficiaires si la case est cochée, puis la case est décochée", () => {
-    cmp.visibleParBeneficiaires = true;
+  it("sendComment : envoie l'audience choisie, puis revient à « juste les membres »", () => {
+    cmp.audienceCommentaire = "OWNERS";
+    cmp.sendComment("Entre owners", wish);
+    expect(wishService.comment).toHaveBeenCalledWith("noel", 7, { text: "Entre owners", type: "OWNERS" }, wish);
+    expect(cmp.audienceCommentaire).toBeNull();
+    cmp.audienceCommentaire = "OWNER";
     cmp.sendComment("Pour toi", wish);
     expect(wishService.comment).toHaveBeenCalledWith("noel", 7, { text: "Pour toi", type: "OWNER" }, wish);
-    expect(cmp.visibleParBeneficiaires).toBe(false);
   });
 
   it("sendComment ignore un commentaire vide ou fait d'espaces", () => {

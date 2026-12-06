@@ -256,6 +256,9 @@
                       "
                       >{{ comment?.from?.name }}</b
                     >
+                    @if (libelleAudience(comment?.type); as audience) {
+                      <span class="comment_audience">vu par {{ audience }}</span>
+                    }
                     @if (comment?.date) {
                       <span
                         class="comment_date"
@@ -317,15 +320,19 @@
                 </button>
                 <mat-hint>{{ aideCommentaire() }}</mat-hint>
               </mat-form-field>
-              @if (!reponseBeneficiaire()) {
-                <mat-checkbox
-                  class="comment-visible-owner"
-                  [checked]="visibleParBeneficiaires"
-                  (change)="visibleParBeneficiaires = $event.checked"
+              <div class="comment-audience">
+                <span class="comment-audience-titre" id="audience-{{ wishItem().id }}">Visible par</span>
+                <mat-radio-group
+                  class="comment-audience-choix"
+                  [attr.aria-labelledby]="'audience-' + wishItem().id"
+                  [value]="audienceChoisie()"
+                  (change)="audienceCommentaire = $event.value"
                 >
-                  Visible par les bénéficiaires de la liste
-                </mat-checkbox>
-              }
+                  @for (a of audiencesDisponibles(); track a.valeur) {
+                    <mat-radio-button [value]="a.valeur">{{ a.libelle }}</mat-radio-button>
+                  }
+                </mat-radio-group>
+              </div>
               <!-- </div> -->
             </mat-action-row>
           }

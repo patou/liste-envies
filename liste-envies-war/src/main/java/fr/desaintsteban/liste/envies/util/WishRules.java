@@ -110,6 +110,8 @@ public class WishRules {
                 return true;
             case OWNER:
                 return state == WishListState.SHARED || state == WishListState.OWNER;
+            case OWNERS:
+                return state == WishListState.OWNER;
             case PRIVATE:
             default:
                 return state == WishListState.SHARED;

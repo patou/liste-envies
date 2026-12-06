@@ -18,6 +18,7 @@ import fr.desaintsteban.liste.envies.model.Wish;
 import fr.desaintsteban.liste.envies.model.WishList;
 import fr.desaintsteban.liste.envies.model.Notification;
 import fr.desaintsteban.liste.envies.service.AppUserService;
+import fr.desaintsteban.liste.envies.service.NotificationsService;
 import fr.desaintsteban.liste.envies.service.WishesService;
 import fr.desaintsteban.liste.envies.service.WishListService;
 import fr.desaintsteban.liste.envies.service.OfyService;
@@ -225,6 +226,37 @@ public class WishServiceTest {
         WishDto vuParProprietaire2 = WishesService.get(emmanuel, "liste-emmanuel", saved.getId());
         assertThat(vuParProprietaire2.getComments()).extracting("text")
                 .containsExactly("Visible des beneficiaires", "Reponse du beneficiaire");
+    }
+
+    @Test
+    public void testCommentaireJusteLesOwnersEtNotifications() throws Exception {
+        WishDto init = new WishDto();
+        init.setLabel("Entre owners");
+        WishDto saved = WishesService.createOrUpdate(emmanuel, "liste-emmanuel", new Wish(init));
+
+        CommentDto aux = new CommentDto();
+        aux.setText("Juste les owners");
+        aux.setType(CommentType.OWNERS);
+        CommentDto membres = new CommentDto();
+        membres.setText("Juste les membres");
+        membres.setType(CommentType.PRIVATE);
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", aux);
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", membres);
+
+        // Le bénéficiaire voit « juste les owners », pas « juste les membres »
+        WishDto vuParProprietaire = WishesService.get(emmanuel, "liste-emmanuel", saved.getId());
+        assertThat(vuParProprietaire.getComments()).extracting("text").containsExactly("Juste les owners");
+        // Un autre membre ne voit pas « juste les owners » ; l'auteur voit les deux
+        WishDto vuParMembre = WishesService.get(clemence, "liste-emmanuel", saved.getId());
+        assertThat(vuParMembre.getComments()).extracting("text").containsExactly("Juste les membres");
+        WishDto vuParAuteur = WishesService.get(patrice, "liste-emmanuel", saved.getId());
+        assertThat(vuParAuteur.getComments()).extracting("text").containsExactly("Juste les owners", "Juste les membres");
+
+        // Notifications : « juste les owners » ne notifie que les owners, « juste les membres » que les membres
+        List<Notification> pourEmmanuel = NotificationsService.list(emmanuel);
+        assertThat(pourEmmanuel).extracting("message").contains("Juste les owners").doesNotContain("Juste les membres");
+        List<Notification> pourClemence = NotificationsService.list(clemence);
+        assertThat(pourClemence).extracting("message").contains("Juste les membres").doesNotContain("Juste les owners");
     }
 
     @Test

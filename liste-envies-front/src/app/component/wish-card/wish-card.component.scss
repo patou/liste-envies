@@ -391,6 +391,11 @@
             font-size: 11px;
             font-style: italic;
 
+            .comment_audience {
+              margin-left: 4px;
+              opacity: 0.8;
+            }
+
             .comment_date {
               margin-left: 4px;
             }
@@ -429,14 +434,21 @@
         text-align: left;
       }
 
-      .comment-visible-owner {
-        width: calc(100% - 5px);
+      .comment-audience {
         margin-top: 12px;
-        /* le carré de la case a 11 px de marge interne : on compense pour l'aligner sur le texte du champ */
-        margin-left: 5px;
+        margin-left: 16px;
         text-align: left;
-        ::ng-deep .mdc-label {
-          text-align: left;
+
+        .comment-audience-titre {
+          display: block;
+          font-size: 12px;
+          opacity: 0.7;
+        }
+
+        .comment-audience-choix {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
         }
       }
 

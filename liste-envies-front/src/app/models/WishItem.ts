@@ -41,7 +41,7 @@ export interface WishComment {
   date?: string;
   from?: Person;
   text: string;
-  type?: "PRIVATE" | "PUBLIC" | "OWNER";
+  type?: "PRIVATE" | "PUBLIC" | "OWNER" | "OWNERS";
 }
 
 export enum WishItemState {

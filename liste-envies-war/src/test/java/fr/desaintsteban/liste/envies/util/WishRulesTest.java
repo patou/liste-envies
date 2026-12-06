@@ -1,5 +1,6 @@
 package fr.desaintsteban.liste.envies.util;
 
+import fr.desaintsteban.liste.envies.dto.CommentDto;
 import fr.desaintsteban.liste.envies.dto.WishDto;
 import fr.desaintsteban.liste.envies.dto.WishListDto;
 import fr.desaintsteban.liste.envies.enums.*;
@@ -282,6 +283,16 @@ public class WishRulesTest {
         WishDto sansListe = wishAvecCommentairesDe("autre@desaintsteban.fr").toDto();
         WishRules.restrictComments(sansListe, proprietaire, null);
         assertThat(extractProperty("text").from(sansListe.getComments())).containsExactly("Public");
+    }
+
+    @Test
+    public void commentaireJusteLesOwners() {
+        CommentDto commentaire = new Comment(new Person("auteur@desaintsteban.fr"), "Entre owners", CommentType.OWNERS).toDto();
+        assertThat(WishRules.isCommentVisible(commentaire, WishListState.OWNER, "patrice@desaintsteban.fr")).isTrue();
+        assertThat(WishRules.isCommentVisible(commentaire, WishListState.SHARED, "emmanuel@desaintsteban.fr")).isFalse();
+        assertThat(WishRules.isCommentVisible(commentaire, WishListState.LOGGED, "autre@desaintsteban.fr")).isFalse();
+        // L'auteur voit toujours son propre commentaire, même s'il n'en est pas destinataire
+        assertThat(WishRules.isCommentVisible(commentaire, WishListState.SHARED, "auteur@desaintsteban.fr")).isTrue();
     }
 
     @Test

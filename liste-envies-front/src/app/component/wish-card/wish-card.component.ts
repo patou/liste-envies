@@ -46,7 +46,7 @@ import {
   MatButton
 } from "@angular/material/button";
 import { MatIcon } from "@angular/material/icon";
-import { MatCheckbox } from "@angular/material/checkbox";
+import { MatRadioButton, MatRadioGroup } from "@angular/material/radio";
 import { MatTooltip } from "@angular/material/tooltip";
 import { MatMenuTrigger, MatMenu, MatMenuItem } from "@angular/material/menu";
 import { AvatarComponent } from "../../shared/avatar/avatar.component";
@@ -82,6 +82,8 @@ import {
 } from "../../shared/wish-emoji/wish-emoji";
 import { emojiComplement } from "../../shared/wish-emoji/emoji-complement";
 import { emojiSupporte } from "../../shared/wish-emoji/emoji-support";
+
+export type AudienceCommentaire = "PRIVATE" | "OWNER" | "OWNERS";
 
 @Component({
   selector: "app-wish-card",
@@ -123,7 +125,8 @@ import { emojiSupporte } from "../../shared/wish-emoji/emoji-support";
     MatExpansionPanelTitle,
     MatBadge,
     MatExpansionPanelContent,
-    MatCheckbox,
+    MatRadioGroup,
+    MatRadioButton,
     MatExpansionPanelActionRow,
     MatFormField,
     MatLabel,
@@ -211,22 +214,55 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
     ["link", "image", "video"] // link and image, video
   ];
   public commentExpanded: boolean = false;
-  /** Commentaire destiné aussi aux bénéficiaires de la liste (caché par défaut, pour garder la surprise). */
-  public visibleParBeneficiaires: boolean = false;
+  /** Qui peut lire le commentaire : membres seuls (défaut, pour garder la surprise), membres et owners, owners seuls. */
+  public audienceCommentaire: AudienceCommentaire | null = null;
 
-  /** Un bénéficiaire ne participe pas, mais peut commenter : son commentaire est visible des bénéficiaires et des membres. */
+  /** Choix proposés : un bénéficiaire ne peut pas écrire « juste les membres ». */
+  audiencesDisponibles(): { valeur: AudienceCommentaire; libelle: string }[] {
+    const toutes: { valeur: AudienceCommentaire; libelle: string }[] = [
+      { valeur: "PRIVATE", libelle: "Juste les membres" },
+      { valeur: "OWNER", libelle: "Les membres et les owners" },
+      { valeur: "OWNERS", libelle: "Juste les owners" }
+    ];
+    return this.reponseBeneficiaire() ? toutes.filter(a => a.valeur !== "PRIVATE") : toutes;
+  }
+
+  /** Audience choisie, ou celle par défaut : membres seuls, ou membres et owners pour un bénéficiaire. */
+  audienceChoisie(wish: WishItem = this.wishItem()): AudienceCommentaire {
+    const choix = this.audienceCommentaire;
+    if (this.reponseBeneficiaire(wish)) return choix === "OWNERS" ? "OWNERS" : "OWNER";
+    return choix ?? "PRIVATE";
+  }
+
+  /** Un bénéficiaire ne participe pas, mais peut commenter. */
   reponseBeneficiaire(wish: WishItem = this.wishItem()): boolean {
     return wish?.canComment === true && !wish?.canParticipate;
   }
 
   /** Texte d'aide sous le champ de commentaire (sans espaces parasites au début). */
   aideCommentaire(): string {
-    if (this.reponseBeneficiaire()) {
-      return "votre commentaire sera visible par les bénéficiaires et les membres de la liste";
+    switch (this.audienceChoisie()) {
+      case "OWNERS":
+        return "seuls les owners de la liste (et vous) verront ce commentaire";
+      case "OWNER":
+        return "les membres et les owners de la liste verront ce commentaire";
+      default:
+        return "seuls les membres de la liste (et vous) verront ce commentaire, pas les owners";
     }
-    return this.visibleParBeneficiaires
-      ? "le commentaire sera visible par les bénéficiaires de la liste"
-      : "le commentaire ne sera pas visible pour les bénéficiaires de la liste";
+  }
+
+  /** Libellé court de l'audience d'un commentaire, affiché à côté de sa date. */
+  libelleAudience(type?: string): string {
+    switch (type) {
+      case "OWNERS":
+        return "owners";
+      case "OWNER":
+        return "membres et owners";
+      case "PRIVATE":
+        return "membres";
+      default:
+        return "";
+    }
   }
 
   /** Participants et bénéficiaires peuvent commenter ; l'envie déjà offerte n'a plus de commentaires. */
@@ -305,12 +341,9 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
     if (!value || !value.trim()) {
       return;
     }
-    const type =
-      this.reponseBeneficiaire(wishItem) || this.visibleParBeneficiaires
-        ? "OWNER"
-        : "PRIVATE";
+    const type = this.audienceChoisie(wishItem);
     this.addComment = "";
-    this.visibleParBeneficiaires = false;
+    this.audienceCommentaire = null;
     this.wishService.comment(
       wishItem.listId,
       wishItem.id,
