@@ -156,7 +156,7 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
     const items = Array.from(root().querySelectorAll(".comment_item")) as HTMLElement[];
     expect(items.map(i => i.querySelector("[data-testid=comment-label]")!.textContent!.trim())).toEqual([
       "lock Juste les membres",
-      "visibility Membres et bénéficiaires",
+      "groups Membres et bénéficiaires",
       "person Juste les bénéficiaires"
     ]);
     // deux couleurs : privé (membres seuls) et visible (les bénéficiaires lisent)

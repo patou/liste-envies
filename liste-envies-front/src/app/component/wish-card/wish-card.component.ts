@@ -301,7 +301,7 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
       case "PRIVATE":
         return { texte: "Juste les membres", icone: "lock" };
       case "OWNER":
-        return { texte: "Membres et bénéficiaires", icone: "visibility" };
+        return { texte: "Membres et bénéficiaires", icone: "groups" };
       case "OWNERS":
         return { texte: "Juste les bénéficiaires", icone: "person" };
       default:

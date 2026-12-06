@@ -346,7 +346,12 @@
                   (change)="audienceCommentaire = $event.value"
                 >
                   @for (a of audiencesDisponibles(); track a.valeur) {
-                    <mat-radio-button [value]="a.valeur">{{ a.libelle }}</mat-radio-button>
+                    <mat-radio-button [value]="a.valeur">
+                      <span class="comment-audience-option">
+                        <mat-icon aria-hidden="true">{{ etiquetteVisibilite(a.valeur).icone }}</mat-icon>
+                        {{ a.libelle }}
+                      </span>
+                    </mat-radio-button>
                   }
                 </mat-radio-group>
               </div>
