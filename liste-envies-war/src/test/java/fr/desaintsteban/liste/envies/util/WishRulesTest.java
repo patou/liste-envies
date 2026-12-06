@@ -248,8 +248,8 @@ public class WishRulesTest {
     private Wish wishAvecCommentairesDe(String auteur) {
         Wish wish = new Wish();
         wish.addComment(new Comment(new Person(auteur), "Public", CommentType.PUBLIC));
-        wish.addComment(new Comment(new Person(auteur), "Private", CommentType.PRIVATE));
-        wish.addComment(new Comment(new Person(auteur), "Owner", CommentType.OWNER));
+        wish.addComment(new Comment(new Person(auteur), "Private", CommentType.PARTICIPANTS));
+        wish.addComment(new Comment(new Person(auteur), "Owner", CommentType.ALL));
         return wish;
     }
 
@@ -308,8 +308,8 @@ public class WishRulesTest {
         Wish wish = new Wish();
         wish.addUserTake(new PersonParticipant("patrice@desaintsteban.fr"));
         wish.addComment(new Comment(new Person("emmanuel@desaintsteban.fr"), "Public", CommentType.PUBLIC));
-        wish.addComment(new Comment(new Person("emmanuel@desaintsteban.fr"), "Private", CommentType.PRIVATE));
-        wish.addComment(new Comment(new Person("emmanuel@desaintsteban.fr"), "Owner", CommentType.OWNER));
+        wish.addComment(new Comment(new Person("emmanuel@desaintsteban.fr"), "Private", CommentType.PARTICIPANTS));
+        wish.addComment(new Comment(new Person("emmanuel@desaintsteban.fr"), "Owner", CommentType.ALL));
         return wish.toDto();
     }
 

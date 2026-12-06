@@ -83,7 +83,14 @@ import {
 import { emojiComplement } from "../../shared/wish-emoji/emoji-complement";
 import { emojiSupporte } from "../../shared/wish-emoji/emoji-support";
 
-export type AudienceCommentaire = "PRIVATE" | "OWNER" | "OWNERS";
+export type AudienceCommentaire = "PARTICIPANTS" | "ALL" | "OWNERS";
+
+/** Anciens noms (PRIVATE, OWNER) d'un commentaire enregistré avant le renommage : PARTICIPANTS et ALL. */
+export function audienceCourante(type?: string | null): string | undefined {
+  if (type === "PRIVATE") return "PARTICIPANTS";
+  if (type === "OWNER") return "ALL";
+  return type ?? undefined;
+}
 
 @Component({
   selector: "app-wish-card",
@@ -249,18 +256,18 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   /** Choix proposés : un bénéficiaire ne peut pas écrire « juste les membres ». */
   audiencesDisponibles(): { valeur: AudienceCommentaire; libelle: string }[] {
     const toutes: { valeur: AudienceCommentaire; libelle: string }[] = [
-      { valeur: "PRIVATE", libelle: "Juste les membres" },
-      { valeur: "OWNER", libelle: "Les membres et les bénéficiaires" },
+      { valeur: "PARTICIPANTS", libelle: "Juste les membres" },
+      { valeur: "ALL", libelle: "Les membres et les bénéficiaires" },
       { valeur: "OWNERS", libelle: "Juste les bénéficiaires" }
     ];
-    return this.reponseBeneficiaire() ? toutes.filter(a => a.valeur !== "PRIVATE") : toutes;
+    return this.reponseBeneficiaire() ? toutes.filter(a => a.valeur !== "PARTICIPANTS") : toutes;
   }
 
   /** Audience choisie, ou celle par défaut : membres seuls, ou membres et owners pour un bénéficiaire. */
   audienceChoisie(wish: WishItem = this.wishItem()): AudienceCommentaire {
     const choix = this.audienceCommentaire;
-    if (this.reponseBeneficiaire(wish)) return choix === "OWNERS" ? "OWNERS" : "OWNER";
-    return choix ?? "PRIVATE";
+    if (this.reponseBeneficiaire(wish)) return choix === "OWNERS" ? "OWNERS" : "ALL";
+    return choix ?? "PARTICIPANTS";
   }
 
   /** Un bénéficiaire ne participe pas, mais peut commenter. */
@@ -276,7 +283,7 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
     switch (this.audienceChoisie()) {
       case "OWNERS":
         return "seuls les bénéficiaires de la liste (et vous) verront ce commentaire";
-      case "OWNER":
+      case "ALL":
         return "les membres et les bénéficiaires de la liste verront ce commentaire";
       default:
         return "seuls les membres de la liste (et vous) verront ce commentaire, pas les bénéficiaires";
@@ -285,12 +292,12 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
 
   /** Libellé court de l'audience d'un commentaire, affiché à côté de sa date. */
   libelleAudience(type?: string): string {
-    switch (type) {
+    switch (audienceCourante(type)) {
       case "OWNERS":
         return "bénéficiaires";
-      case "OWNER":
+      case "ALL":
         return "membres et bénéficiaires";
-      case "PRIVATE":
+      case "PARTICIPANTS":
         return "membres";
       default:
         return "";
@@ -375,7 +382,7 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
     }
     const parent = this.replyingTo;
     // Une réponse copie la visibilité du parent : le serveur l'impose, le type envoyé est celui du parent.
-    const type = parent?.id ? (parent.type ?? "PRIVATE") : this.audienceChoisie(wishItem);
+    const type = parent?.id ? ((audienceCourante(parent.type) ?? "PARTICIPANTS") as AudienceCommentaire) : this.audienceChoisie(wishItem);
     const comment: WishComment = { text: value, type };
     if (parent?.id) {
       comment.replyTo = parent.id;

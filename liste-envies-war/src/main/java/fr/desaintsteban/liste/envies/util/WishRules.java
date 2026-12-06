@@ -124,15 +124,15 @@ public class WishRules {
         if (email != null && email.equals(parentAuthorEmail)) {
             return true;
         }
-        CommentType type = comment.getType() != null ? comment.getType() : CommentType.PRIVATE;
+        CommentType type = comment.getType() != null ? comment.getType() : CommentType.PARTICIPANTS;
         switch (type) {
             case PUBLIC:
                 return true;
-            case OWNER:
+            case ALL:
                 return state == WishListState.SHARED || state == WishListState.OWNER;
             case OWNERS:
                 return state == WishListState.OWNER;
-            case PRIVATE:
+            case PARTICIPANTS:
             default:
                 return state == WishListState.SHARED;
         }
@@ -410,7 +410,7 @@ public class WishRules {
         List<CommentDto> comments = wish.getComments();
         cleanWish(wish, type);
         if (owner && ListUtils.isNotEmpty(comments)) {
-            wish.setComments(comments.stream().filter(comment -> comment.getType() != CommentType.PRIVATE).collect(toList()));
+            wish.setComments(comments.stream().filter(comment -> comment.getType() != CommentType.PARTICIPANTS).collect(toList()));
         }
         return wish;
     }
@@ -422,7 +422,7 @@ public class WishRules {
                 wish.setUserTake(null);
                 wish.setGiven(wish.getAllreadyGiven());
                 if (ListUtils.isNotEmpty(wish.getComments())) {
-                    wish.setComments(wish.getComments().stream().filter(comment -> comment.getType() != CommentType.PRIVATE).collect(toList()));
+                    wish.setComments(wish.getComments().stream().filter(comment -> comment.getType() != CommentType.PARTICIPANTS).collect(toList()));
                 }
                 break;
             case ANONYMOUS:

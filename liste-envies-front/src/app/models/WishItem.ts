@@ -41,7 +41,7 @@ export interface WishComment {
   date?: string;
   from?: Person;
   text: string;
-  type?: "PRIVATE" | "PUBLIC" | "OWNER" | "OWNERS";
+  type?: "PARTICIPANTS" | "PUBLIC" | "ALL" | "OWNERS";
   /** Identifiant, pour pouvoir répondre (absent des anciens commentaires). */
   id?: string;
   /** Commentaire auquel celui-ci répond : la réponse copie sa visibilité. */

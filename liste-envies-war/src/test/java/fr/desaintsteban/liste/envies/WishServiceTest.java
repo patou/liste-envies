@@ -206,10 +206,10 @@ public class WishServiceTest {
         cache.setText("Cache des beneficiaires");
         CommentDto visible = new CommentDto();
         visible.setText("Visible des beneficiaires");
-        visible.setType(CommentType.OWNER);
+        visible.setType(CommentType.ALL);
         CommentDto reponse = new CommentDto();
         reponse.setText("Reponse du beneficiaire");
-        reponse.setType(CommentType.OWNER); // un beneficiaire : membres et beneficiaires (OWNER) ou juste les beneficiaires (OWNERS)
+        reponse.setType(CommentType.ALL); // un beneficiaire : membres et beneficiaires (OWNER) ou juste les beneficiaires (OWNERS)
 
         WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", cache);
         WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", visible);
@@ -223,7 +223,7 @@ public class WishServiceTest {
         WishDto vuParMembre = WishesService.get(clemence, "liste-emmanuel", saved.getId());
         assertThat(vuParMembre.getComments()).extracting("text")
                 .containsExactly("Cache des beneficiaires", "Visible des beneficiaires", "Reponse du beneficiaire");
-        assertThat(vuParMembre.getComments().get(2).getType()).isEqualTo(CommentType.OWNER);
+        assertThat(vuParMembre.getComments().get(2).getType()).isEqualTo(CommentType.ALL);
         WishDto vuParProprietaire2 = WishesService.get(emmanuel, "liste-emmanuel", saved.getId());
         assertThat(vuParProprietaire2.getComments()).extracting("text")
                 .containsExactly("Visible des beneficiaires", "Reponse du beneficiaire");
@@ -244,7 +244,7 @@ public class WishServiceTest {
 
         // « juste les membres » (PRIVATE) et « tout le monde » (PUBLIC) sont refuses pour un beneficiaire
         assertThrows(NotAllowedException.class, () -> WishesService.addComment(emmanuel, saved.getId(),
-                "liste-emmanuel", commentaireDe("cache aux owners", CommentType.PRIVATE)));
+                "liste-emmanuel", commentaireDe("cache aux owners", CommentType.PARTICIPANTS)));
         assertThrows(NotAllowedException.class, () -> WishesService.addComment(emmanuel, saved.getId(),
                 "liste-emmanuel", commentaireDe("public", CommentType.PUBLIC)));
         assertThat(WishesService.get(clemence, "liste-emmanuel", saved.getId()).getComments()).isNullOrEmpty();
@@ -252,7 +252,7 @@ public class WishServiceTest {
         // « membres et beneficiaires » (OWNER, par defaut) et « juste les beneficiaires » (OWNERS) sont acceptes
         WishesService.addComment(emmanuel, saved.getId(), "liste-emmanuel", commentaireDe("par defaut", null));
         WishesService.addComment(emmanuel, saved.getId(), "liste-emmanuel",
-                commentaireDe("membres et beneficiaires", CommentType.OWNER));
+                commentaireDe("membres et beneficiaires", CommentType.ALL));
         WishesService.addComment(emmanuel, saved.getId(), "liste-emmanuel",
                 commentaireDe("juste les beneficiaires", CommentType.OWNERS));
 
@@ -261,7 +261,7 @@ public class WishServiceTest {
         assertThat(vuParMembre.getComments()).extracting("text")
                 .containsExactly("par defaut", "membres et beneficiaires");
         assertThat(vuParMembre.getComments()).extracting("type")
-                .containsExactly(CommentType.OWNER, CommentType.OWNER);
+                .containsExactly(CommentType.ALL, CommentType.ALL);
         WishDto vuParBeneficiaire = WishesService.get(emmanuel, "liste-emmanuel", saved.getId());
         assertThat(vuParBeneficiaire.getComments()).extracting("text")
                 .containsExactly("par defaut", "membres et beneficiaires", "juste les beneficiaires");
@@ -272,11 +272,11 @@ public class WishServiceTest {
         WishDto init = new WishDto();
         init.setLabel("Audiences du membre");
         WishDto saved = WishesService.createOrUpdate(emmanuel, "liste-emmanuel", new Wish(init));
-        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", commentaireDe("membres", CommentType.PRIVATE));
-        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", commentaireDe("avec beneficiaires", CommentType.OWNER));
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", commentaireDe("membres", CommentType.PARTICIPANTS));
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", commentaireDe("avec beneficiaires", CommentType.ALL));
         WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", commentaireDe("juste beneficiaires", CommentType.OWNERS));
         assertThat(WishesService.get(patrice, "liste-emmanuel", saved.getId()).getComments()).extracting("type")
-                .containsExactly(CommentType.PRIVATE, CommentType.OWNER, CommentType.OWNERS);
+                .containsExactly(CommentType.PARTICIPANTS, CommentType.ALL, CommentType.OWNERS);
     }
 
     private CommentDto reponseA(String text, String parentId) {
@@ -299,7 +299,7 @@ public class WishServiceTest {
         Wish entity = OfyService.ofy().load()
                 .key(Key.create(Key.create(WishList.class, "liste-emmanuel"), Wish.class, saved.getId())).now();
         fr.desaintsteban.liste.envies.model.Comment ancien = new fr.desaintsteban.liste.envies.model.Comment(
-                new fr.desaintsteban.liste.envies.model.Person(patrice, true), "ancien", CommentType.OWNER);
+                new fr.desaintsteban.liste.envies.model.Person(patrice, true), "ancien", CommentType.ALL);
         entity.addComment(ancien);
         OfyService.ofy().save().entity(entity).now();
 
@@ -319,14 +319,14 @@ public class WishServiceTest {
         // Parent « juste les membres » (Patrice) : la reponse de Clemence reste entre membres, jamais chez le beneficiaire.
         CommentDto membres = new CommentDto();
         membres.setText("parent-membres");
-        membres.setType(CommentType.PRIVATE);
+        membres.setType(CommentType.PARTICIPANTS);
         WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", membres);
         WishesService.addComment(clemence, saved.getId(), "liste-emmanuel",
                 reponseA("rep-membres", idDe(clemence, saved.getId(), "parent-membres")));
         assertThat(WishesService.get(emmanuel, "liste-emmanuel", saved.getId()).getComments()).isEmpty();
         WishDto vuParPatrice = WishesService.get(patrice, "liste-emmanuel", saved.getId());
         assertThat(vuParPatrice.getComments()).extracting("text").containsExactly("parent-membres", "rep-membres");
-        assertThat(vuParPatrice.getComments().get(1).getType()).isEqualTo(CommentType.PRIVATE);
+        assertThat(vuParPatrice.getComments().get(1).getType()).isEqualTo(CommentType.PARTICIPANTS);
         assertThat(vuParPatrice.getComments().get(1).getReplyTo()).isEqualTo(vuParPatrice.getComments().get(0).getId());
         assertThat(NotificationsService.list(emmanuel)).extracting("message").doesNotContain("rep-membres");
         assertThat(NotificationsService.list(patrice)).extracting("message").contains("rep-membres");
@@ -372,7 +372,7 @@ public class WishServiceTest {
         aux.setType(CommentType.OWNERS);
         CommentDto membres = new CommentDto();
         membres.setText("Juste les membres");
-        membres.setType(CommentType.PRIVATE);
+        membres.setType(CommentType.PARTICIPANTS);
         WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", aux);
         WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", membres);
 

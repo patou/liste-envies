@@ -218,23 +218,23 @@ public final class WishesService {
             if (comment == null) {
                 throw new IllegalArgumentException("Comment cannot be null");
             }
-            // Audience choisie par l'auteur : PRIVATE (juste les membres), OWNER (membres et owners),
+            // Audience choisie par l'auteur : PARTICIPANTS (juste les membres), ALL (membres et bénéficiaires),
             // OWNERS (juste les owners). L'auteur voit toujours son commentaire. Un bénéficiaire (owner) n'a que
-            // deux audiences : OWNERS (juste les bénéficiaires) ou OWNER (membres et bénéficiaires, par défaut).
+            // deux audiences : OWNERS (juste les bénéficiaires) ou ALL (membres et bénéficiaires, par défaut).
             // Tout autre choix (« juste les membres », public...) est refusé. Une réponse copie la visibilité
             // de son parent : l'audience demandée n'est alors pas utilisée.
             final CommentType demande = comment.getType();
             final CommentType type;
             if (isOwner) {
-                if (comment.getReplyTo() == null && demande != null && demande != CommentType.OWNER
+                if (comment.getReplyTo() == null && demande != null && demande != CommentType.ALL
                         && demande != CommentType.OWNERS) {
                     throw new NotAllowedException();
                 }
-                type = demande == CommentType.OWNERS ? CommentType.OWNERS : CommentType.OWNER;
-            } else if (demande == CommentType.OWNER || demande == CommentType.OWNERS) {
+                type = demande == CommentType.OWNERS ? CommentType.OWNERS : CommentType.ALL;
+            } else if (demande == CommentType.ALL || demande == CommentType.OWNERS) {
                 type = demande;
             } else {
-                type = CommentType.PRIVATE;
+                type = CommentType.PARTICIPANTS;
             }
             return OfyService.ofy().transact(() -> {
                 Objectify ofy1 = OfyService.ofy();
@@ -271,7 +271,7 @@ public final class WishesService {
                 NotificationsService.notify(NotificationType.ADD_NOTE, user, wishList,
                         userShare -> userShare.getEmail().equals(notifParentAuthor)
                                 || (notifType == CommentType.OWNERS ? userShare.getType() == UserShareType.OWNER
-                                : notifType == CommentType.OWNER || notifType == CommentType.PUBLIC
+                                : notifType == CommentType.ALL || notifType == CommentType.PUBLIC
                                         || userShare.getType() != UserShareType.OWNER),
                         comment.getText(), itemId);
 

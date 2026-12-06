@@ -153,8 +153,8 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
     const coche = root().querySelector(".comment-audience mat-radio-button.mat-mdc-radio-checked");
     expect(coche!.textContent!.trim()).toBe("Les membres et les bénéficiaires");
     // une audience « juste les membres » restée en mémoire ne s'applique pas à un bénéficiaire
-    fixture.componentInstance.audienceCommentaire = "PRIVATE";
-    expect(fixture.componentInstance.audienceChoisie()).toBe("OWNER");
+    fixture.componentInstance.audienceCommentaire = "PARTICIPANTS";
+    expect(fixture.componentInstance.audienceChoisie()).toBe("ALL");
   });
 
   it("sélecteur d'audience d'un membre : les trois choix, par défaut juste les membres", async () => {
