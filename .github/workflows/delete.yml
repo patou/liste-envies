@@ -70,7 +70,7 @@ jobs:
         run: |
           set -e
           # Les rapports e2e sont publies dans pr-<numero> par .github/workflows/e2e.yml
-          PRS=$(gh api "repos/$DEPOT/pulls" -f state=all -f "head=$PROPRIO:$BRANCHE" -f per_page=100 --jq '.[].number')
+          PRS=$(gh api --method GET "repos/$DEPOT/pulls" -f state=all -f "head=$PROPRIO:$BRANCHE" -f per_page=100 --jq '.[].number')
           if [ -z "$PRS" ]; then echo "Aucune PR pour la branche $BRANCHE, rien supprime"; exit 0; fi
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -82,8 +82,8 @@ jobs:
           touch /tmp/pages/.nojekyll
           git -C /tmp/pages add -A
           if git -C /tmp/pages diff --cached --quiet; then echo "Aucun rapport a supprimer"; exit 0; fi
+          git -C /tmp/pages commit -m "Suppression des rapports e2e de la branche $BRANCHE"
           for i in 1 2 3; do
-            git -C /tmp/pages commit -m "Suppression des rapports e2e de la branche $BRANCHE"
             git -C /tmp/pages push && break
             git -C /tmp/pages pull --rebase
           done
