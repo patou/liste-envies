@@ -17,7 +17,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /** Web push : jetons par appareil, destinataires filtrés, texte générique, jetons périmés oubliés. */
-public class PushServiceTest extends IsolatedDatastoreTest {
+public class PushServiceTest extends BaseDatastoreTest {
     static class Fake implements PushSender {
         final List<String[]> envois = new ArrayList<>();
         final List<String> perimes = new ArrayList<>();
