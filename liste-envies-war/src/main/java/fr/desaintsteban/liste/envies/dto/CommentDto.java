@@ -54,7 +54,8 @@ public class CommentDto {
     }
 
     public void setType(CommentType type) {
-        this.type = type;
+        // Un client qui envoie encore PRIVATE ou OWNER est compris comme PARTICIPANTS ou ALL.
+        this.type = CommentType.canonical(type);
     }
 
     public CommentDto() {

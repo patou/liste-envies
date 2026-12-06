@@ -18,7 +18,7 @@ public class Comment {
 
     private String text;
 
-    private CommentType type = CommentType.PRIVATE;
+    private CommentType type = CommentType.PARTICIPANTS;
 
     /** Identifiant, pour pouvoir répondre. Absent des anciens commentaires. */
     private String id;
@@ -77,11 +77,12 @@ public class Comment {
     }
 
     public CommentType getType() {
-        return type;
+        // Les commentaires enregistrés avant le renommage portent encore PRIVATE ou OWNER.
+        return type != null ? type.canonical() : null;
     }
 
     public void setType(CommentType type) {
-        this.type = type != null ? type : CommentType.PRIVATE;
+        this.type = type != null ? type.canonical() : CommentType.PARTICIPANTS;
     }
 
     public Comment() {
@@ -101,7 +102,7 @@ public class Comment {
     public Comment(Person from, String text, CommentType type) {
         this.text = EncodeUtils.encode(text);
         this.from = from;
-        this.type = type != null ? type : CommentType.PRIVATE;
+        this.type = type != null ? type.canonical() : CommentType.PARTICIPANTS;
         this.date = new Date();
     }
 
