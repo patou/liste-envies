@@ -1,4 +1,6 @@
 export const environment = {
+  // Clé publique Web Push (Firebase > Paramètres > Cloud Messaging > Certificats Web Push). Vide = push désactivé.
+  vapidKey: "",
   production: true,
   // URL de l’émulateur Firebase Auth (tests e2e uniquement), absente en dev, recette et prod.
   authEmulatorUrl: undefined as string | undefined,

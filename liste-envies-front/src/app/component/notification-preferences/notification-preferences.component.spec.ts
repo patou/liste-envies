@@ -85,4 +85,23 @@ describe("NotificationPreferencesComponent (récapitulatif par e-mail)", () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector("[data-testid=prefs-erreur]")).not.toBeNull();
   });
+
+  it("bouton d'activation des notifications sur l'appareil selon l'état du push", () => {
+    charger();
+    const push = fixture.componentInstance.push;
+    const el: HTMLElement = fixture.nativeElement;
+    push.etat.set("indisponible");
+    fixture.detectChanges();
+    expect(el.querySelector("[data-testid=push-indisponible]")).not.toBeNull();
+    expect(el.querySelector("[data-testid=push-activer]")).toBeNull();
+    push.etat.set("inactif");
+    fixture.detectChanges();
+    expect(el.querySelector("[data-testid=push-activer]")).not.toBeNull();
+    push.etat.set("actif");
+    fixture.detectChanges();
+    expect(el.querySelector("[data-testid=push-desactiver]")).not.toBeNull();
+    push.etat.set("refuse");
+    fixture.detectChanges();
+    expect(el.querySelector("[data-testid=push-refuse]")).not.toBeNull();
+  });
 });

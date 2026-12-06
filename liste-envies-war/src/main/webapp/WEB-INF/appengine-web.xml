@@ -9,6 +9,8 @@
       <include path="/**.js" />
       <include path="/**.map" />
       <include path="/**.ico" />
+      <include path="/**.webmanifest" />
+      <include path="/**.webmanifest" />
       <include path="/**.css" />
       <include path="/**.png" />
       <include path="/**.jpg" />

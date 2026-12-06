@@ -100,6 +100,18 @@ public class AppUserRestService {
     }
 
 
+    @PUT
+    @Path("/{email}/notifications/push-token")
+    public void registerPushToken(@PathParam("email") String email, java.util.Map<String, String> body) {
+        fr.desaintsteban.liste.envies.push.PushService.register(ServletUtils.getUserConnected(), body == null ? null : body.get("token"));
+    }
+
+    @POST
+    @Path("/{email}/notifications/push-token/delete")
+    public void unregisterPushToken(@PathParam("email") String email, java.util.Map<String, String> body) {
+        fr.desaintsteban.liste.envies.push.PushService.unregister(ServletUtils.getUserConnected(), body == null ? null : body.get("token"));
+    }
+
     @DELETE
     @Path("/{email}")
     public void deleteUser(@PathParam("email") String email){

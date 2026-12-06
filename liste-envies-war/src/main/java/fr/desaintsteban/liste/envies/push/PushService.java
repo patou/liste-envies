@@ -1,0 +1,115 @@
+package fr.desaintsteban.liste.envies.push;
+
+import fr.desaintsteban.liste.envies.digest.DigestService;
+import fr.desaintsteban.liste.envies.enums.NotificationType;
+import fr.desaintsteban.liste.envies.model.AppUser;
+import fr.desaintsteban.liste.envies.model.Notification;
+import fr.desaintsteban.liste.envies.service.OfyService;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/**
+ * Notifications push. Règles de confidentialité :
+ * <ul>
+ *   <li>seuls les destinataires déjà calculés pour la notification (donc filtrés selon l'audience du commentaire)
+ *       reçoivent un push ;</li>
+ *   <li>le texte est générique : jamais le contenu d'un commentaire, ni titre d'envie ;</li>
+ *   <li>les types suivent les préférences « Quoi ? » de l'utilisateur (comme le récapitulatif).</li>
+ * </ul>
+ */
+public final class PushService {
+    private static final Logger LOGGER = Logger.getLogger(PushService.class.getName());
+    static final int MAX_JETONS = 5;
+
+    private static PushSender sender = new FcmPushSender();
+
+    private PushService() { }
+
+    /** Pour les tests. */
+    public static void setSender(PushSender s) {
+        sender = s;
+    }
+
+    public static void register(AppUser user, String token) {
+        if (token == null || token.isBlank() || token.length() > 4096) {
+            return;
+        }
+        List<String> tokens = new ArrayList<>(user.getPushTokens() == null ? List.of() : user.getPushTokens());
+        tokens.remove(token);
+        tokens.add(token);
+        while (tokens.size() > MAX_JETONS) {
+            tokens.remove(0);
+        }
+        user.setPushTokens(tokens);
+        OfyService.ofy().save().entity(user).now();
+    }
+
+    public static void unregister(AppUser user, String token) {
+        if (user.getPushTokens() == null || token == null) {
+            return;
+        }
+        List<String> tokens = new ArrayList<>(user.getPushTokens());
+        if (tokens.remove(token)) {
+            user.setPushTokens(tokens);
+            OfyService.ofy().save().entity(user).now();
+        }
+    }
+
+    /** Texte générique, sans contenu sensible. */
+    public static String titre(Notification n) {
+        return "Liste de mes envies";
+    }
+
+    public static String texte(Notification n) {
+        String qui = n.getActionUserName() == null || n.getActionUserName().isBlank() ? "Quelqu'un" : n.getActionUserName();
+        NotificationType t = n.getType();
+        if (t == null) {
+            return "Du nouveau dans vos listes.";
+        }
+        switch (t) {
+            case ADD_NOTE: return qui + " a laissé un commentaire.";
+            case ADD_WISH: return qui + " a ajouté une envie.";
+            case UPDATE_WISH: return qui + " a modifié une envie.";
+            case GIVEN_WISH: return "Une envie a été offerte.";
+            case NEW_LIST: return qui + " a créé une liste.";
+            case ADD_USER: return qui + " a partagé une liste avec vous.";
+            default: return "Du nouveau dans vos listes.";
+        }
+    }
+
+    /** Envoie le push aux destinataires de la notification. Ne lève jamais d'exception (best effort). */
+    public static void notifier(Notification n) {
+        try {
+            if (n == null || n.getUser() == null || n.getUser().isEmpty()) {
+                return;
+            }
+            for (AppUser user : OfyService.ofy().load().type(AppUser.class).ids(n.getUser()).values()) {
+                if (user.getPushTokens() == null || user.getPushTokens().isEmpty()) {
+                    continue;
+                }
+                if (n.getType() == null || !DigestService.types(user).contains(n.getType())) {
+                    continue;
+                }
+                List<String> gardes = new ArrayList<>(user.getPushTokens());
+                for (String token : user.getPushTokens()) {
+                    try {
+                        if (!sender.send(token, titre(n), texte(n), "/")) {
+                            gardes.remove(token);
+                        }
+                    } catch (Exception e) {
+                        LOGGER.log(Level.WARNING, "push non envoyé", e);
+                    }
+                }
+                if (gardes.size() != user.getPushTokens().size()) {
+                    user.setPushTokens(gardes);
+                    OfyService.ofy().save().entity(user).now();
+                }
+            }
+        } catch (Exception e) {
+            LOGGER.log(Level.WARNING, "push ignoré", e);
+        }
+    }
+}

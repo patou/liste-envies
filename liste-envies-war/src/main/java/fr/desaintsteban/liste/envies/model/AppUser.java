@@ -46,7 +46,13 @@ public class AppUser {
 	private java.util.List<fr.desaintsteban.liste.envies.enums.NotificationType> digestTypes;
 	/** Dernier envoi réussi du récapitulatif. */
 	private Date lastDigestSent;
+	/** Jetons FCM des appareils où les notifications push sont activées (5 au plus). */
+	private java.util.List<String> pushTokens;
 	
+	public java.util.List<String> getPushTokens() { return pushTokens; }
+
+	public void setPushTokens(java.util.List<String> pushTokens) { this.pushTokens = pushTokens; }
+
 	public AppUser() { }
 
 	public AppUser(String email) {

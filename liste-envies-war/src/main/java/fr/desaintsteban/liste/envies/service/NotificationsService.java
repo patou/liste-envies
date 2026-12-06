@@ -180,11 +180,13 @@ public final class NotificationsService {
 			 newNotif.setWishId(wishId);
 		 }
 
-		return OfyService.ofy().transact(() -> {
+		final Notification saved = OfyService.ofy().transact(() -> {
             final Saver saver = OfyService.ofy().save();
             saver.entities(newNotif).now();
             return newNotif;
         });
+		fr.desaintsteban.liste.envies.push.PushService.notifier(saved);
+		return saved;
 	}
 
 
@@ -199,12 +201,14 @@ public final class NotificationsService {
 		newNotif.setActionUser(currentUser.getEmail());
 		newNotif.setActionUserName(currentUser.getName());
 		newNotif.setActionUserPicture(currentUser.getPicture());
-		return OfyService.ofy().transact(() -> {
+		final Notification saved = OfyService.ofy().transact(() -> {
             final Saver saver = OfyService.ofy().save();
             saver.entities(newNotif).now();
             //sendMailAddToList(newNotif, currentUser);
             return newNotif;
         });
+		fr.desaintsteban.liste.envies.push.PushService.notifier(saved);
+		return saved;
 	}
 
 	/*

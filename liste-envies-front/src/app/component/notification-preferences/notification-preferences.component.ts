@@ -15,6 +15,7 @@ import {
 import { MatButton } from "@angular/material/button";
 import { MatCheckbox } from "@angular/material/checkbox";
 import { MatRadioButton, MatRadioGroup } from "@angular/material/radio";
+import { PushNotificationsService } from "../../service/push-notifications.service";
 import { UserAPIService } from "../../service/user-api.service";
 import { UserQuery } from "../../state/app/user.query";
 import { Notification_type } from "../../state/app/notification.model";
@@ -53,6 +54,45 @@ export interface PreferencesNotifications {
         </p>
       }
       @if (prefs(); as p) {
+        <h3>Notifications sur cet appareil</h3>
+        @switch (push.etat()) {
+          @case ("indisponible") {
+            <p class="prefs-aide" data-testid="push-indisponible">
+              Les notifications sur l'appareil ne sont pas disponibles ici (navigateur non compatible ou service non
+              configuré).
+            </p>
+          }
+          @case ("refuse") {
+            <p class="prefs-aide" data-testid="push-refuse">
+              Les notifications sont bloquées dans les réglages de ce navigateur. Autorisez-les pour ce site, puis
+              revenez ici.
+            </p>
+          }
+          @case ("actif") {
+            <p class="prefs-aide">Activées sur cet appareil. Le texte des commentaires n'y apparaît jamais.</p>
+            <button mat-stroked-button type="button" data-testid="push-desactiver" (click)="desactiverPush()">
+              Désactiver sur cet appareil
+            </button>
+          }
+          @default {
+            <p class="prefs-aide">Une alerte courte sur cet appareil, sans le texte des commentaires.</p>
+            <button
+              mat-flat-button
+              type="button"
+              data-testid="push-activer"
+              [disabled]="push.etat() === 'en-cours'"
+              (click)="activerPush()"
+            >
+              Activer les notifications
+            </button>
+          }
+        }
+        @if (erreurPush()) {
+          <p class="prefs-erreur" role="alert" data-testid="push-erreur">
+            Activation impossible pour le moment. Réessayez plus tard.
+          </p>
+        }
+
         <h3>Récapitulatif par e-mail</h3>
         <p class="prefs-aide">
           Envoyé à l'adresse de votre compte, seulement s'il y a du nouveau.
@@ -131,6 +171,8 @@ export class NotificationPreferencesComponent implements OnInit {
     { valeur: Notification_type.UPDATE_WISH, libelle: "Modifications d'envies" }
   ];
 
+  push = inject(PushNotificationsService);
+  erreurPush = signal(false);
   prefs = signal<PreferencesNotifications | null>(null);
   erreur = signal(false);
 
@@ -138,7 +180,26 @@ export class NotificationPreferencesComponent implements OnInit {
     return this.userQuery.getValue()?.user?.email ?? "";
   }
 
+  async activerPush() {
+    this.erreurPush.set(false);
+    try {
+      await this.push.activer(this.email());
+    } catch {
+      this.erreurPush.set(true);
+    }
+  }
+
+  async desactiverPush() {
+    this.erreurPush.set(false);
+    try {
+      await this.push.desactiver(this.email());
+    } catch {
+      this.erreurPush.set(true);
+    }
+  }
+
   ngOnInit() {
+    void this.push.initialiser();
     this.api.notificationPreferences(this.email()).subscribe({
       next: p => this.prefs.set(p),
       error: () => this.erreur.set(true)

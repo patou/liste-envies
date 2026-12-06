@@ -41,6 +41,20 @@ export class UserAPIService {
     );
   }
 
+  registerPushToken(email: string, token: string): Observable<void> {
+    return this.http.put<void>(
+      `${this.basePath}/${email}/notifications/push-token`,
+      { token }
+    );
+  }
+
+  unregisterPushToken(email: string, token: string): Observable<void> {
+    return this.http.post<void>(
+      `${this.basePath}/${email}/notifications/push-token/delete`,
+      { token }
+    );
+  }
+
   given(email: string): Observable<WishItem[]> {
     return this.http.get<WishItem[]>(`${this.basePath}/${email}/given`);
   }
