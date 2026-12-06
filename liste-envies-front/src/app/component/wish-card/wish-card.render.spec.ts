@@ -242,6 +242,25 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
     expect(libelleSansIcone(coche!)).toBe("Juste les membres");
   });
 
+  it("sélecteur : « Juste ceux qui offrent » seulement pour un membre qui offre cette envie, jamais pour un bénéficiaire", async () => {
+    await show({ ...base, canComment: true, canParticipate: true, userGiven: true, comments: [] });
+    await ouvrirCommentaires();
+    expect(choix()).toEqual([
+      "Juste les membres",
+      "Les membres et les bénéficiaires",
+      "Juste les bénéficiaires",
+      "Juste ceux qui offrent"
+    ]);
+    // un membre qui n'offre pas ne voit pas l'option
+    await show({ ...base, canComment: true, canParticipate: true, userGiven: false, comments: [] });
+    await ouvrirCommentaires();
+    expect(choix()).not.toContain("Juste ceux qui offrent");
+    // un bénéficiaire non plus, même si userGiven est vrai
+    await show({ ...base, canComment: true, canParticipate: false, userGiven: true, comments: [] });
+    await ouvrirCommentaires();
+    expect(choix()).not.toContain("Juste ceux qui offrent");
+  });
+
   it("sans photo : emoji sur fond coloré (choix automatique d'après le titre), pas d'image", async () => {
     await show({ ...base, label: "Casque audio", pictures: [] });
     const tuile = root().querySelector(".emoji-tile") as HTMLElement;

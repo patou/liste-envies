@@ -85,6 +85,18 @@ describe("WishCardComponent (logique de la carte d'envie, sans rendu)", () => {
     expect(wishService.comment).toHaveBeenCalledWith("noel", 7, { text: "Pour toi", type: "ALL" }, wish);
   });
 
+  it("sendComment : OFFERS envoyé par qui offre, sinon retombe sur « juste les membres »", () => {
+    const offrant: any = { ...wish, canComment: true, canParticipate: true, userGiven: true };
+    cmp.audienceCommentaire = "OFFERS";
+    cmp.sendComment("Entre offrants", offrant);
+    expect(wishService.comment).toHaveBeenLastCalledWith("noel", 7, { text: "Entre offrants", type: "OFFERS" }, offrant);
+    const pasOffrant: any = { ...wish, canComment: true, canParticipate: true, userGiven: false };
+    cmp.audienceCommentaire = "OFFERS";
+    cmp.sendComment("Intrus", pasOffrant);
+    expect(wishService.comment).toHaveBeenLastCalledWith("noel", 7, { text: "Intrus", type: "PARTICIPANTS" }, pasOffrant);
+    expect(cmp.libelleAudience("OFFERS")).toBe("ceux qui offrent");
+  });
+
   it("répondre : envoie replyTo et le type du parent, puis quitte le mode réponse", () => {
     cmp.audienceCommentaire = "ALL";
     cmp.reply({ id: "c1", text: "<p>Salut</p>", type: "OWNERS" });

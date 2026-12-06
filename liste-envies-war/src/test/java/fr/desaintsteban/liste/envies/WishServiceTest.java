@@ -313,6 +313,41 @@ public class WishServiceTest {
     }
 
     @Test
+    public void testAudienceOffersReserveeAuxOffrants() throws Exception {
+        WishDto saved = WishesService.createOrUpdate(emmanuel, "liste-emmanuel", new Wish(new WishDto() {{ setLabel("Cadeau a plusieurs"); }}));
+        WishesService.give(patrice, "liste-emmanuel", saved.getId());
+
+        // Un membre qui n'offre pas ne peut pas ecrire a « ceux qui offrent »
+        assertThrows(NotAllowedException.class, () ->
+                WishesService.addComment(clemence, saved.getId(), "liste-emmanuel", commentaireDe("intrus", CommentType.OFFERS)));
+        // Un beneficiaire non plus
+        assertThrows(NotAllowedException.class, () ->
+                WishesService.addComment(emmanuel, saved.getId(), "liste-emmanuel", commentaireDe("beneficiaire", CommentType.OFFERS)));
+
+        // Un offrant le peut
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", commentaireDe("entre offrants", CommentType.OFFERS));
+        assertThat(WishesService.get(patrice, "liste-emmanuel", saved.getId()).getComments()).extracting("text").containsExactly("entre offrants");
+        assertThat(WishesService.get(patrice, "liste-emmanuel", saved.getId()).getComments().get(0).getType()).isEqualTo(CommentType.OFFERS);
+        // Ni le beneficiaire ni un membre qui n'offre pas ne le voient
+        assertThat(WishesService.get(emmanuel, "liste-emmanuel", saved.getId()).getComments()).isEmpty();
+        assertThat(WishesService.get(clemence, "liste-emmanuel", saved.getId()).getComments()).isEmpty();
+        assertThat(NotificationsService.list(emmanuel)).extracting("message").doesNotContain("entre offrants");
+        assertThat(NotificationsService.list(clemence)).extracting("message").doesNotContain("entre offrants");
+
+        // Un second offrant le voit des qu'il offre, peut repondre, et la reponse reste entre offrants
+        WishesService.give(clemence, "liste-emmanuel", saved.getId());
+        WishDto vuParClemence = WishesService.get(clemence, "liste-emmanuel", saved.getId());
+        assertThat(vuParClemence.getComments()).extracting("text").containsExactly("entre offrants");
+        WishesService.addComment(clemence, saved.getId(), "liste-emmanuel",
+                reponseA("reponse offrant", idDe(clemence, saved.getId(), "entre offrants")));
+        assertThat(WishesService.get(patrice, "liste-emmanuel", saved.getId()).getComments())
+                .extracting("text").containsExactly("entre offrants", "reponse offrant");
+        assertThat(WishesService.get(emmanuel, "liste-emmanuel", saved.getId()).getComments()).isEmpty();
+        assertThat(NotificationsService.list(patrice)).extracting("message").contains("reponse offrant");
+        assertThat(NotificationsService.list(emmanuel)).extracting("message").doesNotContain("reponse offrant");
+    }
+
+    @Test
     public void testRepondreCopieLaVisibiliteDuParent() throws Exception {
         WishDto saved = WishesService.createOrUpdate(emmanuel, "liste-emmanuel", new Wish(new WishDto() {{ setLabel("Reponses"); }}));
 
