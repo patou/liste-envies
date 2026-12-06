@@ -276,6 +276,62 @@ public class WishServiceTest {
         assertThat(texts(WishesService.get(patrice, "liste-emmanuel", saved.getId()))).containsExactly("Pour Emmanuel");
     }
 
+    private long notes(AppUser user, String wishLabelMessage) {
+        return fr.desaintsteban.liste.envies.service.NotificationsService.list(user).stream()
+                .filter(n -> n.getType() == fr.desaintsteban.liste.envies.enums.NotificationType.ADD_NOTE)
+                .filter(n -> wishLabelMessage.equals(n.getMessage())).count();
+    }
+
+    @Test
+    public void testNotificationsSeulsLesDestinatairesSelonLAudience() throws Exception {
+        WishDto saved = WishesService.createOrUpdate(emmanuel, "liste-emmanuel", new Wish(new WishDto() {{ setLabel("Notifs"); }}));
+
+        // Personnes choisies : seule Clemence est notifiee, ni l'auteur, ni le beneficiaire.
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", restricted("n-choisie", CommentAudience.SELECTED, clemence.getEmail()));
+        assertThat(notes(clemence, "n-choisie")).isEqualTo(1);
+        assertThat(notes(emmanuel, "n-choisie")).isZero();
+        assertThat(notes(patrice, "n-choisie")).isZero();
+
+        // Beneficiaires seuls : Emmanuel uniquement.
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", restricted("n-owners", CommentAudience.OWNERS));
+        assertThat(notes(emmanuel, "n-owners")).isEqualTo(1);
+        assertThat(notes(clemence, "n-owners")).isZero();
+
+        // Participants (hors beneficiaires) : Clemence, pas Emmanuel.
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", restricted("n-membres", CommentAudience.MEMBERS));
+        assertThat(notes(clemence, "n-membres")).isEqualTo(1);
+        assertThat(notes(emmanuel, "n-membres")).isZero();
+
+        // Reponse de Clemence : Patrice (auteur du parent) est notifie, jamais Emmanuel.
+        String parentId = WishesService.get(clemence, "liste-emmanuel", saved.getId()).getComments().stream()
+                .filter(c -> "n-choisie".equals(c.getText())).findFirst().get().getId();
+        CommentDto reponse = new CommentDto();
+        reponse.setText("n-reponse");
+        reponse.setReplyTo(parentId);
+        WishesService.addComment(clemence, saved.getId(), "liste-emmanuel", reponse);
+        assertThat(notes(patrice, "n-reponse")).isEqualTo(1);
+        assertThat(notes(emmanuel, "n-reponse")).isZero();
+        assertThat(notes(clemence, "n-reponse")).isZero();
+
+        // Commentaire classique cache : le beneficiaire n'est toujours pas notifie.
+        CommentDto classique = new CommentDto();
+        classique.setText("n-classique");
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", classique);
+        assertThat(notes(emmanuel, "n-classique")).isZero();
+        assertThat(notes(clemence, "n-classique")).isEqualTo(1);
+    }
+
+    @Test
+    public void testOffrantsSeulementEtBeneficiaireNeLesVoitPas() throws Exception {
+        WishDto saved = WishesService.createOrUpdate(emmanuel, "liste-emmanuel", new Wish(new WishDto() {{ setLabel("Offrants"); }}));
+        WishesService.give(clemence, "liste-emmanuel", saved.getId());
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", restricted("pour-offrants", CommentAudience.OFFERERS));
+        assertThat(texts(WishesService.get(clemence, "liste-emmanuel", saved.getId()))).containsExactly("pour-offrants");
+        assertThat(texts(WishesService.get(emmanuel, "liste-emmanuel", saved.getId()))).isEmpty();
+        assertThat(notes(clemence, "pour-offrants")).isEqualTo(1);
+        assertThat(notes(emmanuel, "pour-offrants")).isZero();
+    }
+
     @Test
     public void testCommentAudienceVideRefusee() throws Exception {
         WishDto saved = WishesService.createOrUpdate(emmanuel, "liste-emmanuel", new Wish(new WishDto() {{ setLabel("Vide"); }}));
