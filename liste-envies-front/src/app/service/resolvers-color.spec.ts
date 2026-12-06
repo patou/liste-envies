@@ -155,6 +155,18 @@ describe("ColorManagementService (thème)", () => {
       expect(v("--comment-visible-bg")).not.toBe(bleu);
     });
 
+    for (const couleur of ["#2b1a14", "#1b1b1b", "#0d1b2a"]) {
+      it(`mes bulles restent colorées (jamais noires) pour une liste très sombre ${couleur}`, () => {
+        const svc = TestBed.inject(ColorManagementService);
+        svc.setColors(couleur, "#03a9f4");
+        for (const famille of ["visible", "prive"]) {
+          const hex = v(`--comment-${famille}-mine-bg`);
+          const luminosite = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).reduce((a, b) => a + b, 0) / 3;
+          expect(luminosite, `${famille} ${hex}`).toBeGreaterThan(45);
+        }
+      });
+    }
+
     for (const couleur of listes) {
       it(`texte lisible (contraste WCAG AA 4,5) sur toutes les bulles et étiquettes, liste ${couleur}`, () => {
         const svc = TestBed.inject(ColorManagementService);

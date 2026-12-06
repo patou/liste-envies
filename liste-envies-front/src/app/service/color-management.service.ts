@@ -83,10 +83,12 @@ export class ColorManagementService {
       const bubbles: Record<string, any> = {
         bg: step(30),
         border: step(0),
-        "mine-bg": dark(12),
-        "mine-border": dark(18),
+        // Mes bulles : un cran plus soutenu que celles des autres, à partir de leur fond (et non de la
+        // couleur de base, qui devenait presque noire pour une liste de couleur sombre).
+        "mine-bg": step(30).darken(10),
+        "mine-border": step(30).darken(18),
         "label-bg": step(26),
-        "mine-label-bg": dark(24)
+        "mine-label-bg": step(30).darken(20)
       };
       for (const [key, color] of Object.entries(bubbles)) {
         style.setProperty(`--comment-${name}-${key}`, tinycolor(color).toHexString());

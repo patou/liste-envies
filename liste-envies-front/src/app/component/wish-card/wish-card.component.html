@@ -308,6 +308,24 @@
                             (submit)="sendComment(addComment.value)"
                           ></textarea>
                           -->
+                @if (replyingTo) {
+                  <div class="reply-in-field" data-testid="reply-banner">
+                    <mat-icon aria-hidden="true" class="reply-in-field-icone">reply</mat-icon>
+                    <span class="reply-in-field-texte">
+                      Réponse à <b>{{ replyingTo.from?.name }}</b> : « {{ extrait(replyingTo, 60) }} »
+                      <span class="comment_audience">vu par {{ libelleAudience(replyingTo.type) }}</span>
+                    </span>
+                    <button
+                      type="button"
+                      class="reply-in-field-annuler"
+                      aria-label="Annuler la réponse"
+                      matTooltip="Annuler la réponse"
+                      (click)="cancelReply()"
+                    >
+                      <mat-icon>close</mat-icon>
+                    </button>
+                  </div>
+                }
                 <app-html-editor
                   [content]="addComment"
                   (contentChange)="addComment = $event"
@@ -328,15 +346,7 @@
                 </button>
                 <mat-hint>{{ aideCommentaire() }}</mat-hint>
               </mat-form-field>
-              @if (replyingTo) {
-                <div class="reply-banner" data-testid="reply-banner">
-                  <span>
-                    Réponse à <b>{{ replyingTo.from?.name }}</b> : « {{ extrait(replyingTo, 60) }} »
-                    <span class="comment_audience">vu par {{ libelleAudience(replyingTo.type) }}</span>
-                  </span>
-                  <button type="button" class="comment_reply" (click)="cancelReply()">Annuler</button>
-                </div>
-              } @else {
+              @if (!replyingTo) {
               <div class="comment-audience">
                 <span class="comment-audience-titre" id="audience-{{ wishItem().id }}">Visible par</span>
                 <mat-radio-group

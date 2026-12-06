@@ -177,6 +177,35 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
     (AuthService as any).currentUser = undefined;
   });
 
+  it("« Répondre » sous tous les commentaires visibles, et la réponse s'affiche dans le champ de saisie avec Annuler", async () => {
+    (AuthService as any).currentUser = { email: "moi@x.fr" };
+    await show({
+      ...base,
+      canParticipate: true,
+      canComment: true,
+      comments: [
+        { id: "legacy-1", text: "Ancien", type: "OWNER", from: { name: "Léa", email: "l@x.fr" }, date: 1700000000000 },
+        { id: "c2", text: "Le mien", type: "PRIVATE", from: { name: "Moi", email: "moi@x.fr" }, date: 1700000100000 }
+      ]
+    });
+    await ouvrirCommentaires();
+    const boutons = Array.from(root().querySelectorAll("[data-testid=comment-reply]")) as HTMLElement[];
+    expect(boutons.length).toBe(2);
+    expect(root().querySelector("[data-testid=reply-banner]")).toBeNull();
+    boutons[0].click();
+    fixture.detectChanges();
+    const bandeau = root().querySelector("[data-testid=reply-banner]") as HTMLElement;
+    expect(bandeau).not.toBeNull();
+    // le bandeau est dans le champ (mat-form-field), pas en dessous
+    expect(bandeau.closest("mat-form-field")).not.toBeNull();
+    expect(bandeau.textContent).toContain("Réponse à");
+    expect(bandeau.textContent).toContain("Léa");
+    expect(bandeau.textContent).toContain("Ancien");
+    (bandeau.querySelector(".reply-in-field-annuler") as HTMLElement).click();
+    fixture.detectChanges();
+    expect(root().querySelector("[data-testid=reply-banner]")).toBeNull();
+  });
+
   async function ouvrirCommentaires() {
     (root().querySelector("mat-expansion-panel-header") as HTMLElement).click();
     fixture.detectChanges();

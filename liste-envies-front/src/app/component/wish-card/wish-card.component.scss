@@ -846,11 +846,44 @@ div.material-icons.form-control-feedback {
   color: inherit;
   text-decoration: underline;
 }
-.reply-banner {
-  width: 100%;
-  font-size: 12px;
-  padding: 8px 4px 0;
+.reply-in-field {
   display: flex;
-  justify-content: space-between;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 6px;
+  padding: 4px 4px 4px 8px;
+  border-left: 3px solid var(--comment-visible-border, currentColor);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.06);
+  font-size: 12px;
+
+  .reply-in-field-icone {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+  }
+  .reply-in-field-texte {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .reply-in-field-annuler {
+    flex-shrink: 0;
+    display: inline-flex;
+    padding: 2px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    mat-icon {
+      width: 18px;
+      height: 18px;
+      font-size: 18px;
+    }
+  }
 }
