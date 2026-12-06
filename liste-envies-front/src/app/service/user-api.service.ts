@@ -30,6 +30,17 @@ export class UserAPIService {
     );
   }
 
+  notificationPreferences(email: string): Observable<any> {
+    return this.http.get<any>(`${this.basePath}/${email}/notifications/preferences`);
+  }
+
+  saveNotificationPreferences(email: string, prefs: any): Observable<any> {
+    return this.http.put<any>(
+      `${this.basePath}/${email}/notifications/preferences`,
+      prefs
+    );
+  }
+
   given(email: string): Observable<WishItem[]> {
     return this.http.get<WishItem[]>(`${this.basePath}/${email}/given`);
   }

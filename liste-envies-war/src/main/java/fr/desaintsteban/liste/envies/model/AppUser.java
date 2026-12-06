@@ -40,6 +40,12 @@ public class AppUser {
 	@Serialize
 	private Map<String, Date> lastNotificationsSeenByList;
 	private String loginProvider;
+	/** Fréquence du récapitulatif par e-mail ; null = valeur par défaut (quotidien). */
+	private fr.desaintsteban.liste.envies.enums.DigestFrequency digestFrequency;
+	/** Types de notifications inclus dans le récapitulatif ; null = types par défaut. */
+	private java.util.List<fr.desaintsteban.liste.envies.enums.NotificationType> digestTypes;
+	/** Dernier envoi réussi du récapitulatif. */
+	private Date lastDigestSent;
 	
 	public AppUser() { }
 
@@ -114,6 +120,30 @@ public class AppUser {
 
 	public void setLastVisit(Date lastVisit) {
 		this.lastVisit = lastVisit;
+	}
+
+	public fr.desaintsteban.liste.envies.enums.DigestFrequency getDigestFrequency() {
+		return digestFrequency;
+	}
+
+	public void setDigestFrequency(fr.desaintsteban.liste.envies.enums.DigestFrequency digestFrequency) {
+		this.digestFrequency = digestFrequency;
+	}
+
+	public java.util.List<fr.desaintsteban.liste.envies.enums.NotificationType> getDigestTypes() {
+		return digestTypes;
+	}
+
+	public void setDigestTypes(java.util.List<fr.desaintsteban.liste.envies.enums.NotificationType> digestTypes) {
+		this.digestTypes = digestTypes;
+	}
+
+	public Date getLastDigestSent() {
+		return lastDigestSent;
+	}
+
+	public void setLastDigestSent(Date lastDigestSent) {
+		this.lastDigestSent = lastDigestSent;
 	}
 
 	public Date getLastNotificationsSeen() {

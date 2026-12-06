@@ -25,6 +25,28 @@ public final class NotificationsService {
 		return list;
 	}
 
+	/** Préférences de récapitulatif de l'utilisateur (valeurs par défaut comprises). */
+	public static fr.desaintsteban.liste.envies.dto.NotificationPreferencesDto preferences(AppUser user) {
+		return new fr.desaintsteban.liste.envies.dto.NotificationPreferencesDto(
+				fr.desaintsteban.liste.envies.digest.DigestService.frequency(user),
+				fr.desaintsteban.liste.envies.digest.DigestService.types(user));
+	}
+
+	/** Enregistre les préférences ; une valeur absente laisse le réglage actuel inchangé. */
+	public static fr.desaintsteban.liste.envies.dto.NotificationPreferencesDto savePreferences(
+			AppUser user, fr.desaintsteban.liste.envies.dto.NotificationPreferencesDto prefs) {
+		if (prefs != null) {
+			if (prefs.getDigestFrequency() != null) {
+				user.setDigestFrequency(prefs.getDigestFrequency());
+			}
+			if (prefs.getDigestTypes() != null) {
+				user.setDigestTypes(prefs.getDigestTypes().stream().filter(java.util.Objects::nonNull).distinct().collect(toList()));
+			}
+			OfyService.ofy().save().entity(user).now();
+		}
+		return preferences(user);
+	}
+
 	/** Durée d'historique affichée (les notifications plus anciennes ne sont plus proposées). */
 	static final long HISTORIQUE_MS = 30L * 24 * 3600 * 1000;
 

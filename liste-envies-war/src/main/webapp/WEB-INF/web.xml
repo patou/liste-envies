@@ -75,6 +75,15 @@
         <url-pattern>/admin/migrate</url-pattern>
     </servlet-mapping>
 
+    <servlet>
+        <servlet-name>DigestServlet</servlet-name>
+        <servlet-class>fr.desaintsteban.liste.envies.servlet.DigestServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DigestServlet</servlet-name>
+        <url-pattern>/admin/digest</url-pattern>
+    </servlet-mapping>
+
     <security-constraint>
         <web-resource-collection>
             <web-resource-name>Admin</web-resource-name>

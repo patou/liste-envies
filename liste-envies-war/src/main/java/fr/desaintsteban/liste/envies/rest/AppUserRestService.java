@@ -15,6 +15,7 @@ import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
@@ -82,6 +83,20 @@ public class AppUserRestService {
     public void markNotificationsSeen(@PathParam("email") String email, @QueryParam("upTo") Long upTo, @QueryParam("listId") String listId) {
         final AppUser user = ServletUtils.getUserConnected();
         NotificationsService.markSeen(user, upTo == null ? null : new java.util.Date(upTo), listId);
+    }
+
+
+    @GET
+    @Path("/{email}/notifications/preferences")
+    public fr.desaintsteban.liste.envies.dto.NotificationPreferencesDto getNotificationPreferences(@PathParam("email") String email) {
+        return NotificationsService.preferences(ServletUtils.getUserConnected());
+    }
+
+    @PUT
+    @Path("/{email}/notifications/preferences")
+    public fr.desaintsteban.liste.envies.dto.NotificationPreferencesDto saveNotificationPreferences(
+            @PathParam("email") String email, fr.desaintsteban.liste.envies.dto.NotificationPreferencesDto prefs) {
+        return NotificationsService.savePreferences(ServletUtils.getUserConnected(), prefs);
     }
 
 

@@ -331,6 +331,17 @@
             >Notifications
             <button
               type="button"
+              aria-label="Préférences de notification"
+              mat-icon-button
+              class="preferencesNotifications"
+              data-testid="notifications-preferences"
+              matTooltip="Préférences de notification"
+              (click)="ouvrirPreferencesNotifications()"
+            >
+              <mat-icon>tune</mat-icon>
+            </button>
+            <button
+              type="button"
               aria-label="Toggle sidenav"
               mat-icon-button
               class="closeRightSidePannel"
