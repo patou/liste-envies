@@ -12,6 +12,7 @@ import fr.desaintsteban.liste.envies.dto.WishDto;
 import fr.desaintsteban.liste.envies.enums.CommentType;
 import fr.desaintsteban.liste.envies.enums.NotificationType;
 import fr.desaintsteban.liste.envies.enums.SharingPrivacyType;
+import fr.desaintsteban.liste.envies.enums.UserShareType;
 import fr.desaintsteban.liste.envies.enums.WishState;
 import fr.desaintsteban.liste.envies.exception.NotAllowedException;
 import fr.desaintsteban.liste.envies.model.AppUser;
@@ -24,9 +25,11 @@ import fr.desaintsteban.liste.envies.model.WishList;
 import fr.desaintsteban.liste.envies.util.EncodeUtils;
 import fr.desaintsteban.liste.envies.util.WishRules;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 public final class WishesService {
@@ -212,17 +215,76 @@ public final class WishesService {
                 Comment commentToAdd = Comment.fromDto(comment, true);
                 commentToAdd.setFrom(new Person(user, true));
                 commentToAdd.setType(type);
+                commentToAdd.setId(UUID.randomUUID().toString());
+                commentToAdd.setAudience(null);
+                commentToAdd.setRecipients(null);
+                commentToAdd.setReplyTo(null);
+
+                List<String> recipients = null;
+                if (comment.getReplyTo() != null) {
+                    // Réponse : l'audience est celle du commentaire parent, calculée ici (le client ne peut pas
+                    // l'élargir) : auteur du parent + ses destinataires, moins l'auteur de la réponse.
+                    Comment parentComment = saved.getComments() == null ? null : saved.getComments().stream()
+                            .filter(c -> comment.getReplyTo().equals(c.getId())).findFirst().orElse(null);
+                    if (parentComment == null || !canSee(parentComment, user.getEmail())) {
+                        throw new IllegalArgumentException("Parent comment not found");
+                    }
+                    commentToAdd.setReplyTo(parentComment.getId());
+                    if (parentComment.getAudience() != null) {
+                        java.util.Set<String> audience = new java.util.LinkedHashSet<>();
+                        if (parentComment.getFrom() != null) {
+                            audience.add(parentComment.getFrom().getEmail());
+                        }
+                        if (parentComment.getRecipients() != null) {
+                            audience.addAll(parentComment.getRecipients());
+                        }
+                        audience.remove(user.getEmail());
+                        recipients = new ArrayList<>(audience);
+                        commentToAdd.setAudience(parentComment.getAudience());
+                    }
+                } else if (comment.getAudience() != null) {
+                    List<String> offerers = saved.getUserTake() == null ? new ArrayList<>() : saved.getUserTake().stream()
+                            .map(p -> p.getEmail()).collect(Collectors.toList());
+                    recipients = WishRules.resolveRecipients(comment.getAudience(), comment.getRecipients(),
+                            user.getEmail(), wishList, offerers);
+                    if (recipients.isEmpty()) {
+                        throw new IllegalArgumentException("Comment audience is empty");
+                    }
+                    commentToAdd.setAudience(comment.getAudience());
+                }
+                if (recipients != null) {
+                    // Les bénéficiaires visés passent le filtre de type : OWNER s'ils sont destinataires.
+                    final List<String> finalRecipients = recipients;
+                    boolean ownerTargeted = wishList.getUsers() != null && wishList.getUsers().stream()
+                            .anyMatch(u -> u.getType() == UserShareType.OWNER && finalRecipients.contains(u.getEmail()));
+                    commentToAdd.setType(ownerTargeted ? CommentType.OWNER : CommentType.PRIVATE);
+                    commentToAdd.setRecipients(recipients);
+                }
                 saved.addComment(commentToAdd);
                 saver.entity(saved);
 
-                // Un commentaire caché des bénéficiaires ne les notifie pas.
-                NotificationsService.notify(NotificationType.ADD_NOTE, user, wishList, type == CommentType.PRIVATE,
-                        comment.getText(), itemId);
+                if (recipients != null) {
+                    // Audience restreinte : seuls les destinataires sont notifiés.
+                    NotificationsService.notifyUsers(NotificationType.ADD_NOTE, user, wishList, recipients,
+                            comment.getText(), itemId);
+                } else {
+                    // Un commentaire caché des bénéficiaires ne les notifie pas.
+                    NotificationsService.notify(NotificationType.ADD_NOTE, user, wishList, type == CommentType.PRIVATE,
+                            comment.getText(), itemId);
+                }
 
                 return WishRules.applyRules(user, wishList, saved);
             });
         }
         throw new NotAllowedException();
+    }
+
+    private static boolean canSee(Comment comment, String email) {
+        if (comment.getAudience() == null) {
+            return true;
+        }
+        return (comment.getFrom() != null && email.equals(comment.getFrom().getEmail()))
+                || (comment.getRecipients() != null && comment.getRecipients().contains(email));
     }
 
     /**

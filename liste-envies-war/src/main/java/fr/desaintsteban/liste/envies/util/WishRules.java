@@ -5,6 +5,7 @@ import fr.desaintsteban.liste.envies.dto.UserShareDto;
 import fr.desaintsteban.liste.envies.dto.CommentDto;
 import fr.desaintsteban.liste.envies.dto.WishDto;
 import fr.desaintsteban.liste.envies.dto.WishListDto;
+import fr.desaintsteban.liste.envies.enums.CommentAudience;
 import fr.desaintsteban.liste.envies.enums.CommentType;
 import fr.desaintsteban.liste.envies.enums.SharingPrivacyType;
 import fr.desaintsteban.liste.envies.enums.UserShareType;
@@ -21,6 +22,7 @@ import fr.desaintsteban.liste.envies.service.WishListService;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -62,6 +64,7 @@ public class WishRules {
         WishOptionType type = computeWishOptionsType(user, wishList);
         boolean owner = computeWishListState(user, wishList) == WishListState.OWNER;
         List<WishDto> wishDtos = computePermissions(filterWishList(wishes.stream().map(Wish::toDto).collect(toList()), type, owner), user, wishList);
+        wishDtos.forEach(wish -> filterRestricted(wish, user));
         if (wishList == null) {
             fillListTitle(wishDtos);
         }
@@ -71,13 +74,16 @@ public class WishRules {
     public static List<WishDto> applyRulesArchived(AppUser user, WishList wishList, List<Wish> wishes) {
         WishOptionType type = WishOptionType.ALL_SUGGEST;
         boolean owner = computeWishListState(user, wishList) == WishListState.OWNER;
-        return computePermissionsArchived(filterWishList(wishes.stream().map(Wish::toDto).collect(toList()), type, owner), user, wishList);
+        List<WishDto> wishDtos = computePermissionsArchived(filterWishList(wishes.stream().map(Wish::toDto).collect(toList()), type, owner), user, wishList);
+        wishDtos.forEach(wish -> filterRestricted(wish, user));
+        return wishDtos;
     }
 
     public static WishDto applyRules(AppUser user, WishList wishList, Wish wish) {
         WishOptionType type = computeWishOptionsType(user, wishList);
         WishDto wishDto = cleanWish(wish.toDto(), type, computeWishListState(user, wishList) == WishListState.OWNER);
         computePermissions(wishDto, user, wishList, computeWishListState(user, wishList));
+        filterRestricted(wishDto, user);
         return wishDto;
     }
 
@@ -349,6 +355,73 @@ public class WishRules {
      * Un bénéficiaire ne voit jamais les commentaires cachés (PRIVATE), quelle que soit l'option de la liste,
      * mais voit ceux qui lui sont destinés (OWNER), même si la liste est en mode anonyme.
      */
+    /**
+     * Commentaires à audience restreinte : seuls l'auteur et les destinataires (fixés par le serveur à l'envoi)
+     * les voient, quel que soit leur rôle ou l'option de la liste. Les destinataires ne sont renvoyés qu'à l'auteur.
+     * Les commentaires sans audience gardent le comportement du type (PRIVATE, OWNER, PUBLIC).
+     */
+    public static WishDto filterRestricted(WishDto wish, AppUser user) {
+        List<CommentDto> comments = wish.getComments();
+        if (!ListUtils.isNotEmpty(comments)) {
+            return wish;
+        }
+        String email = user != null ? user.getEmail() : null;
+        List<CommentDto> visible = new ArrayList<>();
+        for (CommentDto comment : comments) {
+            if (comment.getAudience() == null) {
+                comment.setRecipients(null);
+                visible.add(comment);
+                continue;
+            }
+            boolean author = email != null && comment.getFrom() != null && email.equals(comment.getFrom().getEmail());
+            boolean recipient = email != null && comment.getRecipients() != null && comment.getRecipients().contains(email);
+            if (!author && !recipient) {
+                continue;
+            }
+            comment.setViewerCount((comment.getRecipients() != null ? comment.getRecipients().size() : 0) + 1);
+            if (!author) {
+                comment.setRecipients(null);
+            }
+            visible.add(comment);
+        }
+        wish.setComments(visible);
+        return wish;
+    }
+
+    /**
+     * Résout une audience en emails de destinataires (sans l'auteur). Retourne une liste vide si l'audience ne
+     * contient personne d'autre que l'auteur.
+     *
+     * @param selected   choix de l'auteur pour SELECTED (ignoré sinon)
+     * @param offerers   emails de ceux qui offrent l'envie
+     */
+    public static List<String> resolveRecipients(CommentAudience audience, List<String> selected, String authorEmail,
+            WishList wishList, List<String> offerers) {
+        java.util.Set<String> result = new LinkedHashSet<>();
+        List<UserShare> users = wishList.getUsers() != null ? wishList.getUsers() : new ArrayList<>();
+        switch (audience) {
+            case MEMBERS:
+                users.stream().filter(u -> u.getType() != UserShareType.OWNER).forEach(u -> result.add(u.getEmail()));
+                break;
+            case OWNERS:
+                users.stream().filter(u -> u.getType() == UserShareType.OWNER).forEach(u -> result.add(u.getEmail()));
+                break;
+            case OFFERERS:
+                if (offerers != null) {
+                    result.addAll(offerers);
+                }
+                break;
+            case SELECTED:
+                if (selected != null) {
+                    // seuls des membres de la liste peuvent être choisis
+                    selected.stream().filter(wishList::containsUser).forEach(result::add);
+                }
+                break;
+        }
+        result.remove(authorEmail);
+        return new ArrayList<>(result);
+    }
+
     static WishDto cleanWish(WishDto wish, WishOptionType type, boolean owner) {
         List<CommentDto> comments = wish.getComments();
         cleanWish(wish, type);

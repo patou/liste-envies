@@ -238,6 +238,45 @@ public class WishRulesTest {
         return list;
     }
 
+    private WishList audienceList() {
+        return new WishList("l", "Liste", "owner@x.fr", "alice@x.fr", "bob@x.fr");
+    }
+
+    @Test
+    public void resolveRecipientsSelonAudience() {
+        WishList list = audienceList();
+        assertThat(WishRules.resolveRecipients(CommentAudience.OWNERS, null, "alice@x.fr", list, null))
+                .containsExactly("owner@x.fr");
+        assertThat(WishRules.resolveRecipients(CommentAudience.MEMBERS, null, "alice@x.fr", list, null))
+                .containsExactly("bob@x.fr");
+        assertThat(WishRules.resolveRecipients(CommentAudience.OFFERERS, null, "alice@x.fr", list,
+                java.util.Arrays.asList("alice@x.fr", "bob@x.fr"))).containsExactly("bob@x.fr");
+        assertThat(WishRules.resolveRecipients(CommentAudience.SELECTED, java.util.Arrays.asList("bob@x.fr", "ext@y.fr"),
+                "alice@x.fr", list, null)).containsExactly("bob@x.fr");
+    }
+
+    @Test
+    public void filterRestrictedSeulsAuteurEtDestinatairesVoient() {
+        Comment restricted = new Comment(new Person("alice@x.fr"), "Secret", CommentType.PRIVATE);
+        restricted.setAudience(CommentAudience.SELECTED);
+        restricted.setRecipients(java.util.Arrays.asList("bob@x.fr"));
+        Comment legacy = new Comment(new Person("alice@x.fr"), "Classique", CommentType.PRIVATE);
+        Wish wish = new Wish();
+        wish.addComment(restricted);
+        wish.addComment(legacy);
+
+        List<String> forBob = WishRules.filterRestricted(wish.toDto(), new AppUser("bob@x.fr", "Bob")).getComments().stream().map(c -> c.getText()).collect(java.util.stream.Collectors.toList());
+        List<String> forOwner = WishRules.filterRestricted(wish.toDto(), new AppUser("owner@x.fr", "O")).getComments().stream().map(c -> c.getText()).collect(java.util.stream.Collectors.toList());
+        WishDto forAlice = WishRules.filterRestricted(wish.toDto(), new AppUser("alice@x.fr", "Alice"));
+        List<String> forAnonymous = WishRules.filterRestricted(wish.toDto(), null).getComments().stream().map(c -> c.getText()).collect(java.util.stream.Collectors.toList());
+
+        assertThat(forBob).containsExactly("Secret", "Classique");
+        assertThat(forOwner).containsExactly("Classique");
+        assertThat(forAnonymous).containsExactly("Classique");
+        assertThat(forAlice.getComments().get(0).getRecipients()).containsExactly("bob@x.fr");
+        assertThat(forAlice.getComments().get(0).getViewerCount()).isEqualTo(2);
+    }
+
     private WishList createDefaultWishList(SharingPrivacyType privacyType) {
         WishList list = createDefaultWishList();
         list.setPrivacy(privacyType);

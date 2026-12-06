@@ -39,6 +39,29 @@ public final class NotificationsService {
 		return notify(type, currentUser, wishList, noOwners, message, null);
 	}
 
+    /** Notification adressée uniquement aux emails donnés (audience restreinte). */
+    public static Notification notifyUsers(NotificationType type, final AppUser currentUser, final WishList wishList,
+            final List<String> recipients, final String message, final Long wishId) {
+        final Notification newNotif = new Notification();
+        newNotif.setType(type);
+        newNotif.setListId(wishList.getName());
+        newNotif.setListName(wishList.getTitle());
+        newNotif.setDate(new Date());
+        newNotif.setMessage(message);
+        newNotif.setActionUser(currentUser.getEmail());
+        newNotif.setActionUserName(currentUser.getName());
+        newNotif.setActionUserPicture(currentUser.getPicture());
+        newNotif.setUser(recipients.stream().filter(email -> !email.equals(currentUser.getEmail())).collect(toList()));
+        if (wishId != null) {
+            newNotif.setWishId(wishId);
+        }
+        return OfyService.ofy().transact(() -> {
+            final Saver saver = OfyService.ofy().save();
+            saver.entities(newNotif).now();
+            return newNotif;
+        });
+    }
+
      public static Notification notify(NotificationType type, final AppUser currentUser, final WishList wishList, boolean noOwners, final String message, final Long wishId) {
 		 final Notification newNotif = new Notification();
 

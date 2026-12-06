@@ -11,6 +11,7 @@ import com.googlecode.objectify.ObjectifyService;
 import fr.desaintsteban.liste.envies.dto.PersonDto;
 import fr.desaintsteban.liste.envies.dto.WishDto;
 import fr.desaintsteban.liste.envies.dto.CommentDto;
+import fr.desaintsteban.liste.envies.enums.CommentAudience;
 import fr.desaintsteban.liste.envies.enums.CommentType;
 import fr.desaintsteban.liste.envies.enums.WishState;
 import fr.desaintsteban.liste.envies.model.AppUser;
@@ -225,6 +226,74 @@ public class WishServiceTest {
         WishDto vuParProprietaire2 = WishesService.get(emmanuel, "liste-emmanuel", saved.getId());
         assertThat(vuParProprietaire2.getComments()).extracting("text")
                 .containsExactly("Visible des beneficiaires", "Reponse du beneficiaire");
+    }
+
+    private CommentDto restricted(String text, CommentAudience audience, String... selected) {
+        CommentDto dto = new CommentDto();
+        dto.setText(text);
+        dto.setAudience(audience);
+        dto.setRecipients(java.util.Arrays.asList(selected));
+        return dto;
+    }
+
+    private java.util.List<String> texts(WishDto wish) {
+        return wish.getComments().stream().map(CommentDto::getText).collect(java.util.stream.Collectors.toList());
+    }
+
+    @Test
+    public void testCommentPersonnesChoisiesEtReponse() throws Exception {
+        WishDto saved = WishesService.createOrUpdate(emmanuel, "liste-emmanuel", new Wish(new WishDto() {{ setLabel("Audience"); }}));
+
+        // Patrice ecrit a Clemence seule : ni le beneficiaire (Emmanuel) ni personne d'autre ne le voit.
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel",
+                restricted("Entre nous", CommentAudience.SELECTED, clemence.getEmail(), "inconnu@example.com"));
+
+        WishDto vuParPatrice = WishesService.get(patrice, "liste-emmanuel", saved.getId());
+        assertThat(texts(vuParPatrice)).containsExactly("Entre nous");
+        assertThat(vuParPatrice.getComments().get(0).getRecipients()).containsExactly(clemence.getEmail());
+        WishDto vuParClemence = WishesService.get(clemence, "liste-emmanuel", saved.getId());
+        assertThat(texts(vuParClemence)).containsExactly("Entre nous");
+        assertThat(vuParClemence.getComments().get(0).getRecipients()).isNull();
+        assertThat(texts(WishesService.get(emmanuel, "liste-emmanuel", saved.getId()))).isEmpty();
+
+        // Clemence repond : la reponse part a Patrice seul, jamais plus large.
+        String parentId = vuParClemence.getComments().get(0).getId();
+        CommentDto reponse = new CommentDto();
+        reponse.setText("Ok");
+        reponse.setReplyTo(parentId);
+        reponse.setType(CommentType.PUBLIC); // ignore
+        WishesService.addComment(clemence, saved.getId(), "liste-emmanuel", reponse);
+        assertThat(texts(WishesService.get(patrice, "liste-emmanuel", saved.getId()))).containsExactly("Entre nous", "Ok");
+        assertThat(texts(WishesService.get(emmanuel, "liste-emmanuel", saved.getId()))).isEmpty();
+    }
+
+    @Test
+    public void testCommentAuxBeneficiairesSeuls() throws Exception {
+        WishDto saved = WishesService.createOrUpdate(emmanuel, "liste-emmanuel", new Wish(new WishDto() {{ setLabel("Owners"); }}));
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", restricted("Pour Emmanuel", CommentAudience.OWNERS));
+        assertThat(texts(WishesService.get(emmanuel, "liste-emmanuel", saved.getId()))).containsExactly("Pour Emmanuel");
+        assertThat(texts(WishesService.get(clemence, "liste-emmanuel", saved.getId()))).isEmpty();
+        assertThat(texts(WishesService.get(patrice, "liste-emmanuel", saved.getId()))).containsExactly("Pour Emmanuel");
+    }
+
+    @Test
+    public void testCommentAudienceVideRefusee() throws Exception {
+        WishDto saved = WishesService.createOrUpdate(emmanuel, "liste-emmanuel", new Wish(new WishDto() {{ setLabel("Vide"); }}));
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () ->
+                WishesService.addComment(patrice, saved.getId(), "liste-emmanuel",
+                        restricted("Personne", CommentAudience.SELECTED, "inconnu@example.com")));
+    }
+
+    @Test
+    public void testReponseAUnCommentaireInvisibleRefusee() throws Exception {
+        WishDto saved = WishesService.createOrUpdate(emmanuel, "liste-emmanuel", new Wish(new WishDto() {{ setLabel("Invisible"); }}));
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", restricted("Pour Emmanuel", CommentAudience.OWNERS));
+        String id = WishesService.get(patrice, "liste-emmanuel", saved.getId()).getComments().get(0).getId();
+        CommentDto reponse = new CommentDto();
+        reponse.setText("Je devine");
+        reponse.setReplyTo(id);
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () ->
+                WishesService.addComment(clemence, saved.getId(), "liste-emmanuel", reponse));
     }
 
     @Test
