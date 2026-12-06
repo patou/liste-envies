@@ -10,7 +10,8 @@ async function deplierCommentaires(page: Page) {
 async function ajouterCommentaire(page: Page, texte: string, visibleBeneficiaires = false) {
   await page.locator("mat-expansion-panel.comments").first().click();
   if (visibleBeneficiaires) {
-    await page.locator("mat-expansion-panel.comments mat-radio-button", { hasText: "Les membres et les bénéficiaires" }).first().click();
+    await page.locator("mat-expansion-panel.comments mat-select[data-testid=audience-select]").first().click();
+    await page.getByRole("option", { name: /Les membres et les bénéficiaires/ }).click();
   }
   const envoi = page.waitForResponse(
     r => r.request().method() === "POST" && r.url().includes("/addComment")
