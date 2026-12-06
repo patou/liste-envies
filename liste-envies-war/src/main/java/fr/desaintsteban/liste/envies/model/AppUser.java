@@ -31,6 +31,8 @@ public class AppUser {
 
 	private Date lastVisit;
 	private Date lastNotification;
+	/** Curseur de lecture : les notifications plus récentes sont « non lues ». Null tant qu'aucune lecture n'a été initialisée. */
+	private Date lastNotificationsSeen;
 	private String loginProvider;
 	
 	public AppUser() { }
@@ -106,6 +108,14 @@ public class AppUser {
 
 	public void setLastVisit(Date lastVisit) {
 		this.lastVisit = lastVisit;
+	}
+
+	public Date getLastNotificationsSeen() {
+		return lastNotificationsSeen;
+	}
+
+	public void setLastNotificationsSeen(Date lastNotificationsSeen) {
+		this.lastNotificationsSeen = lastNotificationsSeen;
 	}
 
 	public Date getLastNotification() {

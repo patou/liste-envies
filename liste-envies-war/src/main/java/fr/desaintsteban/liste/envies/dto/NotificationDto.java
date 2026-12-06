@@ -31,6 +31,17 @@ public class NotificationDto {
 
     Long wishId;
 
+    /** Vrai si la notification est plus récente que la dernière lecture de l'utilisateur. */
+    boolean unread;
+
+    public boolean isUnread() {
+        return unread;
+    }
+
+    public void setUnread(boolean unread) {
+        this.unread = unread;
+    }
+
     String actionUserPicture;
 
     public String getActionUserPicture() {

@@ -180,7 +180,7 @@ export class PageNavComponent implements OnInit {
 
     this.activeList$ = this.wishesListQuery.selectActiveId();
 
-    this.notifsCount$ = this.notificationsQuery.selectCount();
+    this.notifsCount$ = this.notificationsQuery.selectUnreadCount();
 
     this.selectListControl.valueChanges
       .pipe(untilDestroyed(this), debounceTime(250))

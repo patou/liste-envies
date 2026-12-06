@@ -2,11 +2,15 @@ import {
   Component,
   OnInit,
   output,
+  input,
+  Injector,
   inject,
   ChangeDetectionStrategy
 } from "@angular/core";
 import { ID } from "@datorama/akita";
-import { Observable } from "rxjs";
+import { Observable, combineLatest } from "rxjs";
+import { toObservable } from "@angular/core/rxjs-interop";
+import { map, tap } from "rxjs/operators";
 import { NotificationsService } from "../../state/app/notifications.service";
 import { NotificationsQuery } from "../../state/app/notifications.query";
 import {
@@ -54,16 +58,40 @@ import { MomentModule } from "ngx-moment";
 export class NotificationsComponent implements OnInit {
   private notificationsQuery = inject(NotificationsQuery);
   private notificationsService = inject(NotificationsService);
+  private injector = inject(Injector);
 
   Notification_type = Notification_type;
 
-  notifications$: Observable<Notification[]>;
+  vue$: Observable<{ items: Notification[]; nouvelles: Set<number> }>;
+  /** Notifications non lues à l'ouverture du panneau : elles restent mises en avant pendant cette visite. */
+  private nouvelles = new Set<number>();
   isLoading$: Observable<boolean>;
 
   readonly onSelect = output<void>();
 
+  /** Le panneau est-il ouvert ? Les notifications ne sont lues qu'à l'ouverture (le composant existe déjà fermé). */
+  readonly ouvert = input<boolean>(true);
+
   ngOnInit() {
-    this.notifications$ = this.notificationsQuery.selectAll();
+    this.vue$ = combineLatest([
+      this.notificationsQuery.selectAll(),
+      toObservable(this.ouvert, { injector: this.injector })
+    ]).pipe(
+      tap(([list, ouvert]) => {
+        if (!ouvert) {
+          // panneau fermé : rien n'est lu, la mise en avant de la visite précédente disparaît
+          this.nouvelles.clear();
+          return;
+        }
+        // Ouvrir le panneau = lire : on retient ce qui est nouveau, puis on marque tout comme lu
+        const nonLues = list.filter(n => n.unread);
+        nonLues.forEach(n => this.nouvelles.add(n.date));
+        if (nonLues.length > 0) {
+          this.notificationsService.markAllSeen();
+        }
+      }),
+      map(([items]) => ({ items, nouvelles: new Set(this.nouvelles) }))
+    );
     this.isLoading$ = this.notificationsQuery.selectLoading();
   }
 }

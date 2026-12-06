@@ -18,6 +18,15 @@ export class UserAPIService {
     );
   }
 
+  /** Marque les notifications comme lues jusqu'à `upTo` (ms) ; sans `upTo`, toutes. */
+  notificationsSeen(email: string, upTo?: number): Observable<void> {
+    const query = upTo ? `?upTo=${upTo}` : "";
+    return this.http.post<void>(
+      `${this.basePath}/${email}/notifications/seen${query}`,
+      null
+    );
+  }
+
   given(email: string): Observable<WishItem[]> {
     return this.http.get<WishItem[]>(`${this.basePath}/${email}/given`);
   }

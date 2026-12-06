@@ -18,6 +18,7 @@ import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import java.util.ArrayList;
 import java.util.List;
@@ -71,12 +72,16 @@ public class AppUserRestService {
     @GET
     @Path("/{email}/notifications")
     public List<NotificationDto> getUserNotifications(@PathParam("email") String email) {
-        List<NotificationDto> listNotification = new ArrayList<>();
         final AppUser user = ServletUtils.getUserConnected();
-        List<Notification> notifs = NotificationsService.list(user);
-        if (notifs.isEmpty()) return listNotification;
-        listNotification = notifs.stream().map(Notification::toDto).collect(toList());
-        return listNotification;
+        return NotificationsService.listWithReadState(user);
+    }
+
+    /** Marque les notifications comme lues (jusqu'à {@code upTo}, en millisecondes, ou tout si absent). */
+    @POST
+    @Path("/{email}/notifications/seen")
+    public void markNotificationsSeen(@PathParam("email") String email, @QueryParam("upTo") Long upTo) {
+        final AppUser user = ServletUtils.getUserConnected();
+        NotificationsService.markSeen(user, upTo == null ? null : new java.util.Date(upTo));
     }
 
 

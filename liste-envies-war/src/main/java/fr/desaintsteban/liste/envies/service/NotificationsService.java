@@ -2,6 +2,7 @@ package fr.desaintsteban.liste.envies.service;
 
 import com.googlecode.objectify.cmd.Query;
 import com.googlecode.objectify.cmd.Saver;
+import fr.desaintsteban.liste.envies.dto.NotificationDto;
 import fr.desaintsteban.liste.envies.enums.NotificationType;
 import fr.desaintsteban.liste.envies.enums.UserShareType;
 import fr.desaintsteban.liste.envies.model.AppUser;
@@ -23,12 +24,54 @@ public final class NotificationsService {
 		return list;
 	}
 
+	/** Durée d'historique affichée (les notifications plus anciennes ne sont plus proposées). */
+	static final long HISTORIQUE_MS = 30L * 24 * 3600 * 1000;
+
 	public static List<Notification> list(AppUser user) {
 		Query<Notification> filter = OfyService.ofy().load().type(Notification.class).filter("user =", user.getEmail());
-		if (user.getLastNotification() != null)
-			filter = filter.filter("date >=",user.getLastNotification());
+		Date depuis = new Date(System.currentTimeMillis() - HISTORIQUE_MS);
+		if (user.getLastNotification() != null && user.getLastNotification().after(depuis))
+			depuis = user.getLastNotification();
+		filter = filter.filter("date >=", depuis);
 		List<Notification> list = filter.order("-date").limit(35).list();
 		return list;
+	}
+
+	/**
+	 * Curseur de lecture de l'utilisateur. À la première utilisation (compte existant sans curseur), tout
+	 * l'historique actuel est considéré comme lu : seules les notifications suivantes seront « non lues ».
+	 */
+	public static Date readCursor(AppUser user) {
+		if (user.getLastNotificationsSeen() == null) {
+			user.setLastNotificationsSeen(new Date());
+			OfyService.ofy().save().entity(user).now();
+		}
+		return user.getLastNotificationsSeen();
+	}
+
+	/** Notifications de l'utilisateur, chacune marquée lue ou non lue d'après son curseur de lecture. */
+	public static List<NotificationDto> listWithReadState(AppUser user) {
+		final Date cursor = readCursor(user);
+		return list(user).stream().map(n -> {
+			NotificationDto dto = n.toDto();
+			dto.setUnread(n.getDate() != null && n.getDate().after(cursor));
+			return dto;
+		}).collect(toList());
+	}
+
+	/**
+	 * Marque comme lues les notifications jusqu'à {@code upTo} (la plus récente affichée par le client), sans
+	 * jamais reculer le curseur ni dépasser l'instant présent. Sans {@code upTo}, tout est marqué lu.
+	 */
+	public static Date markSeen(AppUser user, Date upTo) {
+		final Date now = new Date();
+		Date target = (upTo == null || upTo.after(now)) ? now : upTo;
+		Date current = user.getLastNotificationsSeen();
+		if (current == null || target.after(current)) {
+			user.setLastNotificationsSeen(target);
+			OfyService.ofy().save().entity(user).now();
+		}
+		return user.getLastNotificationsSeen();
 	}
 
 	public static Notification notify(NotificationType type, final AppUser currentUser, WishList wishList, boolean noOwners) {

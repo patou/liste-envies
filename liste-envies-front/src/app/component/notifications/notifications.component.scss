@@ -35,3 +35,18 @@
     margin-bottom: 0 !important;
   }
 }
+
+// Notifications non lues à l'ouverture : fond et liseré de couleur, sans dépendre de la couleur seule (titres « Nouvelles » / « Déjà vues »)
+.notification-titre {
+  padding: 10px 16px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.notification-items.notification-nouvelle {
+  background: rgba(26, 115, 232, 0.12);
+  border-left: 4px solid #1a73e8;
+}
