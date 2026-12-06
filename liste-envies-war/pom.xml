@@ -61,6 +61,12 @@
 			<version>${gson.version}</version>
 		</dependency>
 
+        <dependency>
+            <groupId>org.jsoup</groupId>
+            <artifactId>jsoup</artifactId>
+            <version>1.24.1</version>
+        </dependency>
+
         <!-- ================ Dependencies Jersey ============================ -->
         <dependency>
             <groupId>org.glassfish.jersey.containers</groupId>
