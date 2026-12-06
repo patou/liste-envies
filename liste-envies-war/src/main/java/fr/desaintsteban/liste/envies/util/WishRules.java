@@ -94,14 +94,34 @@ public class WishRules {
         if (ListUtils.isNotEmpty(wishDto.getComments())) {
             final WishListState state = computeWishListState(user, wishList);
             final String email = user != null ? user.getEmail() : null;
+            // Auteur de chaque commentaire : l'auteur d'un commentaire voit toujours les réponses qu'on lui fait.
+            final java.util.Map<String, String> authors = new java.util.HashMap<>();
+            for (CommentDto c : wishDto.getComments()) {
+                if (c.getId() != null && c.getFrom() != null) {
+                    authors.put(c.getId(), c.getFrom().getEmail());
+                }
+            }
             wishDto.setComments(wishDto.getComments().stream()
-                    .filter(comment -> isCommentVisible(comment, state, email)).collect(toList()));
+                    .filter(comment -> isCommentVisible(comment, state, email,
+                            comment.getReplyTo() != null ? authors.get(comment.getReplyTo()) : null))
+                    .collect(toList()));
         }
         return wishDto;
     }
 
-    static boolean isCommentVisible(CommentDto comment, WishListState state, String email) {
+    public static boolean isCommentVisible(CommentDto comment, WishListState state, String email) {
+        return isCommentVisible(comment, state, email, null);
+    }
+
+    /**
+     * @param parentAuthorEmail auteur du commentaire auquel celui-ci répond (null si ce n'est pas une réponse) :
+     *                          il voit toujours la réponse, même si son rôle ne suffirait pas.
+     */
+    public static boolean isCommentVisible(CommentDto comment, WishListState state, String email, String parentAuthorEmail) {
         if (email != null && comment.getFrom() != null && email.equals(comment.getFrom().getEmail())) {
+            return true;
+        }
+        if (email != null && email.equals(parentAuthorEmail)) {
             return true;
         }
         CommentType type = comment.getType() != null ? comment.getType() : CommentType.PRIVATE;

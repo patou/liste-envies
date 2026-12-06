@@ -717,3 +717,28 @@ div.material-icons.form-control-feedback {
   flex-wrap: nowrap;
   white-space: nowrap;
 }
+
+.comment_quote {
+  margin: 2px 0 4px;
+  padding: 2px 8px;
+  border-left: 3px solid rgba(0, 0, 0, 0.25);
+  font-size: 12px;
+  opacity: 0.8;
+}
+.comment_reply {
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  font-size: 12px;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: underline;
+}
+.reply-banner {
+  width: 100%;
+  font-size: 12px;
+  padding: 8px 4px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}

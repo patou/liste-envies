@@ -20,6 +20,17 @@ public class Comment {
 
     private CommentType type = CommentType.PRIVATE;
 
+    /** Identifiant, pour pouvoir répondre. Absent des anciens commentaires. */
+    private String id;
+
+    /** Identifiant du commentaire auquel celui-ci répond : la réponse copie sa visibilité. */
+    private String replyTo;
+
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
+    public String getReplyTo() { return replyTo; }
+    public void setReplyTo(String replyTo) { this.replyTo = replyTo; }
+
     public Person getFrom() {
         return from;
     }
@@ -85,6 +96,8 @@ public class Comment {
         }
         commentDto.setType(getType());
         commentDto.setDate(getDate());
+        commentDto.setId(getId());
+        commentDto.setReplyTo(getReplyTo());
         return commentDto;
     }
 
@@ -95,6 +108,8 @@ public class Comment {
             comment.setDate(dto.getDate());
             comment.setFrom(Person.fromDto(dto.getFrom(), encode));
             comment.setType(dto.getType());
+            comment.setId(dto.getId());
+            comment.setReplyTo(dto.getReplyTo());
             return comment;
         }
         return null;

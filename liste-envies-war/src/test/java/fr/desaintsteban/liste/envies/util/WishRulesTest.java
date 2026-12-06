@@ -323,4 +323,17 @@ public class WishRulesTest {
         return wishList;
     }
 
+
+    @Test
+    public void isCommentVisibleAuteurDuParentVoitLaReponse() {
+        CommentDto reponse = new CommentDto();
+        reponse.setType(CommentType.OWNERS);
+        reponse.setFrom(new fr.desaintsteban.liste.envies.dto.PersonDto("emmanuel@desaintsteban.fr", "Emmanuel"));
+        // Un membre ne voit pas un commentaire « juste les owners »...
+        assertThat(WishRules.isCommentVisible(reponse, WishListState.SHARED, "patrice@desaintsteban.fr")).isFalse();
+        // ... sauf s'il est l'auteur du commentaire auquel on repond.
+        assertThat(WishRules.isCommentVisible(reponse, WishListState.SHARED, "patrice@desaintsteban.fr", "patrice@desaintsteban.fr")).isTrue();
+        // Un autre membre ne le voit toujours pas.
+        assertThat(WishRules.isCommentVisible(reponse, WishListState.SHARED, "clemence@desaintsteban.fr", "patrice@desaintsteban.fr")).isFalse();
+    }
 }

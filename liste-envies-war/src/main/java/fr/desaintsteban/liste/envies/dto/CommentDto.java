@@ -16,6 +16,15 @@ public class CommentDto {
 
     private CommentType type;
 
+    private String id;
+
+    private String replyTo;
+
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
+    public String getReplyTo() { return replyTo; }
+    public void setReplyTo(String replyTo) { this.replyTo = replyTo; }
+
     public Date getDate() {
         return date;
     }

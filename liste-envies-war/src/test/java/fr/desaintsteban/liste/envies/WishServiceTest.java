@@ -228,6 +228,68 @@ public class WishServiceTest {
                 .containsExactly("Visible des beneficiaires", "Reponse du beneficiaire");
     }
 
+    private CommentDto reponseA(String text, String parentId) {
+        CommentDto dto = new CommentDto();
+        dto.setText(text);
+        dto.setReplyTo(parentId);
+        dto.setType(CommentType.PUBLIC); // ignore : la reponse copie la visibilite du parent
+        return dto;
+    }
+
+    private String idDe(AppUser user, Long wishId, String text) throws Exception {
+        return WishesService.get(user, "liste-emmanuel", wishId).getComments().stream()
+                .filter(c -> text.equals(c.getText())).findFirst().get().getId();
+    }
+
+    @Test
+    public void testRepondreCopieLaVisibiliteDuParent() throws Exception {
+        WishDto saved = WishesService.createOrUpdate(emmanuel, "liste-emmanuel", new Wish(new WishDto() {{ setLabel("Reponses"); }}));
+
+        // Parent « juste les membres » (Patrice) : la reponse de Clemence reste entre membres, jamais chez le beneficiaire.
+        CommentDto membres = new CommentDto();
+        membres.setText("parent-membres");
+        membres.setType(CommentType.PRIVATE);
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", membres);
+        WishesService.addComment(clemence, saved.getId(), "liste-emmanuel",
+                reponseA("rep-membres", idDe(clemence, saved.getId(), "parent-membres")));
+        assertThat(WishesService.get(emmanuel, "liste-emmanuel", saved.getId()).getComments()).isEmpty();
+        WishDto vuParPatrice = WishesService.get(patrice, "liste-emmanuel", saved.getId());
+        assertThat(vuParPatrice.getComments()).extracting("text").containsExactly("parent-membres", "rep-membres");
+        assertThat(vuParPatrice.getComments().get(1).getType()).isEqualTo(CommentType.PRIVATE);
+        assertThat(vuParPatrice.getComments().get(1).getReplyTo()).isEqualTo(vuParPatrice.getComments().get(0).getId());
+        assertThat(NotificationsService.list(emmanuel)).extracting("message").doesNotContain("rep-membres");
+        assertThat(NotificationsService.list(patrice)).extracting("message").contains("rep-membres");
+
+        // Parent « juste les owners » (Patrice) : Emmanuel repond, la reponse reste « juste les owners » mais
+        // Patrice (auteur du parent) la voit et est notifie ; Clemence ne voit rien.
+        CommentDto owners = new CommentDto();
+        owners.setText("parent-owners");
+        owners.setType(CommentType.OWNERS);
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", owners);
+        WishesService.addComment(emmanuel, saved.getId(), "liste-emmanuel",
+                reponseA("rep-owners", idDe(emmanuel, saved.getId(), "parent-owners")));
+        assertThat(WishesService.get(patrice, "liste-emmanuel", saved.getId()).getComments())
+                .extracting("text").contains("parent-owners", "rep-owners");
+        assertThat(WishesService.get(clemence, "liste-emmanuel", saved.getId()).getComments())
+                .extracting("text").doesNotContain("parent-owners", "rep-owners");
+        assertThat(NotificationsService.list(patrice)).extracting("message").contains("rep-owners");
+        assertThat(NotificationsService.list(clemence)).extracting("message").doesNotContain("rep-owners");
+    }
+
+    @Test
+    public void testRepondreAUnCommentaireQueLOnNeVoitPasEstRefuse() throws Exception {
+        WishDto saved = WishesService.createOrUpdate(emmanuel, "liste-emmanuel", new Wish(new WishDto() {{ setLabel("Refus"); }}));
+        CommentDto owners = new CommentDto();
+        owners.setText("parent-owners");
+        owners.setType(CommentType.OWNERS);
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", owners);
+        String id = idDe(patrice, saved.getId(), "parent-owners");
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () ->
+                WishesService.addComment(clemence, saved.getId(), "liste-emmanuel", reponseA("je devine", id)));
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () ->
+                WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", reponseA("parent inconnu", "inconnu")));
+    }
+
     @Test
     public void testCommentaireJusteLesOwnersEtNotifications() throws Exception {
         WishDto init = new WishDto();

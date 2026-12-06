@@ -14,7 +14,7 @@ import {
   effect,
   signal
 } from "@angular/core";
-import { WishItem } from "../../models/WishItem";
+import { WishComment, WishItem } from "../../models/WishItem";
 import { register as registerSwiper } from "swiper/element/bundle";
 
 registerSwiper();
@@ -217,6 +217,35 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   /** Qui peut lire le commentaire : membres seuls (défaut, pour garder la surprise), membres et owners, owners seuls. */
   public audienceCommentaire: AudienceCommentaire | null = null;
 
+  /** Commentaire auquel on répond : la réponse copie sa visibilité (calculée par le serveur). */
+  public replyingTo: WishComment | null = null;
+
+  reply(comment: WishComment) {
+    this.replyingTo = comment;
+  }
+
+  cancelReply() {
+    this.replyingTo = null;
+  }
+
+  /** On peut répondre à un commentaire qui a un identifiant, si l'on peut commenter. */
+  canReply(comment: WishComment): boolean {
+    return !!comment?.id && this.commentairesAffiches();
+  }
+
+  /** Commentaire cité par une réponse, s'il est visible de l'utilisateur. */
+  parentOf(comment: WishComment): WishComment | undefined {
+    return comment?.replyTo
+      ? this.wishItem()?.comments?.find(c => c.id === comment.replyTo)
+      : undefined;
+  }
+
+  /** Extrait court d'un commentaire (le texte est du HTML) pour la citation. */
+  extrait(comment: WishComment | undefined, max = 80): string {
+    const texte = (comment?.text ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    return texte.length > max ? texte.slice(0, max - 1) + "…" : texte;
+  }
+
   /** Choix proposés : un bénéficiaire ne peut pas écrire « juste les membres ». */
   audiencesDisponibles(): { valeur: AudienceCommentaire; libelle: string }[] {
     const toutes: { valeur: AudienceCommentaire; libelle: string }[] = [
@@ -241,6 +270,9 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
 
   /** Texte d'aide sous le champ de commentaire (sans espaces parasites au début). */
   aideCommentaire(): string {
+    if (this.replyingTo) {
+      return "la réponse est visible des mêmes personnes que le commentaire";
+    }
     switch (this.audienceChoisie()) {
       case "OWNERS":
         return "seuls les owners de la liste (et vous) verront ce commentaire";
@@ -341,18 +373,17 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
     if (!value || !value.trim()) {
       return;
     }
-    const type = this.audienceChoisie(wishItem);
+    const parent = this.replyingTo;
+    // Une réponse copie la visibilité du parent : le serveur l'impose, le type envoyé est celui du parent.
+    const type = parent?.id ? (parent.type ?? "PRIVATE") : this.audienceChoisie(wishItem);
+    const comment: WishComment = { text: value, type };
+    if (parent?.id) {
+      comment.replyTo = parent.id;
+    }
     this.addComment = "";
     this.audienceCommentaire = null;
-    this.wishService.comment(
-      wishItem.listId,
-      wishItem.id,
-      {
-        text: value,
-        type
-      },
-      wishItem
-    );
+    this.replyingTo = null;
+    this.wishService.comment(wishItem.listId, wishItem.id, comment, wishItem);
   }
 
   ngOnChanges(changes: SimpleChanges): void {}

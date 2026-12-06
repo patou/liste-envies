@@ -75,6 +75,29 @@ describe("WishCardComponent (logique de la carte d'envie, sans rendu)", () => {
     expect(wishService.comment).toHaveBeenCalledWith("noel", 7, { text: "Pour toi", type: "OWNER" }, wish);
   });
 
+  it("répondre : envoie replyTo et le type du parent, puis quitte le mode réponse", () => {
+    cmp.audienceCommentaire = "OWNER";
+    cmp.reply({ id: "c1", text: "<p>Salut</p>", type: "OWNERS" });
+    expect(cmp.aideCommentaire()).toContain("mêmes personnes");
+    cmp.sendComment("Re", wish);
+    expect(wishService.comment).toHaveBeenCalledWith("noel", 7, { text: "Re", type: "OWNERS", replyTo: "c1" }, wish);
+    expect(cmp.replyingTo).toBeNull();
+    expect(cmp.audienceCommentaire).toBeNull();
+  });
+
+  it("répondre : annuler quitte le mode réponse ; pas de bouton sans identifiant", () => {
+    cmp.reply({ id: "c1", text: "x" });
+    cmp.cancelReply();
+    expect(cmp.replyingTo).toBeNull();
+    expect(cmp.canReply({ text: "ancien commentaire sans id" })).toBe(false);
+  });
+
+  it("citation : extrait du texte du parent sans balises, tronqué", () => {
+    expect(cmp.extrait({ text: "<p>Bonjour <b>tout</b> le monde</p>" })).toBe("Bonjour tout le monde");
+    expect(cmp.extrait({ text: "a".repeat(100) }, 10)).toBe("aaaaaaaaa…");
+    expect(cmp.extrait(undefined)).toBe("");
+  });
+
   it("sendComment ignore un commentaire vide ou fait d'espaces", () => {
     cmp.sendComment("   ", wish);
     cmp.sendComment("", wish);

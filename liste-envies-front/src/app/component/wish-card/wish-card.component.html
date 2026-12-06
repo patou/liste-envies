@@ -274,10 +274,20 @@
                       </span>
                     }
                   </p>
+                  @if (parentOf(comment); as parent) {
+                    <blockquote class="comment_quote" data-testid="comment-quote">
+                      <b>{{ parent.from?.name }}</b> : {{ extrait(parent) }}
+                    </blockquote>
+                  }
                   <div
                     class="comment_text"
                     [innerHTML]="$safeNavigationMigration(comment?.text)"
                   ></div>
+                  @if (canReply(comment)) {
+                    <button type="button" class="comment_reply" data-testid="comment-reply" (click)="reply(comment)">
+                      Répondre
+                    </button>
+                  }
                 </div>
               </div>
               @if (!last) {
@@ -320,6 +330,15 @@
                 </button>
                 <mat-hint>{{ aideCommentaire() }}</mat-hint>
               </mat-form-field>
+              @if (replyingTo) {
+                <div class="reply-banner" data-testid="reply-banner">
+                  <span>
+                    Réponse à <b>{{ replyingTo.from?.name }}</b> : « {{ extrait(replyingTo, 60) }} »
+                    <span class="comment_audience">vu par {{ libelleAudience(replyingTo.type) }}</span>
+                  </span>
+                  <button type="button" class="comment_reply" (click)="cancelReply()">Annuler</button>
+                </div>
+              } @else {
               <div class="comment-audience">
                 <span class="comment-audience-titre" id="audience-{{ wishItem().id }}">Visible par</span>
                 <mat-radio-group
@@ -333,6 +352,7 @@
                   }
                 </mat-radio-group>
               </div>
+              }
               <!-- </div> -->
             </mat-action-row>
           }

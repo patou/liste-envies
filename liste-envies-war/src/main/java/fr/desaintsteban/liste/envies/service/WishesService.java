@@ -11,6 +11,7 @@ import fr.desaintsteban.liste.envies.dto.CommentDto;
 import fr.desaintsteban.liste.envies.dto.WishDto;
 import fr.desaintsteban.liste.envies.enums.CommentType;
 import fr.desaintsteban.liste.envies.enums.UserShareType;
+import fr.desaintsteban.liste.envies.enums.WishListState;
 import fr.desaintsteban.liste.envies.enums.NotificationType;
 import fr.desaintsteban.liste.envies.enums.SharingPrivacyType;
 import fr.desaintsteban.liste.envies.enums.WishState;
@@ -28,6 +29,7 @@ import fr.desaintsteban.liste.envies.util.WishRules;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 public final class WishesService {
@@ -236,13 +238,35 @@ public final class WishesService {
                 Comment commentToAdd = Comment.fromDto(comment, true);
                 commentToAdd.setFrom(new Person(user, true));
                 commentToAdd.setType(type);
+                commentToAdd.setId(UUID.randomUUID().toString());
+                commentToAdd.setReplyTo(null);
+                String parentAuthor = null;
+                CommentType finalType = type;
+                if (comment.getReplyTo() != null) {
+                    // Réponse : elle copie la visibilité du commentaire parent, que l'on doit pouvoir lire.
+                    Comment parentComment = saved.getComments() == null ? null : saved.getComments().stream()
+                            .filter(c -> comment.getReplyTo().equals(c.getId())).findFirst().orElse(null);
+                    if (parentComment == null || !WishRules.isCommentVisible(parentComment.toDto(),
+                            isOwner ? WishListState.OWNER : wishList.containsUser(user.getEmail()) ? WishListState.SHARED : WishListState.LOGGED,
+                            user.getEmail())) {
+                        throw new IllegalArgumentException("Parent comment not found");
+                    }
+                    finalType = parentComment.getType();
+                    commentToAdd.setType(finalType);
+                    commentToAdd.setReplyTo(parentComment.getId());
+                    parentAuthor = parentComment.getFrom() != null ? parentComment.getFrom().getEmail() : null;
+                }
                 saved.addComment(commentToAdd);
                 saver.entity(saved);
+                final CommentType notifType = finalType;
+                final String notifParentAuthor = parentAuthor;
 
                 // Seuls les destinataires du commentaire sont notifiés, jamais une personne qui ne peut pas le lire.
                 NotificationsService.notify(NotificationType.ADD_NOTE, user, wishList,
-                        userShare -> type == CommentType.OWNERS ? userShare.getType() == UserShareType.OWNER
-                                : type == CommentType.OWNER || userShare.getType() != UserShareType.OWNER,
+                        userShare -> userShare.getEmail().equals(notifParentAuthor)
+                                || (notifType == CommentType.OWNERS ? userShare.getType() == UserShareType.OWNER
+                                : notifType == CommentType.OWNER || notifType == CommentType.PUBLIC
+                                        || userShare.getType() != UserShareType.OWNER),
                         comment.getText(), itemId);
 
                 return WishRules.applyRules(user, wishList, saved);
