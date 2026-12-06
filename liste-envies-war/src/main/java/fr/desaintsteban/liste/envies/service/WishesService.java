@@ -190,9 +190,15 @@ public final class WishesService {
         Objectify ofy = OfyService.ofy();
         final Key<WishList> parent = Key.create(WishList.class, name);
         final WishList wishList = ofy.load().key(parent).safe();
+        if (user == null || user.getEmail() == null) {
+            throw new NotAllowedException();
+        }
         final boolean isOwner = wishList.containsOwner(user.getEmail());
         if (isOwner || wishList.getPrivacy() != SharingPrivacyType.PRIVATE
                 || wishList.containsUser(user.getEmail())) {
+            if (comment == null) {
+                throw new IllegalArgumentException("Comment cannot be null");
+            }
             // Un bénéficiaire ne peut que répondre : sa réponse est visible par les bénéficiaires et les membres.
             // Un participant choisit : commentaire caché des bénéficiaires (défaut) ou visible par eux.
             final CommentType type = isOwner || comment.getType() == CommentType.OWNER

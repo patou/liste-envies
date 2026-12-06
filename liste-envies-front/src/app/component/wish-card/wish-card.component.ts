@@ -216,13 +216,13 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
 
   /** Un bénéficiaire ne participe pas, mais peut commenter : son commentaire est visible des bénéficiaires et des membres. */
   reponseBeneficiaire(wish: WishItem = this.wishItem()): boolean {
-    return wish.canComment === true && !wish.canParticipate;
+    return wish?.canComment === true && !wish?.canParticipate;
   }
 
   /** Participants et bénéficiaires peuvent commenter ; l'envie déjà offerte n'a plus de commentaires. */
   commentairesAffiches(): boolean {
     const wish = this.wishItem();
-    return !!wish.canParticipate || this.reponseBeneficiaire(wish);
+    return !!wish?.canParticipate || this.reponseBeneficiaire(wish);
   }
   public isActive$: Observable<boolean>;
 
@@ -292,6 +292,9 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   sendComment(value: string, wishItem: WishItem) {
+    if (!value || !value.trim()) {
+      return;
+    }
     const type =
       this.reponseBeneficiaire(wishItem) || this.visibleParBeneficiaires
         ? "OWNER"

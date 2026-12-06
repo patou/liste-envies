@@ -72,6 +72,12 @@ describe("WishCardComponent (logique de la carte d'envie, sans rendu)", () => {
     expect(cmp.visibleParBeneficiaires).toBe(false);
   });
 
+  it("sendComment ignore un commentaire vide ou fait d'espaces", () => {
+    cmp.sendComment("   ", wish);
+    cmp.sendComment("", wish);
+    expect(wishService.comment).not.toHaveBeenCalled();
+  });
+
   it("édition : valider la boîte met à jour l'envie", () => {
     const edited = { id: 7, label: "Vélo bleu" };
     dialog.open.mockReturnValue({ afterClosed: () => of(edited) });
