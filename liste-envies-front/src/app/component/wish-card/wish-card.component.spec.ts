@@ -61,8 +61,21 @@ describe("WishCardComponent (logique de la carte d'envie, sans rendu)", () => {
   it("sendComment envoie le texte puis vide le champ", () => {
     cmp.addComment = "Super idée";
     cmp.sendComment("Super idée", wish);
-    expect(wishService.comment).toHaveBeenCalledWith("noel", 7, { text: "Super idée" }, wish);
+    expect(wishService.comment).toHaveBeenCalledWith("noel", 7, { text: "Super idée", type: "PRIVATE" }, wish);
     expect(cmp.addComment).toBe("");
+  });
+
+  it("sendComment : visible par les bénéficiaires si la case est cochée, puis la case est décochée", () => {
+    cmp.visibleParBeneficiaires = true;
+    cmp.sendComment("Pour toi", wish);
+    expect(wishService.comment).toHaveBeenCalledWith("noel", 7, { text: "Pour toi", type: "OWNER" }, wish);
+    expect(cmp.visibleParBeneficiaires).toBe(false);
+  });
+
+  it("sendComment ignore un commentaire vide ou fait d'espaces", () => {
+    cmp.sendComment("   ", wish);
+    cmp.sendComment("", wish);
+    expect(wishService.comment).not.toHaveBeenCalled();
   });
 
   it("édition : valider la boîte met à jour l'envie", () => {

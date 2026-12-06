@@ -207,7 +207,7 @@
     }
 
     <br />
-    @if (wishItem().canParticipate) {
+    @if (commentairesAffiches()) {
       <mat-expansion-panel
         (opened)="commentExpanded = true"
         (closed)="commentExpanded = false"
@@ -284,10 +284,10 @@
           }
         </div>
         <ng-template matExpansionPanelContent>
-          @if (wishItem().canParticipate) {
+          @if (commentairesAffiches()) {
             <mat-action-row class="add_comment">
               <!-- <div> -->
-              <mat-form-field appearance="fill">
+              <mat-form-field appearance="fill" subscriptSizing="dynamic">
                 <mat-label>Ajouter un commentaire</mat-label>
                 <!--
                           <textarea
@@ -315,11 +315,17 @@
                     >add_comment
                   </mat-icon>
                 </button>
-                <mat-hint>
-                  le commentaire ne sera pas visible pour les bénéficiaires de
-                  la liste
-                </mat-hint>
+                <mat-hint>{{ aideCommentaire() }}</mat-hint>
               </mat-form-field>
+              @if (!reponseBeneficiaire()) {
+                <mat-checkbox
+                  class="comment-visible-owner"
+                  [checked]="visibleParBeneficiaires"
+                  (change)="visibleParBeneficiaires = $event.checked"
+                >
+                  Visible par les bénéficiaires de la liste
+                </mat-checkbox>
+              }
               <!-- </div> -->
             </mat-action-row>
           }

@@ -46,6 +46,7 @@ import {
   MatButton
 } from "@angular/material/button";
 import { MatIcon } from "@angular/material/icon";
+import { MatCheckbox } from "@angular/material/checkbox";
 import { MatTooltip } from "@angular/material/tooltip";
 import { MatMenuTrigger, MatMenu, MatMenuItem } from "@angular/material/menu";
 import { AvatarComponent } from "../../shared/avatar/avatar.component";
@@ -122,6 +123,7 @@ import { emojiSupporte } from "../../shared/wish-emoji/emoji-support";
     MatExpansionPanelTitle,
     MatBadge,
     MatExpansionPanelContent,
+    MatCheckbox,
     MatExpansionPanelActionRow,
     MatFormField,
     MatLabel,
@@ -209,6 +211,29 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
     ["link", "image", "video"] // link and image, video
   ];
   public commentExpanded: boolean = false;
+  /** Commentaire destiné aussi aux bénéficiaires de la liste (caché par défaut, pour garder la surprise). */
+  public visibleParBeneficiaires: boolean = false;
+
+  /** Un bénéficiaire ne participe pas, mais peut commenter : son commentaire est visible des bénéficiaires et des membres. */
+  reponseBeneficiaire(wish: WishItem = this.wishItem()): boolean {
+    return wish?.canComment === true && !wish?.canParticipate;
+  }
+
+  /** Texte d'aide sous le champ de commentaire (sans espaces parasites au début). */
+  aideCommentaire(): string {
+    if (this.reponseBeneficiaire()) {
+      return "votre commentaire sera visible par les bénéficiaires et les membres de la liste";
+    }
+    return this.visibleParBeneficiaires
+      ? "le commentaire sera visible par les bénéficiaires de la liste"
+      : "le commentaire ne sera pas visible pour les bénéficiaires de la liste";
+  }
+
+  /** Participants et bénéficiaires peuvent commenter ; l'envie déjà offerte n'a plus de commentaires. */
+  commentairesAffiches(): boolean {
+    const wish = this.wishItem();
+    return !!wish?.canParticipate || this.reponseBeneficiaire(wish);
+  }
   public isActive$: Observable<boolean>;
 
   ngOnInit() {
@@ -277,12 +302,21 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   sendComment(value: string, wishItem: WishItem) {
+    if (!value || !value.trim()) {
+      return;
+    }
+    const type =
+      this.reponseBeneficiaire(wishItem) || this.visibleParBeneficiaires
+        ? "OWNER"
+        : "PRIVATE";
     this.addComment = "";
+    this.visibleParBeneficiaires = false;
     this.wishService.comment(
       wishItem.listId,
       wishItem.id,
       {
-        text: value
+        text: value,
+        type
       },
       wishItem
     );

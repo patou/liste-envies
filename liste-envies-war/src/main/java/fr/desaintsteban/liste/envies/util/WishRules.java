@@ -2,6 +2,7 @@ package fr.desaintsteban.liste.envies.util;
 
 import fr.desaintsteban.liste.envies.dto.PersonParticipantDto;
 import fr.desaintsteban.liste.envies.dto.UserShareDto;
+import fr.desaintsteban.liste.envies.dto.CommentDto;
 import fr.desaintsteban.liste.envies.dto.WishDto;
 import fr.desaintsteban.liste.envies.dto.WishListDto;
 import fr.desaintsteban.liste.envies.enums.CommentType;
@@ -59,7 +60,8 @@ public class WishRules {
 
     public static List<WishDto> applyRules(AppUser user, WishList wishList, List<Wish> wishes) {
         WishOptionType type = computeWishOptionsType(user, wishList);
-        List<WishDto> wishDtos = computePermissions(filterWishList(wishes.stream().map(Wish::toDto).collect(toList()), type), user, wishList);
+        boolean owner = computeWishListState(user, wishList) == WishListState.OWNER;
+        List<WishDto> wishDtos = computePermissions(filterWishList(wishes.stream().map(Wish::toDto).collect(toList()), type, owner), user, wishList);
         if (wishList == null) {
             fillListTitle(wishDtos);
         }
@@ -68,12 +70,13 @@ public class WishRules {
 
     public static List<WishDto> applyRulesArchived(AppUser user, WishList wishList, List<Wish> wishes) {
         WishOptionType type = WishOptionType.ALL_SUGGEST;
-        return computePermissionsArchived(filterWishList(wishes.stream().map(Wish::toDto).collect(toList()), type), user, wishList);
+        boolean owner = computeWishListState(user, wishList) == WishListState.OWNER;
+        return computePermissionsArchived(filterWishList(wishes.stream().map(Wish::toDto).collect(toList()), type, owner), user, wishList);
     }
 
     public static WishDto applyRules(AppUser user, WishList wishList, Wish wish) {
         WishOptionType type = computeWishOptionsType(user, wishList);
-        WishDto wishDto = cleanWish(wish.toDto(), type);
+        WishDto wishDto = cleanWish(wish.toDto(), type, computeWishListState(user, wishList) == WishListState.OWNER);
         computePermissions(wishDto, user, wishList, computeWishListState(user, wishList));
         return wishDto;
     }
@@ -187,6 +190,7 @@ public class WishRules {
                 wishDto.setCanEdit(true);
                 wishDto.setCanParticipate(false);
                 wishDto.setCanSuggest(false);
+                wishDto.setCanComment(true); // le bénéficiaire peut répondre aux commentaires qui lui sont visibles
                 break;
             case SHARED:
                 if (wishDto.getOwner() != null) {
@@ -210,8 +214,14 @@ public class WishRules {
                 wishDto.setCanSuggest(false);
                 break;
         }
+        if (state != WishListState.OWNER) {
+            wishDto.setCanComment(wishDto.getCanParticipate());
+        }
         if (wishDto.getAllreadyGiven()) {
             wishDto.setCanParticipate(false);
+            if (state != WishListState.OWNER) {
+                wishDto.setCanComment(false);
+            }
             wishDto.setGiven(true);
         }
         wishDto.setUserGiven(false);
@@ -318,17 +328,34 @@ public class WishRules {
     }
 
     static List<WishDto> filterWishList(List<WishDto> list, WishOptionType type) {
+        return filterWishList(list, type, false);
+    }
+
+    static List<WishDto> filterWishList(List<WishDto> list, WishOptionType type, boolean owner) {
         if (type == WishOptionType.NONE)
             return new ArrayList<>();
         Stream<WishDto> stream = list.stream();
         if (type != WishOptionType.ALL_SUGGEST) {
             stream = stream.filter(WishRules::isNotSuggest);
         }
-        return stream.map(wish -> cleanWish(wish, type)).collect(toList());
+        return stream.map(wish -> cleanWish(wish, type, owner)).collect(toList());
     }
 
     private static Boolean isNotSuggest(WishDto wish) {
         return !wish.getSuggest();
+    }
+
+    /**
+     * Un bénéficiaire ne voit jamais les commentaires cachés (PRIVATE), quelle que soit l'option de la liste,
+     * mais voit ceux qui lui sont destinés (OWNER), même si la liste est en mode anonyme.
+     */
+    static WishDto cleanWish(WishDto wish, WishOptionType type, boolean owner) {
+        List<CommentDto> comments = wish.getComments();
+        cleanWish(wish, type);
+        if (owner && ListUtils.isNotEmpty(comments)) {
+            wish.setComments(comments.stream().filter(comment -> comment.getType() != CommentType.PRIVATE).collect(toList()));
+        }
+        return wish;
     }
 
     static WishDto cleanWish(WishDto wish, WishOptionType type) {

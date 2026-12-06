@@ -413,11 +413,31 @@
         padding-top: 2px;
       }
 
-      height: 85px;
+      height: auto;
       width: 100%;
+      /* Champ de saisie puis case « visible par les bénéficiaires » en dessous, sur toute la largeur */
+      flex-direction: column;
+      align-items: stretch;
 
       & > * {
         padding: 0;
+      }
+
+      /* L'aide et la case sont alignées sur le texte du champ (16 px) et séparées par un espace */
+      mat-hint {
+        display: block;
+        text-align: left;
+      }
+
+      .comment-visible-owner {
+        width: calc(100% - 5px);
+        margin-top: 12px;
+        /* le carré de la case a 11 px de marge interne : on compense pour l'aligner sur le texte du champ */
+        margin-left: 5px;
+        text-align: left;
+        ::ng-deep .mdc-label {
+          text-align: left;
+        }
       }
 
       mat-form-field {
