@@ -14,7 +14,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /** Notifications lues / non lues d'après un curseur de lecture par utilisateur. */
-public class NotificationsReadStateTest extends BaseDatastoreTest {
+public class NotificationsReadStateTest extends IsolatedDatastoreTest {
 
     private AppUser user(String email) {
         AppUser u = new AppUser(email, "Camille");
