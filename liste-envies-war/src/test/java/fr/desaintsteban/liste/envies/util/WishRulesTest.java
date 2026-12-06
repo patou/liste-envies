@@ -244,6 +244,55 @@ public class WishRulesTest {
         return list;
     }
 
+    private Wish wishAvecCommentairesDe(String auteur) {
+        Wish wish = new Wish();
+        wish.addComment(new Comment(new Person(auteur), "Public", CommentType.PUBLIC));
+        wish.addComment(new Comment(new Person(auteur), "Private", CommentType.PRIVATE));
+        wish.addComment(new Comment(new Person(auteur), "Owner", CommentType.OWNER));
+        return wish;
+    }
+
+    @Test
+    public void commentairesVisiblesSelonLeRoleDansLaListe() {
+        WishList liste = createDefaultWishList(SharingPrivacyType.PUBLIC);
+        AppUser proprietaire = new AppUser("patrice@desaintsteban.fr");
+        AppUser membre = new AppUser("emmanuel@desaintsteban.fr");
+        AppUser connecte = new AppUser("emeline@desaintsteban.fr");
+
+        // Un bénéficiaire ne voit jamais les commentaires cachés
+        List<WishDto> vuParProprietaire = WishRules.applyRules(proprietaire, liste, List.of(wishAvecCommentairesDe("autre@desaintsteban.fr")));
+        assertThat(extractProperty("text").from(vuParProprietaire.get(0).getComments())).hasSize(2).contains("Public", "Owner");
+        // Un membre voit tout
+        List<WishDto> vuParMembre = WishRules.applyRules(membre, liste, List.of(wishAvecCommentairesDe("autre@desaintsteban.fr")));
+        assertThat(extractProperty("text").from(vuParMembre.get(0).getComments())).hasSize(3);
+        // Un simple utilisateur connecté (liste publique) ne voit que le public
+        List<WishDto> vuParConnecte = WishRules.applyRules(connecte, liste, List.of(wishAvecCommentairesDe("autre@desaintsteban.fr")));
+        assertThat(extractProperty("text").from(vuParConnecte.get(0).getComments())).containsExactly("Public");
+    }
+
+    @Test
+    public void commentairesPagesJoffreEtRecues_listeInconnue_ConnecteNeVoitQueLePublic() {
+        // Cas des pages « j'offre » / « reçues » : liste inconnue, c'est le service qui fournit la bonne liste par envie
+        WishList liste = createDefaultWishList(SharingPrivacyType.PRIVATE);
+        AppUser proprietaire = new AppUser("patrice@desaintsteban.fr");
+        WishDto dto = wishAvecCommentairesDe("autre@desaintsteban.fr").toDto();
+        WishRules.restrictComments(dto, proprietaire, liste);
+        assertThat(extractProperty("text").from(dto.getComments())).hasSize(2).contains("Public", "Owner");
+
+        WishDto sansListe = wishAvecCommentairesDe("autre@desaintsteban.fr").toDto();
+        WishRules.restrictComments(sansListe, proprietaire, null);
+        assertThat(extractProperty("text").from(sansListe.getComments())).containsExactly("Public");
+    }
+
+    @Test
+    public void lAuteurVoitToujoursSesPropresCommentaires() {
+        WishList liste = createDefaultWishList(SharingPrivacyType.PRIVATE);
+        AppUser proprietaire = new AppUser("patrice@desaintsteban.fr");
+        WishDto dto = wishAvecCommentairesDe("patrice@desaintsteban.fr").toDto();
+        WishRules.restrictComments(dto, proprietaire, liste);
+        assertThat(extractProperty("text").from(dto.getComments())).hasSize(3);
+    }
+
     private WishDto createDefaultWish() {
         Wish wish = new Wish();
         wish.addUserTake(new PersonParticipant("patrice@desaintsteban.fr"));

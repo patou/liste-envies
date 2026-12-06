@@ -62,6 +62,9 @@ public class WishRules {
         WishOptionType type = computeWishOptionsType(user, wishList);
         boolean owner = computeWishListState(user, wishList) == WishListState.OWNER;
         List<WishDto> wishDtos = computePermissions(filterWishList(wishes.stream().map(Wish::toDto).collect(toList()), type, owner), user, wishList);
+        if (wishList != null) {
+            wishDtos.forEach(wishDto -> restrictComments(wishDto, user, wishList));
+        }
         if (wishList == null) {
             fillListTitle(wishDtos);
         }
@@ -78,7 +81,39 @@ public class WishRules {
         WishOptionType type = computeWishOptionsType(user, wishList);
         WishDto wishDto = cleanWish(wish.toDto(), type, computeWishListState(user, wishList) == WishListState.OWNER);
         computePermissions(wishDto, user, wishList, computeWishListState(user, wishList));
+        restrictComments(wishDto, user, wishList);
         return wishDto;
+    }
+
+    /**
+     * Ne garde que les commentaires que cette personne a le droit de voir, selon son rôle dans la liste de l'envie
+     * (liste inconnue = simple utilisateur connecté). L'auteur voit toujours ses propres commentaires.
+     * À appliquer sur toute envie renvoyée à un utilisateur, y compris les pages « j'offre » et « reçues ».
+     */
+    public static WishDto restrictComments(WishDto wishDto, AppUser user, WishList wishList) {
+        if (ListUtils.isNotEmpty(wishDto.getComments())) {
+            final WishListState state = computeWishListState(user, wishList);
+            final String email = user != null ? user.getEmail() : null;
+            wishDto.setComments(wishDto.getComments().stream()
+                    .filter(comment -> isCommentVisible(comment, state, email)).collect(toList()));
+        }
+        return wishDto;
+    }
+
+    static boolean isCommentVisible(CommentDto comment, WishListState state, String email) {
+        if (email != null && comment.getFrom() != null && email.equals(comment.getFrom().getEmail())) {
+            return true;
+        }
+        CommentType type = comment.getType() != null ? comment.getType() : CommentType.PRIVATE;
+        switch (type) {
+            case PUBLIC:
+                return true;
+            case OWNER:
+                return state == WishListState.SHARED || state == WishListState.OWNER;
+            case PRIVATE:
+            default:
+                return state == WishListState.SHARED;
+        }
     }
 
     public static WishListDto applyRules(AppUser user, WishList wishList) {

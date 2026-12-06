@@ -64,14 +64,30 @@ public final class WishesService {
     public static List<WishDto> archived(AppUser user) {
         Objectify ofy = OfyService.ofy();
         List<Wish> list = ofy.load().type(Wish.class).filter("userReceived =", user.getEmail()).list();
-        return WishRules.applyRules(user, null, list);
+        return restrictComments(user, WishRules.applyRules(user, null, list));
     }
 
     public static List<WishDto> given(AppUser user) {
         Objectify ofy = OfyService.ofy();
         List<Wish> list = ofy.load().type(Wish.class).filter("userTake.email =", EncodeUtils.encode(user.getEmail()))
                 .filter("state =", WishState.ACTIVE).list();
-        return WishRules.applyRules(user, null, list);
+        return restrictComments(user, WishRules.applyRules(user, null, list));
+    }
+
+    /**
+     * Les pages « j'offre » et « reçues » mélangent plusieurs listes : chaque envie est filtrée selon le rôle
+     * de l'utilisateur dans SA liste, sinon un bénéficiaire verrait les commentaires cachés des archivées.
+     */
+    private static List<WishDto> restrictComments(AppUser user, List<WishDto> wishes) {
+        final java.util.Map<String, WishList> lists = new java.util.HashMap<>();
+        for (WishDto wish : wishes) {
+            final String listId = wish.getListId();
+            if (listId != null && !lists.containsKey(listId)) {
+                lists.put(listId, OfyService.ofy().load().key(Key.create(WishList.class, listId)).now());
+            }
+        }
+        wishes.forEach(wish -> WishRules.restrictComments(wish, user, wish.getListId() != null ? lists.get(wish.getListId()) : null));
+        return wishes;
     }
 
     public static List<WishDto> listAll() {
