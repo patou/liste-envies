@@ -123,6 +123,42 @@ test("un commentaire visible des bénéficiaires reçoit une réponse vue par le
   await ctxB.close();
 });
 
+// Mise en page : la case « Visible par les bénéficiaires » est sous le champ de saisie, sur toute la
+// largeur, sans déborder, au format mobile comme au format ordinateur.
+for (const [nomFormat, largeur, hauteur] of [["mobile", 390, 800], ["ordinateur", 1280, 900]] as const) {
+  test(`la case « visible par les bénéficiaires » s'affiche sous le champ de commentaire (${nomFormat})`, async ({ browser, request }, testInfo) => {
+    const id = unique();
+    const proprio = await creerCompte(request, "Proprietaire E2E");
+    const proche = await creerCompte(request, `Proche ${id}`);
+    const ctxProprio = await browser.newContext({ locale: "fr-FR" });
+    const pageProprio = await ctxProprio.newPage();
+    await seConnecter(pageProprio, proprio);
+    const nom = await creerListe(pageProprio, `Liste mise en page ${id}`, "Limité / Privé");
+    await partagerAvec(pageProprio, nom, proche.email);
+    await ajouterEnvie(pageProprio, `Echarpe ${id}`, "25");
+
+    const ctx = await browser.newContext({ locale: "fr-FR", viewport: { width: largeur, height: hauteur } });
+    const page = await ctx.newPage();
+    await seConnecter(page, proche);
+    await page.goto(`/${nom}/toOffer`);
+    await page.locator("mat-expansion-panel.comments").first().click();
+    const champ = page.locator("mat-expansion-panel.comments mat-form-field").first();
+    const case_ = page.locator("mat-checkbox.comment-visible-owner").first();
+    await expect(case_).toBeVisible();
+    const boiteChamp = (await champ.boundingBox())!;
+    const boiteCase = (await case_.boundingBox())!;
+    const boiteCarte = (await page.locator("mat-expansion-panel.comments").first().boundingBox())!;
+    // Sous le champ, et dans la largeur de la carte.
+    expect(boiteCase.y).toBeGreaterThanOrEqual(boiteChamp.y + boiteChamp.height - 1);
+    expect(boiteCase.x).toBeGreaterThanOrEqual(boiteCarte.x - 1);
+    expect(boiteCase.x + boiteCase.width).toBeLessThanOrEqual(boiteCarte.x + boiteCarte.width + 1);
+    // Le champ garde une largeur utilisable.
+    expect(boiteChamp.width).toBeGreaterThan(Math.min(250, boiteCarte.width * 0.6));
+    const capture = await page.locator("mat-expansion-panel.comments").first().screenshot();
+    await testInfo.attach(`commentaire-${nomFormat}`, { body: capture, contentType: "image/png" });
+  });
+}
+
 // Parcours 10 du plan : archiver une envie la retire de « À offrir » et la
 // range dans la vue des archivées.
 test("archiver une envie : elle quitte À offrir et rejoint les archivées", async ({ page, request }) => {
