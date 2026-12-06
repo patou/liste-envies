@@ -28,7 +28,7 @@ test("coller un lien remplit le formulaire, image et lien compris, sans doublon 
 
   // Avant validation : image et lien visibles dans leurs sections
   await expect(edition.getByLabel("Titre")).toHaveValue(`Set de couverts ${id}`);
-  await expect(edition.locator("app-img-form img")).toHaveCount(1);
+  await expect(edition.locator('app-img-form img[src*="undraw_gift_card_6ekc"]')).toHaveCount(1);
   await expect(edition.locator("app-links-form").getByText("Boutique")).toBeVisible();
   await page.screenshot({ path: "e2e/.run/shots/apercu-url-formulaire.png" });
 
