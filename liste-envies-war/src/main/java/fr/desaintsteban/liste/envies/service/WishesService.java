@@ -251,7 +251,7 @@ public final class WishesService {
                 if (comment.getReplyTo() != null) {
                     // Réponse : elle copie la visibilité du commentaire parent, que l'on doit pouvoir lire.
                     Comment parentComment = saved.getComments() == null ? null : saved.getComments().stream()
-                            .filter(c -> comment.getReplyTo().equals(c.getId())).findFirst().orElse(null);
+                            .filter(c -> comment.getReplyTo().equals(c.getIdOrLegacy())).findFirst().orElse(null);
                     if (parentComment == null || !WishRules.isCommentVisible(parentComment.toDto(),
                             isOwner ? WishListState.OWNER : wishList.containsUser(user.getEmail()) ? WishListState.SHARED : WishListState.LOGGED,
                             user.getEmail())) {
@@ -259,7 +259,7 @@ public final class WishesService {
                     }
                     finalType = parentComment.getType();
                     commentToAdd.setType(finalType);
-                    commentToAdd.setReplyTo(parentComment.getId());
+                    commentToAdd.setReplyTo(parentComment.getIdOrLegacy());
                     parentAuthor = parentComment.getFrom() != null ? parentComment.getFrom().getEmail() : null;
                 }
                 saved.addComment(commentToAdd);

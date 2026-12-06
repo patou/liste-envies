@@ -293,6 +293,26 @@ public class WishServiceTest {
     }
 
     @Test
+    public void testUnAncienCommentaireSansIdentifiantPeutRecevoirUneReponse() throws Exception {
+        WishDto saved = WishesService.createOrUpdate(emmanuel, "liste-emmanuel", new Wish(new WishDto() {{ setLabel("Anciens"); }}));
+        // Ancien commentaire : enregistre sans identifiant.
+        Wish entity = OfyService.ofy().load()
+                .key(Key.create(Key.create(WishList.class, "liste-emmanuel"), Wish.class, saved.getId())).now();
+        fr.desaintsteban.liste.envies.model.Comment ancien = new fr.desaintsteban.liste.envies.model.Comment(
+                new fr.desaintsteban.liste.envies.model.Person(patrice, true), "ancien", CommentType.OWNER);
+        entity.addComment(ancien);
+        OfyService.ofy().save().entity(entity).now();
+
+        String id = idDe(clemence, saved.getId(), "ancien");
+        assertThat(id).startsWith("legacy-");
+        assertThat(idDe(clemence, saved.getId(), "ancien")).isEqualTo(id); // stable
+        WishesService.addComment(clemence, saved.getId(), "liste-emmanuel", reponseA("reponse-ancien", id));
+        WishDto vu = WishesService.get(clemence, "liste-emmanuel", saved.getId());
+        assertThat(vu.getComments()).extracting("text").containsExactly("ancien", "reponse-ancien");
+        assertThat(vu.getComments().get(1).getReplyTo()).isEqualTo(id);
+    }
+
+    @Test
     public void testRepondreCopieLaVisibiliteDuParent() throws Exception {
         WishDto saved = WishesService.createOrUpdate(emmanuel, "liste-emmanuel", new Wish(new WishDto() {{ setLabel("Reponses"); }}));
 

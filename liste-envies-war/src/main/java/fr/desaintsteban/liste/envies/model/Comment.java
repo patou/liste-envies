@@ -28,6 +28,27 @@ public class Comment {
 
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
+    /**
+     * Identifiant utilisable pour répondre : celui du commentaire, ou pour un ancien commentaire sans
+     * identifiant un identifiant stable calculé depuis son auteur, sa date et son texte.
+     */
+    public String getIdOrLegacy() {
+        if (id != null) {
+            return id;
+        }
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-1");
+            String source = (from != null ? from.getEmail() : "") + "|" + (date != null ? date.getTime() : 0) + "|" + text;
+            StringBuilder sb = new StringBuilder("legacy-");
+            for (byte b : md.digest(source.getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
+                sb.append(String.format("%02x", b));
+            }
+            return sb.substring(0, 23);
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
     public String getReplyTo() { return replyTo; }
     public void setReplyTo(String replyTo) { this.replyTo = replyTo; }
 
@@ -96,7 +117,7 @@ public class Comment {
         }
         commentDto.setType(getType());
         commentDto.setDate(getDate());
-        commentDto.setId(getId());
+        commentDto.setId(getIdOrLegacy());
         commentDto.setReplyTo(getReplyTo());
         return commentDto;
     }
