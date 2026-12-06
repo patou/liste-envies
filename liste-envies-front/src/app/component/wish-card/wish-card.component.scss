@@ -852,7 +852,7 @@ div.material-icons.form-control-feedback {
   gap: 6px;
   width: 100%;
   box-sizing: border-box;
-  margin: 0 0 6px;
+  margin: 22px 0 6px; /* sous le libellé « Ajouter un commentaire » */
   padding: 4px 4px 4px 8px;
   border-left: 3px solid var(--comment-visible-border, currentColor);
   border-radius: 4px;
