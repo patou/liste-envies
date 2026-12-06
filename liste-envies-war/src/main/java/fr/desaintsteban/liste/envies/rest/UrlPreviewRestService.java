@@ -26,7 +26,7 @@ public class UrlPreviewRestService {
     public UrlPreviewDto preview(Map<String, String> body) {
         final AppUser user = ServletUtils.getUserConnected();
         try {
-            UrlPreviewService.checkRateLimit(user.getEmail());
+            UrlPreviewService.checkRateLimit(user.getEmail() != null ? user.getEmail() : "anonyme");
             return UrlPreviewService.preview(body == null ? null : body.get("url"));
         } catch (UrlPreviewService.PreviewException e) {
             LOGGER.info("Aperçu refusé (" + e.getStatus() + ") : " + e.getMessage());

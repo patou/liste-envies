@@ -19,6 +19,25 @@ class UrlSafetyTest {
     }
 
     @Test
+    void refuseAdressesIpv4MappeesEnIpv6() throws Exception {
+        for (String ip : new String[]{"::ffff:127.0.0.1", "::ffff:10.0.0.1", "::ffff:169.254.169.254", "::ffff:100.64.0.1"}) {
+            assertTrue(UrlSafety.isForbidden(InetAddress.getByName(ip)), ip);
+        }
+        // Forme explicite sur 16 octets, quelle que soit la version de Java
+        byte[] mappee = new byte[16];
+        mappee[10] = (byte) 0xff;
+        mappee[11] = (byte) 0xff;
+        mappee[12] = 127;
+        mappee[15] = 1;
+        assertTrue(UrlSafety.isForbidden(InetAddress.getByAddress(mappee)));
+        mappee[12] = 8;
+        mappee[13] = 8;
+        mappee[14] = 8;
+        mappee[15] = 8;
+        assertFalse(UrlSafety.isForbidden(InetAddress.getByAddress(mappee)));
+    }
+
+    @Test
     void accepteAdressesPubliques() throws Exception {
         assertFalse(UrlSafety.isForbidden(InetAddress.getByName("8.8.8.8")));
         assertFalse(UrlSafety.isForbidden(InetAddress.getByName("93.184.216.34")));

@@ -47,6 +47,19 @@ public final class UrlSafety {
             return true;
         }
         byte[] b = a.getAddress();
+        if (b.length == 16 && estIpv4Mappee(b)) {
+            // ::ffff:a.b.c.d : on applique les règles IPv4 aux 4 derniers octets
+            byte[] ipv4 = new byte[4];
+            System.arraycopy(b, 12, ipv4, 0, 4);
+            try {
+                if (isForbidden(InetAddress.getByAddress(ipv4))) {
+                    return true;
+                }
+            } catch (java.net.UnknownHostException e) {
+                return true;
+            }
+            b = ipv4;
+        }
         if (b.length == 4) {
             int b0 = b[0] & 0xff;
             int b1 = b[1] & 0xff;
@@ -58,5 +71,14 @@ public final class UrlSafety {
         }
         // IPv6 unique local fc00::/7
         return (b[0] & 0xfe) == 0xfc;
+    }
+
+    private static boolean estIpv4Mappee(byte[] b) {
+        for (int i = 0; i < 10; i++) {
+            if (b[i] != 0) {
+                return false;
+            }
+        }
+        return b[10] == (byte) 0xff && b[11] == (byte) 0xff;
     }
 }

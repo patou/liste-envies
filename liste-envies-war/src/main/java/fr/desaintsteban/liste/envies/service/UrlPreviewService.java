@@ -52,6 +52,14 @@ public class UrlPreviewService {
 
     public static void checkRateLimit(String userKey) {
         long now = System.currentTimeMillis();
+        if (CALLS.size() > 1000) {
+            // Évite que la map grossisse sans fin : on retire les utilisateurs inactifs depuis plus d'une minute.
+            CALLS.entrySet().removeIf(e -> {
+                synchronized (e.getValue()) {
+                    return e.getValue().isEmpty() || now - e.getValue().peekLast() > 60_000;
+                }
+            });
+        }
         Deque<Long> calls = CALLS.computeIfAbsent(userKey, k -> new ArrayDeque<>());
         synchronized (calls) {
             while (!calls.isEmpty() && now - calls.peekFirst() > 60_000) {
