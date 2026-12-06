@@ -17,15 +17,20 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * Récupère une page produit et en extrait un aperçu (option A : pas de service externe).
  * Protections : http(s) uniquement, adresses publiques uniquement (vérifiées à chaque redirection),
- * 5 redirections max, 5 Mo max, délais limités, 10 appels par minute et par utilisateur.
+ * 5 redirections max, 1 Mo max, délais limités, 10 appels par minute et par utilisateur.
  */
 public class UrlPreviewService {
+    private static final Logger LOGGER = Logger.getLogger(UrlPreviewService.class.getName());
     public static final int MAX_REDIRECTS = 5;
-    public static final int MAX_BYTES = 5 * 1024 * 1024;
+    // 1 Mo suffit : titre, prix et image Amazon sont dans les 450 premiers Ko, et une instance App Engine
+    // par défaut (256 Mo) ne doit pas construire un arbre HTML de plusieurs Mo.
+    public static final int MAX_BYTES = 1024 * 1024;
     public static final int MAX_PER_MINUTE = 10;
     private static final String USER_AGENT =
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36";
@@ -119,6 +124,8 @@ public class UrlPreviewService {
                 return ProductExtractor.extract(doc, uri.toString());
             }
             throw new PreviewException(422, "Trop de redirections");
+        } catch (PreviewException e) {
+            throw e;
         } catch (IllegalArgumentException e) {
             throw new PreviewException(400, e.getMessage());
         } catch (IOException e) {
@@ -126,6 +133,10 @@ public class UrlPreviewService {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new PreviewException(422, "Lecture interrompue");
+        } catch (RuntimeException | LinkageError e) {
+            // Jamais de 500 pour un lien illisible : on journalise la cause et le front laisse saisir à la main.
+            LOGGER.log(Level.SEVERE, "Aperçu impossible pour " + rawUrl, e);
+            throw new PreviewException(422, "Impossible de lire la page");
         }
     }
 
