@@ -22,6 +22,7 @@ import fr.desaintsteban.liste.envies.service.NotificationsService;
 import fr.desaintsteban.liste.envies.service.WishesService;
 import fr.desaintsteban.liste.envies.service.WishListService;
 import fr.desaintsteban.liste.envies.service.OfyService;
+import fr.desaintsteban.liste.envies.exception.NotAllowedException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -208,7 +209,7 @@ public class WishServiceTest {
         visible.setType(CommentType.OWNER);
         CommentDto reponse = new CommentDto();
         reponse.setText("Reponse du beneficiaire");
-        reponse.setType(CommentType.PRIVATE); // ignore : la reponse d'un beneficiaire est toujours visible de la liste
+        reponse.setType(CommentType.OWNER); // un beneficiaire : membres et beneficiaires (OWNER) ou juste les beneficiaires (OWNERS)
 
         WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", cache);
         WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", visible);
@@ -226,6 +227,56 @@ public class WishServiceTest {
         WishDto vuParProprietaire2 = WishesService.get(emmanuel, "liste-emmanuel", saved.getId());
         assertThat(vuParProprietaire2.getComments()).extracting("text")
                 .containsExactly("Visible des beneficiaires", "Reponse du beneficiaire");
+    }
+
+    private CommentDto commentaireDe(String text, CommentType type) {
+        CommentDto dto = new CommentDto();
+        dto.setText(text);
+        dto.setType(type);
+        return dto;
+    }
+
+    @Test
+    public void testBeneficiaireNePeutEcrireQueAuxBeneficiairesOuAuxMembresEtBeneficiaires() throws Exception {
+        WishDto init = new WishDto();
+        init.setLabel("Audiences du beneficiaire");
+        WishDto saved = WishesService.createOrUpdate(emmanuel, "liste-emmanuel", new Wish(init));
+
+        // « juste les membres » (PRIVATE) et « tout le monde » (PUBLIC) sont refuses pour un beneficiaire
+        assertThrows(NotAllowedException.class, () -> WishesService.addComment(emmanuel, saved.getId(),
+                "liste-emmanuel", commentaireDe("cache aux owners", CommentType.PRIVATE)));
+        assertThrows(NotAllowedException.class, () -> WishesService.addComment(emmanuel, saved.getId(),
+                "liste-emmanuel", commentaireDe("public", CommentType.PUBLIC)));
+        assertThat(WishesService.get(clemence, "liste-emmanuel", saved.getId()).getComments()).isNullOrEmpty();
+
+        // « membres et beneficiaires » (OWNER, par defaut) et « juste les beneficiaires » (OWNERS) sont acceptes
+        WishesService.addComment(emmanuel, saved.getId(), "liste-emmanuel", commentaireDe("par defaut", null));
+        WishesService.addComment(emmanuel, saved.getId(), "liste-emmanuel",
+                commentaireDe("membres et beneficiaires", CommentType.OWNER));
+        WishesService.addComment(emmanuel, saved.getId(), "liste-emmanuel",
+                commentaireDe("juste les beneficiaires", CommentType.OWNERS));
+
+        // Un membre ne voit pas le commentaire « juste les beneficiaires » ; le beneficiaire voit les trois.
+        WishDto vuParMembre = WishesService.get(clemence, "liste-emmanuel", saved.getId());
+        assertThat(vuParMembre.getComments()).extracting("text")
+                .containsExactly("par defaut", "membres et beneficiaires");
+        assertThat(vuParMembre.getComments()).extracting("type")
+                .containsExactly(CommentType.OWNER, CommentType.OWNER);
+        WishDto vuParBeneficiaire = WishesService.get(emmanuel, "liste-emmanuel", saved.getId());
+        assertThat(vuParBeneficiaire.getComments()).extracting("text")
+                .containsExactly("par defaut", "membres et beneficiaires", "juste les beneficiaires");
+    }
+
+    @Test
+    public void testLesMembresGardentLeChoixPrivateOwnerOwners() throws Exception {
+        WishDto init = new WishDto();
+        init.setLabel("Audiences du membre");
+        WishDto saved = WishesService.createOrUpdate(emmanuel, "liste-emmanuel", new Wish(init));
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", commentaireDe("membres", CommentType.PRIVATE));
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", commentaireDe("avec beneficiaires", CommentType.OWNER));
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", commentaireDe("juste beneficiaires", CommentType.OWNERS));
+        assertThat(WishesService.get(patrice, "liste-emmanuel", saved.getId()).getComments()).extracting("type")
+                .containsExactly(CommentType.PRIVATE, CommentType.OWNER, CommentType.OWNERS);
     }
 
     private CommentDto reponseA(String text, String parentId) {

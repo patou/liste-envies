@@ -65,6 +65,16 @@ describe("WishCardComponent (logique de la carte d'envie, sans rendu)", () => {
     expect(cmp.addComment).toBe("");
   });
 
+  it("sendComment d'un bénéficiaire : jamais « juste les membres », membres et bénéficiaires par défaut", () => {
+    const beneficiaire: any = { ...wish, canComment: true, canParticipate: false };
+    cmp.audienceCommentaire = "PRIVATE";
+    cmp.sendComment("Merci", beneficiaire);
+    expect(wishService.comment).toHaveBeenLastCalledWith("noel", 7, { text: "Merci", type: "OWNER" }, beneficiaire);
+    cmp.audienceCommentaire = "OWNERS";
+    cmp.sendComment("Entre nous", beneficiaire);
+    expect(wishService.comment).toHaveBeenLastCalledWith("noel", 7, { text: "Entre nous", type: "OWNERS" }, beneficiaire);
+  });
+
   it("sendComment : envoie l'audience choisie, puis revient à « juste les membres »", () => {
     cmp.audienceCommentaire = "OWNERS";
     cmp.sendComment("Entre owners", wish);

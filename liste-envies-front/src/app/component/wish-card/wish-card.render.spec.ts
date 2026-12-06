@@ -136,6 +136,35 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
     expect(text()).toContain("Léa");
     expect(root().querySelector("app-html-editor")).not.toBeNull();
   });
+  async function ouvrirCommentaires() {
+    (root().querySelector("mat-expansion-panel-header") as HTMLElement).click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  }
+  const choix = () =>
+    Array.from(root().querySelectorAll(".comment-audience mat-radio-button")).map(r => r.textContent!.trim());
+
+  it("sélecteur d'audience d'un bénéficiaire : seulement « membres et bénéficiaires » et « juste les bénéficiaires », par défaut membres et bénéficiaires", async () => {
+    await show({ ...base, canComment: true, canParticipate: false, comments: [] });
+    await ouvrirCommentaires();
+    expect(choix()).toEqual(["Les membres et les bénéficiaires", "Juste les bénéficiaires"]);
+    expect(choix()).not.toContain("Juste les membres");
+    const coche = root().querySelector(".comment-audience mat-radio-button.mat-mdc-radio-checked");
+    expect(coche!.textContent!.trim()).toBe("Les membres et les bénéficiaires");
+    // une audience « juste les membres » restée en mémoire ne s'applique pas à un bénéficiaire
+    fixture.componentInstance.audienceCommentaire = "PRIVATE";
+    expect(fixture.componentInstance.audienceChoisie()).toBe("OWNER");
+  });
+
+  it("sélecteur d'audience d'un membre : les trois choix, par défaut juste les membres", async () => {
+    await show({ ...base, canComment: true, canParticipate: true, comments: [] });
+    await ouvrirCommentaires();
+    expect(choix()).toEqual(["Juste les membres", "Les membres et les bénéficiaires", "Juste les bénéficiaires"]);
+    const coche = root().querySelector(".comment-audience mat-radio-button.mat-mdc-radio-checked");
+    expect(coche!.textContent!.trim()).toBe("Juste les membres");
+  });
+
   it("sans photo : emoji sur fond coloré (choix automatique d'après le titre), pas d'image", async () => {
     await show({ ...base, label: "Casque audio", pictures: [] });
     const tuile = root().querySelector(".emoji-tile") as HTMLElement;

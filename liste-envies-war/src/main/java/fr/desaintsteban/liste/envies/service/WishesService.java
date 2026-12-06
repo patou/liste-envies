@@ -219,11 +219,17 @@ public final class WishesService {
                 throw new IllegalArgumentException("Comment cannot be null");
             }
             // Audience choisie par l'auteur : PRIVATE (juste les membres), OWNER (membres et owners),
-            // OWNERS (juste les owners). L'auteur voit toujours son commentaire. Un bénéficiaire ne peut pas
-            // écrire « juste les membres » : sa réponse va aux owners ou à toute la liste.
+            // OWNERS (juste les owners). L'auteur voit toujours son commentaire. Un bénéficiaire (owner) n'a que
+            // deux audiences : OWNERS (juste les bénéficiaires) ou OWNER (membres et bénéficiaires, par défaut).
+            // Tout autre choix (« juste les membres », public...) est refusé. Une réponse copie la visibilité
+            // de son parent : l'audience demandée n'est alors pas utilisée.
             final CommentType demande = comment.getType();
             final CommentType type;
             if (isOwner) {
+                if (comment.getReplyTo() == null && demande != null && demande != CommentType.OWNER
+                        && demande != CommentType.OWNERS) {
+                    throw new NotAllowedException();
+                }
                 type = demande == CommentType.OWNERS ? CommentType.OWNERS : CommentType.OWNER;
             } else if (demande == CommentType.OWNER || demande == CommentType.OWNERS) {
                 type = demande;
