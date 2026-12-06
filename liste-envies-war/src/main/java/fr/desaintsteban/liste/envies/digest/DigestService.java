@@ -91,9 +91,6 @@ public final class DigestService {
     static List<Notification> pending(AppUser user, Date now) {
         long windowMs = (frequency(user) == DigestFrequency.WEEKLY ? 7L : 1L) * 24 * 3600 * 1000;
         long since = now.getTime() - windowMs;
-        if (user.getLastNotificationsSeen() != null) {
-            since = Math.max(since, user.getLastNotificationsSeen().getTime());
-        }
         if (user.getLastDigestSent() != null) {
             since = Math.max(since, user.getLastDigestSent().getTime());
         }
@@ -101,6 +98,12 @@ public final class DigestService {
         final List<NotificationType> wanted = types(user);
         return NotificationsService.list(user).stream()
                 .filter(n -> n.getDate() != null && n.getDate().getTime() > after && n.getType() != null)
+                // non lue d'après le curseur effectif de sa liste (curseur global ou curseur de la liste) ;
+                // sans aucun curseur (jamais ouvert l'app), tout est considéré non lu
+                .filter(n -> {
+                    Date curseur = NotificationsService.seenCursorFor(user, n.getListId());
+                    return curseur == null || n.getDate().after(curseur);
+                })
                 .filter(n -> wanted.contains(n.getType()))
                 .collect(Collectors.toList());
     }
