@@ -250,8 +250,8 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   audiencesDisponibles(): { valeur: AudienceCommentaire; libelle: string }[] {
     const toutes: { valeur: AudienceCommentaire; libelle: string }[] = [
       { valeur: "PRIVATE", libelle: "Juste les membres" },
-      { valeur: "OWNER", libelle: "Les membres et les owners" },
-      { valeur: "OWNERS", libelle: "Juste les owners" }
+      { valeur: "OWNER", libelle: "Les membres et les bénéficiaires" },
+      { valeur: "OWNERS", libelle: "Juste les bénéficiaires" }
     ];
     return this.reponseBeneficiaire() ? toutes.filter(a => a.valeur !== "PRIVATE") : toutes;
   }
@@ -275,11 +275,11 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
     }
     switch (this.audienceChoisie()) {
       case "OWNERS":
-        return "seuls les owners de la liste (et vous) verront ce commentaire";
+        return "seuls les bénéficiaires de la liste (et vous) verront ce commentaire";
       case "OWNER":
-        return "les membres et les owners de la liste verront ce commentaire";
+        return "les membres et les bénéficiaires de la liste verront ce commentaire";
       default:
-        return "seuls les membres de la liste (et vous) verront ce commentaire, pas les owners";
+        return "seuls les membres de la liste (et vous) verront ce commentaire, pas les bénéficiaires";
     }
   }
 
@@ -287,9 +287,9 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   libelleAudience(type?: string): string {
     switch (type) {
       case "OWNERS":
-        return "owners";
+        return "bénéficiaires";
       case "OWNER":
-        return "membres et owners";
+        return "membres et bénéficiaires";
       case "PRIVATE":
         return "membres";
       default:
