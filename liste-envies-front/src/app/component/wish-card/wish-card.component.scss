@@ -736,9 +736,39 @@ div.material-icons.form-control-feedback {
 }
 .reply-banner {
   width: 100%;
+  box-sizing: border-box;
   font-size: 12px;
+  line-height: 1.35;
+  text-align: left;
   padding: 8px 4px 0;
   display: flex;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
+
+  /* À qui, l'extrait, la visibilité : un mot n'est coupé que s'il dépasse la largeur. */
+  .reply-banner-texte {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: none;
+  }
+  .reply-banner-extrait {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    opacity: 0.85;
+  }
+  .reply-banner-audience {
+    font-size: 11px;
+    opacity: 0.7;
+  }
+  .comment_reply {
+    flex-shrink: 0;
+  }
 }

@@ -332,9 +332,10 @@
               </mat-form-field>
               @if (replyingTo) {
                 <div class="reply-banner" data-testid="reply-banner">
-                  <span>
-                    Réponse à <b>{{ replyingTo.from?.name }}</b> : « {{ extrait(replyingTo, 60) }} »
-                    <span class="comment_audience">vu par {{ libelleAudience(replyingTo.type) }}</span>
+                  <span class="reply-banner-texte">
+                    <span>Réponse à <b>{{ replyingTo.from?.name }}</b></span>
+                    <span class="reply-banner-extrait">« {{ extrait(replyingTo, 80) }} »</span>
+                    <span class="reply-banner-audience">vu par {{ libelleAudience(replyingTo.type) }}</span>
                   </span>
                   <button type="button" class="comment_reply" (click)="cancelReply()">Annuler</button>
                 </div>
