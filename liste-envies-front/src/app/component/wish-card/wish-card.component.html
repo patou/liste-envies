@@ -298,6 +298,17 @@
           @if (commentairesAffiches()) {
             <mat-action-row class="add_comment">
               <!-- <div> -->
+              @if (avertirBeneficiaires()) {
+                <div class="comment-avertissement" role="alert" data-testid="avertissement-beneficiaires">
+                  <mat-icon aria-hidden="true">warning</mat-icon>
+                  <span><b>Attention :</b> {{ aideCommentaire() }}</span>
+                </div>
+              } @else if (infoPrive()) {
+                <div class="comment-info-prive" role="status" data-testid="info-prive">
+                  <mat-icon aria-hidden="true">lock</mat-icon>
+                  <span>{{ aideCommentaire() }}</span>
+                </div>
+              }
               @if (replyingTo) {
                 <div class="reply-in-field" data-testid="reply-banner">
                   <mat-icon aria-hidden="true" class="reply-in-field-icone">reply</mat-icon>
@@ -353,17 +364,6 @@
                   </mat-icon>
                 </button>
               </mat-form-field>
-              @if (avertirBeneficiaires()) {
-                <div class="comment-avertissement" role="alert" data-testid="avertissement-beneficiaires">
-                  <mat-icon aria-hidden="true">warning</mat-icon>
-                  <span><b>Attention :</b> {{ aideCommentaire() }}</span>
-                </div>
-              } @else if (infoPrive()) {
-                <div class="comment-info-prive" role="status" data-testid="info-prive">
-                  <mat-icon aria-hidden="true">lock</mat-icon>
-                  <span>{{ aideCommentaire() }}</span>
-                </div>
-              }
               @if (!replyingTo) {
               <div class="comment-audience">
                 <mat-form-field appearance="outline" subscriptSizing="dynamic" class="comment-audience-champ">
