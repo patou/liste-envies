@@ -20,6 +20,9 @@
           wishItem().label?.length >= 20 && wishItem().label?.length < 60
         "
         [class.wish-title-big]="wishItem().label?.length >= 60"
+        ><span class="titre-emoji" aria-hidden="true" data-testid="titre-emoji">{{
+          emojiTuile()
+        }}</span
         >{{ wishItem().label }}</span
       >
       <span>
@@ -93,11 +96,11 @@
     </div>
     <mat-divider inset="true" />
   </mat-card-header>
-  @if (wishItem().pictures && wishItem().pictures.length > 1) {
+  @if (images().length > 1) {
     <div class="card-image">
       <div class="swiper-fraction">
         <mat-chip-option
-          >{{ index + 1 }} / {{ wishItem().pictures.length }}</mat-chip-option
+          >{{ index + 1 }} / {{ images().length }}</mat-chip-option
         >
       </div>
       <swiper-container
@@ -111,13 +114,14 @@
         space-between="15"
         (swiperslidechange)="onSlideChange($event)"
       >
-        @for (picture of wishItem().pictures; track picture) {
+        @for (picture of images(); track picture) {
           <swiper-slide>
             <img
               src="{{ picture }}"
               alt="{{ wishItem().label }}"
               loading="lazy"
               class="fixed"
+              (error)="imageEnErreur(picture)"
             />
           </swiper-slide>
         }
@@ -125,14 +129,24 @@
       <div class="scrollbar"></div>
     </div>
   } @else {
-    @if (wishItem().pictures && wishItem().pictures.length == 1) {
+    @if (images().length == 1) {
       <div class="swiper-slide">
         <img
-          src="{{ wishItem().pictures[0] }}"
+          src="{{ images()[0] }}"
           alt="{{ wishItem().label }}"
           loading="lazy"
           class="border"
+          (error)="imageEnErreur(images()[0])"
         />
+      </div>
+    } @else {
+      <div
+        class="emoji-tile"
+        role="img"
+        [attr.aria-label]="'Illustration : ' + emojiTuile()"
+        [style.background]="couleurTuile()"
+      >
+        <span aria-hidden="true">{{ emojiTuile() }}</span>
       </div>
     }
   }

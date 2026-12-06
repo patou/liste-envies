@@ -2,13 +2,17 @@ import {
   Component,
   Input,
   OnInit,
+  OnDestroy,
+  signal,
   inject,
   ChangeDetectionStrategy
 } from "@angular/core";
+import { EmojiPickerDialogComponent } from "../emoji-picker-dialog/emoji-picker-dialog.component";
 import { UrlsEntity, WishItem } from "../../models/WishItem";
 import {
   MAT_DIALOG_DATA,
   MatDialogRef,
+  MatDialog,
   MatDialogTitle,
   MatDialogContent,
   MatDialogActions
@@ -29,6 +33,9 @@ import { HtmlEditorComponent } from "../../shared/html-editor/html-editor.compon
 import { ImgFormComponent } from "../../shared/img-form/img-form.component";
 import { LinksFormComponent } from "../../shared/links-form/links-form.component";
 import { MatButton } from "@angular/material/button";
+import { EMOJIS_GENERIQUES } from "../../shared/wish-emoji/wish-emoji";
+import { emojiSupporte } from "../../shared/wish-emoji/emoji-support";
+import { suggestionsEmoji, suggestionsEmojiRapides } from "../../shared/wish-emoji/emoji-suggestions";
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -55,12 +62,19 @@ import { MatButton } from "@angular/material/button";
     MatButton
   ]
 })
-export class WishEditComponent implements OnInit {
+export class WishEditComponent implements OnInit, OnDestroy {
   dialogRef = inject<MatDialogRef<WishEditComponent>>(MatDialogRef);
   data = inject(MAT_DIALOG_DATA);
 
   public wishItem: WishItem;
   public isAddWhish: boolean;
+  /** Emojis proches du texte saisi : le premier est le choix automatique. Mis à jour à la frappe. */
+  public readonly suggestions = signal<string[]>([]);
+  /** Choix d'emoji manuel (null = automatique) : signal pour que la liste se mette à jour dès le choix, y compris depuis la fenêtre flottante. */
+  public readonly choixEmoji = signal<string | null | undefined>(undefined);
+  private readonly dialog = inject(MatDialog);
+  private minuteurSuggestions: ReturnType<typeof setTimeout> | undefined;
+  private versionSuggestions = 0;
 
   ngOnInit() {
     if (this.data) {
@@ -85,6 +99,48 @@ export class WishEditComponent implements OnInit {
         rating: 0
       };
     }
+    this.choixEmoji.set(this.wishItem.emoji);
+    this.majSuggestions();
+  }
+
+  ngOnDestroy() {
+    clearTimeout(this.minuteurSuggestions);
+    this.versionSuggestions++;
+  }
+
+  /** Recalcule les suggestions : tout de suite avec le dictionnaire, puis avec emojibase (chargé à la demande). */
+  majSuggestions() {
+    const titre = this.wishItem.label;
+    const description = this.wishItem.description;
+    const version = ++this.versionSuggestions;
+    this.suggestions.set(suggestionsEmojiRapides(titre, description));
+    clearTimeout(this.minuteurSuggestions);
+    this.minuteurSuggestions = setTimeout(async () => {
+      const liste = await suggestionsEmoji(titre, description);
+      if (version === this.versionSuggestions) this.suggestions.set(liste);
+    }, 250);
+  }
+
+  /**
+   * Suggestions suivies de quelques emojis génériques, plus le choix manuel actuel s'il n'en fait pas partie
+   * (il reste visible et modifiable). Le premier est le choix automatique.
+   */
+  listeAffichee(): string[] {
+    const liste = [...this.suggestions()];
+    for (const e of EMOJIS_GENERIQUES) if (!liste.includes(e) && emojiSupporte(e)) liste.push(e);
+    const choix = this.choixEmoji();
+    if (choix && !liste.includes(choix)) liste.push(choix);
+    return liste;
+  }
+
+  /** Le premier emoji est sélectionné d'office tant que rien d'autre n'est choisi. */
+  estSelectionne(emoji: string, index: number): boolean {
+    return index === 0 ? !this.choixEmoji() : this.choixEmoji() === emoji;
+  }
+
+  /** Le premier = choix automatique (aucun choix enregistré), les autres sont enregistrés. */
+  choisirDansListe(emoji: string, index: number) {
+    this.choisirEmoji(index === 0 ? null : emoji);
   }
 
   cancelEditWish() {
@@ -93,6 +149,28 @@ export class WishEditComponent implements OnInit {
 
   updateEditWish() {
     this.dialogRef.close(this.wishItem);
+  }
+
+  /** Ouvre le sélecteur complet (recherche, catégories) dans une fenêtre flottante. */
+  ouvrirSelecteur() {
+    this.dialog
+      .open(EmojiPickerDialogComponent, {
+        data: { selection: this.choixEmoji() ?? null },
+        width: "420px",
+        maxWidth: "96vw",
+        autoFocus: false,
+        ariaLabel: "Choisir un emoji"
+      })
+      .afterClosed()
+      .subscribe((emoji?: string) => {
+        if (emoji) this.choisirEmoji(emoji);
+      });
+  }
+
+  /** null = choix automatique. */
+  choisirEmoji(emoji: string | null) {
+    this.choixEmoji.set(emoji);
+    this.wishItem.emoji = emoji;
   }
 
   updatesPictures($event: string[]) {

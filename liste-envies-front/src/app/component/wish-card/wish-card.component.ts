@@ -9,7 +9,10 @@ import {
   OnInit,
   SimpleChanges,
   ViewChild,
-  input
+  input,
+  computed,
+  effect,
+  signal
 } from "@angular/core";
 import { WishItem } from "../../models/WishItem";
 import { register as registerSwiper } from "swiper/element/bundle";
@@ -71,6 +74,13 @@ import {
 import { HtmlEditorComponent } from "../../shared/html-editor/html-editor.component";
 import { MomentModule } from "ngx-moment";
 import { TruncatePipe } from "../../shared/pipes/truncate.pipe";
+import {
+  couleurFond,
+  EMOJI_PAR_DEFAUT,
+  emojiPourEnvie
+} from "../../shared/wish-emoji/wish-emoji";
+import { emojiComplement } from "../../shared/wish-emoji/emoji-complement";
+import { emojiSupporte } from "../../shared/wish-emoji/emoji-support";
 
 @Component({
   selector: "app-wish-card",
@@ -139,6 +149,42 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   public readonly wishItem = input<WishItem>(undefined);
 
   readonly readOnly = input<boolean>(undefined);
+
+  /** Emoji de la tuile des envies sans photo : choix manuel, sinon dictionnaire, sinon données emojibase. */
+  private readonly emojiDonnees = signal<string | null>(null);
+  readonly emojiBase = computed(() => emojiPourEnvie(this.wishItem() ?? {}));
+  readonly emojiTuile = computed(() => {
+    const e = this.emojiDonnees() ?? this.emojiBase();
+    return emojiSupporte(e) ? e : EMOJI_PAR_DEFAUT;
+  });
+  readonly couleurTuile = computed(() => couleurFond(this.wishItem()?.label));
+
+  /** Images qui n'ont pas pu se charger : elles sont retirées, et l'emoji prend la place s'il n'en reste aucune. */
+  private readonly imagesEnErreur = signal<ReadonlySet<string>>(new Set());
+  readonly images = computed(() =>
+    (this.wishItem()?.pictures ?? []).filter(p => !this.imagesEnErreur().has(p))
+  );
+
+  imageEnErreur(url: string) {
+    if (!this.imagesEnErreur().has(url)) this.imagesEnErreur.set(new Set([...this.imagesEnErreur(), url]));
+  }
+
+  constructor() {
+    effect(onCleanup => {
+      const envie = this.wishItem();
+      // L'emoji est affiché au début du titre de toutes les cartes : le complément emojibase sert donc aussi aux cartes avec photo.
+      if (!envie?.emoji?.trim() && this.emojiBase() === EMOJI_PAR_DEFAUT) {
+        // Si l'envie change avant la fin du chargement, le résultat obsolète est ignoré.
+        let obsolete = false;
+        onCleanup(() => (obsolete = true));
+        emojiComplement(envie?.label, envie?.description).then(e => {
+          if (!obsolete) this.emojiDonnees.set(e);
+        });
+      } else {
+        this.emojiDonnees.set(null);
+      }
+    });
+  }
   //@Input() public wishID: number;
   edit = false;
 

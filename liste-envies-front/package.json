@@ -42,6 +42,7 @@
     "@ngneat/until-destroy": "^10.0.0",
     "akita-filters-plugin": "7.0.2",
     "core-js": "^3.38.1",
+    "emojibase-data": "^18.0.0",
     "filepond": "4.32.11",
     "filepond-plugin-file-encode": "^2.1.14",
     "filepond-plugin-file-validate-type": "^1.2.9",

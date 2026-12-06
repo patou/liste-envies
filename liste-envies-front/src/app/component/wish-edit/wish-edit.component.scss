@@ -15,3 +15,45 @@ mat-dialog-content.example-form {
     font-size: 16px !important;
   }
 }
+
+.emoji-picker-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.emoji-choice {
+  min-width: 40px;
+  height: 40px;
+  font-size: 22px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  padding: 0 8px;
+}
+.emoji-choice.selected {
+  border: 2px solid #1976d2;
+  background: #e3f2fd;
+}
+
+.emoji-aide {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #666;
+}
+.emoji-plus {
+  min-width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #999;
+  border-radius: 8px;
+  background: transparent;
+  padding: 0 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.emoji-picker-plus {
+  margin-top: 8px;
+}

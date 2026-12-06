@@ -11,6 +11,8 @@
   description?: string | null;
   price?: string | null;
   pictures?: string[];
+  /** Emoji choisi par le propriétaire pour une envie sans photo (sinon choix automatique). */
+  emoji?: string | null;
   date?: number;
   urls?: UrlsEntity[] | null;
   userTake?: Person[];

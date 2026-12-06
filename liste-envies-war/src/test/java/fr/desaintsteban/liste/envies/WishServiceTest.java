@@ -193,6 +193,21 @@ public class WishServiceTest {
         assertThat(dto.getComments()).extracting("text").contains("Commentaire", "Commentaire2");
     }
 
+    @Test
+    public void testEmojiChoisiConserve() throws Exception {
+        WishDto initdto = new WishDto();
+        initdto.setLabel("Sans photo");
+        initdto.setEmoji("\uD83D\uDC36");
+
+        WishDto saved = WishesService.createOrUpdate(emmanuel, "liste-emmanuel", new Wish(initdto));
+        WishDto lu = WishesService.get(emmanuel, "liste-emmanuel", saved.getId());
+        assertThat(lu.getEmoji()).isEqualTo("\uD83D\uDC36");
+
+        // une envie existante sans emoji reste sans emoji (choix automatique cote front)
+        WishDto sansEmoji = WishesService.get(patrice, "liste-patrice", livreId);
+        assertThat(sansEmoji.getEmoji()).isNull();
+    }
+
     @org.junit.jupiter.api.Test
     public void renameWishList() throws Exception {
         WishListService.rename(patrice, "liste-patrice", "patrice");

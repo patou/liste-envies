@@ -136,4 +136,52 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
     expect(text()).toContain("Léa");
     expect(root().querySelector("app-html-editor")).not.toBeNull();
   });
+  it("sans photo : emoji sur fond coloré (choix automatique d'après le titre), pas d'image", async () => {
+    await show({ ...base, label: "Casque audio", pictures: [] });
+    const tuile = root().querySelector(".emoji-tile") as HTMLElement;
+    expect(tuile).not.toBeNull();
+    expect(tuile.textContent).toContain("🎧");
+    expect(tuile.style.background).toMatch(/rgb|hsl/);
+    expect(root().querySelector("img.border, img.fixed")).toBeNull();
+  });
+
+  it("sans photo : le choix manuel du propriétaire l'emporte ; titre inconnu : 🎁", async () => {
+    await show({ ...base, label: "Casque audio", emoji: "🐶" });
+    expect(root().querySelector(".emoji-tile")!.textContent).toContain("🐶");
+    await show({ ...base, label: "Zzzz qqqq", pictures: undefined });
+    expect(root().querySelector(".emoji-tile")!.textContent).toContain("🎁");
+  });
+
+  it("avec photo : aucune tuile emoji, la carte est inchangée", async () => {
+    await show({ ...base, pictures: ["http://i/1.png"] });
+    expect(root().querySelector(".emoji-tile")).toBeNull();
+    expect(root().querySelector("img.border, img.fixed")).not.toBeNull();
+  });
+
+  it("l'emoji est au début du titre, avec ou sans photo, et le choix manuel l'emporte", async () => {
+    await show({ ...base, label: "Raquette de tennis", pictures: ["http://i/1.png"] });
+    expect(root().querySelector("[data-testid=titre-emoji]")!.textContent).toContain("🎾");
+    expect(root().querySelector(".wish-title")!.textContent).toContain("Raquette de tennis");
+    await show({ ...base, label: "Raquette de tennis", pictures: undefined, emoji: "🎵" });
+    expect(root().querySelector("[data-testid=titre-emoji]")!.textContent).toContain("🎵");
+  });
+
+  it("image qui ne charge pas : elle disparaît et la tuile emoji prend sa place", async () => {
+    await show({ ...base, label: "Raquette de tennis", pictures: ["http://i/cassee.png"] });
+    const img = root().querySelector("img.border") as HTMLImageElement;
+    expect(root().querySelector(".emoji-tile")).toBeNull();
+    img.dispatchEvent(new Event("error"));
+    fixture.detectChanges();
+    expect(root().querySelector("img.border, img.fixed")).toBeNull();
+    expect(root().querySelector(".emoji-tile")!.textContent).toContain("🎾");
+  });
+
+  it("plusieurs images : seule celle qui est cassée est retirée", async () => {
+    await show({ ...base, pictures: ["http://i/1.png", "http://i/2.png", "http://i/3.png"] });
+    const imgs = () => Array.from(root().querySelectorAll("img.fixed")) as HTMLImageElement[];
+    expect(imgs().length).toBe(3);
+    imgs()[1].dispatchEvent(new Event("error"));
+    fixture.detectChanges();
+    expect(imgs().map(i => i.getAttribute("src"))).toEqual(["http://i/1.png", "http://i/3.png"]);
+  });
 });

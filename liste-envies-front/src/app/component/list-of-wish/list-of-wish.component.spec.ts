@@ -98,7 +98,11 @@ describe("ListOfWishComponent + WishCard (rendu des envies et actions, API simul
   it("le tri s'applique à toute la liste, pas colonne par colonne (titre A-Z puis Z-A)", async () => {
     await render({ displayName: "Moi", email: "m@x.fr" });
     const wishService = TestBed.inject(WishService);
-    const titres = () => cards().map(c => c.querySelector(".wish-title")!.textContent!.trim());
+    const titres = () => cards().map(c => {
+      const titre = c.querySelector(".wish-title")!.cloneNode(true) as HTMLElement;
+      titre.querySelector(".titre-emoji")?.remove(); // l'emoji au début du titre ne fait pas partie du libellé
+      return titre.textContent!.trim();
+    });
     const rafraichir = async () => {
       fixture.detectChanges();
       await fixture.whenStable();
