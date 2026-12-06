@@ -277,7 +277,7 @@ public final class ProductExtractor {
         return e == null ? null : blankToNull(e.attr("content"));
     }
 
-    private static void set(UrlPreviewDto dto, String field, String value) {
+    static void set(UrlPreviewDto dto, String field, String value) {
         if (value == null || value.isBlank()) {
             return;
         }

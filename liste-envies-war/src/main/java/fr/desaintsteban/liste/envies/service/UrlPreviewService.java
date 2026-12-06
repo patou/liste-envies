@@ -87,43 +87,23 @@ public class UrlPreviewService {
         } catch (Exception e) {
             throw new PreviewException(400, "Lien invalide");
         }
+        uri = canonicalAmazon(uri);
         try {
-            for (int i = 0; i <= MAX_REDIRECTS; i++) {
-                UrlSafety.check(uri);
-                HttpRequest request = HttpRequest.newBuilder(uri)
-                        .timeout(Duration.ofSeconds(10))
-                        .header("User-Agent", USER_AGENT)
-                        .header("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")
-                        .header("Accept-Language", "fr-FR,fr;q=0.9,en;q=0.7")
-                        .GET().build();
-                HttpResponse<InputStream> response = CLIENT.send(request, HttpResponse.BodyHandlers.ofInputStream());
-                int status = response.statusCode();
-                if (status >= 300 && status < 400) {
-                    response.body().close();
-                    String location = response.headers().firstValue("Location").orElse(null);
-                    if (location == null) {
-                        throw new PreviewException(422, "Redirection invalide");
-                    }
-                    uri = uri.resolve(location);
-                    continue;
-                }
-                if (status >= 400) {
-                    response.body().close();
-                    throw new PreviewException(422, "Le site a refusé la demande (" + status + ")");
-                }
-                String type = response.headers().firstValue("Content-Type").orElse("");
-                if (!type.isEmpty() && !type.contains("html") && !type.contains("xml")) {
-                    response.body().close();
-                    throw new PreviewException(422, "Ce lien n'est pas une page web");
-                }
-                byte[] body = readLimited(response.body());
-                Document doc = Jsoup.parse(new java.io.ByteArrayInputStream(body), null, uri.toString());
-                if (ProductExtractor.isBlocked(doc)) {
-                    throw new PreviewException(422, "Le site a bloqué la lecture de la page");
-                }
-                return ProductExtractor.extract(doc, uri.toString());
+            Fetched page = fetch(uri, "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8");
+            String host = displayHost(page.uri);
+            if (page.status >= 400) {
+                throw new PreviewException(422, refusalMessage(host, page.status, page.headers, false));
             }
-            throw new PreviewException(422, "Trop de redirections");
+            if (!page.type.isEmpty() && !page.type.contains("html") && !page.type.contains("xml")) {
+                throw new PreviewException(422, "Ce lien n'est pas une page web");
+            }
+            Document doc = Jsoup.parse(new java.io.ByteArrayInputStream(page.body), null, page.uri.toString());
+            if (ProductExtractor.isBlocked(doc)) {
+                throw new PreviewException(422, refusalMessage(host, page.status, page.headers, true));
+            }
+            UrlPreviewDto dto = ProductExtractor.extract(doc, page.uri.toString());
+            enrichFromWordPress(doc, dto, page.uri);
+            return dto;
         } catch (PreviewException e) {
             throw e;
         } catch (IllegalArgumentException e) {
@@ -137,6 +117,138 @@ public class UrlPreviewService {
             // Jamais de 500 pour un lien illisible : on journalise la cause et le front laisse saisir à la main.
             LOGGER.log(Level.SEVERE, "Aperçu impossible pour " + rawUrl, e);
             throw new PreviewException(422, "Impossible de lire la page");
+        }
+    }
+
+
+    /** Réponse HTTP finale (redirections suivies, adresses vérifiées à chaque étape), corps limité à MAX_BYTES. */
+    static final class Fetched {
+        URI uri;
+        int status;
+        String type = "";
+        java.net.http.HttpHeaders headers;
+        byte[] body = new byte[0];
+    }
+
+    static Fetched fetch(URI start, String accept) throws IOException, InterruptedException {
+        URI uri = start;
+        for (int i = 0; i <= MAX_REDIRECTS; i++) {
+            UrlSafety.check(uri);
+            HttpRequest request = HttpRequest.newBuilder(uri)
+                    .timeout(Duration.ofSeconds(10))
+                    .header("User-Agent", USER_AGENT)
+                    .header("Accept", accept)
+                    .header("Accept-Language", "fr-FR,fr;q=0.9,en;q=0.7")
+                    .header("Upgrade-Insecure-Requests", "1")
+                    .header("Sec-Fetch-Dest", "document")
+                    .header("Sec-Fetch-Mode", "navigate")
+                    .header("Sec-Fetch-Site", "none")
+                    .header("Sec-Fetch-User", "?1")
+                    .GET().build();
+            HttpResponse<InputStream> response = CLIENT.send(request, HttpResponse.BodyHandlers.ofInputStream());
+            int status = response.statusCode();
+            if (status >= 300 && status < 400) {
+                response.body().close();
+                String location = response.headers().firstValue("Location").orElse(null);
+                if (location == null) {
+                    throw new PreviewException(422, "Redirection invalide");
+                }
+                uri = uri.resolve(location);
+                continue;
+            }
+            Fetched f = new Fetched();
+            f.uri = uri;
+            f.status = status;
+            f.headers = response.headers();
+            f.type = response.headers().firstValue("Content-Type").orElse("");
+            if (status >= 400) {
+                response.body().close(); // inutile de lire le corps d'une erreur
+            } else {
+                f.body = readLimited(response.body());
+            }
+            return f;
+        }
+        throw new PreviewException(422, "Trop de redirections");
+    }
+
+    /** Pour les sites WordPress sans balises Open Graph : complète via oEmbed / API REST / WooCommerce Store. */
+    private static void enrichFromWordPress(Document doc, UrlPreviewDto dto, URI pageUri) {
+        if (!WordPressPreview.incomplete(dto)) {
+            return;
+        }
+        for (URI candidate : WordPressPreview.candidates(doc, pageUri.toString())) {
+            try {
+                Fetched f = fetch(candidate, "application/json");
+                if (f.status >= 400 || !f.type.contains("json")) {
+                    continue;
+                }
+                WordPressPreview.apply(new com.fasterxml.jackson.databind.ObjectMapper().readTree(f.body), dto);
+            } catch (PreviewException | IllegalArgumentException | IOException e) {
+                // ce point d'accès ne répond pas : on essaie le suivant
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            }
+            if (!WordPressPreview.incomplete(dto)) {
+                return;
+            }
+        }
+    }
+
+    /** Amazon : lien réduit à /dp/ASIN (sans suivi ni paramètres), plus court et mieux accepté. */
+    static URI canonicalAmazon(URI uri) {
+        String host = uri.getHost();
+        if (host == null || !host.toLowerCase().contains("amazon.")) {
+            return uri;
+        }
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("/(?:dp|gp/product)/([A-Z0-9]{10})(?:[/?]|$)")
+                .matcher(uri.getRawPath() == null ? "" : uri.getRawPath());
+        if (!m.find()) {
+            return uri;
+        }
+        try {
+            return new URI("https", host, "/dp/" + m.group(1), null);
+        } catch (Exception e) {
+            return uri;
+        }
+    }
+
+    private static String displayHost(URI uri) {
+        String h = uri.getHost();
+        return h == null ? "Le site" : h.toLowerCase().replaceFirst("^www\\.", "");
+    }
+
+    /** Message précis : quel site, quel code HTTP, cause probable. */
+    static String refusalMessage(String host, int status, java.net.http.HttpHeaders headers, boolean captchaPage) {
+        String server = headers == null ? "" : headers.firstValue("Server").orElse("").toLowerCase();
+        boolean cloudflare = server.contains("cloudflare") || (headers != null && headers.firstValue("cf-mitigated").isPresent());
+        boolean datadome = headers != null && (headers.firstValue("x-datadome").isPresent()
+                || headers.firstValue("x-dd-b").isPresent() || server.contains("datadome"));
+        boolean akamai = server.contains("akamai");
+        String protection = cloudflare ? "Cloudflare" : datadome ? "DataDome" : akamai ? "Akamai" : null;
+        String base = host + " a refusé la lecture";
+        if (captchaPage) {
+            return host + " a affiché une page de vérification anti-robot (captcha)"
+                    + (protection != null ? " (" + protection + ")" : "")
+                    + " au lieu de la fiche produit : le site bloque les serveurs automatiques. Saisis les infos à la main.";
+        }
+        switch (status) {
+            case 401:
+            case 403:
+                return base + " (HTTP " + status + ")" + (protection != null ? ", protection " + protection : "")
+                        + " : probablement une protection anti-robots qui bloque les serveurs automatiques. Saisis les infos à la main.";
+            case 404:
+            case 410:
+                return host + " : page introuvable (HTTP " + status + "), vérifie le lien.";
+            case 429:
+                return host + " limite le nombre de demandes (HTTP 429), réessaie dans quelques minutes.";
+            case 503:
+                return base + " (HTTP 503)" + (protection != null ? ", protection " + protection : "")
+                        + " : le site est indisponible ou bloque les serveurs automatiques (captcha). Saisis les infos à la main.";
+            default:
+                return status >= 500
+                        ? host + " a répondu par une erreur (HTTP " + status + "), réessaie plus tard."
+                        : base + " (HTTP " + status + ").";
         }
     }
 
