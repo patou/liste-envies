@@ -5,6 +5,38 @@
   }
 </h1>
 <mat-dialog-content class="example-form">
+  @if (isAddWhish) {
+    <div class="lien-produit layout-row">
+      <mat-form-field
+        class="col-12"
+        appearance="outline"
+        hintLabel="Colle le lien d'un produit (Amazon, boutique...) pour remplir la fiche automatiquement"
+      >
+        <mat-label>Coller un lien</mat-label>
+        <input
+          matInput
+          type="url"
+          name="lien-produit"
+          [(ngModel)]="lienProduit"
+          (keydown.enter)="lireLien()"
+          placeholder="https://..."
+        />
+        <button
+          matSuffix
+          mat-button
+          type="button"
+          class="lien-produit-lire"
+          [disabled]="!lienProduit.trim() || lectureLienEnCours()"
+          (click)="lireLien()"
+        >
+          {{ lectureLienEnCours() ? "Lecture..." : "Remplir" }}
+        </button>
+      </mat-form-field>
+    </div>
+    @if (messageLien()) {
+      <p class="lien-produit-message" role="status">{{ messageLien() }}</p>
+    }
+  }
   <mat-form-field
     class="col-12"
     appearance="outline"
