@@ -4,11 +4,27 @@ import { Observable } from "rxjs";
 import { WishComment, WishItem } from "../models/WishItem";
 import { WishList } from "../models/WishList";
 
+/** Informations produit lues sur la page d'un lien (l'image reste chez le site d'origine). */
+export interface ApercuLien {
+  url?: string;
+  title?: string;
+  description?: string;
+  price?: string;
+  currency?: string;
+  image?: string;
+  siteName?: string;
+}
+
 @Injectable()
 export class WishListApiService {
   private http = inject(HttpClient);
 
   private readonly basePath = "/api";
+
+  /** Lit le titre, le prix, l'image... d'une page produit pour préremplir une envie. */
+  apercuLien(url: string): Observable<ApercuLien> {
+    return this.http.post<ApercuLien>(`${this.basePath}/url-preview`, { url });
+  }
 
   listAll(): Observable<WishList[]> {
     return this.http.get<WishList[]>(`${this.basePath}/list/`);
