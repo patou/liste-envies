@@ -27,4 +27,23 @@ class UrlPreviewServiceTest {
         assertEquals(429, e.getStatus());
         UrlPreviewService.checkRateLimit("autre-" + user);
     }
+
+    @Test
+    void messageDeBlocagePrecis() {
+        String m403 = UrlPreviewService.refusalMessage("decathlon.fr", 403, null, false);
+        org.junit.jupiter.api.Assertions.assertTrue(m403.contains("decathlon.fr") && m403.contains("403") && m403.contains("anti-robots"), m403);
+        String captcha = UrlPreviewService.refusalMessage("amazon.fr", 200, null, true);
+        org.junit.jupiter.api.Assertions.assertTrue(captcha.contains("amazon.fr") && captcha.contains("captcha"), captcha);
+        org.junit.jupiter.api.Assertions.assertTrue(UrlPreviewService.refusalMessage("x.fr", 404, null, false).contains("introuvable"));
+        org.junit.jupiter.api.Assertions.assertTrue(UrlPreviewService.refusalMessage("x.fr", 429, null, false).contains("429"));
+        org.junit.jupiter.api.Assertions.assertTrue(UrlPreviewService.refusalMessage("x.fr", 500, null, false).contains("500"));
+    }
+
+    @Test
+    void amazonEstReduitAuProduit() throws Exception {
+        assertEquals("https://www.amazon.fr/dp/B0BXM22X99", UrlPreviewService.canonicalAmazon(
+                new java.net.URI("https://www.amazon.fr/Sony-WH-1000XM5/dp/B0BXM22X99/ref=sr_1_1?crid=ABC&tag=x")).toString());
+        assertEquals("https://example.com/dp/B0BXM22X99", UrlPreviewService.canonicalAmazon(
+                new java.net.URI("https://example.com/dp/B0BXM22X99")).toString());
+    }
 }
