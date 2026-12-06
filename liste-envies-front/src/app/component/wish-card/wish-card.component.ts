@@ -299,15 +299,15 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
 
   /** Couleur de la bulle : « prive » si le bénéficiaire ne peut pas lire, sinon « visible ». */
   couleurBulle(type?: string): "prive" | "visible" {
-    return type === "PRIVATE" ? "prive" : "visible";
+    return audienceCourante(type) === "PARTICIPANTS" ? "prive" : "visible";
   }
 
   /** Étiquette explicite de visibilité affichée dans la bulle. */
   etiquetteVisibilite(type?: string): { texte: string; icone: string } {
-    switch (type) {
-      case "PRIVATE":
+    switch (audienceCourante(type)) {
+      case "PARTICIPANTS":
         return { texte: "Juste les membres", icone: "lock" };
-      case "OWNER":
+      case "ALL":
         return { texte: "Membres et bénéficiaires", icone: "groups" };
       case "OWNERS":
         return { texte: "Juste les bénéficiaires", icone: "person" };

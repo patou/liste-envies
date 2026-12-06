@@ -144,8 +144,8 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
       canParticipate: true,
       canComment: true,
       comments: [
-        { id: "c1", text: "Entre nous", type: "PRIVATE", from: { name: "Léa", email: "l@x.fr" }, date: 1700000000000 },
-        { id: "c2", text: "Pour Marie aussi", type: "OWNER", from: { name: "Moi", email: "moi@x.fr" }, date: 1700000100000 },
+        { id: "c1", text: "Entre nous", type: "PARTICIPANTS", from: { name: "Léa", email: "l@x.fr" }, date: 1700000000000 },
+        { id: "c2", text: "Pour Marie aussi", type: "ALL", from: { name: "Moi", email: "moi@x.fr" }, date: 1700000100000 },
         { id: "c3", text: "Entre owners", type: "OWNERS", from: { name: "Marie", email: "m@x.fr" }, date: 1700000200000 }
       ]
     });
@@ -184,8 +184,8 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
       canParticipate: true,
       canComment: true,
       comments: [
-        { id: "legacy-1", text: "Ancien", type: "OWNER", from: { name: "Léa", email: "l@x.fr" }, date: 1700000000000 },
-        { id: "c2", text: "Le mien", type: "PRIVATE", from: { name: "Moi", email: "moi@x.fr" }, date: 1700000100000 }
+        { id: "legacy-1", text: "Ancien", type: "ALL", from: { name: "Léa", email: "l@x.fr" }, date: 1700000000000 },
+        { id: "c2", text: "Le mien", type: "PARTICIPANTS", from: { name: "Moi", email: "moi@x.fr" }, date: 1700000100000 }
       ]
     });
     await ouvrirCommentaires();
