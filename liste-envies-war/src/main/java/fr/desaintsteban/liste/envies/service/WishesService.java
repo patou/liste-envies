@@ -9,6 +9,7 @@ import com.googlecode.objectify.Work;
 import com.googlecode.objectify.cmd.Saver;
 import fr.desaintsteban.liste.envies.dto.CommentDto;
 import fr.desaintsteban.liste.envies.dto.WishDto;
+import fr.desaintsteban.liste.envies.enums.CommentType;
 import fr.desaintsteban.liste.envies.enums.NotificationType;
 import fr.desaintsteban.liste.envies.enums.SharingPrivacyType;
 import fr.desaintsteban.liste.envies.enums.WishState;
@@ -189,10 +190,14 @@ public final class WishesService {
         Objectify ofy = OfyService.ofy();
         final Key<WishList> parent = Key.create(WishList.class, name);
         final WishList wishList = ofy.load().key(parent).safe();
-        if (!wishList.containsOwner(user.getEmail()) &&
-                (wishList.getPrivacy() != SharingPrivacyType.PRIVATE
-                        || wishList.getPrivacy() == SharingPrivacyType.PRIVATE
-                                && wishList.containsUser(user.getEmail()))) {
+        final boolean isOwner = wishList.containsOwner(user.getEmail());
+        if (isOwner || wishList.getPrivacy() != SharingPrivacyType.PRIVATE
+                || wishList.containsUser(user.getEmail())) {
+            // Un bénéficiaire ne peut que répondre : sa réponse est visible par les bénéficiaires et les membres.
+            // Un participant choisit : commentaire caché des bénéficiaires (défaut) ou visible par eux.
+            final CommentType type = isOwner || comment.getType() == CommentType.OWNER
+                    ? CommentType.OWNER
+                    : CommentType.PRIVATE;
             return OfyService.ofy().transact(() -> {
                 Objectify ofy1 = OfyService.ofy();
                 Wish saved = ofy1.load().key(Key.create(parent, Wish.class, itemId)).now();
@@ -200,10 +205,13 @@ public final class WishesService {
 
                 Comment commentToAdd = Comment.fromDto(comment, true);
                 commentToAdd.setFrom(new Person(user, true));
+                commentToAdd.setType(type);
                 saved.addComment(commentToAdd);
                 saver.entity(saved);
 
-                NotificationsService.notify(NotificationType.ADD_NOTE, user, wishList, true, comment.getText(), itemId);
+                // Un commentaire caché des bénéficiaires ne les notifie pas.
+                NotificationsService.notify(NotificationType.ADD_NOTE, user, wishList, type == CommentType.PRIVATE,
+                        comment.getText(), itemId);
 
                 return WishRules.applyRules(user, wishList, saved);
             });

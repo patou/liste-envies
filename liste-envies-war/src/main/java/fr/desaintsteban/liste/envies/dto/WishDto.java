@@ -33,6 +33,8 @@ public class WishDto {
     private boolean allreadyGiven;
     private Boolean canEdit;
     private Boolean canParticipate;
+
+    private Boolean canComment;
     private Boolean canSuggest;
 
     private List<CommentDto> comments;
@@ -220,6 +222,14 @@ public class WishDto {
 
     public void setUserGiven(Boolean userGiven) {
         this.userGiven = userGiven;
+    }
+
+    public Boolean getCanComment() {
+        return canComment;
+    }
+
+    public void setCanComment(Boolean canComment) {
+        this.canComment = canComment;
     }
 
     public Boolean getCanParticipate() {

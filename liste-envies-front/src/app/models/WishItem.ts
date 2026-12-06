@@ -21,6 +21,7 @@
   allreadyGiven?: boolean;
   canEdit?: boolean;
   canParticipate?: boolean;
+  canComment?: boolean;
   canSuggest?: boolean;
   comments?: WishComment[] | null;
   rating?: number;

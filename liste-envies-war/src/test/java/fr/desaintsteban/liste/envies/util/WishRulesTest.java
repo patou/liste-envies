@@ -40,6 +40,24 @@ public class WishRulesTest {
 
 
     @Test
+    public void cleanWishBeneficiaireVoitCommentairesDestinesMemeEnAnonyme() {
+        WishDto wish = createDefaultWish();
+
+        WishDto cleaned = WishRules.cleanWish(wish, WishOptionType.ANONYMOUS, true);
+
+        assertThat(extractProperty("text").from(cleaned.getComments())).hasSize(2).contains("Public", "Owner");
+    }
+
+    @Test
+    public void cleanWishBeneficiaireNeVoitJamaisLesCommentairesCaches() {
+        WishDto wish = createDefaultWish();
+
+        WishDto cleaned = WishRules.cleanWish(wish, WishOptionType.ALL_SUGGEST, true);
+
+        assertThat(extractProperty("text").from(cleaned.getComments())).hasSize(2).contains("Public", "Owner");
+    }
+
+    @Test
     public void cleanWishAll() {
         WishDto wish = createDefaultWish();
 

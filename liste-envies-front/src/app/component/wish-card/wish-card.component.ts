@@ -46,6 +46,7 @@ import {
   MatButton
 } from "@angular/material/button";
 import { MatIcon } from "@angular/material/icon";
+import { MatCheckbox } from "@angular/material/checkbox";
 import { MatTooltip } from "@angular/material/tooltip";
 import { MatMenuTrigger, MatMenu, MatMenuItem } from "@angular/material/menu";
 import { AvatarComponent } from "../../shared/avatar/avatar.component";
@@ -122,6 +123,7 @@ import { emojiSupporte } from "../../shared/wish-emoji/emoji-support";
     MatExpansionPanelTitle,
     MatBadge,
     MatExpansionPanelContent,
+    MatCheckbox,
     MatExpansionPanelActionRow,
     MatFormField,
     MatLabel,
@@ -209,6 +211,22 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
     ["link", "image", "video"] // link and image, video
   ];
   public commentExpanded: boolean = false;
+  /** Commentaire destiné aussi aux bénéficiaires de la liste (caché par défaut, pour garder la surprise). */
+  public visibleParBeneficiaires: boolean = false;
+
+  /** Un bénéficiaire ne peut que répondre : il ne participe pas, mais peut commenter. */
+  reponseBeneficiaire(wish: WishItem = this.wishItem()): boolean {
+    return wish.canComment === true && !wish.canParticipate;
+  }
+
+  /** Participants : toujours. Bénéficiaire : seulement s'il y a un commentaire auquel répondre. */
+  commentairesAffiches(): boolean {
+    const wish = this.wishItem();
+    return (
+      !!wish.canParticipate ||
+      (this.reponseBeneficiaire() && !!wish.comments && wish.comments.length > 0)
+    );
+  }
   public isActive$: Observable<boolean>;
 
   ngOnInit() {
@@ -277,12 +295,18 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   sendComment(value: string, wishItem: WishItem) {
+    const type =
+      this.reponseBeneficiaire(wishItem) || this.visibleParBeneficiaires
+        ? "OWNER"
+        : "PRIVATE";
     this.addComment = "";
+    this.visibleParBeneficiaires = false;
     this.wishService.comment(
       wishItem.listId,
       wishItem.id,
       {
-        text: value
+        text: value,
+        type
       },
       wishItem
     );

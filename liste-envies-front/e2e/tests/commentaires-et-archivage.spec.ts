@@ -7,8 +7,11 @@ async function deplierCommentaires(page: Page) {
 }
 
 /** Ajoute un commentaire sur la première envie affichée. */
-async function ajouterCommentaire(page: Page, texte: string) {
+async function ajouterCommentaire(page: Page, texte: string, visibleBeneficiaires = false) {
   await page.locator("mat-expansion-panel.comments").first().click();
+  if (visibleBeneficiaires) {
+    await page.locator("mat-checkbox.comment-visible-owner").first().click();
+  }
   const envoi = page.waitForResponse(
     r => r.request().method() === "POST" && r.url().includes("/addComment")
   );
@@ -61,6 +64,53 @@ test("un commentaire est visible entre proches mais pas du propriétaire", async
   await pageProprio.goto(`/${nom}/toOffer`);
   await expect(pageProprio.getByText(commentaire)).toHaveCount(0);
   await pageProprio.screenshot({ path: "e2e/.run/shots/commentaire-cache-proprietaire.png" });
+
+  await ctxProprio.close();
+  await ctxA.close();
+  await ctxB.close();
+});
+
+// Un commentaire peut être rendu visible des bénéficiaires, qui peuvent alors répondre ;
+// la réponse est visible des bénéficiaires et des membres.
+test("un commentaire visible des bénéficiaires reçoit une réponse vue par les membres", async ({ browser, request }) => {
+  const id = unique();
+  const envie = `Lampe ${id}`;
+  const question = `Quelle taille de lampe ? ${id}`;
+  const reponse = `Plutôt petite ${id}`;
+  const proprio = await creerCompte(request, "Proprietaire E2E");
+  const procheA = await creerCompte(request, `Proche A ${id}`);
+  const procheB = await creerCompte(request, `Proche B ${id}`);
+
+  const ctxProprio = await browser.newContext({ locale: "fr-FR" });
+  const pageProprio = await ctxProprio.newPage();
+  await seConnecter(pageProprio, proprio);
+  const nom = await creerListe(pageProprio, `Liste reponses ${id}`, "Limité / Privé");
+  await partagerAvec(pageProprio, nom, procheA.email);
+  await partagerAvec(pageProprio, nom, procheB.email);
+  await ajouterEnvie(pageProprio, envie, "30");
+
+  // Le proche A pose une question visible des bénéficiaires.
+  const ctxA = await browser.newContext({ locale: "fr-FR" });
+  const pageA = await ctxA.newPage();
+  await seConnecter(pageA, procheA);
+  await pageA.goto(`/${nom}/toOffer`);
+  await ajouterCommentaire(pageA, question, true);
+
+  // Le propriétaire la voit et répond.
+  await pageProprio.goto(`/${nom}/toOffer`);
+  await deplierCommentaires(pageProprio);
+  await expect(pageProprio.locator(".comment_text").getByText(question)).toBeVisible();
+  await ajouterCommentaire(pageProprio, reponse);
+
+  // Le proche B voit la question et la réponse.
+  const ctxB = await browser.newContext({ locale: "fr-FR" });
+  const pageB = await ctxB.newPage();
+  await seConnecter(pageB, procheB);
+  await pageB.goto(`/${nom}/toOffer`);
+  await deplierCommentaires(pageB);
+  await expect(pageB.locator(".comment_text").getByText(question)).toBeVisible();
+  await expect(pageB.locator(".comment_text").getByText(reponse)).toBeVisible();
+  await pageB.screenshot({ path: "e2e/.run/shots/commentaire-reponse-beneficiaire.png" });
 
   await ctxProprio.close();
   await ctxA.close();

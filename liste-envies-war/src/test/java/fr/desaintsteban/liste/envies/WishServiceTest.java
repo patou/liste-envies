@@ -11,6 +11,7 @@ import com.googlecode.objectify.ObjectifyService;
 import fr.desaintsteban.liste.envies.dto.PersonDto;
 import fr.desaintsteban.liste.envies.dto.WishDto;
 import fr.desaintsteban.liste.envies.dto.CommentDto;
+import fr.desaintsteban.liste.envies.enums.CommentType;
 import fr.desaintsteban.liste.envies.enums.WishState;
 import fr.desaintsteban.liste.envies.model.AppUser;
 import fr.desaintsteban.liste.envies.model.Wish;
@@ -191,6 +192,39 @@ public class WishServiceTest {
         assertThat(dto.getComments()).extracting("from.email").contains("patrice@desaintsteban.fr",
                 "clemence@desaintsteban.fr");
         assertThat(dto.getComments()).extracting("text").contains("Commentaire", "Commentaire2");
+    }
+
+    @Test
+    public void testCommentVisibleDesBeneficiairesEtReponse() throws Exception {
+        WishDto init = new WishDto();
+        init.setLabel("Commentaires");
+        WishDto saved = WishesService.createOrUpdate(emmanuel, "liste-emmanuel", new Wish(init));
+
+        CommentDto cache = new CommentDto();
+        cache.setText("Cache des beneficiaires");
+        CommentDto visible = new CommentDto();
+        visible.setText("Visible des beneficiaires");
+        visible.setType(CommentType.OWNER);
+        CommentDto reponse = new CommentDto();
+        reponse.setText("Reponse du beneficiaire");
+        reponse.setType(CommentType.PRIVATE); // ignore : la reponse d'un beneficiaire est toujours visible de la liste
+
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", cache);
+        WishesService.addComment(patrice, saved.getId(), "liste-emmanuel", visible);
+
+        // Le beneficiaire ne voit que le commentaire qui lui est destine.
+        WishDto vuParProprietaire = WishesService.get(emmanuel, "liste-emmanuel", saved.getId());
+        assertThat(vuParProprietaire.getComments()).extracting("text").containsExactly("Visible des beneficiaires");
+
+        // Il peut repondre ; la reponse est visible des membres, le commentaire cache le reste.
+        WishesService.addComment(emmanuel, saved.getId(), "liste-emmanuel", reponse);
+        WishDto vuParMembre = WishesService.get(clemence, "liste-emmanuel", saved.getId());
+        assertThat(vuParMembre.getComments()).extracting("text")
+                .containsExactly("Cache des beneficiaires", "Visible des beneficiaires", "Reponse du beneficiaire");
+        assertThat(vuParMembre.getComments().get(2).getType()).isEqualTo(CommentType.OWNER);
+        WishDto vuParProprietaire2 = WishesService.get(emmanuel, "liste-emmanuel", saved.getId());
+        assertThat(vuParProprietaire2.getComments()).extracting("text")
+                .containsExactly("Visible des beneficiaires", "Reponse du beneficiaire");
     }
 
     @Test
