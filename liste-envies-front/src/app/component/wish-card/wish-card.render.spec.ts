@@ -305,18 +305,33 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
     // par défaut « juste les membres » : pas d'avertissement, icône cadenas
     expect(avertissement()).toBeNull();
     expect(icone()).toBe("lock");
+    const info = () => root().querySelector("[data-testid=info-prive]") as HTMLElement | null;
+    expect(info()!.textContent).toContain("visible uniquement des membres de la liste");
+    expect(info()!.textContent).toContain("pas des bénéficiaires");
+    expect(info()!.querySelector("mat-icon")!.textContent!.trim()).toBe("lock");
+    expect(root().querySelector("mat-hint")).toBeNull();
     // membres et bénéficiaires : avertissement + icône groups
     cmp.audienceCommentaire = "ALL";
     maj();
     expect(avertissement()).not.toBeNull();
     expect(avertissement()!.textContent).toContain("les bénéficiaires de la liste verront ce commentaire");
     expect(avertissement()!.getAttribute("role")).toBe("alert");
+    expect(avertissement()!.textContent).toContain("les membres et les bénéficiaires");
+    expect(info()).toBeNull();
     expect(icone()).toBe("groups");
     // juste les bénéficiaires et juste ceux qui offrent : pas d'avertissement
     cmp.audienceCommentaire = "OWNERS";
     maj();
     expect(avertissement()).toBeNull();
+    expect(info()).toBeNull();
     expect(icone()).toBe("person");
+    cmp.audienceCommentaire = null;
+    cmp.reply({ id: "p0", text: "Idée", type: "OFFERS" } as any);
+    maj();
+    expect(avertissement()).toBeNull();
+    expect(info()!.textContent).toContain("ceux qui offrent");
+    cmp.cancelReply();
+    maj();
     // une réponse à un commentaire visible des bénéficiaires avertit aussi, avec l'icône du parent
     cmp.audienceCommentaire = null;
     cmp.reply({ id: "p1", text: "Salut", type: "ALL" } as any);
@@ -329,6 +344,7 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
     await show({ ...base, canComment: true, canParticipate: false, comments: [] });
     await ouvrirCommentaires();
     expect(root().querySelector("[data-testid=avertissement-beneficiaires]")).toBeNull();
+    expect(root().querySelector("[data-testid=info-prive]")).toBeNull();
     expect(root().querySelector("[data-testid=audience-icone]")!.textContent!.trim()).toBe("groups");
   });
 

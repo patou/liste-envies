@@ -597,6 +597,27 @@
         }
       }
 
+      /* Information : le commentaire reste caché des bénéficiaires (vert, texte foncé, contraste AA). */
+      .comment-info-prive {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 10px 16px 0;
+        padding: 8px 12px;
+        border: 1px solid #2e7d32;
+        border-left-width: 5px;
+        border-radius: 6px;
+        background: #e3f4e4;
+        color: #12381a;
+        font-size: 13px;
+        text-align: left;
+
+        mat-icon {
+          flex-shrink: 0;
+          color: #2e7d32;
+        }
+      }
+
       mat-form-field {
         width: 100%;
         textarea {

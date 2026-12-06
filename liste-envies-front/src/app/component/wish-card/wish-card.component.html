@@ -331,7 +331,7 @@
                   matPrefix
                   class="comment-audience-icone"
                   data-testid="audience-icone"
-                  [matTooltip]="libelleChoix(audienceEnCours())"
+                  [matTooltip]="aideCommentaire()"
                   >{{ etiquetteVisibilite(audienceEnCours()).icone }}</mat-icon
                 >
                 <app-html-editor
@@ -352,14 +352,16 @@
                     >add_comment
                   </mat-icon>
                 </button>
-                <mat-hint>{{ aideCommentaire() }}</mat-hint>
               </mat-form-field>
               @if (avertirBeneficiaires()) {
                 <div class="comment-avertissement" role="alert" data-testid="avertissement-beneficiaires">
                   <mat-icon aria-hidden="true">warning</mat-icon>
-                  <span>
-                    <b>Attention :</b> les bénéficiaires de la liste verront ce commentaire.
-                  </span>
+                  <span><b>Attention :</b> {{ aideCommentaire() }}</span>
+                </div>
+              } @else if (infoPrive()) {
+                <div class="comment-info-prive" role="status" data-testid="info-prive">
+                  <mat-icon aria-hidden="true">lock</mat-icon>
+                  <span>{{ aideCommentaire() }}</span>
                 </div>
               }
               @if (!replyingTo) {

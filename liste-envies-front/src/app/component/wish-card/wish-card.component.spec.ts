@@ -100,7 +100,7 @@ describe("WishCardComponent (logique de la carte d'envie, sans rendu)", () => {
   it("répondre : envoie replyTo et le type du parent, puis quitte le mode réponse", () => {
     cmp.audienceCommentaire = "ALL";
     cmp.reply({ id: "c1", text: "<p>Salut</p>", type: "OWNERS" });
-    expect(cmp.aideCommentaire()).toContain("mêmes personnes");
+    expect(cmp.aideCommentaire()).toContain("uniquement des bénéficiaires");
     cmp.sendComment("Re", wish);
     expect(wishService.comment).toHaveBeenCalledWith("noel", 7, { text: "Re", type: "OWNERS", replyTo: "c1" }, wish);
     expect(cmp.replyingTo).toBeNull();

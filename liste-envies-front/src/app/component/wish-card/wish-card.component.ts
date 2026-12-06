@@ -73,7 +73,6 @@ import {
   MatLabel,
   MatPrefix,
   MatSuffix,
-  MatHint
 } from "@angular/material/input";
 import { HtmlEditorComponent } from "../../shared/html-editor/html-editor.component";
 import { MomentModule } from "ngx-moment";
@@ -145,7 +144,6 @@ export function audienceCourante(type?: string | null): string | undefined {
     MatMiniFabButton,
     MatPrefix,
     MatSuffix,
-    MatHint,
     MatCardActions,
     MatButton,
     AsyncPipe,
@@ -311,20 +309,26 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
     return wish?.canComment === true && !wish?.canParticipate;
   }
 
-  /** Texte d'aide sous le champ de commentaire (sans espaces parasites au début). */
+  /** Les bénéficiaires ne verront pas ce commentaire : message d'info (vert, cadenas). Pas pour un bénéficiaire. */
+  infoPrive(): boolean {
+    if (this.reponseBeneficiaire()) return false;
+    const audience = this.audienceEnCours();
+    return audience === "PARTICIPANTS" || audience === "OFFERS";
+  }
+
+  /** Qui verra le commentaire : texte du message sous le champ et de l'infobulle de l'icône. */
   aideCommentaire(): string {
-    if (this.replyingTo) {
-      return "la réponse est visible des mêmes personnes que le commentaire";
-    }
-    switch (this.audienceChoisie()) {
+    switch (this.audienceEnCours()) {
       case "OWNERS":
-        return "seuls les bénéficiaires de la liste (et vous) verront ce commentaire";
+        return "visible uniquement des bénéficiaires de la liste (et de vous)";
       case "OFFERS":
-        return "seuls ceux qui offrent cette envie (et vous) verront ce commentaire, pas les bénéficiaires";
+        return "visible uniquement de ceux qui offrent cette envie (et de vous), donc pas des bénéficiaires";
       case "ALL":
         return "les membres et les bénéficiaires de la liste verront ce commentaire";
+      case "PUBLIC":
+        return "tout le monde, bénéficiaires compris, verra ce commentaire";
       default:
-        return "seuls les membres de la liste (et vous) verront ce commentaire, pas les bénéficiaires";
+        return "visible uniquement des membres de la liste (et de vous), donc pas des bénéficiaires";
     }
   }
 
