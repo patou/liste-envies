@@ -83,7 +83,7 @@ import {
 import { emojiComplement } from "../../shared/wish-emoji/emoji-complement";
 import { emojiSupporte } from "../../shared/wish-emoji/emoji-support";
 
-export type AudienceCommentaire = "PARTICIPANTS" | "ALL" | "OWNERS";
+export type AudienceCommentaire = "PARTICIPANTS" | "ALL" | "OWNERS" | "OFFERS";
 
 /** Anciens noms (PRIVATE, OWNER) d'un commentaire enregistré avant le renommage : PARTICIPANTS et ALL. */
 export function audienceCourante(type?: string | null): string | undefined {
@@ -260,13 +260,22 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
       { valeur: "ALL", libelle: "Les membres et les bénéficiaires" },
       { valeur: "OWNERS", libelle: "Juste les bénéficiaires" }
     ];
-    return this.reponseBeneficiaire() ? toutes.filter(a => a.valeur !== "PARTICIPANTS") : toutes;
+    if (this.reponseBeneficiaire()) return toutes.filter(a => a.valeur !== "PARTICIPANTS");
+    // « Juste ceux qui offrent » : seulement pour qui offre cette envie, jamais pour un bénéficiaire.
+    if (this.peutEcrireAuxOffrants()) toutes.push({ valeur: "OFFERS", libelle: "Juste ceux qui offrent" });
+    return toutes;
+  }
+
+  /** L'utilisateur a indiqué qu'il offre cette envie (et n'est pas bénéficiaire) : il peut écrire à ceux qui offrent. */
+  peutEcrireAuxOffrants(wish: WishItem = this.wishItem()): boolean {
+    return wish?.userGiven === true && !this.reponseBeneficiaire(wish);
   }
 
   /** Audience choisie, ou celle par défaut : membres seuls, ou membres et owners pour un bénéficiaire. */
   audienceChoisie(wish: WishItem = this.wishItem()): AudienceCommentaire {
     const choix = this.audienceCommentaire;
     if (this.reponseBeneficiaire(wish)) return choix === "OWNERS" ? "OWNERS" : "ALL";
+    if (choix === "OFFERS" && !this.peutEcrireAuxOffrants(wish)) return "PARTICIPANTS";
     return choix ?? "PARTICIPANTS";
   }
 
@@ -283,6 +292,8 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
     switch (this.audienceChoisie()) {
       case "OWNERS":
         return "seuls les bénéficiaires de la liste (et vous) verront ce commentaire";
+      case "OFFERS":
+        return "seuls ceux qui offrent cette envie (et vous) verront ce commentaire, pas les bénéficiaires";
       case "ALL":
         return "les membres et les bénéficiaires de la liste verront ce commentaire";
       default:
@@ -295,6 +306,8 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
     switch (audienceCourante(type)) {
       case "OWNERS":
         return "bénéficiaires";
+      case "OFFERS":
+        return "ceux qui offrent";
       case "ALL":
         return "membres et bénéficiaires";
       case "PARTICIPANTS":
