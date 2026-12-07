@@ -4,6 +4,7 @@ import {
   OnInit,
   OnDestroy,
   signal,
+  computed,
   inject,
   ChangeDetectionStrategy
 } from "@angular/core";
@@ -28,6 +29,7 @@ import {
 } from "@angular/material/input";
 import { FormsModule } from "@angular/forms";
 import { MatIcon } from "@angular/material/icon";
+import { LecturePageEtatComponent, EtatLecturePage } from "../../shared/lecture-page-etat/lecture-page-etat.component";
 import { MatSlideToggle } from "@angular/material/slide-toggle";
 import { RatingComponent } from "../../shared/rating/rating.component";
 import { HtmlEditorComponent } from "../../shared/html-editor/html-editor.component";
@@ -56,6 +58,7 @@ import { suggestionsEmoji, suggestionsEmojiRapides } from "../../shared/wish-emo
     MatIcon,
     MatSuffix,
     MatPrefix,
+    LecturePageEtatComponent,
     MatSlideToggle,
     RatingComponent,
     HtmlEditorComponent,
@@ -81,6 +84,14 @@ export class WishEditComponent implements OnInit, OnDestroy {
   public lienProduit = "";
   public readonly lectureLienEnCours = signal(false);
   public readonly messageLien = signal<string | null>(null);
+  /** Nature du message affiché sous l'encart (erreur de lecture ou peu d'informations). */
+  public readonly natureMessageLien = signal<"erreur" | "info" | null>(null);
+  /** État affiché par le composant partagé : chargement pendant la lecture, sinon erreur / information. */
+  public readonly etatLecture = computed<EtatLecturePage>(() =>
+    this.lectureLienEnCours() ? "chargement" : this.natureMessageLien()
+  );
+  /** Dernier lien lu automatiquement : le même lien n'est pas relu en boucle. */
+  private derniereUrlLue = "";
   private minuteurSuggestions: ReturnType<typeof setTimeout> | undefined;
   private versionSuggestions = 0;
 
@@ -151,12 +162,21 @@ export class WishEditComponent implements OnInit, OnDestroy {
     this.choisirEmoji(index === 0 ? null : emoji);
   }
 
+  /** Collage dans le champ : la valeur n'est dans le modèle qu'au tour suivant, on lit alors. */
+  lienColle() {
+    setTimeout(() => this.lireLien(true));
+  }
+
   /** Lit la page du lien et préremplit les champs encore vides (ce qui est déjà saisi n'est jamais écrasé). */
-  lireLien() {
+  lireLien(auto = false) {
     const url = (this.lienProduit ?? "").trim();
     if (!url || this.lectureLienEnCours()) return;
+    // Lecture automatique : seulement pour une adresse plausible, et jamais deux fois de suite pour le même lien.
+    if (auto && (url === this.derniereUrlLue || !/^\S+\.\S{2,}$/.test(url))) return;
+    this.derniereUrlLue = url;
     this.lectureLienEnCours.set(true);
     this.messageLien.set(null);
+    this.natureMessageLien.set(null);
     this.api.apercuLien(url).subscribe({
       next: apercu => {
         this.appliquerApercu(url, apercu);
@@ -168,6 +188,7 @@ export class WishEditComponent implements OnInit, OnDestroy {
         this.messageLien.set(
           (cause ?? "Impossible de lire ce lien.") + " Le lien est ajouté, complète le reste à la main."
         );
+        this.natureMessageLien.set("erreur");
         this.ajouterLien(url, undefined);
         this.lectureLienEnCours.set(false);
       }
@@ -187,6 +208,7 @@ export class WishEditComponent implements OnInit, OnDestroy {
     this.majSuggestions();
     if (!apercu.title && !apercu.price && !apercu.image) {
       this.messageLien.set("Peu d'informations trouvées sur cette page, complète à la main.");
+      this.natureMessageLien.set("info");
     }
   }
 

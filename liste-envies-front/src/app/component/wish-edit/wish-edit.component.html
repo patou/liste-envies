@@ -24,6 +24,8 @@
             aria-label="Lien du produit"
             [(ngModel)]="lienProduit"
             (keydown.enter)="lireLien()"
+            (paste)="lienColle()"
+            (change)="lireLien(true)"
             placeholder="https://..."
           />
         </mat-form-field>
@@ -38,9 +40,7 @@
         </button>
       </div>
     </section>
-    @if (messageLien()) {
-      <p class="lien-produit-message" role="status">{{ messageLien() }}</p>
-    }
+    <app-lecture-page-etat [etat]="etatLecture()" [message]="messageLien()" />
     <div class="lien-produit-ou" role="separator"><span>ou remplis la fiche à la main</span></div>
   }
   <mat-form-field
@@ -139,7 +139,12 @@
   </div>
   <div>
     <h5>Liens</h5>
-    <app-links-form [urls]="wishItem.urls" (onChange)="updatesLinks($event)" />
+    <app-links-form
+      [urls]="wishItem.urls"
+      [etatLecture]="etatLecture()"
+      [messageLecture]="messageLien()"
+      (onChange)="updatesLinks($event)"
+    />
   </div>
 
   <div></div>

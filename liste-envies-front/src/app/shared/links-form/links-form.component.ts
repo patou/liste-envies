@@ -16,6 +16,7 @@ import {
   MatChipRemove
 } from "@angular/material/chips";
 import { MatTooltip } from "@angular/material/tooltip";
+import { LecturePageEtatComponent, EtatLecturePage } from "../lecture-page-etat/lecture-page-etat.component";
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -34,11 +35,16 @@ import { MatTooltip } from "@angular/material/tooltip";
     MatChipListbox,
     MatChipOption,
     MatTooltip,
-    MatChipRemove
+    MatChipRemove,
+    LecturePageEtatComponent
   ]
 })
 export class LinksFormComponent implements OnInit {
   public readonly urls = input<UrlsEntity[]>(undefined);
+
+  /** Rendu du chargement / de l'erreur de lecture d'une page, fourni par le parent (même composant et mêmes textes que l'encart). */
+  public readonly etatLecture = input<EtatLecturePage>(null);
+  public readonly messageLecture = input<string | null>(null);
 
   public readonly newUrls = signal<UrlsEntity[]>([]);
 

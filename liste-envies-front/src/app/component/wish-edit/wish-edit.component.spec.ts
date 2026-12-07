@@ -229,6 +229,61 @@ describe("WishEditComponent (ajout et édition d'une envie, rendu et interaction
       expect(f.componentInstance.messageLien()).toContain("complète le reste à la main");
     });
 
+    it("lecture automatique à la sortie du champ, sans cliquer, et pas relue pour le même lien", async () => {
+      api.apercuLien.mockReset();
+      api.apercuLien.mockReturnValue(throwError(() => new Error("422")));
+      const f = await render(null);
+      const input = f.nativeElement.querySelector('input[name="lien-produit"]') as HTMLInputElement;
+      input.value = "https://a.example.com/p";
+      input.dispatchEvent(new Event("input"));
+      input.dispatchEvent(new Event("change"));
+      await f.whenStable();
+      f.detectChanges();
+      expect(api.apercuLien).toHaveBeenCalledTimes(1);
+      // même lien (champ conservé après l'erreur) : ni sortie du champ ni collage ne relancent la lecture
+      input.dispatchEvent(new Event("change"));
+      f.componentInstance.lienColle();
+      await new Promise(r => setTimeout(r));
+      expect(api.apercuLien).toHaveBeenCalledTimes(1);
+      // le bouton reste utilisable
+      byText(f, "Remplir").click();
+      expect(api.apercuLien).toHaveBeenCalledTimes(2);
+    });
+
+    it("lecture automatique au collage ; un texte qui n'est pas une adresse n'est pas lu", async () => {
+      api.apercuLien.mockReset();
+      api.apercuLien.mockReturnValue(of({ title: "Vélo" }));
+      const f = await render(null);
+      const input = f.nativeElement.querySelector('input[name="lien-produit"]') as HTMLInputElement;
+      input.value = "vélo";
+      input.dispatchEvent(new Event("input"));
+      input.dispatchEvent(new Event("change"));
+      expect(api.apercuLien).not.toHaveBeenCalled();
+      input.value = "https://b.example.com/p";
+      input.dispatchEvent(new Event("input"));
+      input.dispatchEvent(new Event("paste"));
+      await new Promise(r => setTimeout(r));
+      await f.whenStable();
+      expect(api.apercuLien).toHaveBeenCalledWith("https://b.example.com/p");
+      expect(f.componentInstance.wishItem.label).toBe("Vélo");
+    });
+
+    it("chargement et erreur : même composant et mêmes textes dans l'encart et dans la section Liens", async () => {
+      api.apercuLien.mockReset();
+      api.apercuLien.mockReturnValue(throwError(() => ({ error: { message: "Site illisible." } })));
+      const f = await render(null);
+      f.componentInstance.lectureLienEnCours.set(true);
+      f.detectChanges();
+      const etats = f.nativeElement.querySelectorAll("app-lecture-page-etat");
+      expect(etats).toHaveLength(2);
+      etats.forEach((e: Element) => expect(e.textContent).toContain("Lecture de la page"));
+      f.componentInstance.lectureLienEnCours.set(false);
+      await saisirLien(f, "https://a.example.com/p");
+      const erreurs = Array.from(f.nativeElement.querySelectorAll("app-lecture-page-etat")).map((e: any) => e.textContent.trim());
+      expect(erreurs[0]).toContain("Site illisible. Le lien est ajouté");
+      expect(erreurs[1]).toBe(erreurs[0]);
+    });
+
     it("devise sans prix : pas de « undefined € », titre nettoyé des espaces", async () => {
       api.apercuLien.mockReturnValue(of({ title: "  Casque  ", currency: "EUR" }));
       const f = await render(null);
