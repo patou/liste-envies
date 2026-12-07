@@ -8,12 +8,14 @@ describe("PushNotificationsService", () => {
   let service: PushNotificationsService;
   let http: HttpTestingController;
   let stock: string | null;
+  let vue: boolean;
   let permission: NotificationPermission;
   let navigateur: NavigateurPush;
   const base = "/api/utilisateur/camille@exemple.fr/notifications/push-token";
 
   beforeEach(() => {
     stock = null;
+    vue = false;
     permission = "default";
     navigateur = {
       vapidKey: "cle-publique",
@@ -23,6 +25,8 @@ describe("PushNotificationsService", () => {
       obtenirJeton: async () => "jeton-1",
       supprimerJeton: async () => {},
       lire: () => stock,
+      invitationVue: () => vue,
+      marquerInvitationVue: () => (vue = true),
       ecrire: j => (stock = j)
     };
     TestBed.resetTestingModule();
@@ -102,5 +106,40 @@ describe("PushNotificationsService", () => {
     await p;
     expect(service.etat()).toBe("inactif");
     expect(stock).toBeNull();
+  });
+
+  it("propose une seule fois l'activation à la première visite", async () => {
+    await service.preparerInvitation();
+    expect(service.invitation()).toBe(true);
+    service.refuserInvitation();
+    expect(service.invitation()).toBe(false);
+    await service.preparerInvitation();
+    expect(service.invitation()).toBe(false);
+  });
+
+  it("ne propose rien si c'est bloqué, déjà actif ou indisponible", async () => {
+    permission = "denied";
+    await service.preparerInvitation();
+    expect(service.invitation()).toBe(false);
+    permission = "granted";
+    stock = "jeton-1";
+    await service.preparerInvitation();
+    expect(service.invitation()).toBe(false);
+    navigateur.vapidKey = "";
+    stock = null;
+    await service.preparerInvitation();
+    expect(service.invitation()).toBe(false);
+  });
+
+  it("« Activer » mémorise la réponse et demande la permission au clic", async () => {
+    permission = "granted";
+    await service.preparerInvitation();
+    const p = service.accepterInvitation("camille@exemple.fr");
+    expect(vue).toBe(true);
+    expect(service.invitation()).toBe(false);
+    await new Promise(r => setTimeout(r));
+    http.expectOne(base).flush(null);
+    await p;
+    expect(service.etat()).toBe("actif");
   });
 });

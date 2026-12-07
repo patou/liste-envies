@@ -6,6 +6,7 @@ import { UserAPIService } from "./user-api.service";
 export type EtatPush = "indisponible" | "refuse" | "inactif" | "actif" | "en-cours";
 
 const CLE_JETON = "push-token";
+const CLE_INVITATION = "push-invitation-vue";
 
 /** Accès au navigateur, séparé pour pouvoir le remplacer dans les tests. */
 export interface NavigateurPush {
@@ -17,6 +18,8 @@ export interface NavigateurPush {
   supprimerJeton: () => Promise<void>;
   lire: () => string | null;
   ecrire: (jeton: string | null) => void;
+  invitationVue: () => boolean;
+  marquerInvitationVue: () => void;
 }
 
 /** Implémentation réelle : service worker + Firebase Cloud Messaging. */
@@ -47,7 +50,9 @@ export function navigateurReel(): NavigateurPush {
       if (getApps().length) await deleteToken(getMessaging(getApp()));
     },
     lire: () => localStorage.getItem(CLE_JETON),
-    ecrire: j => (j ? localStorage.setItem(CLE_JETON, j) : localStorage.removeItem(CLE_JETON))
+    ecrire: j => (j ? localStorage.setItem(CLE_JETON, j) : localStorage.removeItem(CLE_JETON)),
+    invitationVue: () => localStorage.getItem(CLE_INVITATION) === "1",
+    marquerInvitationVue: () => localStorage.setItem(CLE_INVITATION, "1")
   };
 }
 
@@ -61,6 +66,34 @@ export class PushNotificationsService {
   navigateur: NavigateurPush = navigateurReel();
 
   readonly etat = signal<EtatPush>("indisponible");
+  /** Invite de première visite affichée ou non. */
+  readonly invitation = signal(false);
+
+  /**
+   * Propose une seule fois d'activer les notifications : seulement si c'est possible, pas déjà actif, pas bloqué
+   * par le navigateur et pas déjà proposé (réponse mémorisée sur cet appareil).
+   */
+  async preparerInvitation(): Promise<void> {
+    await this.initialiser();
+    this.invitation.set(this.etat() === "inactif" && !this.navigateur.invitationVue());
+  }
+
+  /** « Plus tard » : on ne reproposera pas à chaque visite. */
+  refuserInvitation(): void {
+    this.navigateur.marquerInvitationVue();
+    this.invitation.set(false);
+  }
+
+  /** « Activer » : la permission du navigateur est demandée ici, au clic. */
+  async accepterInvitation(email: string): Promise<void> {
+    this.navigateur.marquerInvitationVue();
+    this.invitation.set(false);
+    try {
+      await this.activer(email);
+    } catch {
+      /* l'utilisateur pourra réessayer depuis « Mes notifications » */
+    }
+  }
 
   async initialiser(): Promise<void> {
     const n = this.navigateur;
