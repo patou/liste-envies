@@ -83,7 +83,7 @@ public class UrlPreviewService {
         }
         URI uri;
         try {
-            uri = new URI(rawUrl.trim());
+            uri = new URI(avecSchema(nettoyer(rawUrl)));
         } catch (Exception e) {
             throw new PreviewException(400, "Lien invalide");
         }
@@ -193,6 +193,23 @@ public class UrlPreviewService {
                 return;
             }
         }
+    }
+
+    /** Lien collé depuis une page web : entités HTML (&amp;) décodées, espaces et chevrons retirés. */
+    static String nettoyer(String raw) {
+        String s = raw.trim();
+        if (s.startsWith("<") && s.endsWith(">")) {
+            s = s.substring(1, s.length() - 1).trim();
+        }
+        return s.replace("&amp;", "&");
+    }
+
+    /** Lien sans http(s):// (ex. amazon.fr/dp/...) : on suppose https. */
+    static String avecSchema(String s) {
+        if (!s.contains("://") && s.matches("(?i)^[a-z0-9][a-z0-9.-]*\\.[a-z]{2,}(?:[/?#:].*)?$")) {
+            return "https://" + s;
+        }
+        return s;
     }
 
     /** Amazon : lien réduit à /dp/ASIN (sans suivi ni paramètres), plus court et mieux accepté. */
