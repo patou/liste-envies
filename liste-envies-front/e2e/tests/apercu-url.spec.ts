@@ -23,8 +23,8 @@ test("coller un lien remplit le formulaire, image et lien compris, sans doublon 
 
   await page.locator("button[mat-fab]").click();
   const edition = page.getByRole("dialog");
-  await edition.getByLabel("Coller un lien").fill(`https://boutique.example.test/produit-${id}`);
-  await edition.getByRole("button", { name: "Remplir" }).click();
+  await edition.getByLabel("Lien du produit").fill(`https://boutique.example.test/produit-${id}`);
+  await edition.getByRole("button", { name: "Remplir la fiche" }).click();
 
   // Avant validation : image et lien visibles dans leurs sections
   await expect(edition.getByLabel("Titre")).toHaveValue(`Set de couverts ${id}`);

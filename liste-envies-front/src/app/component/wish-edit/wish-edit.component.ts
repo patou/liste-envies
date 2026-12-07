@@ -23,7 +23,8 @@ import {
   MatLabel,
   MatInput,
   MatHint,
-  MatSuffix
+  MatSuffix,
+  MatPrefix
 } from "@angular/material/input";
 import { FormsModule } from "@angular/forms";
 import { MatIcon } from "@angular/material/icon";
@@ -54,6 +55,7 @@ import { suggestionsEmoji, suggestionsEmojiRapides } from "../../shared/wish-emo
     MatHint,
     MatIcon,
     MatSuffix,
+    MatPrefix,
     MatSlideToggle,
     RatingComponent,
     HtmlEditorComponent,

@@ -237,6 +237,21 @@ describe("WishEditComponent (ajout et édition d'une envie, rendu et interaction
       expect(f.componentInstance.wishItem.price).toBe("");
     });
 
+    it("encart « Gagner du temps » à l'ajout : bouton « Remplir la fiche », séparateur, pas d'Annuler", async () => {
+      const f = await render(null);
+      const txt = f.nativeElement.textContent;
+      expect(txt).toContain("Gagner du temps : remplir depuis un lien");
+      expect(txt).toContain("ou remplis la fiche à la main");
+      expect(byText(f, "Remplir la fiche")).toBeTruthy();
+      expect(f.nativeElement.querySelector(".lien-produit")!.textContent).not.toContain("Annuler");
+    });
+
+    it("pas d'encart ni de séparateur en édition", async () => {
+      const f = await render({ id: 4, label: "Vélo" });
+      expect(f.nativeElement.querySelector(".lien-produit")).toBeNull();
+      expect(f.nativeElement.textContent).not.toContain("ou remplis la fiche à la main");
+    });
+
     it("pas de champ lien en édition", async () => {
       const f = await render({ id: 4, label: "Vélo" });
       expect(f.nativeElement.querySelector('input[name="lien-produit"]')).toBeNull();
