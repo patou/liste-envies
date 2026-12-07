@@ -23,6 +23,7 @@ l'API transactionnelle de **Brevo** (`POST https://api.brevo.com/v3/smtp/email`)
 | `DIGEST_MAIL_FROM_NAME` | nom affiché pour Brevo (facultatif, « Liste de mes envies ») |
 | `DIGEST_SECRET` | secret long et aléatoire qui signe les liens de désinscription |
 | `APP_BASE_URL` | URL publique de l'application (liens du mail) |
+| `DIGEST_TEST_RECIPIENTS` | mode test (facultatif) : adresses autorisées, séparées par virgule, point-virgule ou espace. Si définie, seuls ces comptes reçoivent le récapitulatif ; les autres ne reçoivent rien et ne sont pas marqués comme servis. Absente ou vide : tout le monde (production). |
 
 Il faut au moins `DIGEST_MAIL_FROM` ou `BREVO_API_KEY`, plus `DIGEST_SECRET` et `APP_BASE_URL`, sinon le servlet
 n'envoie rien. Le service Mail d'App Engine sur java25 demande `<app-engine-apis>true</app-engine-apis>` dans

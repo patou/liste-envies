@@ -36,7 +36,7 @@ public class DigestServlet extends HttpServlet {
             return;
         }
         String base = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
-        DigestService.Result result = DigestService.runAll(new Date(), sender, base, secret);
+        DigestService.Result result = DigestService.runAll(new Date(), sender, base, secret, DigestService.testRecipients(System.getenv("DIGEST_TEST_RECIPIENTS")));
         LOGGER.info("Récapitulatif : " + result);
         resp.setContentType("text/plain;charset=utf-8");
         resp.getWriter().println(result);
