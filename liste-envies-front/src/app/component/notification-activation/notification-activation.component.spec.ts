@@ -59,12 +59,14 @@ describe("NotificationActivationComponent (volet notifications)", () => {
     expect(q("activation-mail-bouton")).not.toBeNull();
   });
 
-  it("tout est activé : rien ne s'affiche", async () => {
+  it("tout est activé : seulement le lien vers « Mes notifications »", async () => {
     permission = "granted";
     await monter("DAILY", "granted");
     push.etat.set("actif");
     fixture.detectChanges();
-    expect(q("notification-activation")).toBeNull();
+    expect(q("activation-push-bouton")).toBeNull();
+    expect(q("activation-mail-bouton")).toBeNull();
+    expect(q("activation-gerer")).not.toBeNull();
   });
 
   it("navigateur bloqué : texte sans bouton", async () => {
@@ -72,6 +74,12 @@ describe("NotificationActivationComponent (volet notifications)", () => {
     expect(q("activation-push-bloque")).not.toBeNull();
     expect(q("activation-push-bouton")).toBeNull();
     expect(q("activation-mail")).toBeNull();
+    expect(q("activation-gerer")).not.toBeNull();
+  });
+
+  it("boutons présents : pas de lien de gestion", async () => {
+    await monter("NEVER");
+    expect(q("activation-gerer")).toBeNull();
   });
 
   it("« Réactiver le mail » repasse le récapitulatif en quotidien", async () => {

@@ -33,7 +33,6 @@ import { AsyncPipe, DatePipe } from "@angular/common";
 import { StripTagsPipe } from "../../shared/pipes/strip-tags.pipe";
 import { TruncatePipe } from "../../shared/pipes/truncate.pipe";
 import { MomentModule } from "ngx-moment";
-import { NotificationActivationComponent } from "../notification-activation/notification-activation.component";
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -55,8 +54,7 @@ import { NotificationActivationComponent } from "../notification-activation/noti
     DatePipe,
     StripTagsPipe,
     TruncatePipe,
-    MomentModule,
-    NotificationActivationComponent
+    MomentModule
   ]
 })
 export class NotificationsComponent implements OnInit {

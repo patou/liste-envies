@@ -1,20 +1,22 @@
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from "@angular/core";
 import { MatButton } from "@angular/material/button";
+import { MatDialog } from "@angular/material/dialog";
 import { MatIcon } from "@angular/material/icon";
+import { NotificationPreferencesComponent } from "../notification-preferences/notification-preferences.component";
 import { PushNotificationsService } from "../../service/push-notifications.service";
 import { UserAPIService } from "../../service/user-api.service";
 import { UserQuery } from "../../state/app/user.query";
 
 /**
- * En tête du volet notifications : si les notifications du navigateur et/ou le récapitulatif par e-mail ne sont pas
- * activés, un texte et un bouton pour les activer. Rien ne s'affiche quand tout est activé.
+ * Zone fixe en bas du volet notifications : si les notifications du navigateur et/ou le récapitulatif par e-mail ne sont pas
+ * activés, un texte et un bouton pour les activer. Quand tout est activé, un lien vers « Mes notifications » (gestion des e-mails et des notifications).
  */
 @Component({
   selector: "app-notification-activation",
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [MatButton, MatIcon],
   template: `
-    @if (push.etat() === "inactif" || push.etat() === "refuse" || mailDesactive()) {
+    @if (true) {
       <div class="activation" data-testid="notification-activation">
         @if (push.etat() === "inactif") {
           <div class="activation-ligne" data-testid="activation-push">
@@ -39,6 +41,18 @@ import { UserQuery } from "../../state/app/user.query";
             </button>
           </div>
         }
+        @if (push.etat() !== "inactif" && !mailDesactive()) {
+          <a
+            class="activation-gerer"
+            href="javascript:void(0)"
+            role="button"
+            data-testid="activation-gerer"
+            (click)="gerer($event)"
+          >
+            <mat-icon aria-hidden="true">tune</mat-icon>
+            Gérer mes e-mails et notifications
+          </a>
+        }
         @if (erreur()) {
           <p class="activation-erreur" role="alert" data-testid="activation-erreur">
             Impossible pour le moment. Réessayez plus tard.
@@ -49,10 +63,14 @@ import { UserQuery } from "../../state/app/user.query";
   `,
   styles: [
     `
+      :host {
+        display: block;
+        flex: 0 0 auto;
+      }
       .activation {
-        margin: 8px 12px;
-        padding: 8px 12px;
-        border-radius: 8px;
+        padding: 8px 16px;
+        border-top: 1px solid rgba(0, 0, 0, 0.12);
+        box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.08);
         background: #e8f0fe;
         color: rgba(0, 0, 0, 0.87);
         font-size: 13px;
@@ -74,6 +92,16 @@ import { UserQuery } from "../../state/app/user.query";
         background-color: #0288d1;
         color: #fff;
       }
+      .activation-gerer {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 0;
+        color: #0b57d0;
+        font-weight: 500;
+        text-decoration: underline;
+        cursor: pointer;
+      }
       .activation-erreur {
         margin: 4px 0 0;
         color: #b3261e;
@@ -85,6 +113,7 @@ export class NotificationActivationComponent {
   push = inject(PushNotificationsService);
   private api = inject(UserAPIService);
   private userQuery = inject(UserQuery);
+  private dialog = inject(MatDialog);
 
   /** Le volet est-il ouvert ? À chaque ouverture on relit l'état (le réglage a pu changer ailleurs). */
   readonly ouvert = input<boolean>(true);
@@ -114,6 +143,11 @@ export class NotificationActivationComponent {
       },
       error: () => this.mailDesactive.set(false)
     });
+  }
+
+  gerer(event: Event) {
+    event.preventDefault();
+    this.dialog.open(NotificationPreferencesComponent, { width: "min(420px, 92vw)" });
   }
 
   async activerPush() {

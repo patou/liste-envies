@@ -61,6 +61,7 @@ import {
   MatTabContent
 } from "@angular/material/tabs";
 import { NotificationsComponent } from "../notifications/notifications.component";
+import { NotificationActivationComponent } from "../notification-activation/notification-activation.component";
 import { NotificationPreferencesComponent } from "../notification-preferences/notification-preferences.component";
 import { MatDialog } from "@angular/material/dialog";
 import { SideOfWishComponent } from "../side_of_wish/side-of-wish.component";
@@ -116,6 +117,7 @@ interface LinkMenuItem {
     MatTabLabel,
     MatTabContent,
     NotificationsComponent,
+    NotificationActivationComponent,
     SideOfWishComponent,
     AsyncPipe
   ]

@@ -358,6 +358,10 @@
               (onSelect)="closeNotifications(right_sidebar)"
             />
           </div>
+          <app-notification-activation
+            class="notification-activation-bas"
+            [ouvert]="openedRightSideNav && selectedTabsRightSidebar === 0"
+          />
         </ng-template>
       </mat-tab>
       <mat-tab data-grid="column">
