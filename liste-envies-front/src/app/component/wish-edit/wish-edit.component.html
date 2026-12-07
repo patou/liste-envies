@@ -5,6 +5,44 @@
   }
 </h1>
 <mat-dialog-content class="example-form">
+  @if (isAddWhish) {
+    <section class="lien-produit" aria-labelledby="lien-produit-titre">
+      <h2 id="lien-produit-titre" class="lien-produit-titre">
+        <mat-icon aria-hidden="true">auto_fix_high</mat-icon>
+        Gagner du temps : remplir depuis un lien
+      </h2>
+      <p class="lien-produit-aide">
+        Colle l'adresse d'une page produit (Amazon, boutique...). On récupère le titre, le prix et la photo pour toi.
+      </p>
+      <div class="lien-produit-ligne">
+        <mat-form-field class="lien-produit-champ" appearance="outline" subscriptSizing="dynamic">
+          <mat-icon matPrefix aria-hidden="true">link</mat-icon>
+          <input
+            matInput
+            type="url"
+            name="lien-produit"
+            aria-label="Lien du produit"
+            [(ngModel)]="lienProduit"
+            (keydown.enter)="lireLien()"
+            (paste)="lienColle()"
+            (change)="lireLien(true)"
+            placeholder="https://..."
+          />
+        </mat-form-field>
+        <button
+          mat-flat-button
+          type="button"
+          class="lien-produit-lire"
+          [disabled]="!lienProduit?.trim() || lectureLienEnCours()"
+          (click)="lireLien()"
+        >
+          {{ lectureLienEnCours() ? "Lecture..." : "Remplir la fiche" }}
+        </button>
+      </div>
+    </section>
+    <app-lecture-page-etat [etat]="etatLecture()" [message]="messageLien()" />
+    <div class="lien-produit-ou" role="separator"><span>ou remplis la fiche à la main</span></div>
+  }
   <mat-form-field
     class="col-12"
     appearance="outline"
@@ -101,7 +139,12 @@
   </div>
   <div>
     <h5>Liens</h5>
-    <app-links-form [urls]="wishItem.urls" (onChange)="updatesLinks($event)" />
+    <app-links-form
+      [urls]="wishItem.urls"
+      [etatLecture]="etatLecture()"
+      [messageLecture]="messageLien()"
+      (onChange)="updatesLinks($event)"
+    />
   </div>
 
   <div></div>

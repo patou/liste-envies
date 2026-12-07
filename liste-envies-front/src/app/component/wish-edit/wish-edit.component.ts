@@ -4,6 +4,7 @@ import {
   OnInit,
   OnDestroy,
   signal,
+  computed,
   inject,
   ChangeDetectionStrategy
 } from "@angular/core";
@@ -23,16 +24,19 @@ import {
   MatLabel,
   MatInput,
   MatHint,
-  MatSuffix
+  MatSuffix,
+  MatPrefix
 } from "@angular/material/input";
 import { FormsModule } from "@angular/forms";
 import { MatIcon } from "@angular/material/icon";
+import { LecturePageEtatComponent, EtatLecturePage } from "../../shared/lecture-page-etat/lecture-page-etat.component";
 import { MatSlideToggle } from "@angular/material/slide-toggle";
 import { RatingComponent } from "../../shared/rating/rating.component";
 import { HtmlEditorComponent } from "../../shared/html-editor/html-editor.component";
 import { ImgFormComponent } from "../../shared/img-form/img-form.component";
 import { LinksFormComponent } from "../../shared/links-form/links-form.component";
 import { MatButton } from "@angular/material/button";
+import { WishListApiService, ApercuLien } from "../../service/wish-list-api.service";
 import { EMOJIS_GENERIQUES } from "../../shared/wish-emoji/wish-emoji";
 import { emojiSupporte } from "../../shared/wish-emoji/emoji-support";
 import { suggestionsEmoji, suggestionsEmojiRapides } from "../../shared/wish-emoji/emoji-suggestions";
@@ -53,6 +57,8 @@ import { suggestionsEmoji, suggestionsEmojiRapides } from "../../shared/wish-emo
     MatHint,
     MatIcon,
     MatSuffix,
+    MatPrefix,
+    LecturePageEtatComponent,
     MatSlideToggle,
     RatingComponent,
     HtmlEditorComponent,
@@ -73,6 +79,19 @@ export class WishEditComponent implements OnInit, OnDestroy {
   /** Choix d'emoji manuel (null = automatique) : signal pour que la liste se mette à jour dès le choix, y compris depuis la fenêtre flottante. */
   public readonly choixEmoji = signal<string | null | undefined>(undefined);
   private readonly dialog = inject(MatDialog);
+  private readonly api = inject(WishListApiService);
+  /** Lien produit collé pour préremplir le formulaire. */
+  public lienProduit = "";
+  public readonly lectureLienEnCours = signal(false);
+  public readonly messageLien = signal<string | null>(null);
+  /** Nature du message affiché sous l'encart (erreur de lecture ou peu d'informations). */
+  public readonly natureMessageLien = signal<"erreur" | "info" | null>(null);
+  /** État affiché par le composant partagé : chargement pendant la lecture, sinon erreur / information. */
+  public readonly etatLecture = computed<EtatLecturePage>(() =>
+    this.lectureLienEnCours() ? "chargement" : this.natureMessageLien()
+  );
+  /** Dernier lien lu automatiquement : le même lien n'est pas relu en boucle. */
+  private derniereUrlLue = "";
   private minuteurSuggestions: ReturnType<typeof setTimeout> | undefined;
   private versionSuggestions = 0;
 
@@ -141,6 +160,68 @@ export class WishEditComponent implements OnInit, OnDestroy {
   /** Le premier = choix automatique (aucun choix enregistré), les autres sont enregistrés. */
   choisirDansListe(emoji: string, index: number) {
     this.choisirEmoji(index === 0 ? null : emoji);
+  }
+
+  /** Collage dans le champ : la valeur n'est dans le modèle qu'au tour suivant, on lit alors. */
+  lienColle() {
+    setTimeout(() => this.lireLien(true));
+  }
+
+  /** Lit la page du lien et préremplit les champs encore vides (ce qui est déjà saisi n'est jamais écrasé). */
+  lireLien(auto = false) {
+    const url = (this.lienProduit ?? "").trim();
+    if (!url || this.lectureLienEnCours()) return;
+    // Lecture automatique : seulement pour une adresse plausible, et jamais deux fois de suite pour le même lien.
+    if (auto && (url === this.derniereUrlLue || !/^\S+\.\S{2,}$/.test(url))) return;
+    this.derniereUrlLue = url;
+    this.lectureLienEnCours.set(true);
+    this.messageLien.set(null);
+    this.natureMessageLien.set(null);
+    this.api.apercuLien(url).subscribe({
+      next: apercu => {
+        this.appliquerApercu(url, apercu);
+        this.lectureLienEnCours.set(false);
+      },
+      error: (err: { error?: { message?: string } }) => {
+        // Le serveur explique la cause (site, code HTTP, protection anti-robots...) : on l'affiche telle quelle.
+        const cause = err?.error?.message;
+        this.messageLien.set(
+          (cause ?? "Impossible de lire ce lien.") + " Le lien est ajouté, complète le reste à la main."
+        );
+        this.natureMessageLien.set("erreur");
+        this.ajouterLien(url, undefined);
+        this.lectureLienEnCours.set(false);
+      }
+    });
+  }
+
+  private appliquerApercu(url: string, apercu: ApercuLien) {
+    const w = this.wishItem;
+    const titre = apercu.title?.trim();
+    if (!w.label && titre) w.label = titre.length > 30 ? titre.slice(0, 29).trimEnd() + "…" : titre;
+    if (!w.description && apercu.description) w.description = apercu.description;
+    if (!w.price && apercu.price) w.price = this.prixAffiche(apercu);
+    // L'image reste chez le site d'origine : on garde le lien tel quel (repli sur l'emoji si elle ne charge pas).
+    if (apercu.image && !w.pictures?.length) w.pictures = [apercu.image];
+    this.ajouterLien(apercu.url || url, apercu.siteName);
+    this.lienProduit = "";
+    this.majSuggestions();
+    if (!apercu.title && !apercu.price && !apercu.image) {
+      this.messageLien.set("Peu d'informations trouvées sur cette page, complète à la main.");
+      this.natureMessageLien.set("info");
+    }
+  }
+
+  private prixAffiche(apercu: ApercuLien): string {
+    if (!apercu.price) return "";
+    const symboles: Record<string, string> = { EUR: "€", USD: "$", GBP: "£" };
+    const devise = apercu.currency ? (symboles[apercu.currency] ?? apercu.currency) : "";
+    return devise ? `${apercu.price} ${devise}` : apercu.price;
+  }
+
+  private ajouterLien(url: string, nom: string | undefined) {
+    const urls = this.wishItem.urls ?? [];
+    if (!urls.some(u => u.url === url)) this.wishItem.urls = [...urls, { url, name: nom || url }];
   }
 
   cancelEditWish() {

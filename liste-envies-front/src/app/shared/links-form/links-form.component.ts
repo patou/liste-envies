@@ -1,4 +1,4 @@
-import { Component, OnInit, input, output, ChangeDetectionStrategy, signal } from "@angular/core";
+import { Component, OnInit, input, output, ChangeDetectionStrategy, signal, effect } from "@angular/core";
 import { UrlsEntity } from "../../models/WishItem";
 import {
   MatFormField,
@@ -16,6 +16,7 @@ import {
   MatChipRemove
 } from "@angular/material/chips";
 import { MatTooltip } from "@angular/material/tooltip";
+import { LecturePageEtatComponent, EtatLecturePage } from "../lecture-page-etat/lecture-page-etat.component";
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -34,11 +35,16 @@ import { MatTooltip } from "@angular/material/tooltip";
     MatChipListbox,
     MatChipOption,
     MatTooltip,
-    MatChipRemove
+    MatChipRemove,
+    LecturePageEtatComponent
   ]
 })
 export class LinksFormComponent implements OnInit {
   public readonly urls = input<UrlsEntity[]>(undefined);
+
+  /** Rendu du chargement / de l'erreur de lecture d'une page, fourni par le parent (même composant et mêmes textes que l'encart). */
+  public readonly etatLecture = input<EtatLecturePage>(null);
+  public readonly messageLecture = input<string | null>(null);
 
   public readonly newUrls = signal<UrlsEntity[]>([]);
 
@@ -47,7 +53,13 @@ export class LinksFormComponent implements OnInit {
   public readonly addUrlValue = signal("");
   public readonly addUrlName = signal("");
 
-  constructor() {}
+  constructor() {
+    // Le parent peut changer la liste de l'extérieur (ex. aperçu d'un lien collé) : le formulaire la suit.
+    effect(() => {
+      const urls = this.urls();
+      this.newUrls.set(urls ? urls.slice(0) : []);
+    });
+  }
 
   ngOnInit() {
     const urls = this.urls();
