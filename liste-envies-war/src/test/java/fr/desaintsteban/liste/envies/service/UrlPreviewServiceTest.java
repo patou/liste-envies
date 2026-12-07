@@ -46,4 +46,21 @@ class UrlPreviewServiceTest {
         assertEquals("https://example.com/dp/B0BXM22X99", UrlPreviewService.canonicalAmazon(
                 new java.net.URI("https://example.com/dp/B0BXM22X99")).toString());
     }
+
+    @Test
+    void lienAmazonHttpSansWwwAvecSuiviEtEntitesHtml() throws Exception {
+        String l = "http://amazon.fr/dp/B0FWRVZ7VD?m=A1X6FK5RDHNB96&amp;tag=pxfr-21&amp;ascsubtag=2026-12-06_9efdce&amp;th=1&amp;psc=1";
+        assertEquals("https://amazon.fr/dp/B0FWRVZ7VD", UrlPreviewService.canonicalAmazon(
+                new java.net.URI(UrlPreviewService.avecSchema(UrlPreviewService.nettoyer(l)))).toString());
+        assertEquals("https://amazon.fr/dp/B0FWRVZ7VD", UrlPreviewService.canonicalAmazon(
+                new java.net.URI(UrlPreviewService.avecSchema(UrlPreviewService.nettoyer(" <amazon.fr/dp/B0FWRVZ7VD?th=1> ")))).toString());
+    }
+
+    @Test
+    void lienSansSchemaPrendHttps() {
+        assertEquals("https://exemple.fr/produit?a=1", UrlPreviewService.avecSchema("exemple.fr/produit?a=1"));
+        assertEquals("http://exemple.fr/p", UrlPreviewService.avecSchema("http://exemple.fr/p"));
+        assertEquals("ftp://exemple.fr/p", UrlPreviewService.avecSchema("ftp://exemple.fr/p"));
+        assertEquals("pas un lien", UrlPreviewService.avecSchema("pas un lien"));
+    }
 }
