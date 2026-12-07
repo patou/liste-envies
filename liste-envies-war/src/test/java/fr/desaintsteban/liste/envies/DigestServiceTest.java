@@ -216,4 +216,45 @@ public class DigestServiceTest extends BaseDatastoreTest {
         assertThat(relu.getDigestFrequency()).isEqualTo(DigestFrequency.WEEKLY);
         assertThat(relu.getDigestTypes()).containsExactly(NotificationType.ADD_NOTE);
     }
+
+    @Test
+    public void unSeulClicSurLeLienDuMailCoupeLEnvoiSansConnexionEtLeReglageReactive() throws Exception {
+        user("camille@x.fr", "Camille");
+        notif(NotificationType.ADD_WISH, "Lampe LED", ago(2), "camille@x.fr");
+        FakeSender sender = new FakeSender();
+        DigestService.runAll(new Date(), sender, BASE, SECRET);
+        assertThat(sender.sent).hasSize(1);
+        // le lien du mail est bien visible et sa version texte aussi
+        assertThat(sender.sent.get(0)[3]).contains("data-testid=\"unsubscribe\"").contains("Ne plus recevoir ce récapitulatif");
+        assertThat(sender.sent.get(0)[2]).contains("Ne plus recevoir ce récapitulatif");
+        assertThat(sender.headers.get(0)).containsEntry("List-Unsubscribe-Post", "List-Unsubscribe=One-Click");
+        // on suit le lien tel qu'il est dans le mail
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("u=([^&\\s\"]+)&(?:amp;)?t=([^&\\s\"]+)").matcher(sender.sent.get(0)[2]);
+        assertThat(m.find()).isTrue();
+        String email = java.net.URLDecoder.decode(m.group(1), java.nio.charset.StandardCharsets.UTF_8);
+        String token = java.net.URLDecoder.decode(m.group(2), java.nio.charset.StandardCharsets.UTF_8);
+        assertThat(fr.desaintsteban.liste.envies.rest.DigestRestService.class).isNotNull();
+        var r = unsub(email, token);
+        assertThat(r.getStatus()).isEqualTo(200);
+        assertThat(DigestService.frequency(AppUserService.get("camille@x.fr"))).isEqualTo(DigestFrequency.NEVER);
+        // plus aucun mail
+        notif(NotificationType.ADD_WISH, "Autre", ago(1), "camille@x.fr");
+        FakeSender apres = new FakeSender();
+        DigestService.runAll(new Date(), apres, BASE, SECRET);
+        assertThat(apres.sent).isEmpty();
+        // jeton falsifié : refus, réglage inchangé
+        user("noa@x.fr", "Noa");
+        assertThat(unsub("noa@x.fr", token).getStatus()).isEqualTo(400);
+        assertThat(DigestService.frequency(AppUserService.get("noa@x.fr"))).isEqualTo(DigestFrequency.DAILY);
+        // réactivation par le réglage
+        AppUser c = AppUserService.get("camille@x.fr");
+        NotificationsService.savePreferences(c, new fr.desaintsteban.liste.envies.dto.NotificationPreferencesDto(DigestFrequency.DAILY, null));
+        assertThat(DigestService.frequency(AppUserService.get("camille@x.fr"))).isEqualTo(DigestFrequency.DAILY);
+    }
+
+    private static jakarta.ws.rs.core.Response unsub(String email, String token) throws Exception {
+        var m = fr.desaintsteban.liste.envies.rest.DigestRestService.class.getDeclaredMethod("unsubscribe", String.class, String.class, String.class);
+        m.setAccessible(true);
+        return (jakarta.ws.rs.core.Response) m.invoke(null, email, token, SECRET);
+    }
 }

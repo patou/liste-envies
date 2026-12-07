@@ -7,6 +7,7 @@ import fr.desaintsteban.liste.envies.service.AppUserService;
 import fr.desaintsteban.liste.envies.service.OfyService;
 
 import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
@@ -21,7 +22,18 @@ public class DigestRestService {
     @Path("/unsubscribe")
     @Produces("text/html;charset=utf-8")
     public Response unsubscribe(@QueryParam("u") String email, @QueryParam("t") String token) {
-        String secret = System.getenv("DIGEST_SECRET");
+        return unsubscribe(email, token, System.getenv("DIGEST_SECRET"));
+    }
+
+    /** Désabonnement en un clic « List-Unsubscribe-Post » (RFC 8058) : les clients mail (Gmail, Apple Mail) appellent en POST. */
+    @POST
+    @Path("/unsubscribe")
+    @Produces("text/html;charset=utf-8")
+    public Response unsubscribePost(@QueryParam("u") String email, @QueryParam("t") String token) {
+        return unsubscribe(email, token, System.getenv("DIGEST_SECRET"));
+    }
+
+    static Response unsubscribe(String email, String token, String secret) {
         if (!DigestToken.verify(email, token, secret)) {
             return Response.status(Response.Status.BAD_REQUEST).type(MediaType.TEXT_HTML_TYPE.withCharset("utf-8"))
                     .entity(page("Lien invalide", "Ce lien de désabonnement n'est pas valide. Vous pouvez changer vos préférences dans l'application, rubrique notifications.")).build();

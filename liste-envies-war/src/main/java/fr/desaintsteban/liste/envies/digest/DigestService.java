@@ -139,12 +139,15 @@ public final class DigestService {
         }
         text.append("\nOuvrir mes notifications : ").append(open).append("\n\n")
                 .append("Récapitulatif ").append(frequency(user) == DigestFrequency.WEEKLY ? "hebdomadaire" : "quotidien")
-                .append(", envoyé seulement s'il y a du nouveau.\nSe désabonner : ").append(unsub).append("\n");
+                .append(", envoyé seulement s'il y a du nouveau.\n\nNe plus recevoir ce récapitulatif (un clic, sans connexion) : ").append(unsub).append("\n");
         html.append("<p style=\"margin-top:18px\"><a href=\"").append(esc(open))
                 .append("\" style=\"background:#6d4c41;color:#fff;padding:10px 18px;border-radius:4px;text-decoration:none\">Ouvrir mes notifications</a></p>")
                 .append("<p style=\"color:#777;font-size:12px\">Récapitulatif ")
                 .append(frequency(user) == DigestFrequency.WEEKLY ? "hebdomadaire" : "quotidien")
-                .append(", envoyé seulement s'il y a du nouveau. <a href=\"").append(esc(unsub)).append("\">Se désabonner</a></p></div>");
+                .append(", envoyé seulement s'il y a du nouveau.</p>")
+                .append("<p style=\"margin-top:14px;padding:10px 12px;border:1px solid #ccc;border-radius:4px;font-size:14px\">")
+                .append("Vous ne voulez plus de ce mail ? <a href=\"").append(esc(unsub)).append("\" data-testid=\"unsubscribe\" style=\"font-weight:bold;color:#b3261e\">Ne plus recevoir ce récapitulatif</a>")
+                .append(" (un clic, sans connexion ; vous pourrez le réactiver dans l'application).</p></div>");
         return new Digest(subject, text.toString(), html.toString(), items.size());
     }
 
@@ -192,7 +195,7 @@ public final class DigestService {
                     continue;
                 }
                 String unsub = baseUrl + "/api/digest/unsubscribe?u=" + enc(user.getEmail()) + "&t=" + enc(DigestToken.sign(user.getEmail(), secret));
-                sender.send(user.getEmail(), digest.subject, digest.text, digest.html, Map.of("List-Unsubscribe", "<" + unsub + ">"));
+                sender.send(user.getEmail(), digest.subject, digest.text, digest.html, Map.of("List-Unsubscribe", "<" + unsub + ">", "List-Unsubscribe-Post", "List-Unsubscribe=One-Click"));
                 user.setLastDigestSent(now);
                 OfyService.ofy().save().entity(user).now();
                 result.sent++;
