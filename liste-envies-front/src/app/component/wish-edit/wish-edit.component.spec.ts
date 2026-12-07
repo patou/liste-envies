@@ -1,13 +1,15 @@
-import { of } from "rxjs";
+import { of, throwError } from "rxjs";
 import "../../testing/dom-polyfills";
 import { TestBed } from "@angular/core/testing";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { WishEditComponent } from "./wish-edit.component";
+import { WishListApiService } from "../../service/wish-list-api.service";
 
 describe("WishEditComponent (ajout et édition d'une envie, rendu et interactions)", () => {
   const dialogRef = { close: vi.fn() };
+  const api = { apercuLien: vi.fn() };
 
   async function render(data: any) {
     vi.clearAllMocks();
@@ -16,7 +18,8 @@ describe("WishEditComponent (ajout et édition d'une envie, rendu et interaction
       imports: [WishEditComponent, NoopAnimationsModule],
       providers: [
         { provide: MatDialogRef, useValue: dialogRef },
-        { provide: MAT_DIALOG_DATA, useValue: data }
+        { provide: MAT_DIALOG_DATA, useValue: data },
+        { provide: WishListApiService, useValue: api }
       ]
     });
     const fixture = TestBed.createComponent(WishEditComponent);
@@ -150,5 +153,163 @@ describe("WishEditComponent (ajout et édition d'une envie, rendu et interaction
   it("emoji : une envie existante sans emoji reste sans emoji (rien n'est imposé)", async () => {
     const f = await render({ id: 9, label: "Livre" });
     expect(f.componentInstance.wishItem.emoji).toBeUndefined();
+  });
+
+  describe("ajout depuis un lien produit", () => {
+    const saisirLien = async (f: any, url: string) => {
+      const input = f.nativeElement.querySelector('input[name="lien-produit"]') as HTMLInputElement;
+      input.value = url;
+      input.dispatchEvent(new Event("input"));
+      f.detectChanges();
+      byText(f, "Remplir").click();
+      await f.whenStable();
+      f.detectChanges();
+    };
+
+    it("préremplit titre, prix, image (lien direct) et lien", async () => {
+      api.apercuLien.mockReturnValue(of({ url: "https://www.amazon.fr/dp/X", title: "Casque Sony", price: "229.77", currency: "EUR", image: "https://m.media-amazon.com/i.jpg", siteName: "Amazon", description: "Super" }));
+      const f = await render(null);
+      await saisirLien(f, "https://www.amazon.fr/dp/X");
+      expect(api.apercuLien).toHaveBeenCalledWith("https://www.amazon.fr/dp/X");
+      expect(f.componentInstance.wishItem).toMatchObject({
+        label: "Casque Sony",
+        price: "229.77 €",
+        description: "Super",
+        pictures: ["https://m.media-amazon.com/i.jpg"],
+        urls: [{ url: "https://www.amazon.fr/dp/X", name: "Amazon" }]
+      });
+    });
+
+    it("affiche l'image et le lien dans le formulaire dès le remplissage, sans doublon", async () => {
+      api.apercuLien.mockReturnValue(of({ url: "https://www.mathon.fr/p", title: "Set", image: "https://img.example.com/a.jpg", siteName: "Mathon" }));
+      const f = await render(null);
+      await saisirLien(f, "https://www.mathon.fr/p");
+      f.detectChanges();
+      await f.whenStable();
+      f.detectChanges();
+      const img = f.nativeElement.querySelector("app-img-form");
+      const liens = f.nativeElement.querySelector("app-links-form");
+      expect(img.innerHTML).toContain("https://img.example.com/a.jpg");
+      expect(liens.textContent).toContain("Mathon");
+      expect(f.componentInstance.wishItem.pictures).toEqual(["https://img.example.com/a.jpg"]);
+      expect(f.componentInstance.wishItem.urls).toHaveLength(1);
+    });
+
+    it("raccourcit un titre trop long à 30 caractères", async () => {
+      api.apercuLien.mockReturnValue(of({ title: "A".repeat(80) }));
+      const f = await render(null);
+      await saisirLien(f, "https://a.example.com/p");
+      expect(f.componentInstance.wishItem.label!.length).toBeLessThanOrEqual(30);
+    });
+
+    it("n'écrase pas ce qui est déjà saisi", async () => {
+      api.apercuLien.mockReturnValue(of({ title: "Autre", price: "10", image: "https://x/i.jpg" }));
+      const f = await render(null);
+      f.componentInstance.wishItem.label = "Mon titre";
+      f.componentInstance.wishItem.pictures = ["a.png"];
+      await saisirLien(f, "https://a.example.com/p");
+      expect(f.componentInstance.wishItem).toMatchObject({ label: "Mon titre", pictures: ["a.png"], price: "10" });
+    });
+
+    it("en cas d'erreur : message, le lien est quand même ajouté", async () => {
+      api.apercuLien.mockReturnValue(throwError(() => new Error("422")));
+      const f = await render(null);
+      await saisirLien(f, "https://a.example.com/p");
+      expect(f.componentInstance.messageLien()).toContain("Impossible de lire");
+      expect(f.componentInstance.wishItem.urls).toEqual([{ url: "https://a.example.com/p", name: "https://a.example.com/p" }]);
+    });
+
+    it("en cas de blocage : affiche le message précis du serveur", async () => {
+      api.apercuLien.mockReturnValue(
+        throwError(() => ({ error: { message: "decathlon.fr a refusé la lecture (HTTP 403), protection Cloudflare." } }))
+      );
+      const f = await render(null);
+      await saisirLien(f, "https://a.example.com/p");
+      expect(f.componentInstance.messageLien()).toContain("decathlon.fr a refusé la lecture (HTTP 403)");
+      expect(f.componentInstance.messageLien()).toContain("complète le reste à la main");
+    });
+
+    it("lecture automatique à la sortie du champ, sans cliquer, et pas relue pour le même lien", async () => {
+      api.apercuLien.mockReset();
+      api.apercuLien.mockReturnValue(throwError(() => new Error("422")));
+      const f = await render(null);
+      const input = f.nativeElement.querySelector('input[name="lien-produit"]') as HTMLInputElement;
+      input.value = "https://a.example.com/p";
+      input.dispatchEvent(new Event("input"));
+      input.dispatchEvent(new Event("change"));
+      await f.whenStable();
+      f.detectChanges();
+      expect(api.apercuLien).toHaveBeenCalledTimes(1);
+      // même lien (champ conservé après l'erreur) : ni sortie du champ ni collage ne relancent la lecture
+      input.dispatchEvent(new Event("change"));
+      f.componentInstance.lienColle();
+      await new Promise(r => setTimeout(r));
+      expect(api.apercuLien).toHaveBeenCalledTimes(1);
+      // le bouton reste utilisable
+      byText(f, "Remplir").click();
+      expect(api.apercuLien).toHaveBeenCalledTimes(2);
+    });
+
+    it("lecture automatique au collage ; un texte qui n'est pas une adresse n'est pas lu", async () => {
+      api.apercuLien.mockReset();
+      api.apercuLien.mockReturnValue(of({ title: "Vélo" }));
+      const f = await render(null);
+      const input = f.nativeElement.querySelector('input[name="lien-produit"]') as HTMLInputElement;
+      input.value = "vélo";
+      input.dispatchEvent(new Event("input"));
+      input.dispatchEvent(new Event("change"));
+      expect(api.apercuLien).not.toHaveBeenCalled();
+      input.value = "https://b.example.com/p";
+      input.dispatchEvent(new Event("input"));
+      input.dispatchEvent(new Event("paste"));
+      await new Promise(r => setTimeout(r));
+      await f.whenStable();
+      expect(api.apercuLien).toHaveBeenCalledWith("https://b.example.com/p");
+      expect(f.componentInstance.wishItem.label).toBe("Vélo");
+    });
+
+    it("chargement et erreur : même composant et mêmes textes dans l'encart et dans la section Liens", async () => {
+      api.apercuLien.mockReset();
+      api.apercuLien.mockReturnValue(throwError(() => ({ error: { message: "Site illisible." } })));
+      const f = await render(null);
+      f.componentInstance.lectureLienEnCours.set(true);
+      f.detectChanges();
+      const etats = f.nativeElement.querySelectorAll("app-lecture-page-etat");
+      expect(etats).toHaveLength(2);
+      etats.forEach((e: Element) => expect(e.textContent).toContain("Lecture de la page"));
+      f.componentInstance.lectureLienEnCours.set(false);
+      await saisirLien(f, "https://a.example.com/p");
+      const erreurs = Array.from(f.nativeElement.querySelectorAll("app-lecture-page-etat")).map((e: any) => e.textContent.trim());
+      expect(erreurs[0]).toContain("Site illisible. Le lien est ajouté");
+      expect(erreurs[1]).toBe(erreurs[0]);
+    });
+
+    it("devise sans prix : pas de « undefined € », titre nettoyé des espaces", async () => {
+      api.apercuLien.mockReturnValue(of({ title: "  Casque  ", currency: "EUR" }));
+      const f = await render(null);
+      await saisirLien(f, "https://a.example.com/p");
+      expect(f.componentInstance.wishItem.label).toBe("Casque");
+      expect(f.componentInstance.wishItem.price).toBe("");
+    });
+
+    it("encart « Gagner du temps » à l'ajout : bouton « Remplir la fiche », séparateur, pas d'Annuler", async () => {
+      const f = await render(null);
+      const txt = f.nativeElement.textContent;
+      expect(txt).toContain("Gagner du temps : remplir depuis un lien");
+      expect(txt).toContain("ou remplis la fiche à la main");
+      expect(byText(f, "Remplir la fiche")).toBeTruthy();
+      expect(f.nativeElement.querySelector(".lien-produit")!.textContent).not.toContain("Annuler");
+    });
+
+    it("pas d'encart ni de séparateur en édition", async () => {
+      const f = await render({ id: 4, label: "Vélo" });
+      expect(f.nativeElement.querySelector(".lien-produit")).toBeNull();
+      expect(f.nativeElement.textContent).not.toContain("ou remplis la fiche à la main");
+    });
+
+    it("pas de champ lien en édition", async () => {
+      const f = await render({ id: 4, label: "Vélo" });
+      expect(f.nativeElement.querySelector('input[name="lien-produit"]')).toBeNull();
+    });
   });
 });

@@ -24,6 +24,7 @@
     <mat-icon>add</mat-icon>
   </button>
 </div>
+<app-lecture-page-etat [etat]="etatLecture()" [message]="messageLecture()" />
 @if (addUrlValue()) {
 <mat-error> Cliquez sur l'icone + pour ajouter le lien </mat-error>
 } @if ((newUrls() && newUrls().length > 0) || addUrlValue()) {

@@ -57,3 +57,72 @@ mat-dialog-content.example-form {
 .emoji-picker-plus {
   margin-top: 8px;
 }
+
+// Encart « remplir depuis un lien » (maquette A)
+.lien-produit {
+  background: color-mix(in srgb, var(--theme-primary-500, #1a56c4) 10%, #fff);
+  border-radius: 8px;
+  padding: 14px 16px 16px;
+  margin-bottom: 8px;
+
+  .lien-produit-titre {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--theme-primary-500, #1a56c4) 65%, #000);
+
+    mat-icon {
+      color: var(--theme-primary-500, #1a56c4);
+    }
+  }
+
+  .lien-produit-aide {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: #333;
+  }
+
+  .lien-produit-ligne {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .lien-produit-champ {
+    flex: 1 1 260px;
+    background: #fff;
+    border-radius: 4px;
+  }
+
+  .lien-produit-lire {
+    --mdc-filled-button-container-color: var(--theme-primary-500, #1a56c4);
+    --mdc-filled-button-label-text-color: var(--theme-primary-contrast-500, #fff);
+    --mdc-filled-button-container-shape: 999px;
+    --mat-button-filled-container-color: var(--theme-primary-500, #1a56c4);
+    --mat-button-filled-label-text-color: var(--theme-primary-contrast-500, #fff);
+    --mat-button-filled-container-shape: 999px;
+    border-radius: 999px;
+    background: var(--theme-primary-500, #1a56c4);
+    color: var(--theme-primary-contrast-500, #fff);
+  }
+}
+
+.lien-produit-ou {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 12px;
+  font-size: 13px;
+  color: #555;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid #d5d5d5;
+  }
+}
