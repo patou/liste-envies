@@ -372,33 +372,144 @@
       margin-right: 15px;
     }
     .comments-list {
-      .comment_item {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 8px 4px;
 
-        .comment_avatar {
-          flex-shrink: 0;
+      mat-divider {
+        display: none;
+      }
+
+      /* Une ligne = une bulle, puis en dessous l'avatar, le nom, la date et « Répondre ».
+         Les couleurs viennent de la couleur de la liste (--comment-*, voir ColorManagementService). */
+      .comment_item {
+        --c-bg: var(--comment-visible-bg);
+        --c-fg: var(--comment-visible-fg);
+        --c-border: var(--comment-visible-border);
+        --c-label-bg: var(--comment-visible-label-bg);
+        --c-label-fg: var(--comment-visible-label-fg);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 0;
+
+        &[data-couleur="prive"] {
+          --c-bg: var(--comment-prive-bg);
+          --c-fg: var(--comment-prive-fg);
+          --c-border: var(--comment-prive-border);
+          --c-label-bg: var(--comment-prive-label-bg);
+          --c-label-fg: var(--comment-prive-label-fg);
+        }
+
+        &.mine {
+          align-items: flex-end;
+          --c-bg: var(--comment-visible-mine-bg);
+          --c-fg: var(--comment-visible-mine-fg);
+          --c-border: var(--comment-visible-mine-border);
+          --c-label-bg: var(--comment-visible-mine-label-bg);
+          --c-label-fg: var(--comment-visible-mine-label-fg);
+
+          &[data-couleur="prive"] {
+            --c-bg: var(--comment-prive-mine-bg);
+            --c-fg: var(--comment-prive-mine-fg);
+            --c-border: var(--comment-prive-mine-border);
+            --c-label-bg: var(--comment-prive-mine-label-bg);
+            --c-label-fg: var(--comment-prive-mine-label-fg);
+          }
+          .comment_meta {
+            flex-direction: row-reverse;
+          }
         }
 
         .comment_content {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 3px;
+          max-width: 94%;
           min-width: 0;
+          box-sizing: border-box;
+          padding: 6px 12px 8px;
           text-align: left;
+          border: 1px solid var(--c-border);
+          border-radius: 18px;
+          background: var(--c-bg);
+          color: var(--c-fg);
+        }
+        &:not(.mine) .comment_content {
+          border-bottom-left-radius: 4px;
+        }
+        &.mine .comment_content {
+          border-bottom-right-radius: 4px;
+        }
 
-          .comment_meta {
-            margin: 0 0 2px;
-            font-size: 11px;
-            font-style: italic;
+        .comment_label {
+          display: inline-flex;
+          align-items: center;
+          gap: 3px;
+          padding: 1px 8px 1px 5px;
+          border-radius: 999px;
+          background: var(--c-label-bg);
+          color: var(--c-label-fg);
+          font-size: 10px;
+          font-weight: 600;
+          letter-spacing: 0.2px;
+          text-transform: uppercase;
+          /* une seule ligne : la bulle s'élargit, et le texte est tronqué seulement si la carte est trop étroite */
+          white-space: nowrap;
+          max-width: 100%;
+          box-sizing: border-box;
+          overflow: hidden;
+          text-overflow: ellipsis;
 
-            .comment_date {
-              margin-left: 4px;
-            }
+          mat-icon {
+            width: 12px;
+            height: 12px;
+            font-size: 12px;
+            line-height: 12px;
+          }
+        }
+
+        .comment_text {
+          font-size: 14px;
+          line-height: 1.35;
+          overflow-wrap: break-word;
+
+          p {
+            margin: 0;
+          }
+        }
+
+        .comment_quote {
+          border-left-color: currentColor;
+          opacity: 0.85;
+        }
+
+        .comment_meta {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          margin: 0;
+          font-size: 11px;
+          font-style: normal;
+          max-width: 100%;
+          flex-wrap: wrap;
+
+          .comment_author,
+          .comment_date {
+            white-space: nowrap;
           }
 
-          .comment_text {
-            font-size: 14px;
-            overflow-wrap: break-word;
+          .comment_avatar {
+            flex-shrink: 0;
+          }
+          .comment_date {
+            opacity: 0.7;
+          }
+          .comment_reply {
+            margin-left: 4px;
           }
         }
       }
@@ -413,15 +524,109 @@
         padding-top: 2px;
       }
 
-      height: 85px;
+      height: auto;
       width: 100%;
+      /* Champ de saisie puis case « visible par les bénéficiaires » en dessous, sur toute la largeur */
+      flex-direction: column;
+      align-items: stretch;
 
       & > * {
         padding: 0;
       }
 
+      /* L'aide et la case sont alignées sur le texte du champ (16 px) et séparées par un espace */
+      mat-hint {
+        display: block;
+        text-align: left;
+      }
+
+      .comment-audience {
+        margin: 12px 16px 0;
+        width: calc(100% - 32px);
+        box-sizing: border-box;
+        text-align: left;
+
+        .comment-audience-titre {
+          display: block;
+          font-size: 12px;
+          opacity: 0.7;
+        }
+
+        .comment-audience-option {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+
+          mat-icon {
+            font-size: 18px;
+            width: 18px;
+            height: 18px;
+          }
+        }
+
+        .comment-audience-champ {
+          display: block;
+          width: 100%;
+          margin: 0;
+        }
+      }
+
+      .comment-audience-icone {
+        margin: 0 8px 0 8px;
+        align-self: center;
+        opacity: 0.8;
+      }
+
+      /* Avertissement bien visible : fond ambre, texte foncé (contraste AA). */
+      .comment-avertissement {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 16px 10px;
+        width: calc(100% - 32px);
+        box-sizing: border-box;
+        padding: 8px 12px;
+        border: 1px solid #b26a00;
+        border-left-width: 5px;
+        border-radius: 6px;
+        background: #fff3cd;
+        color: #4a2f00;
+        font-size: 13px;
+        text-align: left;
+
+        mat-icon {
+          flex-shrink: 0;
+          color: #b26a00;
+        }
+      }
+
+      /* Information : le commentaire reste caché des bénéficiaires (vert, texte foncé, contraste AA). */
+      .comment-info-prive {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 16px 10px;
+        width: calc(100% - 32px);
+        box-sizing: border-box;
+        padding: 8px 12px;
+        border: 1px solid #2e7d32;
+        border-left-width: 5px;
+        border-radius: 6px;
+        background: #e3f4e4;
+        color: #12381a;
+        font-size: 13px;
+        text-align: left;
+
+        mat-icon {
+          flex-shrink: 0;
+          color: #2e7d32;
+        }
+      }
+
       mat-form-field {
-        width: 100%;
+        width: calc(100% - 32px);
+        margin: 0 16px;
+        box-sizing: border-box;
         textarea {
           resize: none;
         }
@@ -684,4 +889,83 @@ div.material-icons.form-control-feedback {
   flex: none;
   flex-wrap: nowrap;
   white-space: nowrap;
+}
+
+.comment_quote {
+  margin: 2px 0 4px;
+  padding: 2px 8px;
+  border-left: 3px solid rgba(0, 0, 0, 0.25);
+  font-size: 12px;
+  opacity: 0.8;
+}
+.comment_reply {
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  font-size: 12px;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: underline;
+}
+.reply-in-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  align-self: stretch;
+  width: calc(100% - 32px);
+  box-sizing: border-box;
+  margin: 0 16px 10px;
+  padding: 6px 4px 6px 10px;
+  border-left: 3px solid var(--comment-visible-border, currentColor);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.06);
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: left;
+
+  .reply-in-field-icone {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+    margin-top: 1px;
+  }
+  /* Trois lignes lisibles : à qui, l'extrait, la visibilité. Un mot n'est coupé que s'il dépasse la largeur. */
+  .reply-in-field-texte {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: none;
+  }
+  .reply-in-field-extrait {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    opacity: 0.85;
+  }
+  .reply-in-field-audience {
+    font-size: 11px;
+    opacity: 0.7;
+  }
+  .reply-in-field-annuler {
+    flex-shrink: 0;
+    display: inline-flex;
+    padding: 2px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    mat-icon {
+      width: 18px;
+      height: 18px;
+      font-size: 18px;
+    }
+  }
 }

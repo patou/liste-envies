@@ -40,6 +40,13 @@ public final class NotificationsService {
 	}
 
      public static Notification notify(NotificationType type, final AppUser currentUser, final WishList wishList, boolean noOwners, final String message, final Long wishId) {
+		 return notify(type, currentUser, wishList,
+				 userShare -> userShare.getType() != UserShareType.OWNER || !noOwners, message, wishId);
+	 }
+
+	/** Notifie uniquement les personnes de la liste acceptées par le filtre (l'auteur de l'action n'est jamais notifié). */
+	public static Notification notify(NotificationType type, final AppUser currentUser, final WishList wishList,
+									  final java.util.function.Predicate<UserShare> recipients, final String message, final Long wishId) {
 		 final Notification newNotif = new Notification();
 
 		 newNotif.setType(type);
@@ -54,7 +61,7 @@ public final class NotificationsService {
 
 		 newNotif.setUser(wishList.getUsers().stream()
 				 .filter(userShare ->
-						 (userShare.getType() != UserShareType.OWNER || !noOwners)
+						 recipients.test(userShare)
 								 && !userShare.getEmail().equals(currentUser.getEmail()))
 				 .map(UserShare::getEmail).collect(toList()));
 

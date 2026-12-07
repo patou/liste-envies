@@ -14,7 +14,7 @@ import {
   effect,
   signal
 } from "@angular/core";
-import { WishItem } from "../../models/WishItem";
+import { WishComment, WishItem } from "../../models/WishItem";
 import { register as registerSwiper } from "swiper/element/bundle";
 
 registerSwiper();
@@ -28,6 +28,7 @@ import {
   useAnimation
 } from "@angular/animations";
 import { WishListApiService } from "../../service/wish-list-api.service";
+import { AuthService } from "../../service/auth.service";
 import { bounceInUp } from "ng-animate";
 import { WishService } from "../../state/wishes/wish.service";
 import { WishQuery } from "../../state/wishes/wish.query";
@@ -46,6 +47,8 @@ import {
   MatButton
 } from "@angular/material/button";
 import { MatIcon } from "@angular/material/icon";
+import { MatSelect, MatSelectTrigger } from "@angular/material/select";
+import { MatOption } from "@angular/material/core";
 import { MatTooltip } from "@angular/material/tooltip";
 import { MatMenuTrigger, MatMenu, MatMenuItem } from "@angular/material/menu";
 import { AvatarComponent } from "../../shared/avatar/avatar.component";
@@ -68,8 +71,8 @@ import { MatBadge } from "@angular/material/badge";
 import {
   MatFormField,
   MatLabel,
+  MatPrefix,
   MatSuffix,
-  MatHint
 } from "@angular/material/input";
 import { HtmlEditorComponent } from "../../shared/html-editor/html-editor.component";
 import { MomentModule } from "ngx-moment";
@@ -81,6 +84,15 @@ import {
 } from "../../shared/wish-emoji/wish-emoji";
 import { emojiComplement } from "../../shared/wish-emoji/emoji-complement";
 import { emojiSupporte } from "../../shared/wish-emoji/emoji-support";
+
+export type AudienceCommentaire = "PARTICIPANTS" | "ALL" | "OWNERS" | "OFFERS";
+
+/** Anciens noms (PRIVATE, OWNER) d'un commentaire enregistré avant le renommage : PARTICIPANTS et ALL. */
+export function audienceCourante(type?: string | null): string | undefined {
+  if (type === "PRIVATE") return "PARTICIPANTS";
+  if (type === "OWNER") return "ALL";
+  return type ?? undefined;
+}
 
 @Component({
   selector: "app-wish-card",
@@ -122,13 +134,16 @@ import { emojiSupporte } from "../../shared/wish-emoji/emoji-support";
     MatExpansionPanelTitle,
     MatBadge,
     MatExpansionPanelContent,
+    MatSelect,
+    MatSelectTrigger,
+    MatOption,
     MatExpansionPanelActionRow,
     MatFormField,
     MatLabel,
     HtmlEditorComponent,
     MatMiniFabButton,
+    MatPrefix,
     MatSuffix,
-    MatHint,
     MatCardActions,
     MatButton,
     AsyncPipe,
@@ -209,6 +224,163 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
     ["link", "image", "video"] // link and image, video
   ];
   public commentExpanded: boolean = false;
+  /** Qui peut lire le commentaire : membres seuls (défaut, pour garder la surprise), membres et owners, owners seuls. */
+  public audienceCommentaire: AudienceCommentaire | null = null;
+
+  /** Commentaire auquel on répond : la réponse copie sa visibilité (calculée par le serveur). */
+  public replyingTo: WishComment | null = null;
+
+  reply(comment: WishComment) {
+    this.replyingTo = comment;
+  }
+
+  cancelReply() {
+    this.replyingTo = null;
+  }
+
+  /** On peut répondre à un commentaire qui a un identifiant, si l'on peut commenter. */
+  canReply(comment: WishComment): boolean {
+    return !!comment?.id && this.commentairesAffiches();
+  }
+
+  /** Commentaire cité par une réponse, s'il est visible de l'utilisateur. */
+  parentOf(comment: WishComment): WishComment | undefined {
+    return comment?.replyTo
+      ? this.wishItem()?.comments?.find(c => c.id === comment.replyTo)
+      : undefined;
+  }
+
+  /** Extrait court d'un commentaire (le texte est du HTML) pour la citation. */
+  extrait(comment: WishComment | undefined, max = 80): string {
+    const texte = (comment?.text ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    return texte.length > max ? texte.slice(0, max - 1) + "…" : texte;
+  }
+
+  /** Choix proposés : un bénéficiaire ne peut pas écrire « juste les membres ». */
+  audiencesDisponibles(): { valeur: AudienceCommentaire; libelle: string }[] {
+    const toutes: { valeur: AudienceCommentaire; libelle: string }[] = [
+      { valeur: "PARTICIPANTS", libelle: "Juste les membres" },
+      { valeur: "ALL", libelle: "Les membres et les bénéficiaires" },
+      { valeur: "OWNERS", libelle: "Juste les bénéficiaires" }
+    ];
+    if (this.reponseBeneficiaire()) return toutes.filter(a => a.valeur !== "PARTICIPANTS");
+    // « Juste ceux qui offrent » : seulement pour qui offre cette envie, jamais pour un bénéficiaire.
+    if (this.peutEcrireAuxOffrants()) toutes.push({ valeur: "OFFERS", libelle: "Juste ceux qui offrent" });
+    return toutes;
+  }
+
+  /** L'utilisateur a indiqué qu'il offre cette envie (et n'est pas bénéficiaire) : il peut écrire à ceux qui offrent. */
+  peutEcrireAuxOffrants(wish: WishItem = this.wishItem()): boolean {
+    return wish?.userGiven === true && !this.reponseBeneficiaire(wish);
+  }
+
+  /** Audience choisie, ou celle par défaut : membres seuls, ou membres et owners pour un bénéficiaire. */
+  audienceChoisie(wish: WishItem = this.wishItem()): AudienceCommentaire {
+    const choix = this.audienceCommentaire;
+    if (this.reponseBeneficiaire(wish)) return choix === "OWNERS" ? "OWNERS" : "ALL";
+    if (choix === "OFFERS" && !this.peutEcrireAuxOffrants(wish)) return "PARTICIPANTS";
+    return choix ?? "PARTICIPANTS";
+  }
+
+  /** Libellé complet d'un choix d'audience (celui du sélecteur). */
+  libelleChoix(valeur?: string): string {
+    return (
+      this.audiencesDisponibles().find(a => a.valeur === valeur)?.libelle ?? this.etiquetteVisibilite(valeur).texte
+    );
+  }
+
+  /** Audience qui s'appliquera : celle du commentaire cité pour une réponse, sinon le choix du sélecteur. */
+  audienceEnCours(): string {
+    return this.replyingTo ? (audienceCourante(this.replyingTo.type) ?? "PARTICIPANTS") : this.audienceChoisie();
+  }
+
+  /**
+   * Avertir quand le commentaire sera visible aussi par les bénéficiaires (membres et bénéficiaires, ou tout le
+   * monde) : le plus souvent on ne le veut pas, pour garder la surprise. Inutile pour un bénéficiaire.
+   */
+  avertirBeneficiaires(): boolean {
+    if (this.reponseBeneficiaire()) return false;
+    const audience = this.audienceEnCours();
+    return audience === "ALL" || audience === "PUBLIC";
+  }
+
+  /** Un bénéficiaire ne participe pas, mais peut commenter. */
+  reponseBeneficiaire(wish: WishItem = this.wishItem()): boolean {
+    return wish?.canComment === true && !wish?.canParticipate;
+  }
+
+  /** Les bénéficiaires ne verront pas ce commentaire : message d'info (vert, cadenas). Pas pour un bénéficiaire. */
+  infoPrive(): boolean {
+    if (this.reponseBeneficiaire()) return false;
+    const audience = this.audienceEnCours();
+    return audience === "PARTICIPANTS" || audience === "OFFERS";
+  }
+
+  /** Qui verra le commentaire : texte du message sous le champ et de l'infobulle de l'icône. */
+  aideCommentaire(): string {
+    switch (this.audienceEnCours()) {
+      case "OWNERS":
+        return "visible uniquement des bénéficiaires de la liste (et de vous)";
+      case "OFFERS":
+        return "visible uniquement de ceux qui offrent cette envie (et de vous), donc pas des bénéficiaires";
+      case "ALL":
+        return "les membres et les bénéficiaires de la liste verront ce commentaire";
+      case "PUBLIC":
+        return "tout le monde, bénéficiaires compris, verra ce commentaire";
+      default:
+        return "visible uniquement des membres de la liste (et de vous), donc pas des bénéficiaires";
+    }
+  }
+
+  /** Le commentaire est-il de l'utilisateur connecté ? (ses bulles sont à droite) */
+  estMonCommentaire(comment: WishComment): boolean {
+    const moi = AuthService.currentUser?.email;
+    return !!moi && comment?.from?.email === moi;
+  }
+
+  /** Couleur de la bulle : « prive » si le bénéficiaire ne peut pas lire, sinon « visible ». */
+  couleurBulle(type?: string): "prive" | "visible" {
+    const audience = audienceCourante(type);
+    return audience === "PARTICIPANTS" || audience === "OFFERS" ? "prive" : "visible";
+  }
+
+  /** Étiquette explicite de visibilité affichée dans la bulle. */
+  etiquetteVisibilite(type?: string): { texte: string; icone: string } {
+    switch (audienceCourante(type)) {
+      case "PARTICIPANTS":
+        return { texte: "Juste les membres", icone: "lock" };
+      case "OFFERS":
+        return { texte: "Juste ceux qui offrent", icone: "redeem" };
+      case "ALL":
+        return { texte: "Membres et bénéficiaires", icone: "groups" };
+      case "OWNERS":
+        return { texte: "Juste les bénéficiaires", icone: "person" };
+      default:
+        return { texte: "Tout le monde", icone: "public" };
+    }
+  }
+
+  /** Libellé court de l'audience d'un commentaire, affiché à côté de sa date. */
+  libelleAudience(type?: string): string {
+    switch (audienceCourante(type)) {
+      case "OWNERS":
+        return "bénéficiaires";
+      case "OFFERS":
+        return "ceux qui offrent";
+      case "ALL":
+        return "membres et bénéficiaires";
+      case "PARTICIPANTS":
+        return "membres";
+      default:
+        return "";
+    }
+  }
+
+  /** Participants et bénéficiaires peuvent commenter ; l'envie déjà offerte n'a plus de commentaires. */
+  commentairesAffiches(): boolean {
+    const wish = this.wishItem();
+    return !!wish?.canParticipate || this.reponseBeneficiaire(wish);
+  }
   public isActive$: Observable<boolean>;
 
   ngOnInit() {
@@ -277,15 +449,20 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   sendComment(value: string, wishItem: WishItem) {
+    if (!value || !value.trim()) {
+      return;
+    }
+    const parent = this.replyingTo;
+    // Une réponse copie la visibilité du parent : le serveur l'impose, le type envoyé est celui du parent.
+    const type = parent?.id ? ((audienceCourante(parent.type) ?? "PARTICIPANTS") as AudienceCommentaire) : this.audienceChoisie(wishItem);
+    const comment: WishComment = { text: value, type };
+    if (parent?.id) {
+      comment.replyTo = parent.id;
+    }
     this.addComment = "";
-    this.wishService.comment(
-      wishItem.listId,
-      wishItem.id,
-      {
-        text: value
-      },
-      wishItem
-    );
+    this.audienceCommentaire = null;
+    this.replyingTo = null;
+    this.wishService.comment(wishItem.listId, wishItem.id, comment, wishItem);
   }
 
   ngOnChanges(changes: SimpleChanges): void {}

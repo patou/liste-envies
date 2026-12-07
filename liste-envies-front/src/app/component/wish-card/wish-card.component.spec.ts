@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { WishListApiService } from "../../service/wish-list-api.service";
 import { WishQuery } from "../../state/wishes/wish.query";
 import { WishService } from "../../state/wishes/wish.service";
-import { WishCardComponent } from "./wish-card.component";
+import { audienceCourante, WishCardComponent } from "./wish-card.component";
 
 describe("WishCardComponent (logique de la carte d'envie, sans rendu)", () => {
   const wishService = {
@@ -61,8 +61,69 @@ describe("WishCardComponent (logique de la carte d'envie, sans rendu)", () => {
   it("sendComment envoie le texte puis vide le champ", () => {
     cmp.addComment = "Super idée";
     cmp.sendComment("Super idée", wish);
-    expect(wishService.comment).toHaveBeenCalledWith("noel", 7, { text: "Super idée" }, wish);
+    expect(wishService.comment).toHaveBeenCalledWith("noel", 7, { text: "Super idée", type: "PARTICIPANTS" }, wish);
     expect(cmp.addComment).toBe("");
+  });
+
+  it("sendComment d'un bénéficiaire : jamais « juste les membres », membres et bénéficiaires par défaut", () => {
+    const beneficiaire: any = { ...wish, canComment: true, canParticipate: false };
+    cmp.audienceCommentaire = "PARTICIPANTS";
+    cmp.sendComment("Merci", beneficiaire);
+    expect(wishService.comment).toHaveBeenLastCalledWith("noel", 7, { text: "Merci", type: "ALL" }, beneficiaire);
+    cmp.audienceCommentaire = "OWNERS";
+    cmp.sendComment("Entre nous", beneficiaire);
+    expect(wishService.comment).toHaveBeenLastCalledWith("noel", 7, { text: "Entre nous", type: "OWNERS" }, beneficiaire);
+  });
+
+  it("sendComment : envoie l'audience choisie, puis revient à « juste les membres »", () => {
+    cmp.audienceCommentaire = "OWNERS";
+    cmp.sendComment("Entre owners", wish);
+    expect(wishService.comment).toHaveBeenCalledWith("noel", 7, { text: "Entre owners", type: "OWNERS" }, wish);
+    expect(cmp.audienceCommentaire).toBeNull();
+    cmp.audienceCommentaire = "ALL";
+    cmp.sendComment("Pour toi", wish);
+    expect(wishService.comment).toHaveBeenCalledWith("noel", 7, { text: "Pour toi", type: "ALL" }, wish);
+  });
+
+  it("sendComment : OFFERS envoyé par qui offre, sinon retombe sur « juste les membres »", () => {
+    const offrant: any = { ...wish, canComment: true, canParticipate: true, userGiven: true };
+    cmp.audienceCommentaire = "OFFERS";
+    cmp.sendComment("Entre offrants", offrant);
+    expect(wishService.comment).toHaveBeenLastCalledWith("noel", 7, { text: "Entre offrants", type: "OFFERS" }, offrant);
+    const pasOffrant: any = { ...wish, canComment: true, canParticipate: true, userGiven: false };
+    cmp.audienceCommentaire = "OFFERS";
+    cmp.sendComment("Intrus", pasOffrant);
+    expect(wishService.comment).toHaveBeenLastCalledWith("noel", 7, { text: "Intrus", type: "PARTICIPANTS" }, pasOffrant);
+    expect(cmp.libelleAudience("OFFERS")).toBe("ceux qui offrent");
+  });
+
+  it("répondre : envoie replyTo et le type du parent, puis quitte le mode réponse", () => {
+    cmp.audienceCommentaire = "ALL";
+    cmp.reply({ id: "c1", text: "<p>Salut</p>", type: "OWNERS" });
+    expect(cmp.aideCommentaire()).toContain("uniquement des bénéficiaires");
+    cmp.sendComment("Re", wish);
+    expect(wishService.comment).toHaveBeenCalledWith("noel", 7, { text: "Re", type: "OWNERS", replyTo: "c1" }, wish);
+    expect(cmp.replyingTo).toBeNull();
+    expect(cmp.audienceCommentaire).toBeNull();
+  });
+
+  it("répondre : annuler quitte le mode réponse ; pas de bouton sans identifiant", () => {
+    cmp.reply({ id: "c1", text: "x" });
+    cmp.cancelReply();
+    expect(cmp.replyingTo).toBeNull();
+    expect(cmp.canReply({ text: "ancien commentaire sans id" })).toBe(false);
+  });
+
+  it("citation : extrait du texte du parent sans balises, tronqué", () => {
+    expect(cmp.extrait({ text: "<p>Bonjour <b>tout</b> le monde</p>" })).toBe("Bonjour tout le monde");
+    expect(cmp.extrait({ text: "a".repeat(100) }, 10)).toBe("aaaaaaaaa…");
+    expect(cmp.extrait(undefined)).toBe("");
+  });
+
+  it("sendComment ignore un commentaire vide ou fait d'espaces", () => {
+    cmp.sendComment("   ", wish);
+    cmp.sendComment("", wish);
+    expect(wishService.comment).not.toHaveBeenCalled();
   });
 
   it("édition : valider la boîte met à jour l'envie", () => {
@@ -87,5 +148,16 @@ describe("WishCardComponent (logique de la carte d'envie, sans rendu)", () => {
     expect(markForCheck).toHaveBeenCalled();
     cmp.onSlideChange({ detail: [] } as any);
     expect(cmp.index).toBe(2);
+  });
+
+  it("comprend les anciens noms d'audience (PRIVATE, OWNER) des commentaires déjà enregistrés", () => {
+    expect(audienceCourante("PRIVATE")).toBe("PARTICIPANTS");
+    expect(audienceCourante("OWNER")).toBe("ALL");
+    expect(audienceCourante("OWNERS")).toBe("OWNERS");
+    expect(audienceCourante(undefined)).toBeUndefined();
+    expect(cmp.libelleAudience("OWNER")).toBe("membres et bénéficiaires");
+    expect(cmp.libelleAudience("PRIVATE")).toBe("membres");
+    expect(cmp.libelleAudience("ALL")).toBe("membres et bénéficiaires");
+    expect(cmp.libelleAudience("PARTICIPANTS")).toBe("membres");
   });
 });
