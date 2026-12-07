@@ -18,6 +18,10 @@ import { UserQuery } from "../../state/app/user.query";
         <div class="invitation-texte">
           <strong>Être prévenu des nouveautés ?</strong>
           <span>Une alerte courte sur cet appareil, sans le texte des commentaires.</span>
+          <span class="invitation-etape" data-testid="push-invitation-explication">
+            Après « Activer », votre navigateur vous demandera l'autorisation : choisissez « Autoriser » pour
+            recevoir les alertes.
+          </span>
         </div>
         <div class="invitation-actions">
           <button mat-button type="button" data-testid="push-invitation-plus-tard" (click)="push.refuserInvitation()">
@@ -68,6 +72,10 @@ import { UserQuery } from "../../state/app/user.query";
         --mat-button-filled-label-text-color: #fff;
         background-color: #0288d1;
         color: #fff;
+      }
+      .invitation-etape {
+        margin-top: 4px;
+        opacity: 0.8;
       }
       .invitation-actions {
         display: flex;
