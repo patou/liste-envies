@@ -278,13 +278,15 @@ public class DigestServiceTest extends BaseDatastoreTest {
     }
 
     @Test
-    public void envoyerMaintenantEnvoieSansToucherAuPlanning() throws Exception {
+    public void envoyerMaintenantEnvoieLesDernieresNotificationsLuesOuNonSansToucherAuPlanning() throws Exception {
         AppUser u = user("camille@x.fr", "Camille");
         notif(NotificationType.ADD_WISH, "Lampe LED", ago(2), "camille@x.fr");
         FakeSender sender = new FakeSender();
         DigestService.Digest d = DigestService.sendNow(u, new Date(), sender, BASE, SECRET);
-        assertThat(d).isNotNull();
-        assertThat(d.apercu).isFalse();
+        assertThat(d.apercu).isTrue();
+        assertThat(d.exemple).isFalse();
+        assertThat(d.count).isEqualTo(1);
+        assertThat(d.subject).startsWith("[Aperçu de test]");
         assertThat(sender.sent).hasSize(1);
         assertThat(sender.sent.get(0)[0]).isEqualTo("camille@x.fr");
         assertThat(sender.headers.get(0)).containsKey("List-Unsubscribe-Post");
@@ -294,30 +296,38 @@ public class DigestServiceTest extends BaseDatastoreTest {
     }
 
     @Test
-    public void envoyerMaintenantSansNouveauteEnvoieUnApercuMarque() throws Exception {
+    public void envoyerMaintenantInclutLesNotificationsDejaLuesEtSePlafonneADix() throws Exception {
         AppUser u = user("camille@x.fr", "Camille");
-        notif(NotificationType.ADD_WISH, "Lampe LED", ago(2), "camille@x.fr");
-        // tout est lu (cas de Patrice : notification vue dans l'app juste avant le clic)
+        for (int i = 0; i < 12; i++) {
+            notif(NotificationType.ADD_WISH, "Envie " + i, ago(i + 1), "camille@x.fr");
+        }
+        // tout est lu : le récap planifié n'enverrait rien, le bouton montre quand même les 10 dernières
         NotificationsService.markSeen(AppUserService.get("camille@x.fr"), new Date());
         FakeSender sender = new FakeSender();
         DigestService.Digest d = DigestService.sendNow(AppUserService.get("camille@x.fr"), new Date(), sender, BASE, SECRET);
-        assertThat(d).isNotNull();
-        assertThat(d.apercu).isTrue();
-        assertThat(d.subject).startsWith("[Aperçu de test]");
-        assertThat(d.html).contains("Aperçu de test");
+        assertThat(d.count).isEqualTo(10);
+        assertThat(d.exemple).isFalse();
+        assertThat(d.html).contains("Aperçu de test").contains("Envie 0").doesNotContain("Envie 11");
         assertThat(sender.sent).hasSize(1);
-        // rien n'a changé : le récap planifié ne verra toujours rien de nouveau, mais le lu n'a pas bougé
         assertThat(AppUserService.get("camille@x.fr").getLastDigestSent()).isNull();
         assertThat(DigestService.runAll(new Date(), sender, BASE, SECRET).sent).isEqualTo(0);
         assertThat(sender.sent).hasSize(1); // l'aperçu seulement
     }
 
     @Test
-    public void envoyerMaintenantSansAucuneNotificationNEnvoieRien() throws Exception {
+    public void envoyerMaintenantSansAucuneNotificationEnvoieDesExemplesMarques() throws Exception {
         AppUser u = user("camille@x.fr", "Camille");
         FakeSender sender = new FakeSender();
-        assertThat(DigestService.sendNow(u, new Date(), sender, BASE, SECRET)).isNull();
-        assertThat(sender.sent).isEmpty();
+        DigestService.Digest d = DigestService.sendNow(u, new Date(), sender, BASE, SECRET);
+        assertThat(d.exemple).isTrue();
+        assertThat(d.count).isEqualTo(3);
+        assertThat(d.subject).startsWith("[Aperçu de test : EXEMPLES fictifs]");
+        assertThat(d.html).contains("EXEMPLES fictifs").contains("(EXEMPLE)");
+        assertThat(d.text).contains("(EXEMPLE)");
+        assertThat(sender.sent).hasSize(1);
+        // rien n'est enregistré : aucune notification créée, planning intact
+        assertThat(NotificationsService.list(AppUserService.get("camille@x.fr"))).isEmpty();
+        assertThat(AppUserService.get("camille@x.fr").getLastDigestSent()).isNull();
     }
 
     private static jakarta.ws.rs.core.Response unsub(String email, String token) throws Exception {

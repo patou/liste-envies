@@ -29,7 +29,8 @@ public class DigestRestService {
     private static final Logger LOGGER = Logger.getLogger(DigestRestService.class.getName());
 
     /**
-     * Bouton « Envoyer l'e-mail maintenant » de la rubrique notifications : envoie le récapitulatif actuel au
+     * Bouton « Envoyer l'e-mail maintenant » de la rubrique notifications : envoie toujours un aperçu de test (10
+     * dernières notifications, lues ou non, ou exemples fictifs marqués s'il n'y en a aucune) au
      * seul utilisateur connecté (authentification requise), pour tester l'envoi et voir le rendu. Ne change ni
      * l'état lu/non lu ni la planification du récapitulatif, et ignore le mode test DIGEST_TEST_RECIPIENTS.
      */
@@ -49,12 +50,9 @@ public class DigestRestService {
         try {
             String base = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
             DigestService.Digest digest = DigestService.sendNow(user, new Date(), sender, base, secret);
-            if (digest == null) {
-                return Response.ok(Map.of("envoye", false, "message", "Aucune notification à montrer : aucun e-mail envoyé.")).build();
-            }
-            return Response.ok(Map.of("envoye", true, "message", digest.apercu
-                    ? "Pas de nouveauté non lue : aperçu de test envoyé à " + user.getEmail() + " (lu/non lu et planification inchangés)."
-                    : "E-mail envoyé à " + user.getEmail() + ".")).build();
+            return Response.ok(Map.of("envoye", true, "message", digest.exemple
+                    ? "Aucune notification pour l'instant : e-mail d'aperçu envoyé à " + user.getEmail() + " avec des exemples fictifs (lu/non lu et planification inchangés)."
+                    : "Aperçu envoyé à " + user.getEmail() + " : vos " + digest.count + " dernières notifications, lues ou non (lu/non lu et planification inchangés).")).build();
         } catch (Exception e) {
             LOGGER.log(Level.WARNING, "Récapitulatif de test non envoyé", e);
             return Response.serverError().entity(Map.of("envoye", false, "message", "Envoi impossible pour le moment. Réessayez plus tard.")).build();
