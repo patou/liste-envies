@@ -9,7 +9,7 @@ import java.util.function.Function;
  * pas de repli externe). Configuration par variable d'environnement, jamais de secret dans le dépôt :
  * <ul>
  *   <li>{@code DIGEST_MAIL_FROM} : adresse expéditrice App Engine, par environnement (prod
- *       {@code liste-envies@dss.name}, test {@code test-liste-envies@dss.name}, toutes deux dans « Email API
+ *       {@code mail-liste-envies@dss.name}, test {@code test-mail-liste-envies@dss.name}, toutes deux dans « Email API
  *       Authorized Senders » du projet). Active l'envoi.</li>
  * </ul>
  * Sans elle, rien n'est envoyé.
