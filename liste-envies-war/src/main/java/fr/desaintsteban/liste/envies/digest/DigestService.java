@@ -54,11 +54,14 @@ public final class DigestService {
         public final String text;
         public final String html;
         public final int count;
+        /** true si c'est un aperçu de test (dernières notifications, lues ou non), pas un vrai récapitulatif. */
+        public final boolean apercu;
 
-        Digest(String subject, String text, String html, int count) {
+        Digest(String subject, String text, String html, int count, boolean apercu) {
             this.subject = subject;
             this.text = text;
             this.html = html;
+            this.apercu = apercu;
             this.count = count;
         }
     }
@@ -114,18 +117,50 @@ public final class DigestService {
         if (items.isEmpty()) {
             return null;
         }
+        return compose(user, items, baseUrl, secret, false);
+    }
+
+    /**
+     * Aperçu de test pour le bouton « Envoyer l'e-mail maintenant » : les {@code max} dernières notifications
+     * de la personne, lues ou non, clairement marquées comme aperçu. Sert à voir le rendu quand il n'y a
+     * rien de nouveau. Ne change ni le lu/non lu ni la planification.
+     * @return l'aperçu, ou null si la personne n'a aucune notification.
+     */
+    public static Digest buildPreview(AppUser user, Date now, String baseUrl, String secret, int max) {
+        final List<NotificationType> wanted = types(user);
+        List<Notification> items = NotificationsService.list(user).stream()
+                .filter(n -> n.getDate() != null && n.getType() != null && wanted.contains(n.getType()))
+                .limit(max)
+                .collect(Collectors.toList());
+        if (items.isEmpty()) {
+            return null;
+        }
+        return compose(user, items, baseUrl, secret, true);
+    }
+
+    static Digest compose(AppUser user, List<Notification> items, String baseUrl, String secret, boolean apercu) {
         Map<String, List<Notification>> byList = new LinkedHashMap<>();
         for (Notification n : items) {
             byList.computeIfAbsent(n.getListId() == null ? "" : n.getListId(), k -> new java.util.ArrayList<>()).add(n);
         }
         String name = user.getName() == null || user.getName().isBlank() ? "" : " " + user.getName();
         String subject = items.size() == 1 ? "1 nouveauté sur vos listes d'envies" : items.size() + " nouveautés sur vos listes d'envies";
+        if (apercu) {
+            subject = "[Aperçu de test] " + subject;
+        }
         String open = baseUrl;
         String unsub = baseUrl + "/api/digest/unsubscribe?u=" + enc(user.getEmail()) + "&t=" + enc(DigestToken.sign(user.getEmail(), secret));
 
         StringBuilder text = new StringBuilder("Bonjour" + name + ",\n\nVoici ce qui s'est passé depuis votre dernière visite.\n");
         StringBuilder html = new StringBuilder("<div style=\"font-family:Arial,sans-serif;font-size:14px;color:#222;max-width:560px\">");
         html.append("<p>Bonjour").append(esc(name)).append(",</p><p>Voici ce qui s'est passé depuis votre dernière visite.</p>");
+        if (apercu) {
+            text.insert(0, "APERÇU DE TEST demandé depuis « Mes notifications » : ces nouveautés ont peut-être déjà été lues. "
+                    + "Rien n'a été modifié (lu/non lu, planification).\n\n");
+            html.insert(html.indexOf("<p>Bonjour"),
+                    "<p style=\"background:#fff3cd;border:1px solid #e0a800;border-radius:4px;padding:8px 12px\">Aperçu de test demandé depuis « Mes notifications » : "
+                    + "ces nouveautés ont peut-être déjà été lues. Rien n'a été modifié (lu/non lu, planification).</p>");
+        }
         for (List<Notification> group : byList.values()) {
             String title = group.get(0).getListName() == null ? "Liste" : group.get(0).getListName();
             text.append("\n").append(title).append("\n");
@@ -148,7 +183,7 @@ public final class DigestService {
                 .append("<p style=\"margin-top:14px;padding:10px 12px;border:1px solid #ccc;border-radius:4px;font-size:14px\">")
                 .append("Vous ne voulez plus de ce mail ? <a href=\"").append(esc(unsub)).append("\" data-testid=\"unsubscribe\" style=\"font-weight:bold;color:#b3261e\">Ne plus recevoir ce récapitulatif</a>")
                 .append(" (un clic, sans connexion ; vous pourrez le réactiver dans l'application).</p></div>");
-        return new Digest(subject, text.toString(), html.toString(), items.size());
+        return new Digest(subject, text.toString(), html.toString(), items.size(), apercu);
     }
 
     /** Phrase décrivant la notification, sans jamais reprendre le texte d'un commentaire. */
@@ -240,16 +275,21 @@ public final class DigestService {
      * Bouton « Envoyer l'e-mail maintenant » : envoie le récapitulatif actuel à la seule personne connectée.
      * Ignore la planification ({@code due}) et le mode test ({@code DIGEST_TEST_RECIPIENTS}), et ne touche ni
      * au curseur lu/non lu ni à {@code lastDigestSent} : l'exécution planifiée suivante renverra le même contenu.
-     * @return true si un e-mail a été envoyé, false s'il n'y avait rien de nouveau.
+     * S'il n'y a rien de nouveau, envoie quand même un aperçu de test des dernières notifications (bouton de
+     * test de rendu : il doit toujours envoyer).
+     * @return le message envoyé (aperçu ou vrai récapitulatif), ou null si la personne n'a aucune notification.
      */
-    public static boolean sendNow(AppUser user, Date now, MailSender sender, String baseUrl, String secret) throws Exception {
+    public static Digest sendNow(AppUser user, Date now, MailSender sender, String baseUrl, String secret) throws Exception {
         Digest digest = build(user, now, baseUrl, secret);
         if (digest == null) {
-            return false;
+            digest = buildPreview(user, now, baseUrl, secret, 10);
+        }
+        if (digest == null) {
+            return null;
         }
         String unsub = baseUrl + "/api/digest/unsubscribe?u=" + enc(user.getEmail()) + "&t=" + enc(DigestToken.sign(user.getEmail(), secret));
         sender.send(user.getEmail(), digest.subject, digest.text, digest.html, Map.of("List-Unsubscribe", "<" + unsub + ">", "List-Unsubscribe-Post", "List-Unsubscribe=One-Click"));
-        return true;
+        return digest;
     }
 
     private static String enc(String s) {

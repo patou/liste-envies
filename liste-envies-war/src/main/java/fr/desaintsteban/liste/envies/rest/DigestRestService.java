@@ -48,10 +48,13 @@ public class DigestRestService {
         }
         try {
             String base = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
-            boolean envoye = DigestService.sendNow(user, new Date(), sender, base, secret);
-            return Response.ok(envoye
-                    ? Map.of("envoye", true, "message", "E-mail envoyé à " + user.getEmail() + ".")
-                    : Map.of("envoye", false, "message", "Rien de nouveau depuis votre dernière visite : aucun e-mail envoyé.")).build();
+            DigestService.Digest digest = DigestService.sendNow(user, new Date(), sender, base, secret);
+            if (digest == null) {
+                return Response.ok(Map.of("envoye", false, "message", "Aucune notification à montrer : aucun e-mail envoyé.")).build();
+            }
+            return Response.ok(Map.of("envoye", true, "message", digest.apercu
+                    ? "Pas de nouveauté non lue : aperçu de test envoyé à " + user.getEmail() + " (lu/non lu et planification inchangés)."
+                    : "E-mail envoyé à " + user.getEmail() + ".")).build();
         } catch (Exception e) {
             LOGGER.log(Level.WARNING, "Récapitulatif de test non envoyé", e);
             return Response.serverError().entity(Map.of("envoye", false, "message", "Envoi impossible pour le moment. Réessayez plus tard.")).build();
