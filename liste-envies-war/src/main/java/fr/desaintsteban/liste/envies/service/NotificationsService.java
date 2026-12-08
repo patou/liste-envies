@@ -2,6 +2,7 @@ package fr.desaintsteban.liste.envies.service;
 
 import com.googlecode.objectify.cmd.Query;
 import com.googlecode.objectify.cmd.Saver;
+import fr.desaintsteban.liste.envies.dto.NotificationDto;
 import fr.desaintsteban.liste.envies.enums.NotificationType;
 import fr.desaintsteban.liste.envies.enums.UserShareType;
 import fr.desaintsteban.liste.envies.model.AppUser;
@@ -12,6 +13,7 @@ import fr.desaintsteban.liste.envies.model.WishList;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import static java.util.stream.Collectors.toList;
 
@@ -23,12 +25,121 @@ public final class NotificationsService {
 		return list;
 	}
 
+	/** Préférences de récapitulatif de l'utilisateur (valeurs par défaut comprises). */
+	public static fr.desaintsteban.liste.envies.dto.NotificationPreferencesDto preferences(AppUser user) {
+		return new fr.desaintsteban.liste.envies.dto.NotificationPreferencesDto(
+				fr.desaintsteban.liste.envies.digest.DigestService.frequency(user),
+				fr.desaintsteban.liste.envies.digest.DigestService.types(user));
+	}
+
+	/** Enregistre les préférences ; une valeur absente laisse le réglage actuel inchangé. */
+	public static fr.desaintsteban.liste.envies.dto.NotificationPreferencesDto savePreferences(
+			AppUser user, fr.desaintsteban.liste.envies.dto.NotificationPreferencesDto prefs) {
+		if (prefs != null) {
+			if (prefs.getDigestFrequency() != null) {
+				user.setDigestFrequency(prefs.getDigestFrequency());
+			}
+			if (prefs.getDigestTypes() != null) {
+				user.setDigestTypes(prefs.getDigestTypes().stream().filter(java.util.Objects::nonNull).distinct().collect(toList()));
+			}
+			OfyService.ofy().save().entity(user).now();
+		}
+		return preferences(user);
+	}
+
+	/** Durée d'historique affichée (les notifications plus anciennes ne sont plus proposées). */
+	static final long HISTORIQUE_MS = 30L * 24 * 3600 * 1000;
+
 	public static List<Notification> list(AppUser user) {
 		Query<Notification> filter = OfyService.ofy().load().type(Notification.class).filter("user =", user.getEmail());
-		if (user.getLastNotification() != null)
-			filter = filter.filter("date >=",user.getLastNotification());
+		Date depuis = new Date(System.currentTimeMillis() - HISTORIQUE_MS);
+		if (user.getLastNotification() != null && user.getLastNotification().after(depuis))
+			depuis = user.getLastNotification();
+		filter = filter.filter("date >=", depuis);
 		List<Notification> list = filter.order("-date").limit(35).list();
 		return list;
+	}
+
+	/**
+	 * Curseur de lecture de l'utilisateur. À la première utilisation (compte existant sans curseur), tout
+	 * l'historique actuel est considéré comme lu : seules les notifications suivantes seront « non lues ».
+	 */
+	public static Date readCursor(AppUser user) {
+		if (user.getLastNotificationsSeen() == null) {
+			user.setLastNotificationsSeen(new Date());
+			OfyService.ofy().save().entity(user).now();
+		}
+		return user.getLastNotificationsSeen();
+	}
+
+	/** Notifications de l'utilisateur, chacune marquée lue ou non lue d'après son curseur de lecture. */
+	public static List<NotificationDto> listWithReadState(AppUser user) {
+		readCursor(user);
+		return list(user).stream().map(n -> {
+			NotificationDto dto = n.toDto();
+			dto.setUnread(n.getDate() != null && n.getDate().after(readCursorFor(user, n.getListId())));
+			return dto;
+		}).collect(toList());
+	}
+
+	/**
+	 * Curseur effectif pour une liste : le plus récent du curseur global et du curseur propre à la liste
+	 * (consulter une liste marque lues ses notifications, pas celles des autres listes).
+	 */
+	public static Date readCursorFor(AppUser user, String listId) {
+		Date cursor = readCursor(user);
+		if (listId != null) {
+			Date parListe = user.getLastNotificationsSeenByList().get(listId);
+			if (parListe != null && parListe.after(cursor)) {
+				cursor = parListe;
+			}
+		}
+		return cursor;
+	}
+
+	/**
+	 * Curseur effectif d'une liste sans rien initialiser ni enregistrer (utilisé par le récapitulatif) :
+	 * null si l'utilisateur n'a encore aucun curseur, donc tout est « non lu ».
+	 */
+	public static Date seenCursorFor(AppUser user, String listId) {
+		Date cursor = user.getLastNotificationsSeen();
+		if (listId != null) {
+			Date parListe = user.getLastNotificationsSeenByList().get(listId);
+			if (parListe != null && (cursor == null || parListe.after(cursor))) {
+				cursor = parListe;
+			}
+		}
+		return cursor;
+	}
+
+	/**
+	 * Marque comme lues les notifications jusqu'à {@code upTo} (la plus récente affichée par le client), sans
+	 * jamais reculer le curseur ni dépasser l'instant présent. Sans {@code upTo}, tout est marqué lu.
+	 * Avec {@code listId}, seul le curseur de cette liste avance : les autres listes gardent leurs non lues.
+	 */
+	public static Date markSeen(AppUser user, Date upTo) {
+		return markSeen(user, upTo, null);
+	}
+
+	public static Date markSeen(AppUser user, Date upTo, String listId) {
+		final Date now = new Date();
+		Date target = (upTo == null || upTo.after(now)) ? now : upTo;
+		if (listId != null && !listId.isBlank()) {
+			Map<String, Date> parListe = user.getLastNotificationsSeenByList();
+			Date current = parListe.get(listId);
+			if (current == null || target.after(current)) {
+				parListe.put(listId, target);
+				user.setLastNotificationsSeenByList(parListe);
+				OfyService.ofy().save().entity(user).now();
+			}
+			return parListe.get(listId);
+		}
+		Date current = user.getLastNotificationsSeen();
+		if (current == null || target.after(current)) {
+			user.setLastNotificationsSeen(target);
+			OfyService.ofy().save().entity(user).now();
+		}
+		return user.getLastNotificationsSeen();
 	}
 
 	public static Notification notify(NotificationType type, final AppUser currentUser, WishList wishList, boolean noOwners) {
@@ -69,11 +180,13 @@ public final class NotificationsService {
 			 newNotif.setWishId(wishId);
 		 }
 
-		return OfyService.ofy().transact(() -> {
+		final Notification saved = OfyService.ofy().transact(() -> {
             final Saver saver = OfyService.ofy().save();
             saver.entities(newNotif).now();
             return newNotif;
         });
+		fr.desaintsteban.liste.envies.push.PushService.notifier(saved);
+		return saved;
 	}
 
 
@@ -88,12 +201,14 @@ public final class NotificationsService {
 		newNotif.setActionUser(currentUser.getEmail());
 		newNotif.setActionUserName(currentUser.getName());
 		newNotif.setActionUserPicture(currentUser.getPicture());
-		return OfyService.ofy().transact(() -> {
+		final Notification saved = OfyService.ofy().transact(() -> {
             final Saver saver = OfyService.ofy().save();
             saver.entities(newNotif).now();
             //sendMailAddToList(newNotif, currentUser);
             return newNotif;
         });
+		fr.desaintsteban.liste.envies.push.PushService.notifier(saved);
+		return saved;
 	}
 
 	/*

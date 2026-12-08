@@ -59,6 +59,7 @@ public final class AppUserService {
             fillAppUser.accept(appUser);
             appUser.setNewUser(true);
             appUser.setLastNotification(new Date());
+            appUser.setLastNotificationsSeen(appUser.getLastNotification());
             ofy.save().entity(appUser).now();
         } else { // appUser is already in the datastore
             // update properties if they've changed

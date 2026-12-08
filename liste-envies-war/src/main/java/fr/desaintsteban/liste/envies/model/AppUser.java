@@ -5,12 +5,15 @@ import com.googlecode.objectify.annotation.Cache;
 import com.googlecode.objectify.annotation.Entity;
 import com.googlecode.objectify.annotation.Id;
 import com.googlecode.objectify.annotation.Index;
+import com.googlecode.objectify.annotation.Serialize;
 import fr.desaintsteban.liste.envies.dto.AppUserDto;
 import fr.desaintsteban.liste.envies.util.NicknameUtils;
 
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 
 @Cache
 @Entity
@@ -31,8 +34,25 @@ public class AppUser {
 
 	private Date lastVisit;
 	private Date lastNotification;
+	/** Curseur de lecture : les notifications plus récentes sont « non lues ». Null tant qu'aucune lecture n'a été initialisée. */
+	private Date lastNotificationsSeen;
+	/** Curseurs de lecture par liste : consulter une liste ne marque lues que les notifications de cette liste. */
+	@Serialize
+	private Map<String, Date> lastNotificationsSeenByList;
 	private String loginProvider;
+	/** Fréquence du récapitulatif par e-mail ; null = valeur par défaut (quotidien). */
+	private fr.desaintsteban.liste.envies.enums.DigestFrequency digestFrequency;
+	/** Types de notifications inclus dans le récapitulatif ; null = types par défaut. */
+	private java.util.List<fr.desaintsteban.liste.envies.enums.NotificationType> digestTypes;
+	/** Dernier envoi réussi du récapitulatif. */
+	private Date lastDigestSent;
+	/** Jetons FCM des appareils où les notifications push sont activées (5 au plus). */
+	private java.util.List<String> pushTokens;
 	
+	public java.util.List<String> getPushTokens() { return pushTokens; }
+
+	public void setPushTokens(java.util.List<String> pushTokens) { this.pushTokens = pushTokens; }
+
 	public AppUser() { }
 
 	public AppUser(String email) {
@@ -106,6 +126,50 @@ public class AppUser {
 
 	public void setLastVisit(Date lastVisit) {
 		this.lastVisit = lastVisit;
+	}
+
+	public fr.desaintsteban.liste.envies.enums.DigestFrequency getDigestFrequency() {
+		return digestFrequency;
+	}
+
+	public void setDigestFrequency(fr.desaintsteban.liste.envies.enums.DigestFrequency digestFrequency) {
+		this.digestFrequency = digestFrequency;
+	}
+
+	public java.util.List<fr.desaintsteban.liste.envies.enums.NotificationType> getDigestTypes() {
+		return digestTypes;
+	}
+
+	public void setDigestTypes(java.util.List<fr.desaintsteban.liste.envies.enums.NotificationType> digestTypes) {
+		this.digestTypes = digestTypes;
+	}
+
+	public Date getLastDigestSent() {
+		return lastDigestSent;
+	}
+
+	public void setLastDigestSent(Date lastDigestSent) {
+		this.lastDigestSent = lastDigestSent;
+	}
+
+	public Date getLastNotificationsSeen() {
+		return lastNotificationsSeen;
+	}
+
+	public void setLastNotificationsSeen(Date lastNotificationsSeen) {
+		this.lastNotificationsSeen = lastNotificationsSeen;
+	}
+
+	/** Curseurs par liste (jamais null). */
+	public Map<String, Date> getLastNotificationsSeenByList() {
+		if (lastNotificationsSeenByList == null) {
+			lastNotificationsSeenByList = new HashMap<>();
+		}
+		return lastNotificationsSeenByList;
+	}
+
+	public void setLastNotificationsSeenByList(Map<String, Date> lastNotificationsSeenByList) {
+		this.lastNotificationsSeenByList = lastNotificationsSeenByList;
 	}
 
 	public Date getLastNotification() {

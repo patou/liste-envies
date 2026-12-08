@@ -15,9 +15,11 @@ import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import java.util.ArrayList;
 import java.util.List;
@@ -71,14 +73,44 @@ public class AppUserRestService {
     @GET
     @Path("/{email}/notifications")
     public List<NotificationDto> getUserNotifications(@PathParam("email") String email) {
-        List<NotificationDto> listNotification = new ArrayList<>();
         final AppUser user = ServletUtils.getUserConnected();
-        List<Notification> notifs = NotificationsService.list(user);
-        if (notifs.isEmpty()) return listNotification;
-        listNotification = notifs.stream().map(Notification::toDto).collect(toList());
-        return listNotification;
+        return NotificationsService.listWithReadState(user);
     }
 
+    /** Marque les notifications comme lues (jusqu'à {@code upTo}, en millisecondes, ou tout si absent ; avec {@code listId}, seulement celles de cette liste). */
+    @POST
+    @Path("/{email}/notifications/seen")
+    public void markNotificationsSeen(@PathParam("email") String email, @QueryParam("upTo") Long upTo, @QueryParam("listId") String listId) {
+        final AppUser user = ServletUtils.getUserConnected();
+        NotificationsService.markSeen(user, upTo == null ? null : new java.util.Date(upTo), listId);
+    }
+
+
+    @GET
+    @Path("/{email}/notifications/preferences")
+    public fr.desaintsteban.liste.envies.dto.NotificationPreferencesDto getNotificationPreferences(@PathParam("email") String email) {
+        return NotificationsService.preferences(ServletUtils.getUserConnected());
+    }
+
+    @PUT
+    @Path("/{email}/notifications/preferences")
+    public fr.desaintsteban.liste.envies.dto.NotificationPreferencesDto saveNotificationPreferences(
+            @PathParam("email") String email, fr.desaintsteban.liste.envies.dto.NotificationPreferencesDto prefs) {
+        return NotificationsService.savePreferences(ServletUtils.getUserConnected(), prefs);
+    }
+
+
+    @PUT
+    @Path("/{email}/notifications/push-token")
+    public void registerPushToken(@PathParam("email") String email, java.util.Map<String, String> body) {
+        fr.desaintsteban.liste.envies.push.PushService.register(ServletUtils.getUserConnected(), body == null ? null : body.get("token"));
+    }
+
+    @POST
+    @Path("/{email}/notifications/push-token/delete")
+    public void unregisterPushToken(@PathParam("email") String email, java.util.Map<String, String> body) {
+        fr.desaintsteban.liste.envies.push.PushService.unregister(ServletUtils.getUserConnected(), body == null ? null : body.get("token"));
+    }
 
     @DELETE
     @Path("/{email}")

@@ -18,6 +18,8 @@ export interface Notification {
   message: string;
   actionUser: string;
   actionUserName: string;
+  /** Plus récente que la dernière lecture (calculé par le serveur). Absent = déjà lue. */
+  unread?: boolean;
 }
 
 /**

@@ -18,6 +18,43 @@ export class UserAPIService {
     );
   }
 
+  /** Marque les notifications comme lues jusqu'à `upTo` (ms) ; sans `upTo`, toutes ; avec `listId`, celles de cette liste. */
+  notificationsSeen(email: string, upTo?: number, listId?: string): Observable<void> {
+    const params: string[] = [];
+    if (upTo) params.push(`upTo=${upTo}`);
+    if (listId) params.push(`listId=${encodeURIComponent(listId)}`);
+    const query = params.length ? `?${params.join("&")}` : "";
+    return this.http.post<void>(
+      `${this.basePath}/${email}/notifications/seen${query}`,
+      null
+    );
+  }
+
+  notificationPreferences(email: string): Observable<any> {
+    return this.http.get<any>(`${this.basePath}/${email}/notifications/preferences`);
+  }
+
+  saveNotificationPreferences(email: string, prefs: any): Observable<any> {
+    return this.http.put<any>(
+      `${this.basePath}/${email}/notifications/preferences`,
+      prefs
+    );
+  }
+
+  registerPushToken(email: string, token: string): Observable<void> {
+    return this.http.put<void>(
+      `${this.basePath}/${email}/notifications/push-token`,
+      { token }
+    );
+  }
+
+  unregisterPushToken(email: string, token: string): Observable<void> {
+    return this.http.post<void>(
+      `${this.basePath}/${email}/notifications/push-token/delete`,
+      { token }
+    );
+  }
+
   given(email: string): Observable<WishItem[]> {
     return this.http.get<WishItem[]>(`${this.basePath}/${email}/given`);
   }
