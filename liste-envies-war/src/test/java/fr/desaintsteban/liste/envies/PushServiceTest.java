@@ -109,6 +109,8 @@ public class PushServiceTest extends BaseDatastoreTest {
         PushService.register(u, "neuf");
         fake.perimes.add("vieux");
         PushService.notifier(notif(NotificationType.ADD_WISH, "x", "camille@x.fr")).join();
+        // L'envoi a eu lieu dans une autre session Objectify (tâche de fond) : on vide le cache de session avant de relire.
+        OfyService.ofy().clear();
         assertThat(OfyService.ofy().load().type(AppUser.class).id("camille@x.fr").now().getPushTokens()).containsExactly("neuf");
     }
 }
