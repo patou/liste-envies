@@ -374,8 +374,8 @@
     .comments-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding: 8px 4px;
+      gap: 6px;
+      padding: 4px 0;
 
       mat-divider {
         display: none;
@@ -428,7 +428,7 @@
           flex-direction: column;
           align-items: flex-start;
           gap: 3px;
-          max-width: 94%;
+          max-width: 100%;
           min-width: 0;
           box-sizing: border-box;
           padding: 6px 12px 8px;
@@ -518,8 +518,7 @@
     mat-action-row.add_comment {
       margin-top: 0px;
       padding: 0;
-      min-height: 130px;
-      .button-add-comment {
+            .button-add-comment {
         margin-left: 10px;
         padding-top: 2px;
       }
@@ -534,15 +533,15 @@
         padding: 0;
       }
 
-      /* L'aide et la case sont alignées sur le texte du champ (16 px) et séparées par un espace */
+      /* L'aide et la case sont alignées sur le texte du champ (4 px) et séparées par un espace */
       mat-hint {
         display: block;
         text-align: left;
       }
 
       .comment-audience {
-        margin: 12px 16px 0;
-        width: calc(100% - 32px);
+        margin: 8px 4px 0;
+        width: calc(100% - 8px);
         box-sizing: border-box;
         text-align: left;
 
@@ -582,10 +581,10 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        margin: 0 16px 10px;
-        width: calc(100% - 32px);
+        margin: 0 4px 6px;
+        width: calc(100% - 8px);
         box-sizing: border-box;
-        padding: 8px 12px;
+        padding: 6px 10px;
         border: 1px solid #b26a00;
         border-left-width: 5px;
         border-radius: 6px;
@@ -605,10 +604,10 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        margin: 0 16px 10px;
-        width: calc(100% - 32px);
+        margin: 0 4px 6px;
+        width: calc(100% - 8px);
         box-sizing: border-box;
-        padding: 8px 12px;
+        padding: 6px 10px;
         border: 1px solid #2e7d32;
         border-left-width: 5px;
         border-radius: 6px;
@@ -624,8 +623,8 @@
       }
 
       mat-form-field {
-        width: calc(100% - 32px);
-        margin: 0 16px;
+        width: calc(100% - 8px);
+        margin: 0 4px;
         box-sizing: border-box;
         textarea {
           resize: none;
