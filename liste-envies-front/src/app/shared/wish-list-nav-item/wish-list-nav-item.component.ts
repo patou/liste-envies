@@ -43,8 +43,8 @@ export class WishListNavItemComponent implements OnInit {
   notifsCount$: Observable<number>;
 
   ngOnInit() {
-    this.notifsCount$ = this.notificationQuery.selectCount(
-      notification => notification.listId === this.wishlist().name
+    this.notifsCount$ = this.notificationQuery.selectUnreadCountByList(
+      this.wishlist().name
     );
   }
 }

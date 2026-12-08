@@ -181,6 +181,18 @@ describe("NotificationsService", () => {
     expect(await firstValueFrom(query.selectUnreadCount())).toBe(2);
   });
 
+  it("la pastille d'une liste compte seulement les non lues de cette liste", async () => {
+    service.add([
+      { ...n(1, "noel"), unread: true },
+      { ...n(2, "noel"), unread: false },
+      { ...n(3, "noel"), unread: false },
+      { ...n(4, "anniv"), unread: true }
+    ]);
+    expect(await firstValueFrom(query.selectUnreadCountByList("noel"))).toBe(1);
+    expect(await firstValueFrom(query.selectUnreadCountByList("anniv"))).toBe(1);
+    expect(await firstValueFrom(query.selectUnreadCountByList("autre"))).toBe(0);
+  });
+
   it("un nouvel envoi du serveur met à jour l'état lu d'une notification déjà connue (pas de doublon)", async () => {
     service.add([{ ...n(5), unread: true }]);
     service.add([{ ...n(5), unread: false }]);

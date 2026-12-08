@@ -32,4 +32,11 @@ export class NotificationsQuery extends QueryEntity<
       map(list => list.filter(n => n.unread).length)
     );
   }
+
+  /** Nombre de notifications non lues d'une liste (pastille des listes). */
+  selectUnreadCountByList(listId: string): Observable<number> {
+    return this.selectAll().pipe(
+      map(list => list.filter(n => n.unread && n.listId === listId).length)
+    );
+  }
 }
