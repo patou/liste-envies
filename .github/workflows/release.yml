@@ -151,8 +151,13 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT_PROD: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PROD }}
           APP_ID: ${{ vars.GCP_PROJECT_PROD }}
           APP_VERSION: ${{ needs.verify.outputs.app_version }}
+          # Recapitulatif e-mail : secret et variables de l'environnement GitHub "production".
+          DIGEST_SECRET: ${{ secrets.DIGEST_SECRET }}
+          APP_BASE_URL: ${{ vars.APP_BASE_URL }}
+          DIGEST_MAIL_FROM: ${{ vars.DIGEST_MAIL_FROM }}
         run: |
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT_PROD" > liste-envies-war/src/main/resources/firebase.json
+          .github/scripts/inject-digest-env.sh liste-envies-war/src/main/webapp/WEB-INF/appengine-web.xml
           echo "Deploy application ${APP_ID} version ${APP_VERSION} (promote=false)"
           cd liste-envies-war
           mvn -B --no-transfer-progress -DskipTests=true -Dapp.deploy.projectId="${APP_ID}" -Dapp.deploy.version="${APP_VERSION}" -Dapp.deploy.promote=false package appengine:deployAll

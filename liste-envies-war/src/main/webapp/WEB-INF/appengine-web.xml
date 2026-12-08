@@ -3,7 +3,7 @@
     <threadsafe>true</threadsafe>
     <sessions-enabled>true</sessions-enabled>
     <runtime>java25</runtime>
-    <!-- Récap notifications : active l'API groupée Mail (runtime java gen2) ; sans cela MailService échoue et Brevo prend le relais -->
+    <!-- Récap notifications : active l'API groupée Mail (runtime java gen2) ; sans cela MailService échoue -->
     <app-engine-bundled-services>
         <api>mail</api>
     </app-engine-bundled-services>
