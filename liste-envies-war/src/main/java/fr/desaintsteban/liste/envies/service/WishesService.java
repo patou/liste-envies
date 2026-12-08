@@ -82,14 +82,15 @@ public final class WishesService {
      * de l'utilisateur dans SA liste, sinon un bénéficiaire verrait les commentaires cachés des archivées.
      */
     private static List<WishDto> restrictComments(AppUser user, List<WishDto> wishes) {
-        final java.util.Map<String, WishList> lists = new java.util.HashMap<>();
-        for (WishDto wish : wishes) {
-            final String listId = wish.getListId();
-            if (listId != null && !lists.containsKey(listId)) {
-                lists.put(listId, OfyService.ofy().load().key(Key.create(WishList.class, listId)).now());
-            }
-        }
-        wishes.forEach(wish -> WishRules.restrictComments(wish, user, wish.getListId() != null ? lists.get(wish.getListId()) : null));
+        // Un seul chargement par lot des listes concernées (pas une requête par liste).
+        final java.util.Set<Key<WishList>> keys = wishes.stream()
+                .map(WishDto::getListId)
+                .filter(listId -> listId != null)
+                .map(listId -> Key.create(WishList.class, listId))
+                .collect(Collectors.toSet());
+        final java.util.Map<Key<WishList>, WishList> lists = OfyService.ofy().load().keys(keys);
+        wishes.forEach(wish -> WishRules.restrictComments(wish, user,
+                wish.getListId() != null ? lists.get(Key.create(WishList.class, wish.getListId())) : null));
         return wishes;
     }
 
@@ -275,11 +276,11 @@ public final class WishesService {
 
                 // Seuls les destinataires du commentaire sont notifiés, jamais une personne qui ne peut pas le lire.
                 NotificationsService.notify(NotificationType.ADD_NOTE, user, wishList,
-                        userShare -> userShare.getEmail().equals(notifParentAuthor)
+                        userShare -> userShare.getEmail() != null && (userShare.getEmail().equals(notifParentAuthor)
                                 || (notifType == CommentType.OFFERS ? offrants.contains(userShare.getEmail())
                                 : notifType == CommentType.OWNERS ? userShare.getType() == UserShareType.OWNER
                                 : notifType == CommentType.ALL || notifType == CommentType.PUBLIC
-                                        || userShare.getType() != UserShareType.OWNER),
+                                        || userShare.getType() != UserShareType.OWNER)),
                         comment.getText(), itemId);
 
                 return WishRules.applyRules(user, wishList, saved);
