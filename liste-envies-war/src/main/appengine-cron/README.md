@@ -19,8 +19,8 @@ initiaux conservés, pas de repli externe).
 
 | Environnement | `DIGEST_MAIL_FROM` |
 | --- | --- |
-| Production | `mail-liste-envies@dss.name` |
-| Test | `test-mail-liste-envies@dss.name` |
+| Production | `mail-liste-envies@desaintsteban.fr` |
+| Test | `test-mail-liste-envies@desaintsteban.fr` |
 
 Les deux adresses doivent être déclarées dans **Email API Authorized Senders** de chaque projet (console App
 Engine, Paramètres), prod comme test : sinon App Engine refuse l'envoi.
