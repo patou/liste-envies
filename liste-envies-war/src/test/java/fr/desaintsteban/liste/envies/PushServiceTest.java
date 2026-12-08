@@ -124,7 +124,7 @@ public class PushServiceTest extends BaseDatastoreTest {
         assertThat(fake.envois).hasSize(2);
         assertThat(fake.envois.get(0)[2]).contains("test");
         assertThat(OfyService.ofy().load().type(AppUser.class).id("camille@x.fr").now().getPushTokens()).containsExactly("a");
-        assertThat(OfyService.ofy().load().type(Notification.class).count()).isZero();
+        assertThat(OfyService.ofy().load().type(Notification.class).list()).isEmpty();
     }
 
     @Test
