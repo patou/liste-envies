@@ -26,8 +26,9 @@ l'API transactionnelle de **Brevo** (`POST https://api.brevo.com/v3/smtp/email`)
 | `DIGEST_TEST_RECIPIENTS` | mode test (facultatif) : adresses autorisées, séparées par virgule, point-virgule ou espace. Si définie, seuls ces comptes reçoivent le récapitulatif ; les autres ne reçoivent rien et ne sont pas marqués comme servis. Absente ou vide : tout le monde (production). |
 
 Il faut au moins `DIGEST_MAIL_FROM` ou `BREVO_API_KEY`, plus `DIGEST_SECRET` et `APP_BASE_URL`, sinon le servlet
-n'envoie rien. Le service Mail d'App Engine sur java25 demande `<app-engine-apis>true</app-engine-apis>` dans
-`appengine-web.xml` (non activé aujourd'hui) : sans lui, l'envoi App Engine échoue et Brevo prend le relais.
+n'envoie rien. Le service Mail d'App Engine sur java25 demande d'activer l'API groupée `mail` dans
+`appengine-web.xml` (`<app-engine-bundled-services><api>mail</api></app-engine-bundled-services>`, forme documentée pour
+les runtimes Java gen2) : c'est fait. Sans ce réglage, l'envoi App Engine échouerait et Brevo prendrait le relais.
 
 ## Tâche planifiée
 
