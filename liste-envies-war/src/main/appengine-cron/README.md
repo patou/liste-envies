@@ -8,10 +8,22 @@ initiaux conservés, pas de repli externe).
 
 | Variable | Rôle |
 | --- | --- |
-| `DIGEST_MAIL_FROM` | adresse expéditrice App Engine : adresse d'un développeur du projet (rôle Propriétaire, Éditeur ou Administrateur App Engine) ou `xxx@<projet>.appspotmail.com` |
+| `DIGEST_MAIL_FROM` | adresse expéditrice App Engine, une valeur par environnement (voir « Adresses expéditrices ») |
 | `DIGEST_SECRET` | secret long et aléatoire qui signe les liens de désinscription |
 | `APP_BASE_URL` | URL publique de l'application (liens du mail) |
 | `DIGEST_TEST_RECIPIENTS` | mode test (facultatif) : adresses autorisées, séparées par virgule, point-virgule ou espace. Si définie, seuls ces comptes reçoivent le récapitulatif ; les autres ne reçoivent rien et ne sont pas marqués comme servis. Absente ou vide : tout le monde (production). |
+
+## Adresses expéditrices
+
+`DIGEST_MAIL_FROM` se règle par environnement (variable du projet), pas dans le code :
+
+| Environnement | `DIGEST_MAIL_FROM` |
+| --- | --- |
+| Production | `liste-envies@dss.name` |
+| Test | `test-liste-envies@dss.name` |
+
+Les deux adresses doivent être déclarées dans **Email API Authorized Senders** de chaque projet (console App
+Engine, Paramètres), prod comme test : sinon App Engine refuse l'envoi.
 
 Il faut `DIGEST_MAIL_FROM`, `DIGEST_SECRET` et `APP_BASE_URL`, sinon le servlet n'envoie rien. Le service
 Mail d'App Engine sur java25 demande d'activer l'API groupée `mail` dans `appengine-web.xml`

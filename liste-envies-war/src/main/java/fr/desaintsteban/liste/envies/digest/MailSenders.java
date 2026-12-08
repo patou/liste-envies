@@ -8,8 +8,9 @@ import java.util.function.Function;
  * Expéditeur unique : le service Mail d'App Engine (quotas initiaux conservés sur les anciens projets,
  * pas de repli externe). Configuration par variable d'environnement, jamais de secret dans le dépôt :
  * <ul>
- *   <li>{@code DIGEST_MAIL_FROM} : adresse expéditrice App Engine (adresse de développeur du projet ou
- *       {@code xxx@<projet>.appspotmail.com}). Active l'envoi.</li>
+ *   <li>{@code DIGEST_MAIL_FROM} : adresse expéditrice App Engine, par environnement (prod
+ *       {@code liste-envies@dss.name}, test {@code test-liste-envies@dss.name}, toutes deux dans « Email API
+ *       Authorized Senders » du projet). Active l'envoi.</li>
  * </ul>
  * Sans elle, rien n'est envoyé.
  */
