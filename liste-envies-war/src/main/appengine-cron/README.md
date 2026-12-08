@@ -6,6 +6,10 @@ initiaux conservés, pas de repli externe).
 
 ## Variables d'environnement (jamais dans le dépôt)
 
+Elles sont renseignées dans les environnements GitHub `production` (secret `DIGEST_SECRET`, variables
+`APP_BASE_URL`, `DIGEST_MAIL_FROM`) et `test` (les mêmes, plus `DIGEST_TEST_RECIPIENTS`), puis injectées dans
+`appengine-web.xml` au déploiement par `.github/scripts/inject-digest-env.sh` (release.yml et ci.yml).
+
 | Variable | Rôle |
 | --- | --- |
 | `DIGEST_MAIL_FROM` | adresse expéditrice App Engine, une valeur par environnement (voir « Adresses expéditrices ») |
