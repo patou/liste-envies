@@ -23,10 +23,10 @@ Elles sont renseignées dans les environnements GitHub `production` (secret `DIG
 
 | Environnement | `DIGEST_MAIL_FROM` |
 | --- | --- |
-| Production | `mail-liste-envies@dss.name` |
-| Test | `test-mail-liste-envies@dss.name` |
+| Production | `mail-liste-envies@desaintsteban.fr` |
+| Test | `test-mail-liste-envies@desaintsteban.fr` |
 
-`APP_BASE_URL` : `https://envies.dss.name` en production, `https://test.envies.dss.name` en test.
+`APP_BASE_URL` : `https://liste-envie.desaintsteban.fr` en production, `https://test-liste-envies.appspot.com` en test.
 
 Les deux adresses doivent être déclarées dans **Email API Authorized Senders** de chaque projet (console App
 Engine, Paramètres), prod comme test : sinon App Engine refuse l'envoi.
