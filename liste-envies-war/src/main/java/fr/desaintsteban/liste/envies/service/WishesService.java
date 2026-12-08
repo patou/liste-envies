@@ -9,6 +9,9 @@ import com.googlecode.objectify.Work;
 import com.googlecode.objectify.cmd.Saver;
 import fr.desaintsteban.liste.envies.dto.CommentDto;
 import fr.desaintsteban.liste.envies.dto.WishDto;
+import fr.desaintsteban.liste.envies.enums.CommentType;
+import fr.desaintsteban.liste.envies.enums.UserShareType;
+import fr.desaintsteban.liste.envies.enums.WishListState;
 import fr.desaintsteban.liste.envies.enums.NotificationType;
 import fr.desaintsteban.liste.envies.enums.SharingPrivacyType;
 import fr.desaintsteban.liste.envies.enums.WishState;
@@ -26,6 +29,7 @@ import fr.desaintsteban.liste.envies.util.WishRules;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 public final class WishesService {
@@ -63,14 +67,31 @@ public final class WishesService {
     public static List<WishDto> archived(AppUser user) {
         Objectify ofy = OfyService.ofy();
         List<Wish> list = ofy.load().type(Wish.class).filter("userReceived =", user.getEmail()).list();
-        return WishRules.applyRules(user, null, list);
+        return restrictComments(user, WishRules.applyRules(user, null, list));
     }
 
     public static List<WishDto> given(AppUser user) {
         Objectify ofy = OfyService.ofy();
         List<Wish> list = ofy.load().type(Wish.class).filter("userTake.email =", EncodeUtils.encode(user.getEmail()))
                 .filter("state =", WishState.ACTIVE).list();
-        return WishRules.applyRules(user, null, list);
+        return restrictComments(user, WishRules.applyRules(user, null, list));
+    }
+
+    /**
+     * Les pages « j'offre » et « reçues » mélangent plusieurs listes : chaque envie est filtrée selon le rôle
+     * de l'utilisateur dans SA liste, sinon un bénéficiaire verrait les commentaires cachés des archivées.
+     */
+    private static List<WishDto> restrictComments(AppUser user, List<WishDto> wishes) {
+        // Un seul chargement par lot des listes concernées (pas une requête par liste).
+        final java.util.Set<Key<WishList>> keys = wishes.stream()
+                .map(WishDto::getListId)
+                .filter(listId -> listId != null)
+                .map(listId -> Key.create(WishList.class, listId))
+                .collect(Collectors.toSet());
+        final java.util.Map<Key<WishList>, WishList> lists = OfyService.ofy().load().keys(keys);
+        wishes.forEach(wish -> WishRules.restrictComments(wish, user,
+                wish.getListId() != null ? lists.get(Key.create(WishList.class, wish.getListId())) : null));
+        return wishes;
     }
 
     public static List<WishDto> listAll() {
@@ -189,21 +210,78 @@ public final class WishesService {
         Objectify ofy = OfyService.ofy();
         final Key<WishList> parent = Key.create(WishList.class, name);
         final WishList wishList = ofy.load().key(parent).safe();
-        if (!wishList.containsOwner(user.getEmail()) &&
-                (wishList.getPrivacy() != SharingPrivacyType.PRIVATE
-                        || wishList.getPrivacy() == SharingPrivacyType.PRIVATE
-                                && wishList.containsUser(user.getEmail()))) {
+        if (user == null || user.getEmail() == null) {
+            throw new NotAllowedException();
+        }
+        final boolean isOwner = wishList.containsOwner(user.getEmail());
+        if (isOwner || wishList.getPrivacy() != SharingPrivacyType.PRIVATE
+                || wishList.containsUser(user.getEmail())) {
+            if (comment == null) {
+                throw new IllegalArgumentException("Comment cannot be null");
+            }
+            // Audience choisie par l'auteur : PARTICIPANTS (juste les membres), ALL (membres et bénéficiaires),
+            // OWNERS (juste les owners). L'auteur voit toujours son commentaire. Un bénéficiaire (owner) n'a que
+            // deux audiences : OWNERS (juste les bénéficiaires) ou ALL (membres et bénéficiaires, par défaut).
+            // Tout autre choix (« juste les membres », public...) est refusé. Une réponse copie la visibilité
+            // de son parent : l'audience demandée n'est alors pas utilisée.
+            final CommentType demande = comment.getType();
+            final CommentType type;
+            if (isOwner) {
+                if (comment.getReplyTo() == null && demande != null && demande != CommentType.ALL
+                        && demande != CommentType.OWNERS) {
+                    throw new NotAllowedException();
+                }
+                type = demande == CommentType.OWNERS ? CommentType.OWNERS : CommentType.ALL;
+            } else if (demande == CommentType.ALL || demande == CommentType.OWNERS || demande == CommentType.OFFERS) {
+                type = demande;
+            } else {
+                type = CommentType.PARTICIPANTS;
+            }
             return OfyService.ofy().transact(() -> {
                 Objectify ofy1 = OfyService.ofy();
                 Wish saved = ofy1.load().key(Key.create(parent, Wish.class, itemId)).now();
                 Saver saver = ofy1.save();
 
+                // OFFERS : réservé à ceux qui ont indiqué qu'ils offrent cette envie (et jamais un bénéficiaire).
+                final java.util.Set<String> offrants = WishRules.emailsOffrants(saved.toDto());
+                if (comment.getReplyTo() == null && type == CommentType.OFFERS && !offrants.contains(user.getEmail())) {
+                    throw new NotAllowedException();
+                }
+
                 Comment commentToAdd = Comment.fromDto(comment, true);
                 commentToAdd.setFrom(new Person(user, true));
+                commentToAdd.setType(type);
+                commentToAdd.setId(UUID.randomUUID().toString());
+                commentToAdd.setReplyTo(null);
+                String parentAuthor = null;
+                CommentType finalType = type;
+                if (comment.getReplyTo() != null) {
+                    // Réponse : elle copie la visibilité du commentaire parent, que l'on doit pouvoir lire.
+                    Comment parentComment = saved.getComments() == null ? null : saved.getComments().stream()
+                            .filter(c -> comment.getReplyTo().equals(c.getIdOrLegacy())).findFirst().orElse(null);
+                    if (parentComment == null || !WishRules.isCommentVisible(parentComment.toDto(),
+                            isOwner ? WishListState.OWNER : wishList.containsUser(user.getEmail()) ? WishListState.SHARED : WishListState.LOGGED,
+                            user.getEmail(), null, offrants)) {
+                        throw new IllegalArgumentException("Parent comment not found");
+                    }
+                    finalType = parentComment.getType();
+                    commentToAdd.setType(finalType);
+                    commentToAdd.setReplyTo(parentComment.getIdOrLegacy());
+                    parentAuthor = parentComment.getFrom() != null ? parentComment.getFrom().getEmail() : null;
+                }
                 saved.addComment(commentToAdd);
                 saver.entity(saved);
+                final CommentType notifType = finalType;
+                final String notifParentAuthor = parentAuthor;
 
-                NotificationsService.notify(NotificationType.ADD_NOTE, user, wishList, true, comment.getText(), itemId);
+                // Seuls les destinataires du commentaire sont notifiés, jamais une personne qui ne peut pas le lire.
+                NotificationsService.notify(NotificationType.ADD_NOTE, user, wishList,
+                        userShare -> userShare.getEmail() != null && (userShare.getEmail().equals(notifParentAuthor)
+                                || (notifType == CommentType.OFFERS ? offrants.contains(userShare.getEmail())
+                                : notifType == CommentType.OWNERS ? userShare.getType() == UserShareType.OWNER
+                                : notifType == CommentType.ALL || notifType == CommentType.PUBLIC
+                                        || userShare.getType() != UserShareType.OWNER)),
+                        comment.getText(), itemId);
 
                 return WishRules.applyRules(user, wishList, saved);
             });

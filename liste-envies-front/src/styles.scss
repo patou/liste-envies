@@ -197,6 +197,10 @@ mat-expansion-panel.badge-expansion-panel {
     padding: 12px 0;
   }
 }
+/* Commentaires : peu de marge autour des bulles et du champ d'ajout */
+mat-expansion-panel.comments .mat-expansion-panel-body {
+  padding: 0 8px 8px !important;
+}
 .content_sidenav mat-expansion-panel {
   padding: 5px 0;
 

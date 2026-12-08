@@ -207,7 +207,7 @@
     }
 
     <br />
-    @if (wishItem().canParticipate) {
+    @if (commentairesAffiches()) {
       <mat-expansion-panel
         (opened)="commentExpanded = true"
         (closed)="commentExpanded = false"
@@ -238,43 +238,54 @@
               track comment;
               let last = $last
             ) {
-              <div class="comment_item">
-                <app-avatar
-                  class="comment_avatar"
-                  [name]="comment.from?.name || comment.from?.email"
-                  [gravatarId]="$safeNavigationMigration(comment.from?.email)"
-                  size="32"
-                  [round]="true"
-                  [matTooltip]="$safeNavigationMigration(comment?.from?.name)"
-                />
+              <div
+                class="comment_item"
+                [class.mine]="estMonCommentaire(comment)"
+                [attr.data-couleur]="couleurBulle(comment?.type)"
+                [attr.data-type]="comment?.type"
+              >
                 <div class="comment_content">
-                  <p class="comment_meta">
-                    de
-                    <b
-                      [matTooltip]="
-                        $safeNavigationMigration(comment?.from?.email)
-                      "
-                      >{{ comment?.from?.name }}</b
-                    >
-                    @if (comment?.date) {
-                      <span
-                        class="comment_date"
-                        [matTooltip]="
-                          $safeNavigationMigration(comment?.date) | date: 'long'
-                        "
-                      >
-                        {{
-                          $safeNavigationMigration(comment?.date)
-                            | amLocal: "fr"
-                            | amTimeAgo
-                        }}
-                      </span>
-                    }
-                  </p>
+                  <span class="comment_label" data-testid="comment-label">
+                    <mat-icon>{{ etiquetteVisibilite(comment?.type).icone }}</mat-icon>
+                    {{ etiquetteVisibilite(comment?.type).texte }}
+                  </span>
+                  @if (parentOf(comment); as parent) {
+                    <blockquote class="comment_quote" data-testid="comment-quote">
+                      <b>{{ parent.from?.name }}</b> : {{ extrait(parent) }}
+                    </blockquote>
+                  }
                   <div
                     class="comment_text"
                     [innerHTML]="$safeNavigationMigration(comment?.text)"
                   ></div>
+                </div>
+                <div class="comment_meta">
+                  <app-avatar
+                    class="comment_avatar"
+                    [name]="comment.from?.name || comment.from?.email"
+                    [gravatarId]="$safeNavigationMigration(comment.from?.email)"
+                    size="22"
+                    [round]="true"
+                    [matTooltip]="$safeNavigationMigration(comment?.from?.name)"
+                  />
+                  <b
+                    class="comment_author"
+                    [matTooltip]="$safeNavigationMigration(comment?.from?.email)"
+                    >{{ comment?.from?.name }}</b
+                  >
+                  @if (comment?.date) {
+                    <span
+                      class="comment_date"
+                      [matTooltip]="$safeNavigationMigration(comment?.date) | date: 'long'"
+                    >
+                      {{ $safeNavigationMigration(comment?.date) | amLocal: "fr" | amTimeAgo }}
+                    </span>
+                  }
+                  @if (canReply(comment)) {
+                    <button type="button" class="comment_reply" data-testid="comment-reply" (click)="reply(comment)">
+                      Répondre
+                    </button>
+                  }
                 </div>
               </div>
               @if (!last) {
@@ -284,10 +295,40 @@
           }
         </div>
         <ng-template matExpansionPanelContent>
-          @if (wishItem().canParticipate) {
+          @if (commentairesAffiches()) {
             <mat-action-row class="add_comment">
               <!-- <div> -->
-              <mat-form-field appearance="fill">
+              @if (avertirBeneficiaires()) {
+                <div class="comment-avertissement" role="alert" data-testid="avertissement-beneficiaires">
+                  <mat-icon aria-hidden="true">warning</mat-icon>
+                  <span><b>Attention :</b> {{ aideCommentaire() }}</span>
+                </div>
+              } @else if (infoPrive()) {
+                <div class="comment-info-prive" role="status" data-testid="info-prive">
+                  <mat-icon aria-hidden="true">lock</mat-icon>
+                  <span>{{ aideCommentaire() }}</span>
+                </div>
+              }
+              @if (replyingTo) {
+                <div class="reply-in-field" data-testid="reply-banner">
+                  <mat-icon aria-hidden="true" class="reply-in-field-icone">reply</mat-icon>
+                  <span class="reply-in-field-texte">
+                    <span class="reply-in-field-titre">Réponse à <b>{{ replyingTo.from?.name }}</b></span>
+                    <span class="reply-in-field-extrait">« {{ extrait(replyingTo, 80) }} »</span>
+                    <span class="reply-in-field-audience">vu par {{ libelleAudience(replyingTo.type) }}</span>
+                  </span>
+                  <button
+                    type="button"
+                    class="reply-in-field-annuler"
+                    aria-label="Annuler la réponse"
+                    matTooltip="Annuler la réponse"
+                    (click)="cancelReply()"
+                  >
+                    <mat-icon>close</mat-icon>
+                  </button>
+                </div>
+              }
+              <mat-form-field appearance="fill" subscriptSizing="dynamic">
                 <mat-label>Ajouter un commentaire</mat-label>
                 <!--
                           <textarea
@@ -297,6 +338,13 @@
                             (submit)="sendComment(addComment.value)"
                           ></textarea>
                           -->
+                <mat-icon
+                  matPrefix
+                  class="comment-audience-icone"
+                  data-testid="audience-icone"
+                  [matTooltip]="aideCommentaire()"
+                  >{{ etiquetteVisibilite(audienceEnCours()).icone }}</mat-icon
+                >
                 <app-html-editor
                   [content]="addComment"
                   (contentChange)="addComment = $event"
@@ -315,11 +363,35 @@
                     >add_comment
                   </mat-icon>
                 </button>
-                <mat-hint>
-                  le commentaire ne sera pas visible pour les bénéficiaires de
-                  la liste
-                </mat-hint>
               </mat-form-field>
+              @if (!replyingTo) {
+              <div class="comment-audience">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="comment-audience-champ">
+                  <mat-label>Visible par</mat-label>
+                  <mat-select
+                    class="comment-audience-select"
+                    data-testid="audience-select"
+                    [value]="audienceChoisie()"
+                    (selectionChange)="audienceCommentaire = $event.value"
+                  >
+                    <mat-select-trigger>
+                      <span class="comment-audience-option">
+                        <mat-icon aria-hidden="true">{{ etiquetteVisibilite(audienceChoisie()).icone }}</mat-icon>
+                        {{ libelleChoix(audienceChoisie()) }}
+                      </span>
+                    </mat-select-trigger>
+                    @for (a of audiencesDisponibles(); track a.valeur) {
+                      <mat-option [value]="a.valeur">
+                        <span class="comment-audience-option">
+                          <mat-icon aria-hidden="true">{{ etiquetteVisibilite(a.valeur).icone }}</mat-icon>
+                          {{ a.libelle }}
+                        </span>
+                      </mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              }
               <!-- </div> -->
             </mat-action-row>
           }
