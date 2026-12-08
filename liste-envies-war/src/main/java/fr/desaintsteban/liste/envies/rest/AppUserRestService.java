@@ -112,6 +112,17 @@ public class AppUserRestService {
         fr.desaintsteban.liste.envies.push.PushService.unregister(ServletUtils.getUserConnected(), body == null ? null : body.get("token"));
     }
 
+    /** Bouton « Envoyer une notification de test » : push au seul utilisateur connecté, sans toucher au lu/non lu. */
+    @POST
+    @Path("/{email}/notifications/push-test")
+    public java.util.Map<String, Object> pushTest(@PathParam("email") String email) {
+        AppUser user = ServletUtils.getUserConnected();
+        int n = fr.desaintsteban.liste.envies.push.PushService.tester(user);
+        return java.util.Map.of("envoye", n > 0, "appareils", n, "message", n > 0
+                ? "Notification de test envoyée (" + n + (n > 1 ? " appareils)." : " appareil).")
+                : "Aucun appareil n'est enregistré : activez d'abord les notifications sur cet appareil.");
+    }
+
     @DELETE
     @Path("/{email}")
     public void deleteUser(@PathParam("email") String email){

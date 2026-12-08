@@ -56,6 +56,14 @@ export class UserAPIService {
     );
   }
 
+  /** Bouton « Envoyer une notification de test » : push à mes appareils, sans toucher au lu/non lu. */
+  testerPush(email: string): Observable<{ envoye: boolean; appareils: number; message: string }> {
+    return this.http.post<{ envoye: boolean; appareils: number; message: string }>(
+      `${this.basePath}/${email}/notifications/push-test`,
+      null
+    );
+  }
+
   unregisterPushToken(email: string, token: string): Observable<void> {
     return this.http.post<void>(
       `${this.basePath}/${email}/notifications/push-token/delete`,

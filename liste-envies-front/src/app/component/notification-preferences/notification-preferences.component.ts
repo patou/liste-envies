@@ -68,6 +68,8 @@ export class NotificationPreferencesComponent implements OnInit {
   erreur = signal(false);
   envoiEnCours = signal(false);
   messageEnvoi = signal<string | null>(null);
+  testPushEnCours = signal(false);
+  messageTestPush = signal<string | null>(null);
 
   private email() {
     return this.userQuery.getValue()?.user?.email ?? "";
@@ -89,6 +91,21 @@ export class NotificationPreferencesComponent implements OnInit {
     } catch {
       this.erreurPush.set(true);
     }
+  }
+
+  testerPush() {
+    this.testPushEnCours.set(true);
+    this.messageTestPush.set(null);
+    this.api.testerPush(this.email()).subscribe({
+      next: r => {
+        this.testPushEnCours.set(false);
+        this.messageTestPush.set(r.message);
+      },
+      error: () => {
+        this.testPushEnCours.set(false);
+        this.messageTestPush.set("Envoi impossible pour le moment. Réessayez plus tard.");
+      }
+    });
   }
 
   envoyerMaintenant() {

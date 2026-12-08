@@ -71,6 +71,23 @@ describe("NotificationPreferencesComponent (récapitulatif par e-mail)", () => {
     expect(input.disabled).toBe(true);
   });
 
+  it("testerPush : POST sur push-test puis affiche le message du serveur", () => {
+    charger();
+    fixture.componentInstance.testerPush();
+    const req = http.expectOne("/api/utilisateur/camille@exemple.fr/notifications/push-test");
+    expect(req.request.method).toBe("POST");
+    req.flush({ envoye: true, appareils: 1, message: "Notification de test envoyée (1 appareil)." });
+    expect(fixture.componentInstance.messageTestPush()).toContain("envoyée");
+    expect(fixture.componentInstance.testPushEnCours()).toBe(false);
+  });
+
+  it("testerPush : erreur serveur, message générique", () => {
+    charger();
+    fixture.componentInstance.testerPush();
+    http.expectOne("/api/utilisateur/camille@exemple.fr/notifications/push-test").flush("x", { status: 500, statusText: "KO" });
+    expect(fixture.componentInstance.messageTestPush()).toContain("Réessayez");
+  });
+
   it("une erreur d'enregistrement revient à l'état précédent et affiche un message", () => {
     charger();
     fixture.componentInstance.changerFrequence("NEVER");

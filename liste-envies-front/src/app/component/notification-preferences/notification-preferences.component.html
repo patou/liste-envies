@@ -25,6 +25,18 @@
         <button mat-stroked-button type="button" data-testid="push-desactiver" (click)="desactiverPush()">
           Désactiver sur cet appareil
         </button>
+        <button
+          mat-stroked-button
+          type="button"
+          data-testid="push-tester"
+          [disabled]="testPushEnCours()"
+          (click)="testerPush()"
+        >
+          Envoyer une notification de test
+        </button>
+        @if (messageTestPush(); as m) {
+          <p class="prefs-aide" data-testid="push-tester-message">{{ m }}</p>
+        }
       }
       @default {
         <p class="prefs-aide">Une alerte courte sur cet appareil, sans le texte des commentaires.</p>

@@ -127,4 +127,31 @@ public final class PushService {
             LOGGER.log(Level.WARNING, "push ignoré", e);
         }
     }
+
+    /**
+     * Push de test envoyé à tous les appareils de l'utilisateur connecté (bouton des paramètres). Texte fixe, ne crée
+     * aucune notification et ne touche ni à l'état lu/non lu ni au récapitulatif. Les jetons périmés sont oubliés.
+     * @return le nombre d'appareils joignables ; 0 si aucun appareil n'est enregistré.
+     */
+    public static int tester(AppUser user) {
+        List<String> jetons = user.getPushTokens() == null ? List.of() : new ArrayList<>(user.getPushTokens());
+        List<String> gardes = new ArrayList<>(jetons);
+        int envoyes = 0;
+        for (String token : jetons) {
+            try {
+                if (sender.send(token, "Liste de mes envies", "Notification de test : tout fonctionne.", "/")) {
+                    envoyes++;
+                } else {
+                    gardes.remove(token);
+                }
+            } catch (Exception e) {
+                LOGGER.log(Level.WARNING, "push de test non envoyé", e);
+            }
+        }
+        if (gardes.size() != jetons.size()) {
+            user.setPushTokens(gardes);
+            OfyService.ofy().save().entity(user).now();
+        }
+        return envoyes;
+    }
 }

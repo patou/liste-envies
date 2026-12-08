@@ -113,4 +113,24 @@ public class PushServiceTest extends BaseDatastoreTest {
         OfyService.ofy().clear();
         assertThat(OfyService.ofy().load().type(AppUser.class).id("camille@x.fr").now().getPushTokens()).containsExactly("neuf");
     }
+
+    @Test
+    public void pushDeTestVaATousLesAppareilsEtOublieLesPerimes() {
+        AppUser u = user("camille@x.fr");
+        PushService.register(u, "a");
+        PushService.register(u, "b");
+        fake.perimes.add("b");
+        assertThat(PushService.tester(u)).isEqualTo(1);
+        assertThat(fake.envois).hasSize(2);
+        assertThat(fake.envois.get(0)[2]).contains("test");
+        assertThat(OfyService.ofy().load().type(AppUser.class).id("camille@x.fr").now().getPushTokens()).containsExactly("a");
+        assertThat(OfyService.ofy().load().type(Notification.class).count()).isZero();
+    }
+
+    @Test
+    public void pushDeTestSansAppareil() {
+        AppUser u = user("camille@x.fr");
+        assertThat(PushService.tester(u)).isZero();
+        assertThat(fake.envois).isEmpty();
+    }
 }
