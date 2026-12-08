@@ -92,7 +92,7 @@ export class PushInvitationComponent {
 
   constructor() {
     effect(() => {
-      if (this.email()) void this.push.preparerInvitation();
+      if (this.email()) void this.push.preparerInvitation(this.email()!);
     });
   }
 }

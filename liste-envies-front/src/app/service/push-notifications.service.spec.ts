@@ -46,6 +46,27 @@ describe("PushNotificationsService", () => {
     expect(service.etat()).toBe("indisponible");
   });
 
+  it("la clé publique vient du serveur (variable VAPID_PUBLIC_KEY) quand elle n'est pas dans le code", async () => {
+    navigateur.vapidKey = "";
+    const p = service.initialiser("camille@exemple.fr");
+    http.expectOne("/api/utilisateur/camille@exemple.fr/notifications/push-config").flush({ vapidKey: "cle-serveur" });
+    await p;
+    expect(navigateur.vapidKey).toBe("cle-serveur");
+    expect(service.etat()).toBe("inactif");
+  });
+
+  it("clé absente côté serveur ou serveur injoignable : push désactivés, sans erreur", async () => {
+    navigateur.vapidKey = "";
+    let p = service.initialiser("camille@exemple.fr");
+    http.expectOne("/api/utilisateur/camille@exemple.fr/notifications/push-config").flush({ vapidKey: "" });
+    await p;
+    expect(service.etat()).toBe("indisponible");
+    p = service.initialiser("camille@exemple.fr");
+    http.expectOne("/api/utilisateur/camille@exemple.fr/notifications/push-config").flush("x", { status: 500, statusText: "KO" });
+    await p;
+    expect(service.etat()).toBe("indisponible");
+  });
+
   it("ne demande jamais la permission à l'initialisation", async () => {
     let demandee = false;
     navigateur.demander = async () => {

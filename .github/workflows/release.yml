@@ -155,6 +155,8 @@ jobs:
           DIGEST_SECRET: ${{ secrets.DIGEST_SECRET }}
           APP_BASE_URL: ${{ vars.APP_BASE_URL }}
           DIGEST_MAIL_FROM: ${{ vars.DIGEST_MAIL_FROM }}
+          # Cle publique Web Push (Firebase > Cloud Messaging > Certificats Web Push) : vide = push desactives.
+          VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
         run: |
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT_PROD" > liste-envies-war/src/main/resources/firebase.json
           .github/scripts/inject-digest-env.sh liste-envies-war/src/main/webapp/WEB-INF/appengine-web.xml

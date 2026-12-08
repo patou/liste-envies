@@ -16,6 +16,7 @@ Elles sont renseignées dans les environnements GitHub `production` (secret `DIG
 | `DIGEST_SECRET` | secret long et aléatoire qui signe les liens de désinscription |
 | `APP_BASE_URL` | URL publique de l'application (liens du mail) |
 | `DIGEST_TEST_RECIPIENTS` | mode test (facultatif) : adresses autorisées, séparées par virgule, point-virgule ou espace. Si définie, seuls ces comptes reçoivent le récapitulatif ; les autres ne reçoivent rien et ne sont pas marqués comme servis. Absente ou vide : tout le monde (production). |
+| `VAPID_PUBLIC_KEY` | clé publique Web Push du projet Firebase (Paramètres du projet > Cloud Messaging > Certificats Web Push), une par environnement, en **variable** (pas un secret). Absente ou vide : les notifications push sont désactivées sur l'appareil, sans erreur ni échec du build. |
 
 ## Adresses expéditrices
 

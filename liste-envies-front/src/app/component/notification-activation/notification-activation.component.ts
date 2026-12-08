@@ -43,7 +43,7 @@ export class NotificationActivationComponent {
   }
 
   async actualiser(): Promise<void> {
-    await this.push.initialiser();
+    await this.push.initialiser(this.email());
     const email = this.email();
     if (!email) return;
     this.api.notificationPreferences(email).subscribe({

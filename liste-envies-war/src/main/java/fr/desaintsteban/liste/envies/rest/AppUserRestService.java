@@ -112,6 +112,18 @@ public class AppUserRestService {
         fr.desaintsteban.liste.envies.push.PushService.unregister(ServletUtils.getUserConnected(), body == null ? null : body.get("token"));
     }
 
+    /**
+     * Clé publique Web Push (VAPID) du projet Firebase de cet environnement, lue dans la variable d'environnement
+     * VAPID_PUBLIC_KEY (injectée au déploiement depuis les variables GitHub). Vide si non configurée : le
+     * navigateur désactive alors les notifications push. C'est une clé publique, sans secret.
+     */
+    @GET
+    @Path("/{email}/notifications/push-config")
+    public java.util.Map<String, String> pushConfig(@PathParam("email") String email) {
+        ServletUtils.getUserConnected();
+        return java.util.Map.of("vapidKey", fr.desaintsteban.liste.envies.push.PushService.vapidPublicKey(System.getenv("VAPID_PUBLIC_KEY")));
+    }
+
     /** Bouton « Envoyer une notification de test » : push au seul utilisateur connecté, sans toucher au lu/non lu. */
     @POST
     @Path("/{email}/notifications/push-test")

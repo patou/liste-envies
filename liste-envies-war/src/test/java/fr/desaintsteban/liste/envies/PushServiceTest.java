@@ -133,4 +133,11 @@ public class PushServiceTest extends BaseDatastoreTest {
         assertThat(PushService.tester(u)).isZero();
         assertThat(fake.envois).isEmpty();
     }
+
+    @Test
+    public void cleVapidAbsenteOuVideDonneUneChaineVide() {
+        assertThat(PushService.vapidPublicKey(null)).isEmpty();
+        assertThat(PushService.vapidPublicKey("  ")).isEmpty();
+        assertThat(PushService.vapidPublicKey(" BKabc \n")).isEqualTo("BKabc");
+    }
 }

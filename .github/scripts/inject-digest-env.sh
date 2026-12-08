@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Injecte les variables du récapitulatif e-mail (digest) dans appengine-web.xml avant le déploiement.
+# Injecte les variables du récapitulatif e-mail (digest) et la clé publique Web Push (VAPID_PUBLIC_KEY, sans
+# secret : le navigateur la lit via l'API) dans appengine-web.xml avant le déploiement.
 # Aucune valeur dans le dépôt : elles viennent des secrets et variables de l'environnement GitHub
 # (« production » pour release.yml, « test » pour ci.yml). Seules les variables non vides sont écrites ;
 # sans elles, le récapitulatif reste désactivé (DigestServlet n'envoie rien si la config est absente).
 set -euo pipefail
 
 FILE="${1:?chemin de appengine-web.xml}"
-VARS="DIGEST_SECRET APP_BASE_URL DIGEST_MAIL_FROM DIGEST_TEST_RECIPIENTS"
+VARS="DIGEST_SECRET APP_BASE_URL DIGEST_MAIL_FROM DIGEST_TEST_RECIPIENTS VAPID_PUBLIC_KEY"
 
 python3 - "$FILE" $VARS <<'PY'
 import os

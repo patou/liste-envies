@@ -56,6 +56,11 @@ export class UserAPIService {
     );
   }
 
+  /** Clé publique Web Push du serveur (variable VAPID_PUBLIC_KEY) ; chaîne vide si non configurée. */
+  pushConfig(email: string): Observable<{ vapidKey: string }> {
+    return this.http.get<{ vapidKey: string }>(`${this.basePath}/${email}/notifications/push-config`);
+  }
+
   /** Bouton « Envoyer une notification de test » : push à mes appareils, sans toucher au lu/non lu. */
   testerPush(email: string): Observable<{ envoye: boolean; appareils: number; message: string }> {
     return this.http.post<{ envoye: boolean; appareils: number; message: string }>(

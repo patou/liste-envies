@@ -154,4 +154,9 @@ public final class PushService {
         }
         return envoyes;
     }
+
+    /** Valeur de la variable VAPID_PUBLIC_KEY nettoyée ; chaîne vide si absente. */
+    public static String vapidPublicKey(String valeur) {
+        return valeur == null ? "" : valeur.trim();
+    }
 }

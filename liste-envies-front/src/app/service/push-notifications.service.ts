@@ -14,7 +14,7 @@ export interface NavigateurPush {
   pris: () => Promise<boolean>;
   permission: () => NotificationPermission | "unsupported";
   demander: () => Promise<NotificationPermission>;
-  obtenirJeton: () => Promise<string>;
+  obtenirJeton: (vapidKey: string) => Promise<string>;
   supprimerJeton: () => Promise<void>;
   lire: () => string | null;
   ecrire: (jeton: string | null) => void;
@@ -33,14 +33,14 @@ export function navigateurReel(): NavigateurPush {
     },
     permission: () => ("Notification" in window ? Notification.permission : "unsupported"),
     demander: () => Notification.requestPermission(),
-    obtenirJeton: async () => {
+    obtenirJeton: async (vapidKey: string) => {
       const { getApp, getApps, initializeApp } = await import("firebase/app");
       const { getMessaging, getToken } = await import("firebase/messaging");
       const app = getApps().length ? getApp() : initializeApp(environment.firebaseConfig);
       const registration = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
       await navigator.serviceWorker.ready;
       return getToken(getMessaging(app), {
-        vapidKey: (environment as { vapidKey?: string }).vapidKey,
+        vapidKey,
         serviceWorkerRegistration: registration
       });
     },
@@ -73,8 +73,8 @@ export class PushNotificationsService {
    * Propose une seule fois d'activer les notifications : seulement si c'est possible, pas déjà actif, pas bloqué
    * par le navigateur et pas déjà proposé (réponse mémorisée sur cet appareil).
    */
-  async preparerInvitation(): Promise<void> {
-    await this.initialiser();
+  async preparerInvitation(email = ""): Promise<void> {
+    await this.initialiser(email);
     this.invitation.set(this.etat() === "inactif" && !this.navigateur.invitationVue());
   }
 
@@ -95,8 +95,22 @@ export class PushNotificationsService {
     }
   }
 
-  async initialiser(): Promise<void> {
+  /**
+   * La clé publique vient du serveur (variable GitHub VAPID_PUBLIC_KEY injectée au déploiement), pas du code.
+   * Absente ou injoignable : push désactivés, sans erreur.
+   */
+  private async chargerCle(email: string): Promise<void> {
+    if (this.navigateur.vapidKey || !email) return;
+    try {
+      this.navigateur.vapidKey = (await firstValueFrom(this.api.pushConfig(email))).vapidKey ?? "";
+    } catch {
+      this.navigateur.vapidKey = "";
+    }
+  }
+
+  async initialiser(email = ""): Promise<void> {
     const n = this.navigateur;
+    await this.chargerCle(email);
     if (!n.vapidKey || !(await n.pris())) {
       this.etat.set("indisponible");
     } else if (n.permission() === "denied") {
@@ -115,7 +129,7 @@ export class PushNotificationsService {
         this.etat.set(permission === "denied" ? "refuse" : "inactif");
         return;
       }
-      const jeton = await n.obtenirJeton();
+      const jeton = await n.obtenirJeton(n.vapidKey);
       await firstValueFrom(this.api.registerPushToken(email, jeton));
       n.ecrire(jeton);
       this.etat.set("actif");

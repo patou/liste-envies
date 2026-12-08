@@ -124,7 +124,7 @@ export class NotificationPreferencesComponent implements OnInit {
   }
 
   ngOnInit() {
-    void this.push.initialiser();
+    void this.push.initialiser(this.email());
     this.api.notificationPreferences(this.email()).subscribe({
       next: p => this.prefs.set(p),
       error: () => this.erreur.set(true)
