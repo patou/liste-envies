@@ -83,6 +83,31 @@ public class DigestServiceTest extends BaseDatastoreTest {
     }
 
     @Test
+    public void modeTestSeulesLesAdressesAutoriseesRecoivent() {
+        user("camille@x.fr", "Camille");
+        user("noa@x.fr", "Noa");
+        notif(NotificationType.ADD_WISH, "Lampe LED", ago(2), "camille@x.fr", "noa@x.fr");
+        FakeSender sender = new FakeSender();
+
+        DigestService.Result r = DigestService.runAll(new Date(), sender, BASE, SECRET, DigestService.testRecipients(" Camille@X.fr ; autre@x.fr"));
+
+        assertThat(r.sent).isEqualTo(1);
+        assertThat(sender.sent).hasSize(1);
+        assertThat(sender.sent.get(0)[0]).isEqualTo("camille@x.fr");
+        // Noa n'a pas été marquée comme servie : elle recevra son récapitulatif quand le mode test sera levé
+        assertThat(DigestService.runAll(new Date(), sender, BASE, SECRET, null).sent).isEqualTo(1);
+        assertThat(sender.sent.get(1)[0]).isEqualTo("noa@x.fr");
+    }
+
+    @Test
+    public void modeTestAbsentOuVideToutLeMonde() {
+        assertThat(DigestService.testRecipients(null)).isNull();
+        assertThat(DigestService.testRecipients("  ")).isNull();
+        assertThat(DigestService.testRecipients(" , ; ")).isNull();
+        assertThat(DigestService.testRecipients("a@x.fr,b@x.fr c@x.fr")).containsExactlyInAnyOrder("a@x.fr", "b@x.fr", "c@x.fr");
+    }
+
+    @Test
     public void pasDeDoubleEnvoiEtRienSiRienDeNouveau() {
         user("camille@x.fr", "Camille");
         notif(NotificationType.ADD_WISH, "Lampe LED", ago(2), "camille@x.fr");

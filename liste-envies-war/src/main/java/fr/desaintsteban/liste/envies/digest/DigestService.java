@@ -182,10 +182,39 @@ public final class DigestService {
      * qu'après un envoi réussi ; un échec n'empêche pas les autres.
      */
     public static Result runAll(Date now, MailSender sender, String baseUrl, String secret) {
+        return runAll(now, sender, baseUrl, secret, null);
+    }
+
+    /**
+     * Mode test : lit {@code DIGEST_TEST_RECIPIENTS} (adresses séparées par virgule, point-virgule ou espace).
+     * @return null si la variable est absente ou vide (tout le monde reçoit), sinon l'ensemble des adresses autorisées en minuscules.
+     */
+    public static java.util.Set<String> testRecipients(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return null;
+        }
+        java.util.Set<String> set = new java.util.HashSet<>();
+        for (String a : raw.split("[,;\\s]+")) {
+            if (!a.isBlank()) {
+                set.add(a.trim().toLowerCase(java.util.Locale.ROOT));
+            }
+        }
+        return set.isEmpty() ? null : set;
+    }
+
+    /**
+     * @param allowed null = tout le monde ; sinon seules ces adresses reçoivent le récapitulatif. Les autres comptes
+     *                ne sont pas marqués comme servis : ils recevront leur récapitulatif quand le mode test sera levé.
+     */
+    public static Result runAll(Date now, MailSender sender, String baseUrl, String secret, java.util.Set<String> allowed) {
         Result result = new Result();
         for (AppUser user : AppUserService.list()) {
             try {
                 if (!due(user, now) || user.getEmail() == null || !user.getEmail().contains("@")) {
+                    result.skipped++;
+                    continue;
+                }
+                if (allowed != null && !allowed.contains(user.getEmail().trim().toLowerCase(java.util.Locale.ROOT))) {
                     result.skipped++;
                     continue;
                 }
