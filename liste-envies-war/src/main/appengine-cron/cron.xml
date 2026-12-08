@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Récapitulatif des notifications par e-mail : chaque jour à 8 h (Paris). N'envoie rien tant que
-     ni DIGEST_MAIL_FROM ni BREVO_API_KEY, DIGEST_SECRET et APP_BASE_URL ne sont pas configurés. -->
+     DIGEST_MAIL_FROM, DIGEST_SECRET et APP_BASE_URL ne sont pas configurés. -->
 <cronentries>
     <cron>
         <url>/admin/digest</url>
