@@ -27,7 +27,11 @@ self.addEventListener("notificationclick", event => {
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(clients => {
       for (const c of clients) {
-        if ("focus" in c) return c.focus();
+        if ("focus" in c) {
+          // Fenêtre déjà ouverte : on la mène à l'URL de la notification, puis on lui donne le focus.
+          if ("navigate" in c) return c.navigate(url).then(() => c.focus());
+          return c.focus();
+        }
       }
       return self.clients.openWindow(url);
     })

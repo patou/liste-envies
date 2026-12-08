@@ -236,6 +236,22 @@ public final class DigestService {
         return result;
     }
 
+    /**
+     * Bouton « Envoyer l'e-mail maintenant » : envoie le récapitulatif actuel à la seule personne connectée.
+     * Ignore la planification ({@code due}) et le mode test ({@code DIGEST_TEST_RECIPIENTS}), et ne touche ni
+     * au curseur lu/non lu ni à {@code lastDigestSent} : l'exécution planifiée suivante renverra le même contenu.
+     * @return true si un e-mail a été envoyé, false s'il n'y avait rien de nouveau.
+     */
+    public static boolean sendNow(AppUser user, Date now, MailSender sender, String baseUrl, String secret) throws Exception {
+        Digest digest = build(user, now, baseUrl, secret);
+        if (digest == null) {
+            return false;
+        }
+        String unsub = baseUrl + "/api/digest/unsubscribe?u=" + enc(user.getEmail()) + "&t=" + enc(DigestToken.sign(user.getEmail(), secret));
+        sender.send(user.getEmail(), digest.subject, digest.text, digest.html, Map.of("List-Unsubscribe", "<" + unsub + ">", "List-Unsubscribe-Post", "List-Unsubscribe=One-Click"));
+        return true;
+    }
+
     private static String enc(String s) {
         return URLEncoder.encode(s, StandardCharsets.UTF_8);
     }

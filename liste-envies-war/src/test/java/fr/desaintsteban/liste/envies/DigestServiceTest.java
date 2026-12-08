@@ -277,6 +277,28 @@ public class DigestServiceTest extends BaseDatastoreTest {
         assertThat(DigestService.frequency(AppUserService.get("camille@x.fr"))).isEqualTo(DigestFrequency.DAILY);
     }
 
+    @Test
+    public void envoyerMaintenantEnvoieSansToucherAuPlanning() throws Exception {
+        AppUser u = user("camille@x.fr", "Camille");
+        notif(NotificationType.ADD_WISH, "Lampe LED", ago(2), "camille@x.fr");
+        FakeSender sender = new FakeSender();
+        assertThat(DigestService.sendNow(u, new Date(), sender, BASE, SECRET)).isTrue();
+        assertThat(sender.sent).hasSize(1);
+        assertThat(sender.sent.get(0)[0]).isEqualTo("camille@x.fr");
+        assertThat(sender.headers.get(0)).containsKey("List-Unsubscribe-Post");
+        // ni lastDigestSent ni curseur touchés : le récap planifié renverra le même contenu
+        assertThat(AppUserService.get("camille@x.fr").getLastDigestSent()).isNull();
+        assertThat(DigestService.runAll(new Date(), sender, BASE, SECRET).sent).isEqualTo(1);
+    }
+
+    @Test
+    public void envoyerMaintenantSansNouveauteNEnvoieRien() throws Exception {
+        AppUser u = user("camille@x.fr", "Camille");
+        FakeSender sender = new FakeSender();
+        assertThat(DigestService.sendNow(u, new Date(), sender, BASE, SECRET)).isFalse();
+        assertThat(sender.sent).isEmpty();
+    }
+
     private static jakarta.ws.rs.core.Response unsub(String email, String token) throws Exception {
         var m = fr.desaintsteban.liste.envies.rest.DigestRestService.class.getDeclaredMethod("unsubscribe", String.class, String.class, String.class);
         m.setAccessible(true);

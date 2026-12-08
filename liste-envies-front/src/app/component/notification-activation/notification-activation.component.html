@@ -1,0 +1,44 @@
+@if (true) {
+  <div class="activation" data-testid="notification-activation">
+    @if (push.etat() === "inactif") {
+      <div class="activation-ligne" data-testid="activation-push">
+        <mat-icon aria-hidden="true">notifications_off</mat-icon>
+        <span>Les notifications ne sont pas activées sur cet appareil.</span>
+        <button mat-flat-button type="button" data-testid="activation-push-bouton" (click)="activerPush()">
+          Activer les notifications
+        </button>
+      </div>
+    } @else if (push.etat() === "refuse") {
+      <div class="activation-ligne" data-testid="activation-push-bloque">
+        <mat-icon aria-hidden="true">block</mat-icon>
+        <span>Les notifications sont bloquées dans les réglages de ce navigateur. Autorisez-les pour ce site, puis revenez ici.</span>
+      </div>
+    }
+    @if (mailDesactive()) {
+      <div class="activation-ligne" data-testid="activation-mail">
+        <mat-icon aria-hidden="true">mail_outline</mat-icon>
+        <span>Le récapitulatif par e-mail est désactivé.</span>
+        <button mat-flat-button type="button" data-testid="activation-mail-bouton" (click)="reactiverMail()">
+          Réactiver le mail
+        </button>
+      </div>
+    }
+    @if (push.etat() !== "inactif" && !mailDesactive()) {
+      <a
+        class="activation-gerer"
+        href="javascript:void(0)"
+        role="button"
+        data-testid="activation-gerer"
+        (click)="gerer($event)"
+      >
+        <mat-icon aria-hidden="true">tune</mat-icon>
+        Gérer mes e-mails et notifications
+      </a>
+    }
+    @if (erreur()) {
+      <p class="activation-erreur" role="alert" data-testid="activation-erreur">
+        Impossible pour le moment. Réessayez plus tard.
+      </p>
+    }
+  </div>
+}

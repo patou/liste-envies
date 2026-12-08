@@ -1,10 +1,14 @@
 package fr.desaintsteban.liste.envies.rest;
 
+import fr.desaintsteban.liste.envies.digest.DigestService;
 import fr.desaintsteban.liste.envies.digest.DigestToken;
+import fr.desaintsteban.liste.envies.digest.MailSender;
+import fr.desaintsteban.liste.envies.digest.MailSenders;
 import fr.desaintsteban.liste.envies.enums.DigestFrequency;
 import fr.desaintsteban.liste.envies.model.AppUser;
 import fr.desaintsteban.liste.envies.service.AppUserService;
 import fr.desaintsteban.liste.envies.service.OfyService;
+import fr.desaintsteban.liste.envies.util.ServletUtils;
 
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
@@ -14,9 +18,45 @@ import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
+import java.util.Date;
+import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 /** Désabonnement en un clic depuis l'e-mail (sans connexion) : le jeton signé tient lieu d'identité, pour cette seule action. */
 @Path("/digest")
 public class DigestRestService {
+    private static final Logger LOGGER = Logger.getLogger(DigestRestService.class.getName());
+
+    /**
+     * Bouton « Envoyer l'e-mail maintenant » de la rubrique notifications : envoie le récapitulatif actuel au
+     * seul utilisateur connecté (authentification requise), pour tester l'envoi et voir le rendu. Ne change ni
+     * l'état lu/non lu ni la planification du récapitulatif, et ignore le mode test DIGEST_TEST_RECIPIENTS.
+     */
+    @POST
+    @Path("/envoyer-maintenant")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response envoyerMaintenant() {
+        AppUser user = ServletUtils.getUserConnected();
+        MailSender sender = MailSenders.fromEnv(System::getenv);
+        String secret = System.getenv("DIGEST_SECRET");
+        String baseUrl = System.getenv("APP_BASE_URL");
+        if (sender == null || secret == null || secret.isBlank() || baseUrl == null || baseUrl.isBlank()) {
+            return Response.status(Response.Status.SERVICE_UNAVAILABLE)
+                    .entity(Map.of("envoye", false, "message", "L'envoi d'e-mail n'est pas configuré sur ce serveur."))
+                    .build();
+        }
+        try {
+            String base = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
+            boolean envoye = DigestService.sendNow(user, new Date(), sender, base, secret);
+            return Response.ok(envoye
+                    ? Map.of("envoye", true, "message", "E-mail envoyé à " + user.getEmail() + ".")
+                    : Map.of("envoye", false, "message", "Rien de nouveau depuis votre dernière visite : aucun e-mail envoyé.")).build();
+        } catch (Exception e) {
+            LOGGER.log(Level.WARNING, "Récapitulatif de test non envoyé", e);
+            return Response.serverError().entity(Map.of("envoye", false, "message", "Envoi impossible pour le moment. Réessayez plus tard.")).build();
+        }
+    }
 
     @GET
     @Path("/unsubscribe")

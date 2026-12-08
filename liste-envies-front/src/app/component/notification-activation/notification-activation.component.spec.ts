@@ -84,11 +84,13 @@ describe("NotificationActivationComponent (volet notifications)", () => {
 
   it("« Réactiver le mail » repasse le récapitulatif en quotidien", async () => {
     await monter("NEVER", "denied");
-    fixture.componentInstance.reactiverMail();
+    const promesse = fixture.componentInstance.reactiverMail();
     http.expectOne(prefsUrl).flush({ digestFrequency: "NEVER", digestTypes: ["ADD_NOTE"] });
+    await fixture.whenStable();
     const put = http.expectOne(r => r.method === "PUT" && r.url === prefsUrl);
     expect(put.request.body).toEqual({ digestFrequency: "DAILY", digestTypes: ["ADD_NOTE"] });
     put.flush({ digestFrequency: "DAILY", digestTypes: ["ADD_NOTE"] });
+    await promesse;
     fixture.detectChanges();
     expect(q("activation-mail")).toBeNull();
   });

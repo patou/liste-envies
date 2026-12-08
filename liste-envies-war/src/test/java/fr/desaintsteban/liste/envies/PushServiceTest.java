@@ -78,7 +78,7 @@ public class PushServiceTest extends BaseDatastoreTest {
         PushService.register(user("camille@x.fr"), "tok-camille");
         user("noa@x.fr"); // sans appareil
         PushService.register(user("hors@x.fr"), "tok-hors"); // pas destinataire
-        PushService.notifier(notif(NotificationType.ADD_WISH, "Lampe LED", "camille@x.fr", "noa@x.fr"));
+        PushService.notifier(notif(NotificationType.ADD_WISH, "Lampe LED", "camille@x.fr", "noa@x.fr")).join();
         assertThat(fake.envois).hasSize(1);
         assertThat(fake.envois.get(0)[0]).isEqualTo("tok-camille");
     }
@@ -86,7 +86,7 @@ public class PushServiceTest extends BaseDatastoreTest {
     @Test
     public void texteGeneriqueSansContenuDeCommentaire() {
         PushService.register(user("camille@x.fr"), "tok");
-        PushService.notifier(notif(NotificationType.ADD_NOTE, "Surprise : je lui offre le vélo", "camille@x.fr"));
+        PushService.notifier(notif(NotificationType.ADD_NOTE, "Surprise : je lui offre le vélo", "camille@x.fr")).join();
         assertThat(fake.envois).hasSize(1);
         String tout = String.join(" ", fake.envois.get(0));
         assertThat(tout).doesNotContain("vélo").doesNotContain("Surprise").doesNotContain("Noël de Lucas");
@@ -98,7 +98,7 @@ public class PushServiceTest extends BaseDatastoreTest {
         AppUser u = user("camille@x.fr");
         u.setDigestTypes(List.of(NotificationType.ADD_WISH));
         PushService.register(u, "tok");
-        PushService.notifier(notif(NotificationType.ADD_NOTE, "x", "camille@x.fr"));
+        PushService.notifier(notif(NotificationType.ADD_NOTE, "x", "camille@x.fr")).join();
         assertThat(fake.envois).isEmpty();
     }
 
@@ -108,7 +108,7 @@ public class PushServiceTest extends BaseDatastoreTest {
         PushService.register(u, "vieux");
         PushService.register(u, "neuf");
         fake.perimes.add("vieux");
-        PushService.notifier(notif(NotificationType.ADD_WISH, "x", "camille@x.fr"));
+        PushService.notifier(notif(NotificationType.ADD_WISH, "x", "camille@x.fr")).join();
         assertThat(OfyService.ofy().load().type(AppUser.class).id("camille@x.fr").now().getPushTokens()).containsExactly("neuf");
     }
 }

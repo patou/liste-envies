@@ -1,0 +1,23 @@
+.prefs h3 {
+  margin: 16px 0 4px;
+  font-size: 15px;
+}
+.prefs-aide {
+  margin: 0 0 8px;
+  font-size: 12px;
+  opacity: 0.75;
+}
+.prefs-frequence,
+.prefs-types {
+  display: flex;
+  flex-direction: column;
+}
+.prefs-desactive {
+  opacity: 0.5;
+}
+.prefs-erreur {
+  color: #b3261e;
+}
+.prefs button[data-testid="envoyer-maintenant"] {
+  margin-bottom: 4px;
+}

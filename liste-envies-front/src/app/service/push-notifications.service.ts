@@ -27,7 +27,7 @@ export function navigateurReel(): NavigateurPush {
   return {
     vapidKey: (environment as { vapidKey?: string }).vapidKey ?? "",
     pris: async () => {
-      if (typeof window === "undefined" || !("serviceWorker" in navigator) || !("Notification" in window)) return false;
+      if (!("serviceWorker" in navigator) || !("Notification" in window)) return false;
       const { isSupported } = await import("firebase/messaging");
       return isSupported();
     },

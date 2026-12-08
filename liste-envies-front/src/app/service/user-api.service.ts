@@ -34,6 +34,14 @@ export class UserAPIService {
     return this.http.get<any>(`${this.basePath}/${email}/notifications/preferences`);
   }
 
+  /** Bouton « Envoyer l'e-mail maintenant » : récapitulatif immédiat au seul utilisateur connecté (test de rendu). */
+  envoyerRecapMaintenant(): Observable<{ envoye: boolean; message: string }> {
+    return this.http.post<{ envoye: boolean; message: string }>(
+      "/api/digest/envoyer-maintenant",
+      null
+    );
+  }
+
   saveNotificationPreferences(email: string, prefs: any): Observable<any> {
     return this.http.put<any>(
       `${this.basePath}/${email}/notifications/preferences`,

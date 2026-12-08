@@ -80,12 +80,27 @@ public final class PushService {
         }
     }
 
-    /** Envoie le push aux destinataires de la notification. Ne lève jamais d'exception (best effort). */
-    public static void notifier(Notification n) {
-        try {
-            if (n == null || n.getUser() == null || n.getUser().isEmpty()) {
-                return;
+    /**
+     * Envoie le push aux destinataires de la notification, en tâche de fond pour ne pas bloquer la requête
+     * (chaque envoi FCM est un appel réseau). Ne lève jamais d'exception (best effort).
+     * @return la tâche d'envoi (les appelants l'ignorent ; les tests peuvent attendre sa fin).
+     */
+    public static java.util.concurrent.CompletableFuture<Void> notifier(Notification n) {
+        if (n == null || n.getUser() == null || n.getUser().isEmpty()) {
+            return java.util.concurrent.CompletableFuture.completedFuture(null);
+        }
+        return java.util.concurrent.CompletableFuture.runAsync(() -> {
+            // Session Objectify propre à ce thread, comme le fait JakartaObjectifyFilter pour les requêtes.
+            try (var session = com.googlecode.objectify.ObjectifyService.begin()) {
+                envoyer(n);
+            } catch (Exception e) {
+                LOGGER.log(Level.WARNING, "push ignoré", e);
             }
+        });
+    }
+
+    private static void envoyer(Notification n) {
+        try {
             for (AppUser user : OfyService.ofy().load().type(AppUser.class).ids(n.getUser()).values()) {
                 if (user.getPushTokens() == null || user.getPushTokens().isEmpty()) {
                     continue;
