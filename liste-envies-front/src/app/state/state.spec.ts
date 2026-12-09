@@ -1,4 +1,6 @@
 import { TestBed } from "@angular/core/testing";
+import { provideHttpClient } from "@angular/common/http";
+import { HttpTestingController, provideHttpClientTesting } from "@angular/common/http/testing";
 import { akitaConfig } from "@datorama/akita";
 import { firstValueFrom } from "rxjs";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -147,6 +149,9 @@ describe("NotificationsService", () => {
 
   beforeEach(() => {
     TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()]
+    });
     service = TestBed.inject(NotificationsService);
     query = TestBed.inject(NotificationsQuery);
     store = TestBed.inject(NotificationsStore);
@@ -169,6 +174,76 @@ describe("NotificationsService", () => {
     service.remove(1);
     expect(query.getEntity(1 as any)).toBeUndefined();
     expect(query.getCount()).toBe(1);
+  });
+
+  it("la pastille compte seulement les notifications non lues", async () => {
+    service.add([{ ...n(1), unread: false }, { ...n(2), unread: true }, { ...n(3), unread: true }, n(4)]);
+    expect(await firstValueFrom(query.selectUnreadCount())).toBe(2);
+  });
+
+  it("la pastille d'une liste compte seulement les non lues de cette liste", async () => {
+    service.add([
+      { ...n(1, "noel"), unread: true },
+      { ...n(2, "noel"), unread: false },
+      { ...n(3, "noel"), unread: false },
+      { ...n(4, "anniv"), unread: true }
+    ]);
+    expect(await firstValueFrom(query.selectUnreadCountByList("noel"))).toBe(1);
+    expect(await firstValueFrom(query.selectUnreadCountByList("anniv"))).toBe(1);
+    expect(await firstValueFrom(query.selectUnreadCountByList("autre"))).toBe(0);
+  });
+
+  it("un nouvel envoi du serveur met à jour l'état lu d'une notification déjà connue (pas de doublon)", async () => {
+    service.add([{ ...n(5), unread: true }]);
+    service.add([{ ...n(5), unread: false }]);
+    expect(query.getCount()).toBe(1);
+    expect(await firstValueFrom(query.selectUnreadCount())).toBe(0);
+  });
+
+  it("markAllSeen : pastille à 0 tout de suite, et le serveur reçoit la date de la plus récente non lue", async () => {
+    TestBed.inject(UserStore).update({ user: { email: "camille@exemple.fr" } as any });
+    const http = TestBed.inject(HttpTestingController);
+    service.add([{ ...n(100), unread: false }, { ...n(200), unread: true }, { ...n(300), unread: true }]);
+    service.markAllSeen();
+    expect(await firstValueFrom(query.selectUnreadCount())).toBe(0);
+    const req = http.expectOne(r => r.urlWithParams === "/api/utilisateur/camille@exemple.fr/notifications/seen?upTo=300");
+    expect(req.request.method).toBe("POST");
+    req.flush(null);
+    http.verify();
+  });
+
+  it("markAllSeen sans notification non lue : aucun appel serveur", () => {
+    const http = TestBed.inject(HttpTestingController);
+    service.add([{ ...n(1), unread: false }]);
+    service.markAllSeen();
+    http.expectNone(() => true);
+  });
+
+  it("markListSeen : seules les notifications de la liste consultée sont lues, le serveur reçoit upTo et listId", async () => {
+    TestBed.inject(UserStore).update({ user: { email: "camille@exemple.fr" } as any });
+    const http = TestBed.inject(HttpTestingController);
+    service.add([
+      { ...n(100, "noel"), unread: true },
+      { ...n(200, "anniv"), unread: true },
+      { ...n(300, "noel"), unread: true }
+    ]);
+    service.markListSeen("noel");
+    // reste seulement la notification de l'autre liste
+    expect(await firstValueFrom(query.selectUnreadCount())).toBe(1);
+    expect(query.getAll().find(x => x.date === 200)?.unread).toBe(true);
+    const req = http.expectOne(
+      r => r.urlWithParams === "/api/utilisateur/camille@exemple.fr/notifications/seen?upTo=300&listId=noel"
+    );
+    expect(req.request.method).toBe("POST");
+    req.flush(null);
+    http.verify();
+  });
+
+  it("markListSeen sur une liste sans non lue : aucun appel serveur", () => {
+    const http = TestBed.inject(HttpTestingController);
+    service.add([{ ...n(1, "noel"), unread: false }]);
+    service.markListSeen("noel");
+    http.expectNone(() => true);
   });
 
   it("reset vide la liste (resettable activé comme dans app.module.ts)", () => {

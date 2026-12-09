@@ -190,7 +190,7 @@ describe("PageNavComponent (menu latéral)", () => {
     return setup(PageNavComponent, [
       { provide: BreakpointObserver, useValue: search(handset) },
       { provide: WishesListQuery, useValue: lq },
-      { provide: NotificationsQuery, useValue: { selectCount: () => of(3) } },
+      { provide: NotificationsQuery, useValue: { selectCount: () => of(3), selectUnreadCount: () => of(3) } },
       {
         provide: MyWishQuery,
         useValue: { countBasket: () => of(4), countArchive: () => of(5), countTrash: () => of(6) }

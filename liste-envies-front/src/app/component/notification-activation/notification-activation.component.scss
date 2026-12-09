@@ -1,0 +1,43 @@
+:host {
+  display: block;
+  flex: 0 0 auto;
+}
+.activation {
+  padding: 8px 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.08);
+  background: #e8f0fe;
+  color: rgba(0, 0, 0, 0.87);
+  font-size: 13px;
+}
+.activation-ligne {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 4px 0;
+}
+.activation-ligne button {
+  grid-column: 2;
+  justify-self: start;
+  --mdc-filled-button-container-color: #0288d1;
+  --mdc-filled-button-label-text-color: #fff;
+  --mat-button-filled-container-color: #0288d1;
+  --mat-button-filled-label-text-color: #fff;
+  background-color: #0288d1;
+  color: #fff;
+}
+.activation-gerer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  color: #0b57d0;
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.activation-erreur {
+  margin: 4px 0 0;
+  color: #b3261e;
+}

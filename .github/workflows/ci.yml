@@ -94,6 +94,8 @@ jobs:
       github.event_name == 'push' &&
       github.actor != 'dependabot[bot]' &&
       github.ref != 'refs/heads/master'
+    # Environnement GitHub "test" : secret/variables du recapitulatif e-mail (DIGEST_TEST_RECIPIENTS limite les destinataires).
+    environment: test
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -134,14 +136,29 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT_TEST: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_TEST }}
           APP_ID: ${{ vars.GCP_PROJECT_TEST }}
           REF_NAME: ${{ github.ref_name }}
+          # Recapitulatif e-mail : secret et variables de l'environnement GitHub "test".
+          DIGEST_SECRET: ${{ secrets.DIGEST_SECRET }}
+          APP_BASE_URL: ${{ vars.APP_BASE_URL }}
+          DIGEST_MAIL_FROM: ${{ vars.DIGEST_MAIL_FROM }}
+          # Cle publique Web Push (Firebase > Cloud Messaging > Certificats Web Push) : vide = push desactives.
+          VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
+          DIGEST_TEST_RECIPIENTS: ${{ vars.DIGEST_TEST_RECIPIENTS }}
         run: |
           printf '%s' "$FIREBASE_SERVICE_ACCOUNT_TEST" > liste-envies-war/src/main/resources/firebase.json
+          .github/scripts/inject-digest-env.sh liste-envies-war/src/main/webapp/WEB-INF/appengine-web.xml
           # Meme calcul du nom que .github/workflows/delete.yml
           BRANCH="${REF_NAME//[^a-zA-Z0-9]/-}"
           APP_VERSION="${BRANCH:0:63}"
           echo "Deploy application ${APP_ID} version ${APP_VERSION}"
           cd liste-envies-war
           mvn -B --no-transfer-progress -DskipTests=true -Dapp.deploy.projectId="${APP_ID}" -Dapp.deploy.version="${APP_VERSION}" -Dapp.deploy.promote=false package appengine:deployAll
+      # Tache planifiee du recapitulatif e-mail (voir liste-envies-war/src/main/appengine-cron/README.md) :
+      # necessite l'API Cloud Scheduler activee une fois sur le projet et le role Owner, Editor ou
+      # Cloud Scheduler Admin sur le compte de service.
+      - name: Deploiement de la tache planifiee (cron.yaml)
+        env:
+          APP_ID: ${{ vars.GCP_PROJECT_TEST }}
+        run: gcloud app deploy liste-envies-war/src/main/appengine-cron/cron.yaml --project="${APP_ID}" --quiet
       # Derniere etape, uniquement apres un deploiement reussi : commentaire d'URL sur la PR ouverte de la branche (une seule fois).
       - name: Commentaire de PR avec l'URL de test
         env:

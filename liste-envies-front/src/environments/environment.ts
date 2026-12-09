@@ -4,6 +4,8 @@
 // The list of which env maps to which file can be found in `.angular-cli.json`.
 
 export const environment = {
+  // Clé publique Web Push : fournie par le serveur (variable GitHub VAPID_PUBLIC_KEY), pas ici. Vide = lue côté serveur.
+  vapidKey: "",
   production: false,
   // URL de l’émulateur Firebase Auth (tests e2e uniquement), absente en dev, recette et prod.
   authEmulatorUrl: undefined as string | undefined,

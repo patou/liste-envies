@@ -129,12 +129,14 @@ describe("WishListItemComponent (carte d'une liste sur l'accueil)", () => {
     expect(html(f).querySelector(".notification-list")).toBeNull();
     const store = TestBed.inject(NotificationsStore);
     store.add([
-      { date: 1, listId: "noel" },
-      { date: 2, listId: "noel" },
-      { date: 3, listId: "autre" }
+      { date: 1, listId: "noel", unread: true },
+      { date: 2, listId: "noel", unread: true },
+      { date: 3, listId: "noel", unread: false },
+      { date: 4, listId: "autre", unread: true }
     ] as any);
     await flush(f);
     expect(html(f).querySelector(".notification-list")).not.toBeNull();
+    // seules les non lues de cette liste comptent (2 sur 3 pour « noel »)
     expect(html(f).querySelector(".mat-badge-content")!.textContent!.trim()).toBe("2");
   });
 });
@@ -146,7 +148,7 @@ describe("WishListNavItemComponent (liste dans le menu latéral)", () => {
     expect(html(f).querySelector(".wishlist-title")!.textContent!.trim()).toBe("Noël en famille");
     expect(html(f).querySelector("img")!.getAttribute("src")).toBe("/assets/thumb/img/noel.jpg");
     expect(html(f).querySelectorAll("app-avatar").length).toBe(2);
-    TestBed.inject(NotificationsStore).add([{ date: 9, listId: "noel" }] as any);
+    TestBed.inject(NotificationsStore).add([{ date: 9, listId: "noel", unread: true }, { date: 8, listId: "noel", unread: false }] as any);
     await flush(f);
     expect(html(f).querySelector(".mat-badge-content")!.textContent!.trim()).toBe("1");
   });

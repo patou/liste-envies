@@ -208,6 +208,7 @@
               <mat-icon
                 aria-label="Side nav toggle icon"
                 [matBadge]="notifsCount$ | async"
+                [matBadgeHidden]="!(notifsCount$ | async)"
                 matBadgeColor="warn"
                 >notifications_active
               </mat-icon>
@@ -319,6 +320,7 @@
           <mat-icon
             aria-label="notification icon"
             [matBadge]="notifsCount$ | async"
+                [matBadgeHidden]="!(notifsCount$ | async)"
             matBadgeColor="warn"
             matTooltip="Notifications"
             >notifications_active</mat-icon
@@ -327,6 +329,17 @@
         <ng-template matTabContent>
           <mat-toolbar color="primary" class="sidenav-top"
             >Notifications
+            <button
+              type="button"
+              aria-label="Préférences de notification"
+              mat-icon-button
+              class="preferencesNotifications"
+              data-testid="notifications-preferences"
+              matTooltip="Préférences de notification"
+              (click)="ouvrirPreferencesNotifications()"
+            >
+              <mat-icon>tune</mat-icon>
+            </button>
             <button
               type="button"
               aria-label="Toggle sidenav"
@@ -340,8 +353,15 @@
             </button>
           </mat-toolbar>
           <div class="sidenav-content">
-            <app-notifications (onSelect)="closeNotifications(right_sidebar)" />
+            <app-notifications
+              [ouvert]="openedRightSideNav && selectedTabsRightSidebar === 0"
+              (onSelect)="closeNotifications(right_sidebar)"
+            />
           </div>
+          <app-notification-activation
+            class="notification-activation-bas"
+            [ouvert]="openedRightSideNav && selectedTabsRightSidebar === 0"
+          />
         </ng-template>
       </mat-tab>
       <mat-tab data-grid="column">

@@ -14,6 +14,7 @@ import { WishQuery } from "../../state/wishes/wish.query";
 import { WishService } from "../../state/wishes/wish.service";
 import { WishStore } from "../../state/wishes/wish.store";
 import { WishesListService } from "../../state/wishes/wishes-list.service";
+import { NotificationsService } from "../../state/app/notifications.service";
 import { ListComponent } from "./list.component";
 
 describe("ListComponent (page d'une liste : logique)", () => {
@@ -24,7 +25,8 @@ describe("ListComponent (page d'une liste : logique)", () => {
   const snack = { open: vi.fn() };
   const router = { navigate: vi.fn() };
   const dialog = { open: vi.fn() };
-  const route = { snapshot: { url: ["noel", "toOffer"], params: { listId: "noel" } } };
+  const notifications = { markListSeen: vi.fn() };
+  const route = { snapshot: { url: ["noel", "toOffer"], params: { listId: "noel" } }, params: of({ listId: "noel" }) };
   let cmp: ListComponent;
   let store: WishStore;
 
@@ -45,6 +47,7 @@ describe("ListComponent (page d'une liste : logique)", () => {
         { provide: MatDialog, useValue: dialog },
         { provide: WishesListService, useValue: lists },
         { provide: ColorManagementService, useValue: colors },
+        { provide: NotificationsService, useValue: notifications },
         { provide: MatSnackBar, useValue: snack }
       ]
     });

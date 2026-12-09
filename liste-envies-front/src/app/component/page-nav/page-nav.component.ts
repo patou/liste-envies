@@ -61,6 +61,9 @@ import {
   MatTabContent
 } from "@angular/material/tabs";
 import { NotificationsComponent } from "../notifications/notifications.component";
+import { NotificationActivationComponent } from "../notification-activation/notification-activation.component";
+import { NotificationPreferencesComponent } from "../notification-preferences/notification-preferences.component";
+import { MatDialog } from "@angular/material/dialog";
 import { SideOfWishComponent } from "../side_of_wish/side-of-wish.component";
 import { AsyncPipe } from "@angular/common";
 
@@ -114,6 +117,7 @@ interface LinkMenuItem {
     MatTabLabel,
     MatTabContent,
     NotificationsComponent,
+    NotificationActivationComponent,
     SideOfWishComponent,
     AsyncPipe
   ]
@@ -127,6 +131,7 @@ export class PageNavComponent implements OnInit {
   private router = inject(Router);
   private myWishQuery = inject(MyWishQuery);
   private loginPopUp = inject(LoginPopUpService);
+  private dialog = inject(MatDialog);
 
   isHandset$: Observable<boolean> = this.breakpointObserver
     .observe(Breakpoints.Handset)
@@ -180,7 +185,7 @@ export class PageNavComponent implements OnInit {
 
     this.activeList$ = this.wishesListQuery.selectActiveId();
 
-    this.notifsCount$ = this.notificationsQuery.selectCount();
+    this.notifsCount$ = this.notificationsQuery.selectUnreadCount();
 
     this.selectListControl.valueChanges
       .pipe(untilDestroyed(this), debounceTime(250))
@@ -241,6 +246,10 @@ export class PageNavComponent implements OnInit {
   openRightSidePanel(selectedTabs: number) {
     this.selectedTabsRightSidebar = selectedTabs;
     this.openedRightSideNav = true;
+  }
+
+  ouvrirPreferencesNotifications() {
+    this.dialog.open(NotificationPreferencesComponent, { width: "min(420px, 92vw)" });
   }
 
   closeRightSidePanel() {

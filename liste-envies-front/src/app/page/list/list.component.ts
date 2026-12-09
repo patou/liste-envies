@@ -35,6 +35,7 @@ import {
 import { WishService } from "../../state/wishes/wish.service";
 import { DemoService } from "../../state/wishes/demo/demo.service";
 import { DemoQuery } from "../../state/wishes/demo/demo.query";
+import { NotificationsService } from "../../state/app/notifications.service";
 import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
 import { ColorManagementService } from "../../service/color-management.service";
 import { WishesListService } from "../../state/wishes/wishes-list.service";
@@ -124,6 +125,7 @@ export class ListComponent implements OnInit {
   private wishQuery = inject(WishQuery);
   private wishesListService = inject(WishesListService);
   private colorManagementService = inject(ColorManagementService);
+  private notificationsService = inject(NotificationsService);
   private snackBar = inject(MatSnackBar);
   private breakpointObserver = inject(BreakpointObserver);
 
@@ -176,6 +178,14 @@ export class ListComponent implements OnInit {
       });
 
     this.loading$ = this.wishQuery.selectLoading();
+
+    // Consulter une liste marque lues ses notifications (pas celles des autres listes).
+    this.route.params.pipe(untilDestroyed(this)).subscribe(params => {
+      const listId = params["listId"];
+      if (listId) {
+        this.notificationsService.markListSeen(listId);
+      }
+    });
 
     this.userAuth.pipe(skip(1), untilDestroyed(this)).subscribe(value => {
       if (value) {
