@@ -163,3 +163,10 @@ jobs:
           echo "Deploy application ${APP_ID} version ${APP_VERSION} (promote=false)"
           cd liste-envies-war
           mvn -B --no-transfer-progress -DskipTests=true -Dapp.deploy.projectId="${APP_ID}" -Dapp.deploy.version="${APP_VERSION}" -Dapp.deploy.promote=false package appengine:deployAll
+      # Tache planifiee du recapitulatif e-mail (voir liste-envies-war/src/main/appengine-cron/README.md) :
+      # necessite l'API Cloud Scheduler activee une fois sur le projet et le role Owner, Editor ou
+      # Cloud Scheduler Admin sur le compte de service.
+      - name: Deploiement de la tache planifiee (cron.xml)
+        env:
+          APP_ID: ${{ vars.GCP_PROJECT_PROD }}
+        run: gcloud app deploy liste-envies-war/src/main/appengine-cron/cron.xml --project="${APP_ID}" --quiet

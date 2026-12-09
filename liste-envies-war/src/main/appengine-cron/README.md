@@ -40,7 +40,11 @@ runtimes Java gen2) : c'est fait.
 ## Tâche planifiée
 
 `cron.xml` est volontairement hors de `WEB-INF` : le déployer avec l'application échoue tant que l'API
-Cloud Scheduler n'est pas activée dans le projet. Une fois par projet :
+Cloud Scheduler n'est pas activée dans le projet. Il est déployé par la CI à chaque déploiement
+(`ci.yml` sur le projet de test, `release.yml` sur la production). Une fois par projet :
 
 1. Activer l'API Cloud Scheduler.
-2. Déployer : `gcloud app deploy src/main/appengine-cron/cron.xml`.
+2. Donner au compte de service de déploiement un rôle qui couvre les tâches planifiées : Owner, Editor
+   ou Cloud Scheduler Admin (`roles/cloudscheduler.admin`) — App Engine Admin seul ne suffit pas.
+
+Déploiement manuel si besoin : `gcloud app deploy src/main/appengine-cron/cron.xml`.
