@@ -12,7 +12,7 @@ import java.util.Date;
 import java.util.logging.Logger;
 
 /**
- * Déclencheur du récapitulatif quotidien, appelé par le cron App Engine (cron.xml, 8 h Europe/Paris).
+ * Déclencheur du récapitulatif quotidien, appelé par le cron App Engine (cron.yaml, 8 h Europe/Paris).
  * Sous /admin/* (contrainte admin du web.xml) et refuse toute requête sans l'en-tête X-Appengine-Cron, que la
  * plateforme retire des requêtes venant de l'extérieur.
  * Configuration (environnement) : DIGEST_MAIL_FROM, DIGEST_SECRET, APP_BASE_URL. Si l'une manque, rien n'est envoyé.

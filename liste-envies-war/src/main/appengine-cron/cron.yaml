@@ -1,0 +1,7 @@
+# Récapitulatif des notifications par e-mail : chaque jour à 8 h (Paris). N'envoie rien tant que
+# DIGEST_MAIL_FROM, DIGEST_SECRET et APP_BASE_URL ne sont pas configurés.
+cron:
+- url: /admin/digest
+  description: Récapitulatif quotidien des notifications par e-mail
+  schedule: "every day 08:00"
+  timezone: Europe/Paris

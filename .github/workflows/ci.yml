@@ -155,10 +155,10 @@ jobs:
       # Tache planifiee du recapitulatif e-mail (voir liste-envies-war/src/main/appengine-cron/README.md) :
       # necessite l'API Cloud Scheduler activee une fois sur le projet et le role Owner, Editor ou
       # Cloud Scheduler Admin sur le compte de service.
-      - name: Deploiement de la tache planifiee (cron.xml)
+      - name: Deploiement de la tache planifiee (cron.yaml)
         env:
           APP_ID: ${{ vars.GCP_PROJECT_TEST }}
-        run: gcloud app deploy liste-envies-war/src/main/appengine-cron/cron.xml --project="${APP_ID}" --quiet
+        run: gcloud app deploy liste-envies-war/src/main/appengine-cron/cron.yaml --project="${APP_ID}" --quiet
       # Derniere etape, uniquement apres un deploiement reussi : commentaire d'URL sur la PR ouverte de la branche (une seule fois).
       - name: Commentaire de PR avec l'URL de test
         env:
