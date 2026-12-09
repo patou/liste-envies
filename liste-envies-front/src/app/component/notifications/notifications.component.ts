@@ -1,6 +1,7 @@
 import {
   Component,
   OnInit,
+  OnDestroy,
   output,
   input,
   Injector,
@@ -34,6 +35,12 @@ import { StripTagsPipe } from "../../shared/pipes/strip-tags.pipe";
 import { TruncatePipe } from "../../shared/pipes/truncate.pipe";
 import { MomentModule } from "ngx-moment";
 
+/**
+ * Durée d'affichage continu du panneau avant de marquer les notifications comme lues.
+ * Facile à changer : Emmanuel peut préférer une autre durée.
+ */
+export const DELAI_MARQUAGE_LU_MS = 30_000;
+
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: "app-notifications",
@@ -57,7 +64,7 @@ import { MomentModule } from "ngx-moment";
     MomentModule
   ]
 })
-export class NotificationsComponent implements OnInit {
+export class NotificationsComponent implements OnInit, OnDestroy {
   private notificationsQuery = inject(NotificationsQuery);
   private notificationsService = inject(NotificationsService);
   private injector = inject(Injector);
@@ -76,6 +83,9 @@ export class NotificationsComponent implements OnInit {
   /** Le panneau est-il ouvert ? Les notifications ne sont lues qu'à l'ouverture (le composant existe déjà fermé). */
   readonly ouvert = input<boolean>(true);
 
+  /** Timer du marquage comme lu, annulé si le panneau se ferme avant la fin du délai. */
+  private lectureTimer?: ReturnType<typeof setTimeout>;
+
   ngOnInit() {
     this.vue$ = combineLatest([
       this.notificationsQuery.selectAll(),
@@ -84,15 +94,17 @@ export class NotificationsComponent implements OnInit {
     ]).pipe(
       tap(([list, ouvert]) => {
         if (!ouvert) {
-          // panneau fermé : rien n'est lu, la mise en avant de la visite précédente disparaît
+          // panneau fermé avant la fin du délai : rien n'est marqué lu, la mise en avant disparaît
+          this.annulerLecture();
           this.nouvelles.clear();
           return;
         }
-        // Ouvrir le panneau = lire : on retient ce qui est nouveau, puis on marque tout comme lu
+        // On retient ce qui est nouveau pour la mise en avant…
         const nonLues = list.filter(n => n.unread);
         nonLues.forEach(n => this.nouvelles.add(n.date));
         if (nonLues.length > 0) {
-          this.notificationsService.markAllSeen();
+          // …mais le marquage comme lu n'a lieu qu'après DELAI_MARQUAGE_LU_MS d'affichage continu
+          this.programmerLecture();
         }
       }),
       map(([items]) => ({ items, nouvelles: new Set(this.nouvelles) }))
@@ -100,9 +112,30 @@ export class NotificationsComponent implements OnInit {
     this.isLoading$ = this.notificationsQuery.selectLoading();
   }
 
-  /** « Tout marquer comme lu » : la mise en avant disparaît tout de suite, le curseur de lecture est déjà à jour. */
+  ngOnDestroy() {
+    this.annulerLecture();
+  }
+
+  /** Marque tout comme lu après DELAI_MARQUAGE_LU_MS ; un timer déjà en cours n'est pas relancé. */
+  private programmerLecture() {
+    if (this.lectureTimer !== undefined) return;
+    this.lectureTimer = setTimeout(() => {
+      this.lectureTimer = undefined;
+      this.notificationsService.markAllSeen();
+    }, DELAI_MARQUAGE_LU_MS);
+  }
+
+  private annulerLecture() {
+    if (this.lectureTimer !== undefined) {
+      clearTimeout(this.lectureTimer);
+      this.lectureTimer = undefined;
+    }
+  }
+
+  /** « Tout marquer comme lu » : la mise en avant disparaît tout de suite, le timer en cours est annulé. */
   toutMarquerCommeLu(event: Event) {
     event.stopPropagation();
+    this.annulerLecture();
     this.nouvelles.clear();
     this.notificationsService.markAllSeen();
     this.rafraichir$.next();
