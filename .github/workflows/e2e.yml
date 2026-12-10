@@ -128,7 +128,7 @@ jobs:
       - name: Commentaire sur la PR
         if: always() && github.event_name == 'pull_request'
         continue-on-error: true # PR depuis un fork : jeton en lecture seule, le resume du run suffit
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           RESULT: ${{ steps.e2e.outcome }}
           ARTIFACT_URL: ${{ steps.report.outputs.artifact-url }}
