@@ -86,6 +86,18 @@ class DemoCatalogTest {
     }
 
     @Test
+    void lesLibellesDeLApercuCorrespondentAuxEtatsDesEnvies() {
+        var parLibelle = DemoCatalog.apercu().stream().collect(Collectors.toMap(WishDto::getLabel, envie -> envie));
+        assertTrue(parLibelle.get("Envie déjà offerte").getAllreadyGiven());
+        var collective = parLibelle.get("Envie offerte par plusieurs personnes");
+        assertTrue(collective.getGiven());
+        assertEquals(2, collective.getUserTake().size());
+        assertTrue(parLibelle.get("Suggestion d’un membre").getSuggest());
+        assertNotEquals(true, parLibelle.get("Envie à offrir").getGiven());
+        assertTrue(parLibelle.get("Envie avec commentaires").getComments().size() > 1);
+    }
+
+    @Test
     void lesEnviesDeLApercuNeFigurentPasDansLeCatalogue() {
         var ids = new HashSet<Long>();
         DemoCatalog.listes().forEach(liste -> DemoCatalog.exemple(liste.getName()).envies().forEach(envie -> ids.add(envie.getId())));
