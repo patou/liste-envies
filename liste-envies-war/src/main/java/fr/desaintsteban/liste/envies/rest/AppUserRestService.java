@@ -129,10 +129,18 @@ public class AppUserRestService {
     @Path("/{email}/notifications/push-test")
     public java.util.Map<String, Object> pushTest(@PathParam("email") String email) {
         AppUser user = ServletUtils.getUserConnected();
-        int n = fr.desaintsteban.liste.envies.push.PushService.tester(user);
-        return java.util.Map.of("envoye", n > 0, "appareils", n, "message", n > 0
-                ? "Notification de test envoyée (" + n + (n > 1 ? " appareils)." : " appareil).")
-                : "Aucun appareil n'est enregistré : activez d'abord les notifications sur cet appareil.");
+        var resultat = fr.desaintsteban.liste.envies.push.PushService.tester(user);
+        int n = resultat.envoyes();
+        String message;
+        if (n > 0) {
+            message = "Notification de test acceptée par Firebase pour " + n + (n > 1 ? " appareils." : " appareil.")
+                    + (resultat.echecs() > 0 ? " Échec sur au moins un autre appareil." : "");
+        } else if (resultat.echecs() > 0) {
+            message = "Firebase n'a pas pu envoyer la notification de test. Réessayez plus tard.";
+        } else {
+            message = "Aucun appareil n'est enregistré : activez d'abord les notifications sur cet appareil.";
+        }
+        return java.util.Map.of("envoye", n > 0, "appareils", n, "message", message);
     }
 
     @DELETE

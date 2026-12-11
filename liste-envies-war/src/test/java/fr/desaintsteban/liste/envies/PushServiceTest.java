@@ -3,6 +3,7 @@ package fr.desaintsteban.liste.envies;
 import fr.desaintsteban.liste.envies.enums.NotificationType;
 import fr.desaintsteban.liste.envies.model.AppUser;
 import fr.desaintsteban.liste.envies.model.Notification;
+import fr.desaintsteban.liste.envies.push.FcmPushSender;
 import fr.desaintsteban.liste.envies.push.PushSender;
 import fr.desaintsteban.liste.envies.push.PushService;
 import fr.desaintsteban.liste.envies.service.OfyService;
@@ -15,16 +16,20 @@ import java.util.Date;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /** Web push : jetons par appareil, destinataires filtrés, texte générique, jetons périmés oubliés. */
 public class PushServiceTest extends BaseDatastoreTest {
     static class Fake implements PushSender {
         final List<String[]> envois = new ArrayList<>();
         final List<String> perimes = new ArrayList<>();
+        final List<String> refus = new ArrayList<>();
 
         @Override
         public boolean send(String token, String title, String body, String link) {
             envois.add(new String[]{token, title, body});
+            assertThat(link).isNull();
+            if (refus.contains(token)) throw new IllegalStateException("Refus simulé");
             return !perimes.contains(token);
         }
     }
@@ -120,7 +125,7 @@ public class PushServiceTest extends BaseDatastoreTest {
         PushService.register(u, "a");
         PushService.register(u, "b");
         fake.perimes.add("b");
-        assertThat(PushService.tester(u)).isEqualTo(1);
+        assertThat(PushService.tester(u).envoyes()).isEqualTo(1);
         assertThat(fake.envois).hasSize(2);
         assertThat(fake.envois.get(0)[2]).contains("test");
         assertThat(OfyService.ofy().load().type(AppUser.class).id("camille@x.fr").now().getPushTokens()).containsExactly("a");
@@ -130,8 +135,23 @@ public class PushServiceTest extends BaseDatastoreTest {
     @Test
     public void pushDeTestSansAppareil() {
         AppUser u = user("camille@x.fr");
-        assertThat(PushService.tester(u)).isZero();
+        assertThat(PushService.tester(u)).isEqualTo(new PushService.ResultatTest(0, 0));
         assertThat(fake.envois).isEmpty();
+    }
+
+    @Test
+    public void firebaseNonConfigureNeComptePasCommeUnEnvoi() {
+        assertThatThrownBy(() -> new FcmPushSender().send("fictif", "Titre", "Corps", null))
+                .isInstanceOf(IllegalStateException.class);
+    }
+
+    @Test
+    public void refusFcmNeComptePasCommeUnEnvoiEtNeSupprimePasLeJeton() {
+        AppUser u = user("camille@x.fr");
+        PushService.register(u, "a");
+        fake.refus.add("a");
+        assertThat(PushService.tester(u)).isEqualTo(new PushService.ResultatTest(0, 1));
+        assertThat(u.getPushTokens()).containsExactly("a");
     }
 
     @Test
