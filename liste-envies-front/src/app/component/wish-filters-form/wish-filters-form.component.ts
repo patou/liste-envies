@@ -12,11 +12,10 @@ import {
   ReactiveFormsModule
 } from "@angular/forms";
 import { WishService } from "../../state/wishes/wish.service";
-import { AkitaFilter, searchFilter } from "akita-filters-plugin";
+import { LocalFilter, searchFilter } from "../../state/wishes/local-filters";
 import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
 import { WishItem } from "../../models/WishItem";
 import { Observable } from "rxjs";
-import { WishState } from "../../state/wishes/wish.store";
 import {
   MatButtonToggleGroup,
   MatButtonToggle
@@ -79,7 +78,7 @@ export class WishFiltersFormComponent implements OnInit {
     size: new FormControl(),
     fastDeliveryControl: new FormControl()*/
   });
-  public filters: Observable<AkitaFilter<WishState>[]>;
+  public filters: Observable<LocalFilter<WishItem>[]>;
 
   ngOnInit() {
     this.filtersForm.controls.search.valueChanges

@@ -5,7 +5,7 @@ export default defineConfig({
     server: {
       deps: {
         // Akita publie des imports ESM sans extension : Vitest doit les traiter lui-même.
-        inline: [/@datorama\/akita/, /akita-filters-plugin/]
+        inline: [/@akita-to-ngrx-signals\/core/]
       }
     }
   }

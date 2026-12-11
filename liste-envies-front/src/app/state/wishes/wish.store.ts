@@ -1,17 +1,18 @@
 import { Injectable } from "@angular/core";
 import {
   action,
-  ActiveState,
+  ID,
   EntityState,
   EntityStore,
   StoreConfig
-} from "@datorama/akita";
+} from "@akita-to-ngrx-signals/core";
 import { WishList } from "../../models/WishList";
 import { WishItem } from "../../models/WishItem";
 import { state } from "@angular/animations";
 import * as _ from "lodash";
 
-export interface WishState extends EntityState<WishItem>, ActiveState {
+export interface WishState extends EntityState<WishItem> {
+  active: ID | null;
   wishList: WishList;
   ui: {
     loaded: {

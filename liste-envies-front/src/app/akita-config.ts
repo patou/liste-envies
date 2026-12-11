@@ -1,4 +1,4 @@
-import { akitaConfig, enableAkitaProdMode } from "@datorama/akita";
+import { akitaConfig, enableAkitaProdMode } from "@akita-to-ngrx-signals/core";
 import { environment } from "../environments/environment";
 
 /**

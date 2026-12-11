@@ -1,6 +1,6 @@
 import { TestBed } from "@angular/core/testing";
 import { beforeEach, describe, expect, it } from "vitest";
-import { akitaConfig } from "@datorama/akita";
+import { akitaConfig } from "@akita-to-ngrx-signals/core";
 import { DemoQuery } from "./demo.query";
 import { DemoService } from "./demo.service";
 import { DemoStore } from "./demo.store";

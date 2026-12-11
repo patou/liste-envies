@@ -6,7 +6,7 @@ import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { provideRouter, Router } from "@angular/router";
-import { akitaConfig } from "@datorama/akita";
+import { akitaConfig } from "@akita-to-ngrx-signals/core";
 import { of } from "rxjs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DemoService } from "../../state/wishes/demo/demo.service";

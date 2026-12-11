@@ -4,7 +4,7 @@ import { HttpTestingController, provideHttpClientTesting } from "@angular/common
 import { TestBed } from "@angular/core/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { ActivatedRoute, provideRouter, Router } from "@angular/router";
-import { akitaConfig } from "@datorama/akita";
+import { akitaConfig } from "@akita-to-ngrx-signals/core";
 import { of } from "rxjs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MatDialog } from "@angular/material/dialog";

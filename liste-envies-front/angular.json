@@ -85,6 +85,10 @@
                 {
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.e2e.ts"
+                },
+                {
+                  "replace": "src/app/state/wishes/demo/demo.service.ts",
+                  "with": "src/app/state/wishes/demo/demo.service.e2e.ts"
                 }
               ]
             },

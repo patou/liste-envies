@@ -8,7 +8,7 @@ import { concatMap } from "rxjs/operators";
 import { Subscription } from "rxjs";
 import { NotificationsService } from "./notifications.service";
 import { Notification } from "./notification.model";
-import { resetStores } from "@datorama/akita";
+import { resetStores } from "@akita-to-ngrx-signals/core";
 import { MyWishService } from "../wishes/my-wish/my-wish.service";
 import { Router } from "@angular/router";
 

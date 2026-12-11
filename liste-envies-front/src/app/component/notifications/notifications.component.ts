@@ -8,7 +8,7 @@ import {
   inject,
   ChangeDetectionStrategy
 } from "@angular/core";
-import { ID } from "@datorama/akita";
+import { ID } from "@akita-to-ngrx-signals/core";
 import { BehaviorSubject, Observable, combineLatest } from "rxjs";
 import { toObservable } from "@angular/core/rxjs-interop";
 import { map, tap } from "rxjs/operators";

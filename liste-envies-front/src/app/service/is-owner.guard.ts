@@ -10,7 +10,7 @@ import { AuthService } from "./auth.service";
 import { map, take } from "rxjs/operators";
 import type { User } from "firebase/auth";
 import { WishesListQuery } from "../state/wishes/wishes-list.query";
-import { filterNil } from "@datorama/akita";
+import { filterNil } from "@akita-to-ngrx-signals/core";
 import { WishList } from "../models/WishList";
 
 @Injectable({

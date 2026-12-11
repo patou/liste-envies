@@ -1,5 +1,5 @@
 import { Injectable, inject } from "@angular/core";
-import { Query } from "@datorama/akita";
+import { Query } from "@akita-to-ngrx-signals/core";
 import { UserState, UserStore } from "./user.store";
 
 @Injectable({ providedIn: "root" })

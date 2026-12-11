@@ -1,4 +1,4 @@
-import { Order } from "@datorama/akita";
+import { Order } from "@akita-to-ngrx-signals/core";
 import { describe, expect, it } from "vitest";
 import { priceComparator, priceValue } from "./wish.service";
 

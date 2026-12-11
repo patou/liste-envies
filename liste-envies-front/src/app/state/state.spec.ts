@@ -1,7 +1,7 @@
 import { TestBed } from "@angular/core/testing";
 import { provideHttpClient } from "@angular/common/http";
 import { HttpTestingController, provideHttpClientTesting } from "@angular/common/http/testing";
-import { akitaConfig } from "@datorama/akita";
+import { akitaConfig } from "@akita-to-ngrx-signals/core";
 import { firstValueFrom } from "rxjs";
 import { beforeEach, describe, expect, it } from "vitest";
 import { WishItemState } from "../models/WishItem";

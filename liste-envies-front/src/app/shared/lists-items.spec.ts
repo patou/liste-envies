@@ -4,7 +4,7 @@ import { provideHttpClient } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { provideRouter } from "@angular/router";
-import { akitaConfig } from "@datorama/akita";
+import { akitaConfig } from "@akita-to-ngrx-signals/core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NotificationsStore } from "../state/app/notifications.store";
 import { MyWishStore } from "../state/wishes/my-wish/my-wish.store";

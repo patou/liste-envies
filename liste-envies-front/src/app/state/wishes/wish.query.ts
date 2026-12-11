@@ -1,5 +1,5 @@
 import { Injectable, inject } from "@angular/core";
-import { ID, Order, QueryConfig, QueryEntity } from "@datorama/akita";
+import { ID, Order, QueryConfig, QueryEntity } from "@akita-to-ngrx-signals/core";
 import { WishStore, WishState } from "./wish.store";
 import { distinct, map } from "rxjs/operators";
 import { Observable } from "rxjs";

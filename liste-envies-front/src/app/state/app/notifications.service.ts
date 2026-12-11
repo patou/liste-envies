@@ -1,5 +1,5 @@
 import { Injectable, inject } from "@angular/core";
-import { ID } from "@datorama/akita";
+import { ID } from "@akita-to-ngrx-signals/core";
 import { HttpClient } from "@angular/common/http";
 import { NotificationsStore } from "./notifications.store";
 import { Notification } from "./notification.model";
