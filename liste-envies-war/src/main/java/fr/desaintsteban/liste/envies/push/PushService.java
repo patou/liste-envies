@@ -89,17 +89,23 @@ public final class PushService {
         if (n == null || n.getUser() == null || n.getUser().isEmpty()) {
             return java.util.concurrent.CompletableFuture.completedFuture(null);
         }
+        PushSender emetteur = sender;
+        if (!emetteur.estDisponible()) {
+            return java.util.concurrent.CompletableFuture.completedFuture(null);
+        }
         return java.util.concurrent.CompletableFuture.runAsync(() -> {
             // Session Objectify propre à ce thread, comme le fait JakartaObjectifyFilter pour les requêtes.
             try (var session = com.googlecode.objectify.ObjectifyService.begin()) {
-                envoyer(n);
+                envoyer(n, emetteur);
             } catch (Exception e) {
                 LOGGER.log(Level.WARNING, "push ignoré", e);
             }
         });
     }
 
-    private static void envoyer(Notification n) {
+    // Le service worker ouvre déjà la racine de sa propre origine ; FCM n’accepte pas de lien relatif.
+    private static void envoyer(Notification n, PushSender emetteur) {
+        EchecsEnvoi echecs = new EchecsEnvoi();
         try {
             for (AppUser user : OfyService.ofy().load().type(AppUser.class).ids(n.getUser()).values()) {
                 if (user.getPushTokens() == null || user.getPushTokens().isEmpty()) {
@@ -111,11 +117,11 @@ public final class PushService {
                 List<String> gardes = new ArrayList<>(user.getPushTokens());
                 for (String token : user.getPushTokens()) {
                     try {
-                        if (!sender.send(token, titre(n), texte(n), "/")) {
+                        if (!emetteur.send(token, titre(n), texte(n), null)) {
                             gardes.remove(token);
                         }
                     } catch (Exception e) {
-                        LOGGER.log(Level.WARNING, "push non envoyé", e);
+                        echecs.ajouter(e);
                     }
                 }
                 if (gardes.size() != user.getPushTokens().size()) {
@@ -125,34 +131,62 @@ public final class PushService {
             }
         } catch (Exception e) {
             LOGGER.log(Level.WARNING, "push ignoré", e);
+        } finally {
+            echecs.journaliser("push non envoyé");
         }
     }
+
+    private static final class EchecsEnvoi {
+        private int total;
+        private Exception premier;
+
+        void ajouter(Exception erreur) {
+            total++;
+            if (premier == null) premier = erreur;
+        }
+
+        void journaliser(String message) {
+            if (total > 0) {
+                LOGGER.log(Level.WARNING, message + " (" + total + " échec(s), première erreur)", premier);
+            }
+        }
+    }
+
+    public record ResultatTest(int envoyes, int echecs) { }
 
     /**
      * Push de test envoyé à tous les appareils de l'utilisateur connecté (bouton des paramètres). Texte fixe, ne crée
      * aucune notification et ne touche ni à l'état lu/non lu ni au récapitulatif. Les jetons périmés sont oubliés.
-     * @return le nombre d'appareils joignables ; 0 si aucun appareil n'est enregistré.
+     * @return nombre de messages acceptés par FCM et d'échecs hors jetons expirés.
      */
-    public static int tester(AppUser user) {
+    public static ResultatTest tester(AppUser user) {
         List<String> jetons = user.getPushTokens() == null ? List.of() : new ArrayList<>(user.getPushTokens());
+        if (jetons.isEmpty()) return new ResultatTest(0, 0);
+        PushSender emetteur = sender;
+        if (!emetteur.estDisponible()) {
+            LOGGER.warning("push de test non envoyé : Firebase non initialisé");
+            return new ResultatTest(0, jetons.size());
+        }
         List<String> gardes = new ArrayList<>(jetons);
         int envoyes = 0;
+        EchecsEnvoi echecs = new EchecsEnvoi();
         for (String token : jetons) {
             try {
-                if (sender.send(token, "Liste de mes envies", "Notification de test : tout fonctionne.", "/")) {
+                if (emetteur.send(token, "Liste de mes envies", "Notification de test : tout fonctionne.", null)) {
                     envoyes++;
                 } else {
                     gardes.remove(token);
                 }
             } catch (Exception e) {
-                LOGGER.log(Level.WARNING, "push de test non envoyé", e);
+                echecs.ajouter(e);
             }
         }
         if (gardes.size() != jetons.size()) {
             user.setPushTokens(gardes);
             OfyService.ofy().save().entity(user).now();
         }
-        return envoyes;
+        echecs.journaliser("push de test non envoyé");
+        return new ResultatTest(envoyes, echecs.total);
     }
 
     /** Valeur de la variable VAPID_PUBLIC_KEY nettoyée ; chaîne vide si absente. */
