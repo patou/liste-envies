@@ -14,6 +14,9 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.logging.Handler;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -24,6 +27,14 @@ public class PushServiceTest extends BaseDatastoreTest {
         final List<String[]> envois = new ArrayList<>();
         final List<String> perimes = new ArrayList<>();
         final List<String> refus = new ArrayList<>();
+        boolean disponible = true;
+        int verifications;
+
+        @Override
+        public boolean estDisponible() {
+            verifications++;
+            return disponible;
+        }
 
         @Override
         public boolean send(String token, String title, String body, String link) {
@@ -152,6 +163,59 @@ public class PushServiceTest extends BaseDatastoreTest {
         fake.refus.add("a");
         assertThat(PushService.tester(u)).isEqualTo(new PushService.ResultatTest(0, 1));
         assertThat(u.getPushTokens()).containsExactly("a");
+    }
+
+    @Test
+    public void firebaseIndisponibleInterromptLesDeuxParcoursAvantLaBoucle() {
+        AppUser u = user("camille@x.fr");
+        PushService.register(u, "a");
+        PushService.register(u, "b");
+        fake.disponible = false;
+
+        assertThat(journaliser(() -> {
+            assertThat(PushService.tester(u)).isEqualTo(new PushService.ResultatTest(0, 2));
+            PushService.notifier(notif(NotificationType.ADD_WISH, "Lampe", "camille@x.fr")).join();
+        })).singleElement().asString().contains("Firebase non initialisé");
+        assertThat(fake.verifications).isEqualTo(2);
+        assertThat(fake.envois).isEmpty();
+        assertThat(u.getPushTokens()).containsExactly("a", "b");
+    }
+
+    @Test
+    public void lesRefusSontRegroupesSansReessayerNiBloquerUnAutreAppareil() {
+        AppUser u = user("camille@x.fr");
+        PushService.register(u, "a");
+        PushService.register(u, "b");
+        PushService.register(u, "c");
+        fake.refus.addAll(List.of("a", "b"));
+
+        assertThat(journaliser(() -> {
+            assertThat(PushService.tester(u)).isEqualTo(new PushService.ResultatTest(1, 2));
+            PushService.notifier(notif(NotificationType.ADD_WISH, "Lampe", "camille@x.fr")).join();
+        })).containsExactly(
+                "push de test non envoyé (2 échec(s), première erreur) : Refus simulé",
+                "push non envoyé (2 échec(s), première erreur) : Refus simulé");
+        assertThat(fake.envois).extracting(envoi -> envoi[0]).containsExactly("a", "b", "c", "a", "b", "c");
+        assertThat(u.getPushTokens()).containsExactly("a", "b", "c");
+    }
+
+    private static List<String> journaliser(Runnable action) {
+        List<String> messages = new ArrayList<>();
+        Logger logger = Logger.getLogger(PushService.class.getName());
+        Handler listener = new Handler() {
+            @Override public void publish(LogRecord event) {
+                messages.add(event.getMessage() + (event.getThrown() == null ? "" : " : " + event.getThrown().getMessage()));
+            }
+            @Override public void flush() { }
+            @Override public void close() { }
+        };
+        logger.addHandler(listener);
+        try {
+            action.run();
+            return messages;
+        } finally {
+            logger.removeHandler(listener);
+        }
     }
 
     @Test

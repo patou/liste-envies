@@ -12,8 +12,13 @@ import com.google.firebase.messaging.WebpushNotification;
 /** Envoi via Firebase Cloud Messaging (l'app Firebase est déjà initialisée par AuthFilter, sans nouveau secret). */
 public final class FcmPushSender implements PushSender {
     @Override
+    public boolean estDisponible() {
+        return FirebaseApp.getApps().stream().anyMatch(app -> FirebaseApp.DEFAULT_APP_NAME.equals(app.getName()));
+    }
+
+    @Override
     public boolean send(String token, String title, String body, String link) throws Exception {
-        if (FirebaseApp.getApps().isEmpty()) {
+        if (!estDisponible()) {
             throw new IllegalStateException("Firebase non initialisé");
         }
         WebpushConfig.Builder web = WebpushConfig.builder()
