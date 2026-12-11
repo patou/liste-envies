@@ -27,8 +27,11 @@ PY
 fi
 
 # 2. Compilation du backend et classpaths.
-(cd "$WAR" && mvn -B -q -DskipTests compile dependency:build-classpath -Dmdep.outputFile="$RUN/app-cp.txt" -Dmdep.includeScope=test)
-(cd "$FRONT/e2e/support" && mvn -B -q dependency:build-classpath -Dmdep.outputFile="$RUN/jetty-cp.txt")
+DEPENDENCY_GOAL=org.apache.maven.plugins:maven-dependency-plugin:3.7.0:build-classpath
+echo "Compilation du backend et résolution de son classpath"
+(cd "$WAR" && timeout 240s mvn -B -q -DskipTests compile "$DEPENDENCY_GOAL" -Dmdep.outputFile="$RUN/app-cp.txt" -Dmdep.includeScope=test)
+echo "Résolution du classpath de Jetty"
+(cd "$FRONT/e2e/support" && timeout 120s mvn -B -q "$DEPENDENCY_GOAL" -Dmdep.outputFile="$RUN/jetty-cp.txt")
 APPCP="$(tr ':' '\n' < "$RUN/app-cp.txt" | grep -v -E 'servlet-api|/jetty|junit|mockito|assertj|byte-buddy|objenesis' | paste -sd:)"
 FULLCP="$(cat "$RUN/jetty-cp.txt"):$APPCP"
 mkdir -p "$RUN/classes" && javac -d "$RUN/classes" -cp "$FULLCP" support/Launcher.java support/DatastoreEmulator.java
@@ -39,12 +42,38 @@ ln -sfn "$WAR/target/liste-envies/WEB-INF/classes" "$RUN/webapp/WEB-INF/classes"
 cp -r "$FRONT/dist/browser/." "$RUN/webapp/"
 
 # 4. Services (journaux dans e2e/.run/*.log).
+attendre() {
+  local service="$1" pid="$2" journal="$3" delai="$4"; shift 4
+  local fin=$((SECONDS + delai))
+  until "$@"; do
+    if ! kill -0 "$pid" 2>/dev/null || (( SECONDS >= fin )); then
+      echo "$service indisponible au démarrage (processus arrêté ou délai ${delai}s dépassé)." >&2
+      tail -n 40 "$journal" >&2
+      return 1
+    fi
+    sleep 1
+  done
+}
+repond() { curl --silent --max-time 2 --output "$RUN/probe-response.tmp" "$1"; }
+verifier_datastore() { grep -q 'DATASTORE READY' "$RUN/datastore.log"; }
+nettoyer_echec() {
+  local rc=$?
+  if (( rc != 0 )); then
+    for pid in "${pids[@]}"; do kill "$pid" 2>/dev/null || true; done
+  fi
+}
+pids=()
+trap nettoyer_echec EXIT
+echo "Démarrage Datastore"
 java -cp "$RUN/classes:$FULLCP" DatastoreEmulator > "$RUN/datastore.log" 2>&1 &
-echo $! > "$RUN/datastore.pid"
-(cd "$FRONT/e2e" && npx --yes firebase-tools@latest emulators:start --only auth --project demo-liste-envies --config firebase.json > "$RUN/auth.log" 2>&1 & echo $! > "$RUN/auth.pid")
-until grep -q 'DATASTORE READY' "$RUN/datastore.log"; do sleep 1; done
+pids+=("$!"); echo "$!" > "$RUN/datastore.pid"
+attendre Datastore "$!" "$RUN/datastore.log" 60 verifier_datastore
+echo "Démarrage Firebase Auth"
+(cd "$FRONT/e2e"; exec npx --yes firebase-tools@latest emulators:start --only auth --project demo-liste-envies --config firebase.json) > "$RUN/auth.log" 2>&1 &
+pids+=("$!"); echo "$!" > "$RUN/auth.pid"
+attendre 'Firebase Auth' "$!" "$RUN/auth.log" 120 repond http://127.0.0.1:9099/
+echo "Démarrage Jetty"
 java -cp "$RUN/classes:$FULLCP" Launcher "$RUN/webapp" 8090 > "$RUN/backend.log" 2>&1 &
-echo $! > "$RUN/backend.pid"
-until curl -s -o /dev/null http://localhost:8090/api/list; do sleep 1; done
-until curl -s -o /dev/null http://127.0.0.1:9099/; do sleep 1; done
+pids+=("$!"); echo "$!" > "$RUN/backend.pid"
+attendre Jetty "$!" "$RUN/backend.log" 60 repond http://localhost:8090/api/list
 echo "Pile e2e prête : http://localhost:8090 (Auth 9099, Datastore 8081)"
