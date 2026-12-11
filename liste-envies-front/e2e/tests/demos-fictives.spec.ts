@@ -4,7 +4,7 @@ import { ajouterEnvie, creerCompte, creerListe, ouvrirEdition, seConnecter, uniq
 test("le visiteur peut consulter les démos sans modifier leurs envies", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator('a.wish-list-item[href^="/demo-"]').first()).toBeVisible();
-  await expect(page.locator('a.wish-list-item[href^="/demo-"]')).toHaveCount(10);
+  await expect(page.locator('a.wish-list-item[href^="/demo-"]')).toHaveCount(11);
   await page.getByRole("link", { name: /Noël au coin du feu/ }).click();
   await expect(page.getByRole("heading", { name: /Noël au coin du feu/ })).toBeVisible();
   await expect(page.getByText("Plaid en laine")).toBeVisible();
@@ -33,6 +33,24 @@ test("le visiteur peut consulter les démos sans modifier leurs envies", async (
   await expect(page.getByText(/Les commentaires sont fictifs/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Ajouter une nouvelle envie" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Répondre" })).toHaveCount(0);
+});
+
+test("la démo voyage est accessible à côté de la liste de départ", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: /Bon vent, Sam/ })).toBeVisible();
+  await page.getByRole("link", { name: /Un week-end sur la côte/ }).click();
+  await expect(page.getByRole("heading", { name: /Un week-end sur la côte/ })).toBeVisible();
+  const grille = page.getByTestId("wish-grid");
+  await expect(grille.locator("app-wish-card")).toHaveCount(15);
+  await expect(grille.locator(".emoji-tile")).toHaveCount(4);
+  await expect(grille.locator("swiper-container")).toHaveCount(3);
+  const velo = grille.locator("app-wish-card").filter({ hasText: "Une matinée à vélo sur la côte" });
+  await velo.getByRole("button", { name: "Next slide" }).click();
+  await expect(velo.getByText("2 / 2", { exact: true })).toBeVisible();
+  const secondePhoto = velo.getByRole("img", { name: "Une matinée à vélo sur la côte" }).last();
+  await expect.poll(() => secondePhoto.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await velo.getByRole("button", { name: "Commentaires" }).click();
+  await expect(velo.locator(".comment_item")).toHaveCount(5);
 });
 
 test("les démos disparaissent après création et l'aperçu n'affiche jamais les envies réelles", async ({ page, request }) => {
