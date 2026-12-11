@@ -1,0 +1,145 @@
+[
+  {
+    "id": 901,
+    "label": "Trousse de crayons",
+    "emoji": "✏️",
+    "price": "24",
+    "description": "<p>Une trousse à rouler et quelques crayons pour dessiner en voyage.</p>",
+    "date": 1796000340000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "partage",
+        "from": {
+          "name": "Emma Pelle"
+        },
+        "text": "<p>Je l’ai vu aussi en vert, ça te plairait ?</p>",
+        "date": 1796054400000,
+        "type": "ALL"
+      },
+      {
+        "id": "prive",
+        "from": {
+          "name": "Luc Ide"
+        },
+        "text": "<p>Je peux le récupérer vendredi.</p>",
+        "date": 1796054400000,
+        "type": "PARTICIPANTS"
+      },
+      {
+        "id": "reponse",
+        "replyTo": "partage",
+        "from": {
+          "name": "Paul Hochon"
+        },
+        "text": "<p>Le vert, ce serait parfait.</p>",
+        "date": 1796054400000,
+        "type": "ALL"
+      }
+    ],
+    "pictures": [
+      "/assets/demo/crayons.webp"
+    ]
+  },
+  {
+    "id": 902,
+    "label": "Cadeau réservé",
+    "emoji": "🧩",
+    "price": "19",
+    "description": "<p>Une personne s’est proposée pour offrir ce cadeau.</p>",
+    "date": 1796000280000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "given": true,
+    "userGiven": true,
+    "userTake": [
+      {
+        "name": "Emma Pelle"
+      }
+    ],
+    "canComment": true,
+    "comments": [
+      {
+        "id": "offrants",
+        "from": {
+          "name": "Luc Ide"
+        },
+        "text": "<p>Je peux passer te prendre avant de l’acheter.</p>",
+        "date": 1796054400000,
+        "type": "OFFERS"
+      }
+    ]
+  },
+  {
+    "id": 903,
+    "label": "Suggestion d’un proche",
+    "emoji": "🪴",
+    "price": "15",
+    "description": "<p>Un pot de basilic pour le rebord de la fenêtre, proposé par un proche.</p>",
+    "date": 1796000220000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "suggest": true,
+    "owner": {
+      "name": "Luc Ide"
+    },
+    "pictures": [
+      "/assets/demo/basilic.webp"
+    ]
+  },
+  {
+    "id": 904,
+    "label": "Cadeau déjà reçu",
+    "emoji": "📕",
+    "price": null,
+    "description": "<p>Cet exemple est marqué comme déjà offert.</p>",
+    "date": 1796000160000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "allreadyGiven": true,
+    "given": true
+  },
+  {
+    "id": 905,
+    "label": "Cadeau à offrir à plusieurs",
+    "emoji": "🏕️",
+    "price": "85",
+    "description": "<p>Deux personnes se sont associées pour ce cadeau.</p>",
+    "date": 1796000100000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "given": true,
+    "userTake": [
+      {
+        "name": "Emma Pelle"
+      },
+      {
+        "name": "Luc Ide"
+      }
+    ]
+  },
+  {
+    "id": 906,
+    "label": "Envie sans prix indiqué",
+    "emoji": "🎨",
+    "price": null,
+    "description": "<p>Un petit atelier créatif, sans budget fixé.</p>",
+    "date": 1796000040000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false
+  }
+]

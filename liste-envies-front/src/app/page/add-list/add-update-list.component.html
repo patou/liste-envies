@@ -283,35 +283,35 @@
 <mat-divider />
 
 <h4>Aperçu de la liste</h4>
+<div class="profil-apercu">
+    <label for="preview-role">Voir comme</label>
+    <select id="preview-role" [value]="previewAs" (change)="onChangePreview($any($event.target).value)">
+      <option value="OWNER">Bénéficiaire</option>
+      <option value="REGISTRER">Membre invité</option>
+      <option value="LOGGED">Personne connectée non invitée</option>
+      <option value="PUBLIC">Visiteur non connecté</option>
+    </select>
+</div>
 <div class="browser">
   <div class="browser-navigation-bar">
     <i></i><i></i><i></i>
     <!-- Place your URL into <input> below -->
     <input
       value="https://liste-envie.desaintsteban.fr/{{ urlName.value }}"
+      aria-label="Adresse de la liste dans l’aperçu"
       disabled
     />
-    <!--<span class="labelDemo">En tant que</span>
-              <mat-button-toggle-group
-                #previewAs="matButtonToggleGroup"
-                class="buttonGroupDemo"
-                [value]="previewAs"
-                (change)="onChangePreview($event)"
-                >
-                <mat-button-toggle value="OWNER" checked>
-                  <mat-icon>lock</mat-icon> Co-bénéficaires
-                </mat-button-toggle>
-                <mat-button-toggle value="REGISTRER">
-                  <mat-icon>lock_open</mat-icon> Participants
-                </mat-button-toggle>
-                <mat-button-toggle value="PUBLIC">
-                  <mat-icon>public</mat-icon> Public
-                </mat-button-toggle>
-              </mat-button-toggle-group>-->
+
   </div>
 
   <div class="browser-container">
     <div class="toolbar">Listes de mes envies</div>
-    <app-list [list]="demoList()" [items]="demoWhishs" [demo]="true" />
+    @if (erreurApercu()) {
+      <p role="status">Impossible de charger les envies d’exemple.</p>
+    } @else if ((previewAs === "PUBLIC" && demoList()?.privacy !== "PUBLIC")
+      || (previewAs === "LOGGED" && demoList()?.privacy === "PRIVATE")) {
+      <p role="status">Les envies ne sont pas visibles pour ce profil.</p>
+    }
+    <app-list [list]="demoList()" [demo]="true" />
   </div>
 </div>

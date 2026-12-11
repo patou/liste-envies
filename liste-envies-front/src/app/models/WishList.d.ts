@@ -12,6 +12,7 @@
   forceAnonymous?: boolean;
   state?: string;
   owner?: boolean;
+  demo?: boolean;
   canSuggest?: boolean;
   counts?: {
     ACTIVE: number;

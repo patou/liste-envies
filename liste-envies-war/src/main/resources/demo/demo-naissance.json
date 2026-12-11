@@ -1,0 +1,175 @@
+{
+  "liste": {
+    "name": "demo-naissance",
+    "title": "Bienvenue, Lou ! (démo)",
+    "description": "<p>Lou est là ! Nous avons surtout besoin de choses simples qui durent, et d’un peu de temps pour nous reposer.</p>",
+    "picture": "img/baby2.jpg",
+    "type": "BIRTH",
+    "privacy": "PUBLIC",
+    "owner": false,
+    "canSuggest": false,
+    "owners": [
+      {
+        "name": "Lou Trec",
+        "type": "OWNER"
+      }
+    ],
+    "counts": {
+      "ACTIVE": 8,
+      "ARCHIVED": 0
+    },
+    "demo": true
+  },
+  "envies": [
+    {
+      "id": 41,
+      "label": "Gigoteuse légère",
+      "emoji": "🌙",
+      "price": "35",
+      "description": "<p>Une taille 6–12 mois pour préparer les beaux jours.</p>",
+      "date": 1796054400000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Il vous manque une gigoteuse pour quelle saison ?</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "reponse",
+          "replyTo": "question",
+          "from": {
+            "name": "Lou Trec"
+          },
+          "text": "<p>Pour les nuits d’été, la plus légère possible.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "suite",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je prépare de la soupe pour la semaine prochaine.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        }
+      ],
+      "listId": "demo-naissance",
+      "pictures": [
+        "/assets/demo/gigoteuse.webp"
+      ]
+    },
+    {
+      "id": 42,
+      "label": "Repas maison à congeler",
+      "emoji": "🍲",
+      "price": "0",
+      "description": "<p>Une portion qui se réchauffe vite, sans piment.</p>",
+      "date": 1796054340000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "listId": "demo-naissance"
+    },
+    {
+      "id": 43,
+      "label": "Livre en tissu",
+      "emoji": "📖",
+      "price": "17",
+      "description": "<p>Un petit livre à froisser, sans piles.</p>",
+      "date": 1796054280000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "allreadyGiven": true,
+      "given": true,
+      "listId": "demo-naissance"
+    },
+    {
+      "id": 1044,
+      "label": "Langes en coton",
+      "emoji": "🧺",
+      "price": "20",
+      "description": "<p>Deux ou trois grands carrés faciles à laver.</p>",
+      "date": 1796054220000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance"
+    },
+    {
+      "id": 1045,
+      "label": "Mobile en feutrine",
+      "emoji": "⭐",
+      "price": "26",
+      "description": "<p>Des formes simples et des couleurs douces.</p>",
+      "date": 1796054160000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance"
+    },
+    {
+      "id": 1046,
+      "label": "Lampe de nuit rechargeable",
+      "emoji": "🌙",
+      "price": "22",
+      "description": "<p>Une lumière faible pour les biberons de nuit.</p>",
+      "date": 1796054100000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      }
+    },
+    {
+      "id": 1047,
+      "label": "Promenade avec la poussette",
+      "emoji": "🌳",
+      "price": "0",
+      "description": "<p>Une heure dehors pendant qu’on récupère un peu.</p>",
+      "date": 1796054040000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "allreadyGiven": true,
+      "given": true
+    },
+    {
+      "id": 1048,
+      "label": "Panier à jouets souple",
+      "emoji": "🧸",
+      "price": "18",
+      "description": "<p>Court, sans couvercle, pour que Lou puisse y accéder plus tard.</p>",
+      "date": 1796053980000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance"
+    }
+  ]
+}

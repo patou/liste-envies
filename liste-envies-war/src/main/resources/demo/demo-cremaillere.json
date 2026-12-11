@@ -1,0 +1,175 @@
+{
+  "liste": {
+    "name": "demo-cremaillere",
+    "title": "On pend la crémaillère ! (démo)",
+    "description": "<p>Les cartons sont presque tous défaits. On ouvre la porte pour l’apéro et on fête le premier vrai dîner à la maison.</p>",
+    "picture": "img/housewarning1.jpg",
+    "type": "HOUSE_WARMING",
+    "privacy": "PUBLIC",
+    "owner": false,
+    "canSuggest": false,
+    "owners": [
+      {
+        "name": "Hugo Lino",
+        "type": "OWNER"
+      }
+    ],
+    "counts": {
+      "ACTIVE": 8,
+      "ARCHIVED": 0
+    },
+    "demo": true
+  },
+  "envies": [
+    {
+      "id": 61,
+      "label": "Lampe de lecture",
+      "emoji": "💡",
+      "price": "38",
+      "description": "<p>Une lumière chaude pour le coin canapé.</p>",
+      "date": 1796054400000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>La lampe peut-elle être à pince ?</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "reponse",
+          "replyTo": "question",
+          "from": {
+            "name": "Hugo Lino"
+          },
+          "text": "<p>Oui, c’est encore mieux pour l’étagère.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "suite",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je peux préparer deux boutures pour aller avec le basilic.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        }
+      ],
+      "listId": "demo-cremaillere",
+      "pictures": [
+        "/assets/demo/lampe.webp"
+      ]
+    },
+    {
+      "id": 62,
+      "label": "Basilic en pot",
+      "emoji": "🌱",
+      "price": "8",
+      "description": "<p>Le rebord de la fenêtre donne plein sud.</p>",
+      "date": 1796054340000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "listId": "demo-cremaillere"
+    },
+    {
+      "id": 63,
+      "label": "Corbeille à pain",
+      "emoji": "🥖",
+      "price": "18",
+      "description": "<p>Lavable et facile à ranger dans un tiroir.</p>",
+      "date": 1796054280000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "allreadyGiven": true,
+      "given": true,
+      "listId": "demo-cremaillere"
+    },
+    {
+      "id": 1064,
+      "label": "Patères murales",
+      "emoji": "🧥",
+      "price": "19",
+      "description": "<p>Trois crochets solides pour l’entrée.</p>",
+      "date": 1796054220000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-cremaillere"
+    },
+    {
+      "id": 1065,
+      "label": "Jarre à ustensiles",
+      "emoji": "🥄",
+      "price": "17",
+      "description": "<p>Assez lourde pour ne pas basculer.</p>",
+      "date": 1796054160000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-cremaillere"
+    },
+    {
+      "id": 1066,
+      "label": "Dessous-de-plat en liège",
+      "emoji": "🍽️",
+      "price": "11",
+      "description": "<p>Deux petits modèles pour la table.</p>",
+      "date": 1796054100000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-cremaillere",
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      }
+    },
+    {
+      "id": 1067,
+      "label": "Tablier en coton",
+      "emoji": "🧑‍🍳",
+      "price": "24",
+      "description": "<p>Une poche devant et des attaches longues.</p>",
+      "date": 1796054040000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-cremaillere",
+      "allreadyGiven": true,
+      "given": true
+    },
+    {
+      "id": 1068,
+      "label": "Panier de produits du marché",
+      "emoji": "🥕",
+      "price": "23",
+      "description": "<p>De quoi improviser un dîner le lendemain.</p>",
+      "date": 1796053980000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-cremaillere"
+    }
+  ]
+}

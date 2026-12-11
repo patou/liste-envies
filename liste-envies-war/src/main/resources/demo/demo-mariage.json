@@ -1,0 +1,175 @@
+{
+  "liste": {
+    "name": "demo-mariage",
+    "title": "Le mariage de Rose et Ali (démo)",
+    "description": "<p>Nous avons déjà les casseroles. Voici de quoi prolonger la fête à deux, ou ajouter un souvenir à notre maison.</p>",
+    "picture": "img/wedding3.jpg",
+    "type": "WEDDING",
+    "privacy": "PUBLIC",
+    "owner": false,
+    "canSuggest": false,
+    "owners": [
+      {
+        "name": "Rose Després",
+        "type": "OWNER"
+      }
+    ],
+    "counts": {
+      "ACTIVE": 8,
+      "ARCHIVED": 0
+    },
+    "demo": true
+  },
+  "envies": [
+    {
+      "id": 31,
+      "label": "Ensemble de bols en grès",
+      "emoji": "🥣",
+      "price": "36",
+      "description": "<p>Quatre bols dépareillés dans des tons naturels.</p>",
+      "date": 1796054400000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je pensais à des bols faits à la main, ça vous dit ?</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "reponse",
+          "replyTo": "question",
+          "from": {
+            "name": "Rose Després"
+          },
+          "text": "<p>Oui, surtout s’ils ne sont pas tous identiques.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "suite",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je peux imprimer quelques photos pour lancer l’album.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        }
+      ],
+      "listId": "demo-mariage",
+      "pictures": [
+        "/assets/demo/bols.webp"
+      ]
+    },
+    {
+      "id": 32,
+      "label": "Une nuit en cabane",
+      "emoji": "🌲",
+      "price": "95",
+      "description": "<p>Un cadeau auquel on peut contribuer à plusieurs.</p>",
+      "date": 1796054340000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "listId": "demo-mariage"
+    },
+    {
+      "id": 33,
+      "label": "Album photo à remplir",
+      "emoji": "📷",
+      "price": "25",
+      "description": "<p>Des pages épaisses pour coller des tirages et des petits mots.</p>",
+      "date": 1796054280000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "allreadyGiven": true,
+      "given": true,
+      "listId": "demo-mariage"
+    },
+    {
+      "id": 1034,
+      "label": "Planche de service en bois",
+      "emoji": "🪵",
+      "price": "30",
+      "description": "<p>Pour les apéros à deux qui finissent à six.</p>",
+      "date": 1796054220000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-mariage"
+    },
+    {
+      "id": 1035,
+      "label": "Atelier de cuisine à deux",
+      "emoji": "🥘",
+      "price": "80",
+      "description": "<p>Une soirée pour apprendre un plat qu’on refera ensemble.</p>",
+      "date": 1796054160000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-mariage"
+    },
+    {
+      "id": 1036,
+      "label": "Jeu de serviettes en lin",
+      "emoji": "🧵",
+      "price": "29",
+      "description": "<p>Quatre serviettes, bleu doux ou écru.</p>",
+      "date": 1796054100000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-mariage",
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      }
+    },
+    {
+      "id": 1037,
+      "label": "Bon pour un brunch",
+      "emoji": "🥐",
+      "price": "35",
+      "description": "<p>Le dimanche où l’on n’aura rien prévu.</p>",
+      "date": 1796054040000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-mariage",
+      "allreadyGiven": true,
+      "given": true
+    },
+    {
+      "id": 1038,
+      "label": "Porte-bougies en céramique",
+      "emoji": "🕯️",
+      "price": "16",
+      "description": "<p>Deux petits bougeoirs plutôt que de grands chandeliers.</p>",
+      "date": 1796053980000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-mariage"
+    }
+  ]
+}

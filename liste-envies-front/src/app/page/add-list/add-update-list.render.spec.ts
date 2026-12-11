@@ -78,6 +78,7 @@ describe("AddUpdateListComponent : rendu réel du formulaire (API simulée, aucu
     vi.spyOn(TestBed.inject(Router), "navigate").mockImplementation(navigate);
     fixture = TestBed.createComponent(AddUpdateListComponent);
     detect();
+    http.expectOne("/api/demo/preview-wishes").flush([{ id: 901, label: "Envie d’exemple", emoji: "🎁" }]);
     await fixture.whenStable();
     detect();
   });

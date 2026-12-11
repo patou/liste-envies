@@ -35,6 +35,11 @@ public class WishListDto {
     private WishListState state;
 
     private Boolean canSuggest;
+    private Boolean demo;
+
+    public Boolean getDemo() { return demo; }
+    public void setDemo(Boolean demo) { this.demo = demo; }
+
 
     private HashMap<WishState, Integer> counts;
 

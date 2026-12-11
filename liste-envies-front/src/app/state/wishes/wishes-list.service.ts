@@ -45,7 +45,14 @@ export class WishesListService {
     this.wishListService.listAll().subscribe({
       next: wishLists => {
         // Le serveur peut répondre 204 (corps vide) : on ne doit pas planter dessus
-        this.wishesListStore.upsertMany(wishLists ?? []);
+        // Remplace le catalogue quand les premières listes réelles arrivent, sans perdre les détails chargés.
+        const listes = wishLists ?? [];
+        if (listes.some(liste => liste.demo)) {
+          this.wishesListStore.set(listes);
+        } else {
+          this.wishesListStore.remove(liste => liste.demo === true);
+          this.wishesListStore.upsertMany(listes);
+        }
         this.wishesListStore.setLoading(false);
         this.wishesListStore.setHasCache(true);
       },
@@ -72,6 +79,7 @@ export class WishesListService {
       .createOrUpdateList(wishesList.name, wishesList)
       .pipe(
         tap(newList => {
+          this.wishesListStore.remove(entity => entity.demo === true);
           this.wishesListStore.upsert(newList.name, newList);
           this.wishService.setWishList(newList, false, false);
         })

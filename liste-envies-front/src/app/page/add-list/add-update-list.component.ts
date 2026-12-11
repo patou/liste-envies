@@ -1,3 +1,4 @@
+import { WishListApiService } from "../../service/wish-list-api.service";
 import {
   Component,
   OnInit,
@@ -15,7 +16,6 @@ import {
 } from "@angular/forms";
 import { UserShare, WishList } from "../../models/WishList";
 import { LatinizePipe } from "../../shared/pipes/latinize.pipe";
-import { Subject } from "rxjs";
 import { WishItem } from "../../models/WishItem";
 import { DemoService } from "../../state/wishes/demo/demo.service";
 import { WishService } from "../../state/wishes/wish.service";
@@ -130,6 +130,9 @@ export class AddUpdateListComponent implements OnInit {
   private _formBuilder = inject(UntypedFormBuilder);
   private latinize = inject(LatinizePipe);
   private demoService = inject(DemoService);
+  private wishListApi = inject(WishListApiService);
+  private exemplesApercu: WishItem[] = [];
+  readonly erreurApercu = signal(false);
   private wishService = inject(WishService);
   private wishListService = inject(WishesListService);
   private wishesListQuery = inject(WishesListQuery);
@@ -158,8 +161,7 @@ export class AddUpdateListComponent implements OnInit {
   readonly demoList = signal<WishList | undefined>(undefined);
   wishListLabel = WishListTypeLabel;
   wishListTypeLabelOrder = WishListTypeLabelOrder;
-  previewAs: "OWNER" | "REGISTRER" | "PUBLIC" = "OWNER";
-  demoWhishs: Subject<WishItem[]> = new Subject<WishItem[]>();
+  previewAs: "OWNER" | "REGISTRER" | "LOGGED" | "PUBLIC" = "OWNER";
   startDate = moment({ month: 1 });
   public readonly sending = signal(false);
   public wishListFormGroup: UntypedFormGroup;
@@ -236,7 +238,7 @@ export class AddUpdateListComponent implements OnInit {
           if (shouldApplyServerUsers(users)) {
             this.applyServerUsers(users);
           }
-          this.onChanges(wishlist);
+          this.onChanges(this.wishListFormGroup.getRawValue());
         });
 
       this.wishListFormGroup.get("users").setValue(this.wishList().users || []);
@@ -317,9 +319,17 @@ export class AddUpdateListComponent implements OnInit {
 
     this.wishListFormGroup.valueChanges
       .pipe(untilDestroyed(this), debounceTime(500))
-      .subscribe(value => this.onChanges(value));
+      .subscribe(() => this.onChanges(this.wishListFormGroup.getRawValue()));
 
-    this.changesdemoWish();
+    this.demoService.update([]);
+    this.onChanges(this.wishListFormGroup.getRawValue());
+    this.wishListApi.previewWishes().pipe(untilDestroyed(this)).subscribe({
+      next: exemples => {
+        this.exemplesApercu = exemples;
+        this.changesdemoWish();
+      },
+      error: () => this.erreurApercu.set(true)
+    });
 
     this.route.queryParams
       .pipe(filter(params => !!params.name))
@@ -342,8 +352,8 @@ export class AddUpdateListComponent implements OnInit {
     this.demoList.set({ ...wishList });
   }
 
-  public onChangePreview($event) {
-    this.previewAs = $event.value;
+  public onChangePreview(profil: typeof this.previewAs) {
+    this.previewAs = profil;
     this.changesdemoWish();
   }
 
@@ -418,6 +428,7 @@ export class AddUpdateListComponent implements OnInit {
     const wishlist = this.wishListFormGroup.getRawValue();
     this.demoService.update(
       this.demoService.getWishForPrivacy(
+        this.exemplesApercu,
         wishlist.privacy,
         this.previewAs,
         wishlist.forceAnonymous

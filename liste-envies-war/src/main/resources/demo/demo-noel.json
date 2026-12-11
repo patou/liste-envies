@@ -1,0 +1,175 @@
+{
+  "liste": {
+    "name": "demo-noel",
+    "title": "Noël au coin du feu (démo)",
+    "description": "<p>Un Noël en chaussettes épaisses, autour d’un bon chocolat. Des idées à piocher pour passer plus de temps ensemble.</p>",
+    "picture": "img/christmas3.jpg",
+    "type": "CHRISTMAS",
+    "privacy": "PUBLIC",
+    "owner": false,
+    "canSuggest": false,
+    "owners": [
+      {
+        "name": "Paul Hochon",
+        "type": "OWNER"
+      }
+    ],
+    "counts": {
+      "ACTIVE": 8,
+      "ARCHIVED": 0
+    },
+    "demo": true
+  },
+  "envies": [
+    {
+      "id": 11,
+      "label": "Plaid en laine",
+      "emoji": "🧶",
+      "price": "42",
+      "description": "<p>Quelque chose de doux, assez grand pour deux.</p>",
+      "date": 1796054400000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je peux prendre le plaid en vert forêt ?</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "reponse",
+          "replyTo": "question",
+          "from": {
+            "name": "Paul Hochon"
+          },
+          "text": "<p>Oui, ça ira très bien avec le canapé !</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "suite",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je glisserai le puzzle sous le sapin.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        }
+      ],
+      "listId": "demo-noel",
+      "pictures": [
+        "/assets/demo/plaid.webp"
+      ]
+    },
+    {
+      "id": 12,
+      "label": "Mélange pour chocolat chaud",
+      "emoji": "☕",
+      "price": "12",
+      "description": "<p>Le genre qu’on partage après une balade.</p>",
+      "date": 1796054340000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "listId": "demo-noel"
+    },
+    {
+      "id": 13,
+      "label": "Puzzle de montagne",
+      "emoji": "🧩",
+      "price": "19",
+      "description": "<p>Mille pièces pour les longues soirées.</p>",
+      "date": 1796054280000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "allreadyGiven": true,
+      "given": true,
+      "listId": "demo-noel"
+    },
+    {
+      "id": 1014,
+      "label": "Boîte de biscuits maison",
+      "emoji": "🍪",
+      "price": "12",
+      "description": "<p>Un assortiment à partager avec le café.</p>",
+      "date": 1796054220000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel"
+    },
+    {
+      "id": 1015,
+      "label": "Chaussettes en laine",
+      "emoji": "🧦",
+      "price": "21",
+      "description": "<p>Une paire épaisse, taille 39–42, pour les soirées d’hiver.</p>",
+      "date": 1796054160000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel"
+    },
+    {
+      "id": 1016,
+      "label": "Jeu de cartes coopératif",
+      "emoji": "🃏",
+      "price": "18",
+      "description": "<p>Un jeu court qui se découvre après le repas.</p>",
+      "date": 1796054100000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      }
+    },
+    {
+      "id": 1017,
+      "label": "Sortie à la patinoire",
+      "emoji": "⛸️",
+      "price": "24",
+      "description": "<p>Deux entrées, location des patins comprise.</p>",
+      "date": 1796054040000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "allreadyGiven": true,
+      "given": true
+    },
+    {
+      "id": 1018,
+      "label": "Ornements en papier",
+      "emoji": "⭐",
+      "price": "9",
+      "description": "<p>Trois étoiles légères à suspendre au sapin.</p>",
+      "date": 1796053980000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel"
+    }
+  ]
+}

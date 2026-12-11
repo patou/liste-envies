@@ -1,0 +1,175 @@
+{
+  "liste": {
+    "name": "demo-retraite",
+    "title": "La retraite de Jean (démo)",
+    "description": "<p>Après des années de réveils tôt, place au jardin, aux marchés et aux balades sans regarder l’heure.</p>",
+    "picture": "img/retirement.jpg",
+    "type": "RETIREMENT",
+    "privacy": "PUBLIC",
+    "owner": false,
+    "canSuggest": false,
+    "owners": [
+      {
+        "name": "Jean Bon",
+        "type": "OWNER"
+      }
+    ],
+    "counts": {
+      "ACTIVE": 8,
+      "ARCHIVED": 0
+    },
+    "demo": true
+  },
+  "envies": [
+    {
+      "id": 71,
+      "label": "Jumelles de balade",
+      "emoji": "🔭",
+      "price": "58",
+      "description": "<p>Un modèle compact pour observer les oiseaux au bord de l’eau.</p>",
+      "date": 1796054400000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Il veut plutôt observer les oiseaux au jardin ou en balade ?</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "reponse",
+          "replyTo": "question",
+          "from": {
+            "name": "Jean Bon"
+          },
+          "text": "<p>En balade, donc le poids compte !</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "suite",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>J’ai repéré un cours près de chez lui.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        }
+      ],
+      "listId": "demo-retraite",
+      "pictures": [
+        "/assets/demo/jumelles.webp"
+      ]
+    },
+    {
+      "id": 72,
+      "label": "Cours de taille fruitière",
+      "emoji": "🌳",
+      "price": "35",
+      "description": "<p>Une matinée pratique pour apprendre les gestes de base.</p>",
+      "date": 1796054340000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "listId": "demo-retraite"
+    },
+    {
+      "id": 73,
+      "label": "Carnet de jardin",
+      "emoji": "🌻",
+      "price": "13",
+      "description": "<p>De la place pour noter les semis et coller les étiquettes.</p>",
+      "date": 1796054280000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "allreadyGiven": true,
+      "given": true,
+      "listId": "demo-retraite"
+    },
+    {
+      "id": 1074,
+      "label": "Guide des oiseaux",
+      "emoji": "🐦",
+      "price": "22",
+      "description": "<p>Un format de poche avec de bonnes illustrations.</p>",
+      "date": 1796054220000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-retraite"
+    },
+    {
+      "id": 1075,
+      "label": "Ciseaux de jardin",
+      "emoji": "🌿",
+      "price": "24",
+      "description": "<p>Des poignées larges, faciles à nettoyer.</p>",
+      "date": 1796054160000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-retraite"
+    },
+    {
+      "id": 1076,
+      "label": "Carnet de balades",
+      "emoji": "🗺️",
+      "price": "14",
+      "description": "<p>Assez de place pour noter des itinéraires.</p>",
+      "date": 1796054100000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-retraite",
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      }
+    },
+    {
+      "id": 1077,
+      "label": "Initiation à la photographie",
+      "emoji": "📷",
+      "price": "50",
+      "description": "<p>Une sortie en petit groupe avec ses propres appareils.</p>",
+      "date": 1796054040000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-retraite",
+      "allreadyGiven": true,
+      "given": true
+    },
+    {
+      "id": 1078,
+      "label": "Gants de jardinage",
+      "emoji": "🧤",
+      "price": "13",
+      "description": "<p>Une paire souple avec les poignets bien protégés.</p>",
+      "date": 1796053980000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-retraite"
+    }
+  ]
+}

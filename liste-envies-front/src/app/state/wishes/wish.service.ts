@@ -297,7 +297,7 @@ export class WishService extends AkitaFiltersPlugin<WishState> {
   @action("set wishlist")
   @transaction()
   setWishList(wishList: WishList, initialSet: boolean, isFull: boolean) {
-    this.wishesListStore.upsert(wishList.name, wishList);
+    if (!wishList.demo) this.wishesListStore.upsert(wishList.name, wishList);
 
     this.wishStore.update({
       wishList: { ...wishList }

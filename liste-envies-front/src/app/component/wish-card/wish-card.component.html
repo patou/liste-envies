@@ -27,7 +27,7 @@
       >
       <span>
         @if (wishItem().suggest) {
-          <button mat-icon-button class="col-1 push-right" disabled>
+          <button mat-icon-button class="col-1 push-right" aria-label="Suggestion" disabled>
             <mat-icon
               matTooltip="Suggestion : cette envie n'est pas visible par les co-bénéficiaires de la liste"
               >wb_incandescent</mat-icon
@@ -295,7 +295,7 @@
           }
         </div>
         <ng-template matExpansionPanelContent>
-          @if (commentairesAffiches()) {
+          @if (!readOnly() && commentairesAffiches()) {
             <mat-action-row class="add_comment">
               <!-- <div> -->
               @if (avertirBeneficiaires()) {

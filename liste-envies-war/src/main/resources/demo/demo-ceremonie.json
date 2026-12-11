@@ -1,0 +1,175 @@
+{
+  "liste": {
+    "name": "demo-ceremonie",
+    "title": "Une journée pour Iris (démo)",
+    "description": "<p>Après la cérémonie, toute la famille se retrouve autour d’un déjeuner. Quelques idées pour garder des souvenirs de cette journée.</p>",
+    "picture": "img/ceremony2.jpg",
+    "type": "CEREMONY",
+    "privacy": "PUBLIC",
+    "owner": false,
+    "canSuggest": false,
+    "owners": [
+      {
+        "name": "Iris Table",
+        "type": "OWNER"
+      }
+    ],
+    "counts": {
+      "ACTIVE": 8,
+      "ARCHIVED": 0
+    },
+    "demo": true
+  },
+  "envies": [
+    {
+      "id": 81,
+      "label": "Boîte à souvenirs",
+      "emoji": "🎁",
+      "price": "24",
+      "description": "<p>Pour les cartes, photos et petits trésors de famille.</p>",
+      "date": 1796054400000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>La boîte doit pouvoir contenir des cartes A5 ?</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "reponse",
+          "replyTo": "question",
+          "from": {
+            "name": "Iris Table"
+          },
+          "text": "<p>Oui, et un peu plus si possible.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "suite",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je peux écrire les prénoms derrière les photos.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        }
+      ],
+      "listId": "demo-ceremonie",
+      "pictures": [
+        "/assets/demo/boite.webp"
+      ]
+    },
+    {
+      "id": 82,
+      "label": "Arbre à planter",
+      "emoji": "🍃",
+      "price": "32",
+      "description": "<p>Un petit fruitier qui grandira avec Iris.</p>",
+      "date": 1796054340000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "listId": "demo-ceremonie"
+    },
+    {
+      "id": 83,
+      "label": "Cadre pour deux photos",
+      "emoji": "🖼️",
+      "price": "20",
+      "description": "<p>Deux fenêtres, pour un portrait et une photo de famille.</p>",
+      "date": 1796054280000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "allreadyGiven": true,
+      "given": true,
+      "listId": "demo-ceremonie"
+    },
+    {
+      "id": 1084,
+      "label": "Guirlande de fanions",
+      "emoji": "🎊",
+      "price": "15",
+      "description": "<p>Une guirlande en tissu qu’on ressortira pour les anniversaires.</p>",
+      "date": 1796054220000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-ceremonie"
+    },
+    {
+      "id": 1085,
+      "label": "Livre illustré à dédicacer",
+      "emoji": "📖",
+      "price": "19",
+      "description": "<p>Un album solide pour écrire un petit mot à l’intérieur.</p>",
+      "date": 1796054160000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-ceremonie"
+    },
+    {
+      "id": 1086,
+      "label": "Tirages sur papier mat",
+      "emoji": "📷",
+      "price": "14",
+      "description": "<p>Une dizaine de photos à partager après le repas.</p>",
+      "date": 1796054100000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-ceremonie",
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      }
+    },
+    {
+      "id": 1087,
+      "label": "Vase en grès",
+      "emoji": "💐",
+      "price": "27",
+      "description": "<p>Pour garder une poignée de fleurs du jardin.</p>",
+      "date": 1796054040000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-ceremonie",
+      "allreadyGiven": true,
+      "given": true
+    },
+    {
+      "id": 1088,
+      "label": "Pochette pour les petits mots",
+      "emoji": "✉️",
+      "price": "8",
+      "description": "<p>Assez large pour les cartes de toute la famille.</p>",
+      "date": 1796053980000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-ceremonie"
+    }
+  ]
+}

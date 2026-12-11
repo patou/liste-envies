@@ -6,6 +6,7 @@ import fr.desaintsteban.liste.envies.enums.WishState;
 import fr.desaintsteban.liste.envies.model.AppUser;
 import fr.desaintsteban.liste.envies.model.Wish;
 import fr.desaintsteban.liste.envies.service.WishesService;
+import fr.desaintsteban.liste.envies.service.DemoCatalog;
 import fr.desaintsteban.liste.envies.util.ServletUtils;
 
 import jakarta.ws.rs.Consumes;
@@ -53,6 +54,8 @@ public class WishRestService {
 
     @GET
     public List<WishDto> getWish(@PathParam("name") String name) {
+        var exemple = DemoCatalog.exemple(name);
+        if (exemple != null) return exemple.envies();
         AppUser user = null;
         if(ServletUtils.isUserConnected()) {
             user = ServletUtils.getUserConnected();

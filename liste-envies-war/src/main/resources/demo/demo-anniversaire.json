@@ -1,0 +1,175 @@
+{
+  "liste": {
+    "name": "demo-anniversaire",
+    "title": "Les 30 ans d’Alain (démo)",
+    "description": "<p>Pour fêter mes trente ans : un pique-nique, du gâteau et des idées qui me feront sortir de chez moi.</p>",
+    "picture": "img/birthday3.jpg",
+    "type": "BIRTHDAY",
+    "privacy": "PUBLIC",
+    "owner": false,
+    "canSuggest": false,
+    "owners": [
+      {
+        "name": "Alain Terrieur",
+        "type": "OWNER"
+      }
+    ],
+    "counts": {
+      "ACTIVE": 8,
+      "ARCHIVED": 0
+    },
+    "demo": true
+  },
+  "envies": [
+    {
+      "id": 21,
+      "label": "Carnet de croquis",
+      "emoji": "📒",
+      "price": "15",
+      "description": "<p>Un petit format qui tient dans le sac.</p>",
+      "date": 1796054400000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Tu préfères du papier lisse ou un peu texturé ?</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "reponse",
+          "replyTo": "question",
+          "from": {
+            "name": "Alain Terrieur"
+          },
+          "text": "<p>Un peu texturé, ce serait parfait.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "suite",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>J’ai trouvé un atelier qui propose aussi une initiation au tour.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        }
+      ],
+      "listId": "demo-anniversaire",
+      "pictures": [
+        "/assets/demo/carnet.webp"
+      ]
+    },
+    {
+      "id": 22,
+      "label": "Atelier de poterie",
+      "emoji": "🏺",
+      "price": "45",
+      "description": "<p>Un cours débutant pour mettre les mains dans la terre.</p>",
+      "date": 1796054340000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "listId": "demo-anniversaire"
+    },
+    {
+      "id": 23,
+      "label": "Moulin à épices",
+      "emoji": "🌶️",
+      "price": "22",
+      "description": "<p>Pour arrêter de cuisiner avec la même épice partout.</p>",
+      "date": 1796054280000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "allreadyGiven": true,
+      "given": true,
+      "listId": "demo-anniversaire"
+    },
+    {
+      "id": 1024,
+      "label": "Kit de linogravure",
+      "emoji": "🎨",
+      "price": "28",
+      "description": "<p>De quoi essayer des motifs simples sur papier.</p>",
+      "date": 1796054220000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-anniversaire"
+    },
+    {
+      "id": 1025,
+      "label": "Abonnement à la médiathèque",
+      "emoji": "📚",
+      "price": "18",
+      "description": "<p>Pour emprunter aussi les bandes dessinées.</p>",
+      "date": 1796054160000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-anniversaire"
+    },
+    {
+      "id": 1026,
+      "label": "Sac à pique-nique",
+      "emoji": "🧺",
+      "price": "32",
+      "description": "<p>Un modèle lavable qui se porte à l’épaule.</p>",
+      "date": 1796054100000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-anniversaire",
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      }
+    },
+    {
+      "id": 1027,
+      "label": "Billet de cinéma de quartier",
+      "emoji": "🎬",
+      "price": "10",
+      "description": "<p>Pour une séance en semaine, sans date imposée.</p>",
+      "date": 1796054040000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-anniversaire",
+      "allreadyGiven": true,
+      "given": true
+    },
+    {
+      "id": 1028,
+      "label": "Tasse en grès",
+      "emoji": "☕",
+      "price": "16",
+      "description": "<p>Un grand mug avec une anse confortable.</p>",
+      "date": 1796053980000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-anniversaire"
+    }
+  ]
+}

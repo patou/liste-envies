@@ -1,0 +1,175 @@
+{
+  "liste": {
+    "name": "demo-occasion",
+    "title": "Le premier concert de Clara (démo)",
+    "description": "<p>Un petit concert pour fêter une grande étape. Après le dernier morceau, on se retrouve pour grignoter.</p>",
+    "picture": "img/fest2.jpg",
+    "type": "SPECIAL_OCCASION",
+    "privacy": "PUBLIC",
+    "owner": false,
+    "canSuggest": false,
+    "owners": [
+      {
+        "name": "Clara Net",
+        "type": "OWNER"
+      }
+    ],
+    "counts": {
+      "ACTIVE": 8,
+      "ARCHIVED": 0
+    },
+    "demo": true
+  },
+  "envies": [
+    {
+      "id": 91,
+      "label": "Pupitre pliant",
+      "emoji": "🎵",
+      "price": "23",
+      "description": "<p>Léger et facile à transporter en répétition.</p>",
+      "date": 1796054400000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Le pupitre doit tenir dans un sac à dos ?</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "reponse",
+          "replyTo": "question",
+          "from": {
+            "name": "Clara Net"
+          },
+          "text": "<p>Si possible, je vais souvent aux répétitions à vélo.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "suite",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je prépare une carte signée par le groupe.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        }
+      ],
+      "listId": "demo-occasion",
+      "pictures": [
+        "/assets/demo/pupitre.webp"
+      ]
+    },
+    {
+      "id": 92,
+      "label": "Carnet de partitions",
+      "emoji": "🎼",
+      "price": "11",
+      "description": "<p>Des portées espacées, avec une marge pour les notes.</p>",
+      "date": 1796054340000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "listId": "demo-occasion"
+    },
+    {
+      "id": 93,
+      "label": "Sac pour les répétitions",
+      "emoji": "🎒",
+      "price": "27",
+      "description": "<p>Assez large pour contenir des feuilles A4.</p>",
+      "date": 1796054280000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "allreadyGiven": true,
+      "given": true,
+      "listId": "demo-occasion"
+    },
+    {
+      "id": 1094,
+      "label": "Accordeur à pince",
+      "emoji": "🎸",
+      "price": "15",
+      "description": "<p>Léger et simple à lire sur scène.</p>",
+      "date": 1796054220000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-occasion"
+    },
+    {
+      "id": 1095,
+      "label": "Bon pour une petite salle",
+      "emoji": "🎟️",
+      "price": "24",
+      "description": "<p>Deux places, même une date en semaine.</p>",
+      "date": 1796054160000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-occasion"
+    },
+    {
+      "id": 1096,
+      "label": "Tasse isotherme",
+      "emoji": "☕",
+      "price": "18",
+      "description": "<p>Pour les répétitions quand la salle est fraîche.</p>",
+      "date": 1796054100000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-occasion",
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      }
+    },
+    {
+      "id": 1097,
+      "label": "Dossier cartonné pour partitions",
+      "emoji": "📁",
+      "price": "9",
+      "description": "<p>Au format A4, avec un élastique.</p>",
+      "date": 1796054040000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-occasion",
+      "allreadyGiven": true,
+      "given": true
+    },
+    {
+      "id": 1098,
+      "label": "Câble audio de rechange",
+      "emoji": "🎧",
+      "price": "12",
+      "description": "<p>Un câble court pour éviter de trébucher.</p>",
+      "date": 1796053980000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-occasion"
+    }
+  ]
+}

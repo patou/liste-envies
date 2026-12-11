@@ -1,0 +1,175 @@
+{
+  "liste": {
+    "name": "demo-depart",
+    "title": "Bon vent, Sam ! (démo)",
+    "description": "<p>Un dernier goûter avant de changer de ville. Des idées légères, faciles à glisser dans les cartons.</p>",
+    "picture": "img/leaving2.jpg",
+    "type": "LEAVING",
+    "privacy": "PUBLIC",
+    "owner": false,
+    "canSuggest": false,
+    "owners": [
+      {
+        "name": "Sam Suffit",
+        "type": "OWNER"
+      }
+    ],
+    "counts": {
+      "ACTIVE": 8,
+      "ARCHIVED": 0
+    },
+    "demo": true
+  },
+  "envies": [
+    {
+      "id": 51,
+      "label": "Thermos de voyage",
+      "emoji": "🫖",
+      "price": "27",
+      "description": "<p>Pas trop large, pour tenir dans la poche du sac.</p>",
+      "date": 1796054400000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>On peut graver un petit mot sur le thermos ?</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "reponse",
+          "replyTo": "question",
+          "from": {
+            "name": "Sam Suffit"
+          },
+          "text": "<p>Oui, mais en dessous pour que ça reste discret.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "suite",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>J’ai prévu de faire signer la carte au goûter.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        }
+      ],
+      "listId": "demo-depart",
+      "pictures": [
+        "/assets/demo/thermos.webp"
+      ]
+    },
+    {
+      "id": 52,
+      "label": "Carte illustrée du quartier",
+      "emoji": "🗺️",
+      "price": "14",
+      "description": "<p>Un petit souvenir de nos trajets à pied.</p>",
+      "date": 1796054340000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "listId": "demo-depart"
+    },
+    {
+      "id": 53,
+      "label": "Trousse à câbles",
+      "emoji": "🧳",
+      "price": "16",
+      "description": "<p>Pour le train et les premiers jours après le déménagement.</p>",
+      "date": 1796054280000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "allreadyGiven": true,
+      "given": true,
+      "listId": "demo-depart"
+    },
+    {
+      "id": 1054,
+      "label": "Bon pour un déjeuner ensemble",
+      "emoji": "🥗",
+      "price": "25",
+      "description": "<p>À utiliser lors du premier retour dans le quartier.</p>",
+      "date": 1796054220000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart"
+    },
+    {
+      "id": 1055,
+      "label": "Cahier de recettes partagé",
+      "emoji": "📒",
+      "price": "12",
+      "description": "<p>On écrit chacun un plat et le souvenir qui va avec.</p>",
+      "date": 1796054160000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart"
+    },
+    {
+      "id": 1056,
+      "label": "Coussin de voyage",
+      "emoji": "🚆",
+      "price": "18",
+      "description": "<p>Un petit format qui ne prend pas toute la valise.</p>",
+      "date": 1796054100000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      }
+    },
+    {
+      "id": 1057,
+      "label": "Étiquettes à bagages",
+      "emoji": "🏷️",
+      "price": "10",
+      "description": "<p>Deux étiquettes simples qui s’attachent sans nœud.</p>",
+      "date": 1796054040000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "allreadyGiven": true,
+      "given": true
+    },
+    {
+      "id": 1058,
+      "label": "Carte postale à ouvrir plus tard",
+      "emoji": "💌",
+      "price": "3",
+      "description": "<p>Un mot qu’on pourra lire après le premier mois.</p>",
+      "date": 1796053980000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart"
+    }
+  ]
+}

@@ -41,3 +41,13 @@ test("accessibilité : accueil visiteur et page d'une liste", async ({ page, req
   await ajouterEnvie(page, `Livre ${id}`, "15");
   await scanner(page, "liste-avec-envie", testInfo, CONNUES);
 });
+
+test("accessibilité : carte de démo et sélecteur de profil de l'aperçu", async ({ page, request }, testInfo) => {
+  await page.goto("/demo-noel/toOffer");
+  await expect(page.getByText("Plaid en laine")).toBeVisible();
+  await scanner(page, "demo-noel", testInfo, CONNUES);
+  await seConnecter(page, await creerCompte(request, "Lou Trec"));
+  await page.goto("/addList");
+  await expect(page.getByLabel("Voir comme")).toBeVisible();
+  await scanner(page, "profil-apercu", testInfo, CONNUES);
+});

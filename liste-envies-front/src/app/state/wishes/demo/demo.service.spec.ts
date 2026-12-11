@@ -1,103 +1,42 @@
 import { TestBed } from "@angular/core/testing";
 import { beforeEach, describe, expect, it } from "vitest";
-import { akitaConfig } from "@datorama/akita";
-import { DemoQuery } from "./demo.query";
+import { WishItem } from "../../../models/WishItem";
 import { DemoService } from "./demo.service";
-import { DemoStore } from "./demo.store";
 
-describe("DemoService / DemoQuery (données de démonstration)", () => {
+const exemples: WishItem[] = [
+  { id: 901, label: "Réservé", userTake: [{ name: "Emma Pelle" }], given: true, userGiven: true,
+    comments: [{ text: "Public", type: "PUBLIC" }, { text: "Proches", type: "ALL" },
+      { text: "Surprise", type: "PARTICIPANTS" }, { text: "Offrant", type: "OFFERS" }] },
+  { id: 902, label: "Suggestion", suggest: true },
+  { id: 903, label: "Déjà offert", allreadyGiven: true, given: true }
+];
+
+describe("Aperçu des envies selon la visibilité de la liste", () => {
   let service: DemoService;
-  let store: DemoStore;
-  let query: DemoQuery;
+  beforeEach(() => { service = TestBed.inject(DemoService); });
 
-  beforeEach(() => {
-    akitaConfig({ resettable: true });
-    TestBed.resetTestingModule();
-    service = TestBed.inject(DemoService);
-    store = TestBed.inject(DemoStore);
-    query = TestBed.inject(DemoQuery);
-    store.reset();
+  it("masque les réservations et suggestions au bénéficiaire d'une liste privée", () => {
+    const items = service.getWishForPrivacy(exemples, "PRIVATE");
+    expect(items.map(wish => wish.id)).toEqual([901, 903]);
+    expect(items[0].userTake).toEqual([]);
+    expect(items[0].given).toBe(false);
+    expect(items[0].comments.map(c => c.text)).toEqual(["Public", "Proches"]);
+    expect(items[1].given).toBe(true);
   });
 
-  const all = (p: any, u?: any, a?: boolean) => service.getWishForPrivacy(p, u, a);
-
-  it("propriétaire : peut modifier, ne peut pas participer ni suggérer, sans commentaires", () => {
-    for (const p of ["OPEN", "PRIVATE", "PUBLIC"] as const) {
-      const items = all(p, "OWNER");
-      expect(items.length).toBeGreaterThan(0);
-      for (const w of items) {
-        expect(w.canEdit).toBe(true);
-        expect(w.canParticipate).toBe(false);
-        expect(w.canSuggest).toBe(false);
-        expect(w.comments).toBeNull();
-        expect(w.suggest).toBeFalsy();
-      }
-    }
+  it("anonymise les offrants en mode ouvert ou si l'anonymat est forcé", () => {
+    expect(service.getWishForPrivacy(exemples, "OPEN")[0].userTake).toEqual([{ name: "anonyme" }]);
+    expect(service.getWishForPrivacy(exemples, "PUBLIC", "OWNER", true)[0].userTake).toEqual([{ name: "anonyme" }]);
+    expect(service.getWishForPrivacy(exemples, "PUBLIC")[0].userTake).toEqual([{ name: "Emma Pelle" }]);
+    expect(exemples[0].userTake).toEqual([{ name: "Emma Pelle" }]);
   });
 
-  it("propriétaire en liste OPEN/PRIVATE : cache qui a offert quoi ; en PUBLIC : conserve", () => {
-    for (const w of all("OPEN", "OWNER")) {
-      expect(w.given).toBe(false);
-      expect(w.userGiven).toBe(false);
-      expect(w.userTake).toEqual([]);
-    }
-    for (const w of all("PRIVATE", "OWNER")) expect(w.given).toBe(false);
-    expect(all("PUBLIC", "OWNER").some(w => w.given)).toBe(true);
-  });
-
-  it("forceAnonymous : le propriétaire voit un donateur anonyme sur les envies déjà offertes", () => {
-    const items = all("OPEN", "OWNER", true);
-    const anon = items.filter(w => w.userTake && w.userTake[0] && w.userTake[0].name === "anonymous");
-    expect(anon.length).toBeGreaterThan(0);
-    for (const w of anon) {
-      expect(w.given).toBe(true);
-      expect(w.userGiven).toBe(true);
-    }
-  });
-
-  it("utilisateur inscrit : peut participer, pas modifier, sauf liste PUBLIC (rien affiché)", () => {
-    for (const p of ["OPEN", "PRIVATE"] as const) {
-      const items = all(p, "REGISTRER");
-      expect(items.length).toBeGreaterThan(0);
-      for (const w of items) {
-        expect(w.canParticipate).toBe(true);
-        expect(w.canEdit).toBe(false);
-      }
-    }
-    expect(all("PUBLIC", "REGISTRER")).toEqual([]);
-  });
-
-  it("visiteur public : ne voit rien sur OPEN/PRIVATE ; en PUBLIC, lecture seule sans dons", () => {
-    expect(all("OPEN", "PUBLIC")).toEqual([]);
-    expect(all("PRIVATE", "PUBLIC")).toEqual([]);
-    const items = all("PUBLIC", "PUBLIC");
-    expect(items.length).toBeGreaterThan(0);
-    for (const w of items) {
-      expect(w.canEdit).toBe(false);
-      expect(w.canParticipate).toBe(false);
-      expect(w.given).toBe(false);
-      expect(w.userTake).toEqual([]);
-    }
-  });
-
-  it("utilisateur par défaut = propriétaire, et les données source ne sont pas modifiées", () => {
-    const first = all("OPEN");
-    expect(first[0].canEdit).toBe(true);
-    all("PUBLIC", "PUBLIC");
-    expect(all("PUBLIC", "OWNER").some(w => w.given)).toBe(true);
-  });
-
-  it("store : add, update (remplace), remove et setWishList, exposés par la requête", () => {
-    let items: any[] = [];
-    query.selectAll().subscribe(v => (items = v));
-    service.add([{ id: 1, date: 1 } as any, { id: 2, date: 2 } as any]);
-    expect(items.map(i => i.id)).toEqual([2, 1]); // tri par date décroissante
-    service.remove(2);
-    expect(items.map(i => i.id)).toEqual([1]);
-    service.update([{ id: 7, date: 5 } as any]);
-    expect(items.map(i => i.id)).toEqual([7]);
-    service.setWishList({ name: "demo" } as any);
-    expect(store.getValue().wishList.name).toBe("demo");
-    expect(service.get()).toBeUndefined();
+  it("montre ce que voient un membre invité, un non-membre et un visiteur", () => {
+    const invites = service.getWishForPrivacy(exemples, "PRIVATE", "REGISTRER");
+    expect(invites).toHaveLength(3);
+    expect(invites[0].comments.map(c => c.text)).toEqual(["Public", "Proches", "Surprise", "Offrant"]);
+    expect(service.getWishForPrivacy(exemples, "PRIVATE", "LOGGED")).toEqual([]);
+    expect(service.getWishForPrivacy(exemples, "OPEN", "PUBLIC")).toEqual([]);
+    expect(service.getWishForPrivacy(exemples, "PUBLIC", "PUBLIC").map(wish => wish.id)).toEqual([901, 903]);
   });
 });

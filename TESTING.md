@@ -69,3 +69,7 @@ Prérequis : JDK 25, Maven, Node 26. La pile est lente à démarrer en local : l
 ## Skills pour les assistants
 
 Trois skills dans `.agents/skills/` (visibles aussi sous `.claude/skills/`) : `feature-ready` (checklist), `tests-unitaires`, `tests-e2e`. La règle « chaque feature vient avec ses tests » est dans `AGENTS.md`.
+
+### Données de démonstration
+
+Les exemples de l'accueil proviennent de `liste-envies-war/src/main/resources/demo/catalogue.json` et des JSON qu'il référence. Ne pas y mettre de données copiées d'un compte, de marques ni d'URL de produit. Les images de fond sont des ressources locales existantes ; les envies mélangent emojis et illustrations générées locales (`assets/demo`). Les exemples ne sont pas écrits dans Datastore. Le jeu `apercu.json` est indépendant et n'est utilisé que dans l'éditeur de liste : le changement de profil et de visibilité ne doit jamais charger ni modifier les envies réelles. Voir `demos-fictives.spec.ts` et `DemoCatalogTest`.

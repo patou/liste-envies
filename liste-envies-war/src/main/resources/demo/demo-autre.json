@@ -1,0 +1,175 @@
+{
+  "liste": {
+    "name": "demo-autre",
+    "title": "Un week-end sans agenda (démo)",
+    "description": "<p>L’idée est simple : se retrouver dehors, sans programme compliqué. Voici de quoi improviser un bon week-end.</p>",
+    "picture": "img/travel2.jpg",
+    "type": "OTHER",
+    "privacy": "PUBLIC",
+    "owner": false,
+    "canSuggest": false,
+    "owners": [
+      {
+        "name": "Annie Versaire",
+        "type": "OWNER"
+      }
+    ],
+    "counts": {
+      "ACTIVE": 8,
+      "ARCHIVED": 0
+    },
+    "demo": true
+  },
+  "envies": [
+    {
+      "id": 101,
+      "label": "Jeu de cartes illustré",
+      "emoji": "🃏",
+      "price": "12",
+      "description": "<p>Un paquet solide pour jouer même à la terrasse.</p>",
+      "date": 1796054400000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je prends le jeu, il conviendra aux enfants ?</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "reponse",
+          "replyTo": "question",
+          "from": {
+            "name": "Annie Versaire"
+          },
+          "text": "<p>Oui, les règles tiennent sur une seule page.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "suite",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je peux aussi apporter une nappe pour le repas.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        }
+      ],
+      "listId": "demo-autre"
+    },
+    {
+      "id": 102,
+      "label": "Couverture de pique-nique",
+      "emoji": "🧺",
+      "price": "31",
+      "description": "<p>Avec une face qui ne craint pas l’herbe humide.</p>",
+      "date": 1796054340000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "listId": "demo-autre",
+      "pictures": [
+        "/assets/demo/pique-nique.webp"
+      ]
+    },
+    {
+      "id": 103,
+      "label": "Gourde en acier",
+      "emoji": "💧",
+      "price": "18",
+      "description": "<p>Un format moyen facile à glisser dans le sac.</p>",
+      "date": 1796054280000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "allreadyGiven": true,
+      "given": true,
+      "listId": "demo-autre"
+    },
+    {
+      "id": 1104,
+      "label": "Lampe de bivouac",
+      "emoji": "🔦",
+      "price": "19",
+      "description": "<p>Une petite lumière à suspendre ou à poser.</p>",
+      "date": 1796054220000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre"
+    },
+    {
+      "id": 1105,
+      "label": "Bocal de granola maison",
+      "emoji": "🥣",
+      "price": "8",
+      "description": "<p>Assez de noisettes pour deux petits-déjeuners.</p>",
+      "date": 1796054160000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre"
+    },
+    {
+      "id": 1106,
+      "label": "Couverts de voyage",
+      "emoji": "🍴",
+      "price": "15",
+      "description": "<p>Qui se rangent facilement sans tinter dans le sac.</p>",
+      "date": 1796054100000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      }
+    },
+    {
+      "id": 1107,
+      "label": "Sac pour les chaussures boueuses",
+      "emoji": "🥾",
+      "price": "11",
+      "description": "<p>Un sac lavable qui ferme bien.</p>",
+      "date": 1796054040000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "allreadyGiven": true,
+      "given": true
+    },
+    {
+      "id": 1108,
+      "label": "Carnet météo de poche",
+      "emoji": "☁️",
+      "price": "7",
+      "description": "<p>Pour dessiner ou écrire quelques notes au sec.</p>",
+      "date": 1796053980000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre"
+    }
+  ]
+}

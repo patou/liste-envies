@@ -26,6 +26,10 @@ export class WishListApiService {
     return this.http.post<ApercuLien>(`${this.basePath}/url-preview`, { url });
   }
 
+  previewWishes(): Observable<WishItem[]> {
+    return this.http.get<WishItem[]>(`${this.basePath}/demo/preview-wishes`);
+  }
+
   listAll(): Observable<WishList[]> {
     return this.http.get<WishList[]>(`${this.basePath}/list/`);
   }
