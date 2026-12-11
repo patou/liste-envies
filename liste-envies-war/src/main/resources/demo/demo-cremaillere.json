@@ -15,7 +15,7 @@
       }
     ],
     "counts": {
-      "ACTIVE": 8,
+      "ACTIVE": 15,
       "ARCHIVED": 0
     },
     "demo": true
@@ -24,6 +24,7 @@
     {
       "id": 61,
       "label": "Lampe de lecture",
+      "emoji": "💡",
       "price": "38",
       "description": "<p>Une lumière chaude pour le coin canapé.</p>",
       "date": 1796054400000,
@@ -35,43 +36,40 @@
       "comments": [
         {
           "id": "question",
+          "text": "<p>Une lampe à lumière chaude avec un interrupteur sur le pied ?</p>",
+          "date": 1796058000000,
+          "type": "PUBLIC",
           "from": {
             "name": "Emma Pelle"
-          },
-          "text": "<p>La lampe peut-elle être à pince ?</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
+          }
         },
         {
           "id": "reponse",
+          "text": "<p>Oui, je la placerai près du canapé pour lire.</p>",
+          "date": 1796065200000,
+          "type": "PUBLIC",
           "replyTo": "question",
           "from": {
             "name": "Hugo Lino"
-          },
-          "text": "<p>Oui, c’est encore mieux pour l’étagère.</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
+          }
         }
       ],
       "listId": "demo-cremaillere",
       "pictures": [
-        "/assets/demo/cremaillere-01.webp",
-        "/assets/demo/cremaillere-02.webp"
+        "/assets/demo/cremaillere-01-1.webp",
+        "/assets/demo/cremaillere-01-2.webp"
       ],
       "urls": [
         {
-          "name": "Recherche Google",
-          "url": "https://www.google.com/search?q=Lampe+de+lecture"
-        },
-        {
-          "name": "Recherche Bing",
-          "url": "https://www.bing.com/search?q=Lampe+de+lecture"
+          "name": "Recherche Darty",
+          "url": "https://www.darty.com/nav/recherche?text=Lampe+de+lecture"
         }
       ]
     },
     {
       "id": 62,
       "label": "Basilic en pot",
+      "emoji": "🌱",
       "price": "8",
       "description": "<p>Le rebord de la fenêtre donne plein sud.</p>",
       "date": 1796054340000,
@@ -84,30 +82,43 @@
         "name": "Luc Ide"
       },
       "listId": "demo-cremaillere",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je te donne le basilic déjà dans un cache-pot clair ?</p>",
+          "date": 1796057940000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, je peux mettre le pot sur le rebord et faire des boutures.</p>",
+          "date": 1796065140000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Hugo Lino"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/cremaillere-03.webp"
+        "/assets/demo/cremaillere-02-1.webp",
+        "/assets/demo/cremaillere-02-2.webp"
       ],
       "urls": [
         {
           "name": "Recherche Bing",
           "url": "https://www.bing.com/search?q=Basilic+en+pot"
         }
-      ],
-      "comments": [
-        {
-          "id": "suite",
-          "from": {
-            "name": "Luc Ide"
-          },
-          "text": "<p>Je peux préparer deux boutures pour aller avec le basilic.</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
-        }
       ]
     },
     {
       "id": 63,
       "label": "Corbeille à pain",
+      "emoji": "🥖",
       "price": "18",
       "description": "<p>Lavable et facile à ranger dans un tiroir.</p>",
       "date": 1796054280000,
@@ -118,40 +129,43 @@
       "allreadyGiven": true,
       "given": true,
       "listId": "demo-cremaillere",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Une corbeille en toile qui se plie, c’est bien ?</p>",
+          "date": 1796057880000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, je pourrai la glisser à plat dans le tiroir.</p>",
+          "date": 1796065080000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Hugo Lino"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/cremaillere-04.webp"
+        "/assets/demo/cremaillere-03-1.webp",
+        "/assets/demo/cremaillere-03-2.webp"
       ],
       "urls": [
         {
-          "name": "Recherche Google",
-          "url": "https://www.google.com/search?q=Corbeille+%C3%A0+pain"
-        }
-      ],
-      "comments": [
-        {
-          "id": "demo-2-question",
-          "from": {
-            "name": "Emma Pelle"
-          },
-          "text": "<p>La corbeille doit tenir un pain entier ?</p>",
-          "date": 1796055180000,
-          "type": "PUBLIC"
-        },
-        {
-          "id": "demo-2-reponse",
-          "replyTo": "demo-2-question",
-          "from": {
-            "name": "Hugo Lino"
-          },
-          "text": "<p>Une demi-baguette suffit, mon plan de travail est petit.</p>",
-          "date": 1796055780000,
-          "type": "PUBLIC"
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Corbeille+%C3%A0+pain"
         }
       ]
     },
     {
       "id": 1064,
       "label": "Patères murales",
+      "emoji": "🧥",
       "price": "19",
       "description": "<p>Trois crochets solides pour l’entrée.</p>",
       "date": 1796054220000,
@@ -160,19 +174,42 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-cremaillere",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Les trois patères doivent être alignées ?</p>",
+          "date": 1796057820000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, avec un peu d’espace pour les manteaux d’hiver.</p>",
+          "date": 1796065020000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Hugo Lino"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/cremaillere-05.webp"
+        "/assets/demo/cremaillere-04-1.webp"
       ],
       "urls": [
         {
-          "name": "Recherche Bing",
-          "url": "https://www.bing.com/search?q=Pat%C3%A8res+murales"
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Pat%C3%A8res+murales"
         }
       ]
     },
     {
       "id": 1065,
       "label": "Jarre à ustensiles",
+      "emoji": "🥄",
       "price": "17",
       "description": "<p>Assez lourde pour ne pas basculer.</p>",
       "date": 1796054160000,
@@ -181,34 +218,35 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-cremaillere",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Tu veux un pot assez haut pour les grandes cuillères ?</p>",
+          "date": 1796057760000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, et lourd pour qu’il ne bascule pas quand j’en prends une.</p>",
+          "date": 1796064960000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Hugo Lino"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/cremaillere-06.webp"
+        "/assets/demo/cremaillere-05-1.webp"
       ],
       "urls": [
         {
-          "name": "Recherche Google",
-          "url": "https://www.google.com/search?q=Jarre+%C3%A0+ustensiles"
-        }
-      ],
-      "comments": [
-        {
-          "id": "demo-4-question",
-          "from": {
-            "name": "Emma Pelle"
-          },
-          "text": "<p>Tu préfères une jarre haute ou basse ?</p>",
-          "date": 1796055060000,
-          "type": "PUBLIC"
-        },
-        {
-          "id": "demo-4-reponse",
-          "replyTo": "demo-4-question",
-          "from": {
-            "name": "Hugo Lino"
-          },
-          "text": "<p>Haute, pour les grandes spatules en bois.</p>",
-          "date": 1796055660000,
-          "type": "PUBLIC"
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Jarre+%C3%A0+ustensiles"
         }
       ]
     },
@@ -227,7 +265,38 @@
       "suggest": true,
       "owner": {
         "name": "Luc Ide"
-      }
+      },
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>On prend deux dessous-de-plat ronds en liège ?</p>",
+          "date": 1796057700000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, je pourrai les rapprocher sous un grand plat.</p>",
+          "date": 1796064900000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Hugo Lino"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/cremaillere-06-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Dessous-de-plat+en+li%C3%A8ge"
+        }
+      ]
     },
     {
       "id": 1067,
@@ -242,7 +311,38 @@
       "canSuggest": false,
       "listId": "demo-cremaillere",
       "allreadyGiven": true,
-      "given": true
+      "given": true,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Une seule grande poche sur le tablier ?</p>",
+          "date": 1796057640000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, juste pour le torchon dont je me sers en cuisinant.</p>",
+          "date": 1796064840000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Hugo Lino"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/cremaillere-07-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Tablier+en+coton"
+        }
+      ]
     },
     {
       "id": 1068,
@@ -255,7 +355,316 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "listId": "demo-cremaillere"
+      "listId": "demo-cremaillere",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je mets les légumes de saison dans le panier ?</p>",
+          "date": 1796057580000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, avec de quoi faire une soupe le lendemain.</p>",
+          "date": 1796064780000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Hugo Lino"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/cremaillere-08-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Panier+de+produits+du+march%C3%A9"
+        }
+      ]
+    },
+    {
+      "id": 1320,
+      "label": "Paillasson en coco",
+      "emoji": "🚪",
+      "price": "18",
+      "description": "<p>Un petit paillasson en fibre de coco, sans inscription, pour la porte verte.</p>",
+      "date": 1796053920000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-cremaillere",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Tu as mesuré le seuil ?</p>",
+          "date": 1796057520000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, un format de 40 par 60 cm passe.</p>",
+          "date": 1796064720000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Hugo Lino"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/cremaillere-09-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Paillasson+en+coco"
+        }
+      ]
+    },
+    {
+      "id": 1321,
+      "label": "Caillebotis en chêne",
+      "emoji": "🛁",
+      "price": "32",
+      "description": "<p>Un tapis de bain en bois à lattes qui sèche vite.</p>",
+      "date": 1796053860000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-cremaillere",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Avec des patins dessous ?</p>",
+          "date": 1796057460000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, le carrelage peut être glissant en sortant du bain.</p>",
+          "date": 1796064660000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Hugo Lino"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/cremaillere-10-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Caillebotis+en+ch%C3%AAne"
+        }
+      ]
+    },
+    {
+      "id": 1322,
+      "label": "Porte-savons en céramique",
+      "emoji": "🧼",
+      "price": "22",
+      "description": "<p>Deux petites coupelles crème qui laissent s’écouler l’eau du savon.</p>",
+      "date": 1796053800000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-cremaillere",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Tu les veux assorties ?</p>",
+          "date": 1796057400000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, une pour la cuisine et l’autre pour la salle de bain.</p>",
+          "date": 1796064600000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Hugo Lino"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/cremaillere-11-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Porte-savons+en+c%C3%A9ramique"
+        }
+      ]
+    },
+    {
+      "id": 1323,
+      "label": "Soirée pizzas maison",
+      "emoji": "🍕",
+      "price": null,
+      "description": "<p>Un coup de main pour faire et partager les premières pizzas dans le nouvel appartement.</p>",
+      "date": 1796053740000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-cremaillere",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>J’apporte la pâte toute faite ?</p>",
+          "date": 1796057340000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, je m’occupe de la sauce et du four.</p>",
+          "date": 1796064540000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Hugo Lino"
+          }
+        }
+      ]
+    },
+    {
+      "id": 1324,
+      "label": "Aide pour monter une étagère",
+      "emoji": "🧰",
+      "price": null,
+      "description": "<p>Une heure pour poser une étagère droite dans l’entrée.</p>",
+      "date": 1796053680000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-cremaillere",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Tu as une perceuse ?</p>",
+          "date": 1796057280000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, mais prends ton niveau si tu peux.</p>",
+          "date": 1796064480000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Hugo Lino"
+          }
+        }
+      ]
+    },
+    {
+      "id": 1325,
+      "label": "Bon pour un vide-grenier",
+      "emoji": "🛍️",
+      "price": "15",
+      "description": "<p>Un petit budget pour chercher de la vaisselle d’occasion ensemble.</p>",
+      "date": 1796053620000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-cremaillere",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>On vise plutôt des assiettes ?</p>",
+          "date": 1796057220000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Des petites assiettes, il manque juste ça.</p>",
+          "date": 1796064420000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Hugo Lino"
+          }
+        }
+      ]
+    },
+    {
+      "id": 1326,
+      "label": "Abonnement compost de quartier",
+      "emoji": "🍂",
+      "price": "20",
+      "description": "<p>Une participation au composteur partagé près de la maison.</p>",
+      "date": 1796053560000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-cremaillere",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Le bac est ouvert le dimanche ?</p>",
+          "date": 1796057160000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, c’est le jour où je passe au marché tout près.</p>",
+          "date": 1796064360000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Hugo Lino"
+          }
+        }
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Abonnement+compost+de+quartier"
+        }
+      ]
     }
   ]
 }

@@ -15,7 +15,7 @@
       }
     ],
     "counts": {
-      "ACTIVE": 8,
+      "ACTIVE": 15,
       "ARCHIVED": 0
     },
     "demo": true
@@ -36,38 +36,40 @@
       "comments": [
         {
           "id": "question",
+          "text": "<p>Des cartes qui ne craignent pas quelques gouttes ?</p>",
+          "date": 1796058000000,
+          "type": "PUBLIC",
           "from": {
             "name": "Emma Pelle"
-          },
-          "text": "<p>Je prends le jeu, il conviendra aux enfants ?</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
+          }
         },
         {
           "id": "reponse",
+          "text": "<p>Oui, il arrive qu’on joue dehors après la pluie.</p>",
+          "date": 1796065200000,
+          "type": "PUBLIC",
           "replyTo": "question",
           "from": {
             "name": "Annie Versaire"
-          },
-          "text": "<p>Oui, les règles tiennent sur une seule page.</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
-        },
-        {
-          "id": "suite",
-          "from": {
-            "name": "Luc Ide"
-          },
-          "text": "<p>Je peux apporter le jeu de cartes pour l’essayer après le repas.</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
+          }
         }
       ],
-      "listId": "demo-autre"
+      "listId": "demo-autre",
+      "pictures": [
+        "/assets/demo/autre-01-1.webp",
+        "/assets/demo/autre-01-2.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Jeu+de+cartes+illustr%C3%A9"
+        }
+      ]
     },
     {
       "id": 102,
       "label": "Couverture de pique-nique",
+      "emoji": "🧺",
       "price": "31",
       "description": "<p>Avec une face qui ne craint pas l’herbe humide.</p>",
       "date": 1796054340000,
@@ -80,45 +82,43 @@
         "name": "Luc Ide"
       },
       "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Une face imperméable sous la couverture ?</p>",
+          "date": 1796057940000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, l’herbe reste humide tôt le matin.</p>",
+          "date": 1796065140000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Annie Versaire"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/autre-01.webp",
-        "/assets/demo/autre-02.webp"
+        "/assets/demo/autre-02-1.webp",
+        "/assets/demo/autre-02-2.webp"
       ],
       "urls": [
         {
-          "name": "Recherche Bing",
-          "url": "https://www.bing.com/search?q=Couverture+de+pique-nique"
-        },
-        {
-          "name": "Recherche Google",
-          "url": "https://www.google.com/search?q=Couverture+de+pique-nique"
-        }
-      ],
-      "comments": [
-        {
-          "id": "demo-1-question",
-          "from": {
-            "name": "Emma Pelle"
-          },
-          "text": "<p>Tu veux une couverture assez grande pour quatre ?</p>",
-          "date": 1796055240000,
-          "type": "PUBLIC"
-        },
-        {
-          "id": "demo-1-reponse",
-          "replyTo": "demo-1-question",
-          "from": {
-            "name": "Annie Versaire"
-          },
-          "text": "<p>Oui, et qui se replie facilement dans le sac.</p>",
-          "date": 1796055840000,
-          "type": "PUBLIC"
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Couverture+de+pique-nique"
         }
       ]
     },
     {
       "id": 103,
       "label": "Gourde en acier",
+      "emoji": "💧",
       "price": "18",
       "description": "<p>Un format moyen facile à glisser dans le sac.</p>",
       "date": 1796054280000,
@@ -129,19 +129,43 @@
       "allreadyGiven": true,
       "given": true,
       "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Une gourde de 500 ml ?</p>",
+          "date": 1796057880000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, elle doit tenir dans la poche latérale du sac.</p>",
+          "date": 1796065080000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Annie Versaire"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/autre-03.webp"
+        "/assets/demo/autre-03-1.webp",
+        "/assets/demo/autre-03-2.webp"
       ],
       "urls": [
         {
           "name": "Recherche Google",
-          "url": "https://www.google.com/search?q=Gourde+en+acier"
+          "url": "https://www.google.fr/search?q=Gourde+en+acier"
         }
       ]
     },
     {
       "id": 1104,
       "label": "Lampe de bivouac",
+      "emoji": "🔦",
       "price": "19",
       "description": "<p>Une petite lumière à suspendre ou à poser.</p>",
       "date": 1796054220000,
@@ -150,40 +174,42 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je cherche une lampe avec un crochet ?</p>",
+          "date": 1796057820000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, pour l’accrocher au milieu de la tente.</p>",
+          "date": 1796065020000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Annie Versaire"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/autre-04.webp"
+        "/assets/demo/autre-04-1.webp"
       ],
       "urls": [
         {
           "name": "Recherche Bing",
           "url": "https://www.bing.com/search?q=Lampe+de+bivouac"
         }
-      ],
-      "comments": [
-        {
-          "id": "demo-3-question",
-          "from": {
-            "name": "Emma Pelle"
-          },
-          "text": "<p>Une lanterne rechargeable, ça te va ?</p>",
-          "date": 1796055120000,
-          "type": "PUBLIC"
-        },
-        {
-          "id": "demo-3-reponse",
-          "replyTo": "demo-3-question",
-          "from": {
-            "name": "Annie Versaire"
-          },
-          "text": "<p>Oui, surtout si elle a un mode de lumière doux.</p>",
-          "date": 1796055720000,
-          "type": "PUBLIC"
-        }
       ]
     },
     {
       "id": 1105,
       "label": "Bocal de granola maison",
+      "emoji": "🥣",
       "price": "8",
       "description": "<p>Assez de noisettes pour deux petits-déjeuners.</p>",
       "date": 1796054160000,
@@ -192,13 +218,42 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je fais un bocal surtout aux noisettes ?</p>",
+          "date": 1796057760000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, avec un peu d’avoine grillée, pas besoin de chocolat.</p>",
+          "date": 1796064960000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Annie Versaire"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/autre-05.webp"
+        "/assets/demo/autre-05-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Bocal+de+granola+maison"
+        }
       ]
     },
     {
       "id": 1106,
       "label": "Couverts de voyage",
+      "emoji": "🍴",
       "price": "15",
       "description": "<p>Qui se rangent facilement sans tinter dans le sac.</p>",
       "date": 1796054100000,
@@ -211,13 +266,35 @@
       "owner": {
         "name": "Luc Ide"
       },
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Une petite pochette en tissu pour les couverts ?</p>",
+          "date": 1796057700000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, ce sera plus silencieux qu’un étui en métal.</p>",
+          "date": 1796064900000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Annie Versaire"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/autre-06.webp"
+        "/assets/demo/autre-06-1.webp"
       ],
       "urls": [
         {
-          "name": "Recherche Bing",
-          "url": "https://www.bing.com/search?q=Couverts+de+voyage"
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Couverts+de+voyage"
         }
       ]
     },
@@ -234,7 +311,38 @@
       "canSuggest": false,
       "listId": "demo-autre",
       "allreadyGiven": true,
-      "given": true
+      "given": true,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Un sac qui se ferme en s’enroulant ?</p>",
+          "date": 1796057640000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, il doit garder la boue à l’intérieur si je le couche.</p>",
+          "date": 1796064840000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Annie Versaire"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/autre-07-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Sac+pour+les+chaussures+boueuses"
+        }
+      ]
     },
     {
       "id": 1108,
@@ -247,7 +355,322 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "listId": "demo-autre"
+      "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Tu préfères des pages blanches ?</p>",
+          "date": 1796057580000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, je noterai la météo et j’y dessinerai les chemins.</p>",
+          "date": 1796064780000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Annie Versaire"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/autre-08-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Carnet+m%C3%A9t%C3%A9o+de+poche"
+        }
+      ]
+    },
+    {
+      "id": 1400,
+      "label": "Pochette étanche pour les clés",
+      "emoji": "🔑",
+      "price": "13",
+      "description": "<p>Une petite pochette qui garde au sec les clés et un billet pendant la balade.</p>",
+      "date": 1796053920000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Il faut une sangle ?</p>",
+          "date": 1796057520000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, je l’accrocherai à l’intérieur du sac.</p>",
+          "date": 1796064720000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Annie Versaire"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/autre-09-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Pochette+%C3%A9tanche+pour+les+cl%C3%A9s"
+        }
+      ]
+    },
+    {
+      "id": 1401,
+      "label": "Assise pliable de randonnée",
+      "emoji": "🍂",
+      "price": "17",
+      "description": "<p>Un coussin isolant qu’on peut poser sur un tronc un peu humide.</p>",
+      "date": 1796053860000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Un modèle mousse assez fin ?</p>",
+          "date": 1796057460000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, il doit pouvoir se glisser contre ma gourde.</p>",
+          "date": 1796064660000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Annie Versaire"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/autre-10-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Assise+pliable+de+randonn%C3%A9e"
+        }
+      ]
+    },
+    {
+      "id": 1402,
+      "label": "Tasse de camp en émail",
+      "emoji": "☕",
+      "price": "14",
+      "description": "<p>Une tasse rouge en émail pour le café du matin dehors.</p>",
+      "date": 1796053800000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je dois choisir un modèle à bord arrondi ?</p>",
+          "date": 1796057400000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, il sera plus agréable pour boire.</p>",
+          "date": 1796064600000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Annie Versaire"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/autre-11-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Tasse+de+camp+en+%C3%A9mail"
+        }
+      ]
+    },
+    {
+      "id": 1403,
+      "label": "Balade au lever du jour",
+      "emoji": "🌄",
+      "price": null,
+      "description": "<p>Deux heures de marche tranquille avant que les chemins soient fréquentés.</p>",
+      "date": 1796053740000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>On prend le sentier près de l’étang ?</p>",
+          "date": 1796057340000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, avec une lampe si on part avant le jour.</p>",
+          "date": 1796064540000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Annie Versaire"
+          }
+        }
+      ]
+    },
+    {
+      "id": 1404,
+      "label": "Bon pour des crêpes le dimanche",
+      "emoji": "🥞",
+      "price": "12",
+      "description": "<p>Des crêpes à manger encore chaudes, avec du sucre et du citron.</p>",
+      "date": 1796053680000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Tu veux une pâte préparée la veille ?</p>",
+          "date": 1796057280000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, ce sera plus rapide au réveil.</p>",
+          "date": 1796064480000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Annie Versaire"
+          }
+        }
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Bon+pour+des+cr%C3%AApes+le+dimanche"
+        }
+      ]
+    },
+    {
+      "id": 1405,
+      "label": "Tour d’initiation à la boussole",
+      "emoji": "🧭",
+      "price": "18",
+      "description": "<p>Un petit parcours pour apprendre à suivre un cap sans téléphone.</p>",
+      "date": 1796053620000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>On peut s’exercer près du refuge ?</p>",
+          "date": 1796057220000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, les croisements y sont faciles à reconnaître.</p>",
+          "date": 1796064420000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Annie Versaire"
+          }
+        }
+      ]
+    },
+    {
+      "id": 1406,
+      "label": "Heure sans téléphone au bord de l’eau",
+      "emoji": "🌊",
+      "price": null,
+      "description": "<p>Une pause pour regarder l’eau et discuter, sans chronomètre.</p>",
+      "date": 1796053560000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>On apporte de quoi s’asseoir ?</p>",
+          "date": 1796057160000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, le sol risque d’être encore humide.</p>",
+          "date": 1796064360000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Annie Versaire"
+          }
+        }
+      ],
+      "urls": [
+        {
+          "name": "Page exemple",
+          "url": "https://example.com/"
+        }
+      ]
     }
   ]
 }

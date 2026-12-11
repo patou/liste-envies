@@ -15,7 +15,7 @@
       }
     ],
     "counts": {
-      "ACTIVE": 8,
+      "ACTIVE": 15,
       "ARCHIVED": 0
     },
     "demo": true
@@ -24,6 +24,7 @@
     {
       "id": 51,
       "label": "Thermos de voyage",
+      "emoji": "🫖",
       "price": "27",
       "description": "<p>Pas trop large, pour tenir dans la poche du sac.</p>",
       "date": 1796054400000,
@@ -35,43 +36,40 @@
       "comments": [
         {
           "id": "question",
+          "text": "<p>Un thermos qui se ferme d’une main ?</p>",
+          "date": 1796058000000,
+          "type": "PUBLIC",
           "from": {
             "name": "Emma Pelle"
-          },
-          "text": "<p>On peut graver un petit mot sur le thermos ?</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
+          }
         },
         {
           "id": "reponse",
+          "text": "<p>Oui, je l’utiliserai surtout aux changements de train.</p>",
+          "date": 1796065200000,
+          "type": "PUBLIC",
           "replyTo": "question",
           "from": {
             "name": "Sam Suffit"
-          },
-          "text": "<p>Oui, mais en dessous pour que ça reste discret.</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
+          }
         }
       ],
       "listId": "demo-depart",
       "pictures": [
-        "/assets/demo/depart-01.webp",
-        "/assets/demo/depart-02.webp"
+        "/assets/demo/depart-01-1.webp",
+        "/assets/demo/depart-01-2.webp"
       ],
       "urls": [
         {
-          "name": "Recherche Bing",
-          "url": "https://www.bing.com/search?q=Thermos+de+voyage"
-        },
-        {
-          "name": "Recherche Google",
-          "url": "https://www.google.com/search?q=Thermos+de+voyage"
+          "name": "Recherche Darty",
+          "url": "https://www.darty.com/nav/recherche?text=Thermos+de+voyage"
         }
       ]
     },
     {
       "id": 52,
       "label": "Carte illustrée du quartier",
+      "emoji": "🗺️",
       "price": "14",
       "description": "<p>Un petit souvenir de nos trajets à pied.</p>",
       "date": 1796054340000,
@@ -84,13 +82,43 @@
         "name": "Luc Ide"
       },
       "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>J’indique notre ancien café sur la carte ?</p>",
+          "date": 1796057940000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, et le raccourci derrière le marché.</p>",
+          "date": 1796065140000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Sam Suffit"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/depart-03.webp"
+        "/assets/demo/depart-02-1.webp",
+        "/assets/demo/depart-02-2.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Carte+illustr%C3%A9e+du+quartier"
+        }
       ]
     },
     {
       "id": 53,
       "label": "Trousse à câbles",
+      "emoji": "🧳",
       "price": "16",
       "description": "<p>Pour le train et les premiers jours après le déménagement.</p>",
       "date": 1796054280000,
@@ -101,34 +129,36 @@
       "allreadyGiven": true,
       "given": true,
       "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Il te faut des élastiques pour les petits câbles ?</p>",
+          "date": 1796057880000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, surtout pour le câble et l’adaptateur du téléphone.</p>",
+          "date": 1796065080000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Sam Suffit"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/depart-04.webp"
+        "/assets/demo/depart-03-1.webp",
+        "/assets/demo/depart-03-2.webp"
       ],
       "urls": [
         {
           "name": "Recherche Bing",
           "url": "https://www.bing.com/search?q=Trousse+%C3%A0+c%C3%A2bles"
-        }
-      ],
-      "comments": [
-        {
-          "id": "demo-2-question",
-          "from": {
-            "name": "Emma Pelle"
-          },
-          "text": "<p>Tu veux aussi de la place pour un chargeur ?</p>",
-          "date": 1796055180000,
-          "type": "PUBLIC"
-        },
-        {
-          "id": "demo-2-reponse",
-          "replyTo": "demo-2-question",
-          "from": {
-            "name": "Sam Suffit"
-          },
-          "text": "<p>Oui, un compartiment séparé serait pratique.</p>",
-          "date": 1796055780000,
-          "type": "PUBLIC"
         }
       ]
     },
@@ -143,11 +173,34 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "listId": "demo-depart"
+      "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>On fait le déjeuner dans notre cantine habituelle ?</p>",
+          "date": 1796057820000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, la première fois que je rentre un jour de semaine.</p>",
+          "date": 1796065020000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Sam Suffit"
+          }
+        }
+      ]
     },
     {
       "id": 1055,
       "label": "Cahier de recettes partagé",
+      "emoji": "📒",
       "price": "12",
       "description": "<p>On écrit chacun un plat et le souvenir qui va avec.</p>",
       "date": 1796054160000,
@@ -156,34 +209,42 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
-      "pictures": [
-        "/assets/demo/depart-05.webp"
-      ],
+      "canComment": true,
       "comments": [
         {
-          "id": "demo-4-question",
+          "id": "question",
+          "text": "<p>Je peux mettre mon gratin de courge dans le cahier ?</p>",
+          "date": 1796057760000,
+          "type": "PUBLIC",
           "from": {
             "name": "Emma Pelle"
-          },
-          "text": "<p>Je peux écrire la recette du gâteau au citron ?</p>",
-          "date": 1796055060000,
-          "type": "PUBLIC"
+          }
         },
         {
-          "id": "demo-4-reponse",
-          "replyTo": "demo-4-question",
+          "id": "reponse",
+          "text": "<p>Oui, raconte aussi le dîner où on l’a fait pour la première fois.</p>",
+          "date": 1796064960000,
+          "type": "PUBLIC",
+          "replyTo": "question",
           "from": {
             "name": "Sam Suffit"
-          },
-          "text": "<p>Oui, ajoute aussi ton astuce pour le glaçage !</p>",
-          "date": 1796055660000,
-          "type": "PUBLIC"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/depart-04-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Cahier+de+recettes+partag%C3%A9"
         }
       ]
     },
     {
       "id": 1056,
       "label": "Coussin de voyage",
+      "emoji": "🚆",
       "price": "18",
       "description": "<p>Un petit format qui ne prend pas toute la valise.</p>",
       "date": 1796054100000,
@@ -196,13 +257,35 @@
       "owner": {
         "name": "Luc Ide"
       },
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Tu veux un coussin compact qui s’attache au sac ?</p>",
+          "date": 1796057700000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, je ne veux pas ouvrir la valise dans le train.</p>",
+          "date": 1796064900000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Sam Suffit"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/depart-06.webp"
+        "/assets/demo/depart-05-1.webp"
       ],
       "urls": [
         {
-          "name": "Recherche Google",
-          "url": "https://www.google.com/search?q=Coussin+de+voyage"
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Coussin+de+voyage"
         }
       ]
     },
@@ -219,7 +302,38 @@
       "canSuggest": false,
       "listId": "demo-depart",
       "allreadyGiven": true,
-      "given": true
+      "given": true,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je prends deux étiquettes discrètes ?</p>",
+          "date": 1796057640000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, pas besoin de voir mon adresse sur le devant.</p>",
+          "date": 1796064840000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Sam Suffit"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/depart-06-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=%C3%89tiquettes+%C3%A0+bagages"
+        }
+      ]
     },
     {
       "id": 1058,
@@ -233,15 +347,322 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
+      "canComment": true,
       "comments": [
         {
-          "id": "suite",
+          "id": "question",
+          "text": "<p>On glisse une photo dans l’enveloppe ?</p>",
+          "date": 1796057580000,
+          "type": "PUBLIC",
           "from": {
             "name": "Luc Ide"
-          },
-          "text": "<p>J’ai prévu de faire signer la carte au goûter.</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, du quartier, pour quand j’aurai le mal du pays.</p>",
+          "date": 1796064780000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Sam Suffit"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/depart-07-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Carte+postale+%C3%A0+ouvrir+plus+tard"
+        }
+      ]
+    },
+    {
+      "id": 1300,
+      "label": "Sac de courses pliable",
+      "emoji": "🛍️",
+      "price": "12",
+      "description": "<p>Un sac en toile fine à garder sur soi pour le premier marché du nouveau quartier.</p>",
+      "date": 1796053920000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Une petite pochette intégrée, ça te va ?</p>",
+          "date": 1796057520000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, pour qu’il ne se déplie pas dans ma valise.</p>",
+          "date": 1796064720000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Sam Suffit"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/depart-08-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Sac+de+courses+pliable"
+        }
+      ]
+    },
+    {
+      "id": 1301,
+      "label": "Pochette de documents de voyage",
+      "emoji": "🧳",
+      "price": "25",
+      "description": "<p>Une pochette fine pour les billets et les papiers à garder à portée de main.</p>",
+      "date": 1796053860000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Elle doit rentrer dans la poche avant du sac ?</p>",
+          "date": 1796057460000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, à côté du thermos sans se plier.</p>",
+          "date": 1796064660000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Sam Suffit"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/depart-09-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Pochette+de+documents+de+voyage"
+        }
+      ]
+    },
+    {
+      "id": 1302,
+      "label": "Cubes de rangement pour valise",
+      "emoji": "📦",
+      "price": "28",
+      "description": "<p>Trois pochettes souples pour séparer le linge et les affaires de toilette.</p>",
+      "date": 1796053800000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Tu préfères qu’elles soient en filet ?</p>",
+          "date": 1796057400000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, pour voir tout de suite ce qu’il y a dedans.</p>",
+          "date": 1796064600000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Sam Suffit"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/depart-10-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Cubes+de+rangement+pour+valise"
+        }
+      ]
+    },
+    {
+      "id": 1303,
+      "label": "Parapluie de poche",
+      "emoji": "☂️",
+      "price": "22",
+      "description": "<p>Un parapluie pliable et léger pour rejoindre la gare sous la pluie.</p>",
+      "date": 1796053740000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Un manuel suffit ?</p>",
+          "date": 1796057340000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, tant qu’il se replie facilement sur le quai.</p>",
+          "date": 1796064540000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Sam Suffit"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/depart-11-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Parapluie+de+poche"
+        }
+      ]
+    },
+    {
+      "id": 1304,
+      "label": "Premier appel dans le nouveau salon",
+      "emoji": "📞",
+      "price": null,
+      "description": "<p>Une demi-heure en visio quand les cartons seront posés.</p>",
+      "date": 1796053680000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>On prévoit le dimanche soir ?</p>",
+          "date": 1796057280000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, j’aurai probablement monté le canapé d’ici là.</p>",
+          "date": 1796064480000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Sam Suffit"
+          }
+        }
+      ]
+    },
+    {
+      "id": 1305,
+      "label": "Café avant le train",
+      "emoji": "☕",
+      "price": "8",
+      "description": "<p>Un café debout près de la gare, juste le temps de se dire au revoir.</p>",
+      "date": 1796053620000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je viens à la gare une demi-heure avant ?</p>",
+          "date": 1796057220000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Parfait, je voyagerai avec un seul sac.</p>",
+          "date": 1796064420000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Sam Suffit"
+          }
+        }
+      ]
+    },
+    {
+      "id": 1306,
+      "label": "Coup de main pour le dernier carton",
+      "emoji": "📦",
+      "price": null,
+      "description": "<p>Une heure pour fermer les cartons et vérifier qu’il ne reste rien.</p>",
+      "date": 1796053560000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>J’apporte du ruban et un marqueur ?</p>",
+          "date": 1796057160000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, on notera les pièces de destination sur chaque carton.</p>",
+          "date": 1796064360000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Sam Suffit"
+          }
+        }
+      ],
+      "urls": [
+        {
+          "name": "Page exemple",
+          "url": "https://example.com/"
         }
       ]
     }

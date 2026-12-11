@@ -15,7 +15,7 @@
       }
     ],
     "counts": {
-      "ACTIVE": 8,
+      "ACTIVE": 15,
       "ARCHIVED": 0
     },
     "demo": true
@@ -24,6 +24,7 @@
     {
       "id": 41,
       "label": "Gigoteuse légère",
+      "emoji": "🌙",
       "price": "35",
       "description": "<p>Une taille 6–12 mois pour préparer les beaux jours.</p>",
       "date": 1796054400000,
@@ -35,34 +36,30 @@
       "comments": [
         {
           "id": "question",
+          "text": "<p>La gigoteuse en coton sauge et en 6–12 mois ?</p>",
+          "date": 1796058000000,
+          "type": "PUBLIC",
           "from": {
             "name": "Emma Pelle"
-          },
-          "text": "<p>Il vous manque une gigoteuse pour quelle saison ?</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
+          }
         },
         {
           "id": "reponse",
+          "text": "<p>Oui, légère, en prévision des premières nuits chaudes.</p>",
+          "date": 1796065200000,
+          "type": "PUBLIC",
           "replyTo": "question",
           "from": {
             "name": "Lou Trec"
-          },
-          "text": "<p>Pour les nuits d’été, la plus légère possible.</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
+          }
         }
       ],
       "listId": "demo-naissance",
       "pictures": [
-        "/assets/demo/naissance-01.webp",
-        "/assets/demo/naissance-02.webp"
+        "/assets/demo/naissance-01-1.webp",
+        "/assets/demo/naissance-01-2.webp"
       ],
       "urls": [
-        {
-          "name": "Recherche Google",
-          "url": "https://www.google.com/search?q=Gigoteuse+l%C3%A9g%C3%A8re"
-        },
         {
           "name": "Recherche Bing",
           "url": "https://www.bing.com/search?q=Gigoteuse+l%C3%A9g%C3%A8re"
@@ -72,6 +69,7 @@
     {
       "id": 42,
       "label": "Repas maison à congeler",
+      "emoji": "🍲",
       "price": "0",
       "description": "<p>Une portion qui se réchauffe vite, sans piment.</p>",
       "date": 1796054340000,
@@ -84,24 +82,43 @@
         "name": "Luc Ide"
       },
       "listId": "demo-naissance",
-      "pictures": [
-        "/assets/demo/naissance-03.webp"
-      ],
+      "canComment": true,
       "comments": [
         {
-          "id": "suite",
+          "id": "question",
+          "text": "<p>Je fais un mijoté en portions individuelles ?</p>",
+          "date": 1796057940000,
+          "type": "PUBLIC",
           "from": {
             "name": "Luc Ide"
-          },
-          "text": "<p>Je prépare de la soupe pour la semaine prochaine.</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Ce serait parfait, sans piment pour qu’on puisse en manger tous les deux.</p>",
+          "date": 1796065140000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Lou Trec"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/naissance-02-1.webp",
+        "/assets/demo/naissance-02-2.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Repas+maison+%C3%A0+congeler"
         }
       ]
     },
     {
       "id": 43,
       "label": "Livre en tissu",
+      "emoji": "📖",
       "price": "17",
       "description": "<p>Un petit livre à froisser, sans piles.</p>",
       "date": 1796054280000,
@@ -112,40 +129,43 @@
       "allreadyGiven": true,
       "given": true,
       "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Un livre en tissu avec des renards ?</p>",
+          "date": 1796057880000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, surtout s’il peut passer en machine.</p>",
+          "date": 1796065080000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Lou Trec"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/naissance-04.webp"
+        "/assets/demo/naissance-03-1.webp",
+        "/assets/demo/naissance-03-2.webp"
       ],
       "urls": [
         {
           "name": "Recherche Google",
-          "url": "https://www.google.com/search?q=Livre+en+tissu"
-        }
-      ],
-      "comments": [
-        {
-          "id": "demo-2-question",
-          "from": {
-            "name": "Emma Pelle"
-          },
-          "text": "<p>On prend plutôt un livre avec des textures ?</p>",
-          "date": 1796055180000,
-          "type": "PUBLIC"
-        },
-        {
-          "id": "demo-2-reponse",
-          "replyTo": "demo-2-question",
-          "from": {
-            "name": "Lou Trec"
-          },
-          "text": "<p>Oui, quelques textures différentes suffisent.</p>",
-          "date": 1796055780000,
-          "type": "PUBLIC"
+          "url": "https://www.google.fr/search?q=Livre+en+tissu"
         }
       ]
     },
     {
       "id": 1044,
       "label": "Langes en coton",
+      "emoji": "🧺",
       "price": "20",
       "description": "<p>Deux ou trois grands carrés faciles à laver.</p>",
       "date": 1796054220000,
@@ -154,40 +174,42 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Tu veux plutôt de grands carrés ?</p>",
+          "date": 1796057820000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, de 70 cm environ, pour les plier de plusieurs façons.</p>",
+          "date": 1796065020000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Lou Trec"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/naissance-05.webp"
+        "/assets/demo/naissance-04-1.webp"
       ],
       "urls": [
         {
           "name": "Recherche Bing",
           "url": "https://www.bing.com/search?q=Langes+en+coton"
         }
-      ],
-      "comments": [
-        {
-          "id": "demo-3-question",
-          "from": {
-            "name": "Emma Pelle"
-          },
-          "text": "<p>Deux grands langes, c’est assez ?</p>",
-          "date": 1796055120000,
-          "type": "PUBLIC"
-        },
-        {
-          "id": "demo-3-reponse",
-          "replyTo": "demo-3-question",
-          "from": {
-            "name": "Lou Trec"
-          },
-          "text": "<p>Oui, on les utilisera aussi comme petite couverture.</p>",
-          "date": 1796055720000,
-          "type": "PUBLIC"
-        }
       ]
     },
     {
       "id": 1045,
       "label": "Mobile en feutrine",
+      "emoji": "⭐",
       "price": "26",
       "description": "<p>Des formes simples et des couleurs douces.</p>",
       "date": 1796054160000,
@@ -196,13 +218,35 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Le mobile avec des nuages en feutrine, ça te plaît ?</p>",
+          "date": 1796057760000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, on le mettra au mur, loin du lit.</p>",
+          "date": 1796064960000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Lou Trec"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/naissance-06.webp"
+        "/assets/demo/naissance-05-1.webp"
       ],
       "urls": [
         {
-          "name": "Recherche Google",
-          "url": "https://www.google.com/search?q=Mobile+en+feutrine"
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Mobile+en+feutrine"
         }
       ]
     },
@@ -221,7 +265,38 @@
       "suggest": true,
       "owner": {
         "name": "Luc Ide"
-      }
+      },
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>La veilleuse se recharge par câble USB ?</p>",
+          "date": 1796057700000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, je veux pouvoir la déplacer près de la table à langer.</p>",
+          "date": 1796064900000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Lou Trec"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/naissance-06-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Darty",
+          "url": "https://www.darty.com/nav/recherche?text=Lampe+de+nuit+rechargeable"
+        }
+      ]
     },
     {
       "id": 1047,
@@ -236,7 +311,35 @@
       "canSuggest": false,
       "listId": "demo-naissance",
       "allreadyGiven": true,
-      "given": true
+      "given": true,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je promène Lou autour du parc en fin d’après-midi ?</p>",
+          "date": 1796057640000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, et prends la couverture légère s’il y a du vent.</p>",
+          "date": 1796064840000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Lou Trec"
+          }
+        }
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Promenade+avec+la+poussette"
+        }
+      ]
     },
     {
       "id": 1048,
@@ -249,7 +352,325 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "listId": "demo-naissance"
+      "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Un panier sans couvercle suffit ?</p>",
+          "date": 1796057580000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, on veut pouvoir y jeter les jouets d’une main.</p>",
+          "date": 1796064780000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Lou Trec"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/naissance-07-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Panier+%C3%A0+jouets+souple"
+        }
+      ]
+    },
+    {
+      "id": 1280,
+      "label": "Tapis à langer lavable",
+      "emoji": "🧼",
+      "price": "29",
+      "description": "<p>Un tapis à langer rembourré, à essuyer facilement et assez fin pour le dessus de la commode.</p>",
+      "date": 1796053920000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je cherche un modèle qui se plie ?</p>",
+          "date": 1796057520000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Ce n’est pas nécessaire, il restera sur la commode.</p>",
+          "date": 1796064720000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Lou Trec"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/naissance-08-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Tapis+%C3%A0+langer+lavable"
+        }
+      ]
+    },
+    {
+      "id": 1281,
+      "label": "Pochette matelassée",
+      "emoji": "🧵",
+      "price": "18",
+      "description": "<p>Une pochette souple pour isoler une tenue de rechange dans le sac.</p>",
+      "date": 1796053860000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Une taille A5, c’est assez ?</p>",
+          "date": 1796057460000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, pour un petit body et un legging roulés.</p>",
+          "date": 1796064660000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Lou Trec"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/naissance-09-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Pochette+matelass%C3%A9e"
+        }
+      ]
+    },
+    {
+      "id": 1282,
+      "label": "Serviette à capuche",
+      "emoji": "🛁",
+      "price": "24",
+      "description": "<p>Une serviette en coton avec capuche, sans décoration rigide.</p>",
+      "date": 1796053800000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je pars sur du coton éponge uni ?</p>",
+          "date": 1796057400000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, ce sera facile à laver avec le reste.</p>",
+          "date": 1796064600000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Lou Trec"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/naissance-10-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Serviette+%C3%A0+capuche"
+        }
+      ]
+    },
+    {
+      "id": 1283,
+      "label": "Tapis d’éveil souple",
+      "emoji": "🧸",
+      "price": "46",
+      "description": "<p>Un tapis rond et lavable que l’on pourra rouler après usage.</p>",
+      "date": 1796053740000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Un modèle rond irait dans le salon ?</p>",
+          "date": 1796057340000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, environ un mètre de diamètre.</p>",
+          "date": 1796064540000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Lou Trec"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/naissance-11-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Tapis+d%E2%80%99%C3%A9veil+souple"
+        }
+      ]
+    },
+    {
+      "id": 1284,
+      "label": "Coups de main au marché",
+      "emoji": "🥕",
+      "price": null,
+      "description": "<p>Un aller-retour au marché du samedi avec notre petite liste de courses.</p>",
+      "date": 1796053680000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je peux prendre aussi du pain ?</p>",
+          "date": 1796057280000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, un pain de campagne qu’on pourra congeler en tranches.</p>",
+          "date": 1796064480000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Lou Trec"
+          }
+        }
+      ]
+    },
+    {
+      "id": 1285,
+      "label": "Petit-déjeuner livré à domicile",
+      "emoji": "🥐",
+      "price": "20",
+      "description": "<p>Un petit-déjeuner à déposer en fin de matinée, sans besoin de nous attendre.</p>",
+      "date": 1796053620000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je passe vers onze heures ?</p>",
+          "date": 1796057220000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Parfait, un message en arrivant et je descends.</p>",
+          "date": 1796064420000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Lou Trec"
+          }
+        }
+      ]
+    },
+    {
+      "id": 1286,
+      "label": "Séance photo en famille",
+      "emoji": "📷",
+      "price": "65",
+      "description": "<p>Une courte séance dehors, si possible au calme et sans accessoires.</p>",
+      "date": 1796053560000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Plutôt au parc ou chez vous ?</p>",
+          "date": 1796057160000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Au parc, en semaine quand il y a moins de monde.</p>",
+          "date": 1796064360000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Lou Trec"
+          }
+        }
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=S%C3%A9ance+photo+en+famille"
+        }
+      ]
     }
   ]
 }

@@ -15,7 +15,7 @@
       }
     ],
     "counts": {
-      "ACTIVE": 8,
+      "ACTIVE": 15,
       "ARCHIVED": 0
     },
     "demo": true
@@ -24,6 +24,7 @@
     {
       "id": 11,
       "label": "Plaid en laine",
+      "emoji": "🧶",
       "price": "42",
       "description": "<p>Quelque chose de doux, assez grand pour deux.</p>",
       "date": 1796054400000,
@@ -35,43 +36,40 @@
       "comments": [
         {
           "id": "question",
+          "text": "<p>Je peux prendre le plaid en vert forêt ?</p>",
+          "date": 1796058000000,
+          "type": "PUBLIC",
           "from": {
             "name": "Emma Pelle"
-          },
-          "text": "<p>Je peux prendre le plaid en vert forêt ?</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
+          }
         },
         {
           "id": "reponse",
+          "text": "<p>Oui, ça ira très bien avec le canapé !</p>",
+          "date": 1796065200000,
+          "type": "PUBLIC",
           "replyTo": "question",
           "from": {
             "name": "Paul Hochon"
-          },
-          "text": "<p>Oui, ça ira très bien avec le canapé !</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
+          }
         }
       ],
       "listId": "demo-noel",
       "pictures": [
-        "/assets/demo/noel-01.webp",
-        "/assets/demo/noel-02.webp"
+        "/assets/demo/noel-01-1.webp",
+        "/assets/demo/noel-01-2.webp"
       ],
       "urls": [
         {
           "name": "Recherche Bing",
-          "url": "https://www.bing.com/search?q=plaid+laine+vert+for%C3%AAt+canap%C3%A9"
-        },
-        {
-          "name": "Recherche Google",
-          "url": "https://www.google.com/search?q=plaid+laine+vert+for%C3%AAt+canap%C3%A9"
+          "url": "https://www.bing.com/search?q=Plaid+en+laine"
         }
       ]
     },
     {
       "id": 12,
       "label": "Mélange pour chocolat chaud",
+      "emoji": "☕",
       "price": "12",
       "description": "<p>Le genre qu’on partage après une balade.</p>",
       "date": 1796054340000,
@@ -84,40 +82,43 @@
         "name": "Luc Ide"
       },
       "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Tu préfères du cacao peu sucré ?</p>",
+          "date": 1796057940000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, chacun pourra ajouter du sucre dans sa tasse.</p>",
+          "date": 1796065140000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Paul Hochon"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/noel-03.webp"
+        "/assets/demo/noel-02-1.webp",
+        "/assets/demo/noel-02-2.webp"
       ],
       "urls": [
         {
-          "name": "Recherche Google",
-          "url": "https://www.google.com/search?q=M%C3%A9lange+pour+chocolat+chaud"
-        }
-      ],
-      "comments": [
-        {
-          "id": "demo-1-question",
-          "from": {
-            "name": "Emma Pelle"
-          },
-          "text": "<p>Je prends un mélange pas trop sucré ?</p>",
-          "date": 1796055240000,
-          "type": "PUBLIC"
-        },
-        {
-          "id": "demo-1-reponse",
-          "replyTo": "demo-1-question",
-          "from": {
-            "name": "Paul Hochon"
-          },
-          "text": "<p>Oui, on pourra ajouter des marshmallows au moment de servir.</p>",
-          "date": 1796055840000,
-          "type": "PUBLIC"
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=M%C3%A9lange+pour+chocolat+chaud"
         }
       ]
     },
     {
       "id": 13,
       "label": "Puzzle de montagne",
+      "emoji": "🧩",
       "price": "19",
       "description": "<p>Mille pièces pour les longues soirées.</p>",
       "date": 1796054280000,
@@ -128,30 +129,43 @@
       "allreadyGiven": true,
       "given": true,
       "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Est-ce qu’on a de la place pour mille pièces ?</p>",
+          "date": 1796057880000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, je libère la petite table en bois près de la fenêtre.</p>",
+          "date": 1796065080000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Paul Hochon"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/noel-04.webp"
+        "/assets/demo/noel-03-1.webp",
+        "/assets/demo/noel-03-2.webp"
       ],
       "urls": [
         {
-          "name": "Recherche Bing",
-          "url": "https://www.bing.com/search?q=Puzzle+de+montagne"
-        }
-      ],
-      "comments": [
-        {
-          "id": "suite",
-          "from": {
-            "name": "Luc Ide"
-          },
-          "text": "<p>Je glisserai le puzzle sous le sapin.</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Puzzle+de+montagne"
         }
       ]
     },
     {
       "id": 1014,
       "label": "Boîte de biscuits maison",
+      "emoji": "🍪",
       "price": "12",
       "description": "<p>Un assortiment à partager avec le café.</p>",
       "date": 1796054220000,
@@ -160,34 +174,42 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-noel",
-      "pictures": [
-        "/assets/demo/noel-05.webp"
-      ],
+      "canComment": true,
       "comments": [
         {
-          "id": "demo-3-question",
+          "id": "question",
+          "text": "<p>Je fais surtout des sablés ?</p>",
+          "date": 1796057820000,
+          "type": "PUBLIC",
           "from": {
-            "name": "Emma Pelle"
-          },
-          "text": "<p>Vous aimez les sablés au citron ?</p>",
-          "date": 1796055120000,
-          "type": "PUBLIC"
+            "name": "Luc Ide"
+          }
         },
         {
-          "id": "demo-3-reponse",
-          "replyTo": "demo-3-question",
+          "id": "reponse",
+          "text": "<p>Oui, et quelques biscuits au gingembre s’il te reste de la pâte.</p>",
+          "date": 1796065020000,
+          "type": "PUBLIC",
+          "replyTo": "question",
           "from": {
             "name": "Paul Hochon"
-          },
-          "text": "<p>Oui, on les gardera pour le café du lendemain !</p>",
-          "date": 1796055720000,
-          "type": "PUBLIC"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/noel-04-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Bo%C3%AEte+de+biscuits+maison"
         }
       ]
     },
     {
       "id": 1015,
       "label": "Chaussettes en laine",
+      "emoji": "🧦",
       "price": "21",
       "description": "<p>Une paire épaisse, taille 39–42, pour les soirées d’hiver.</p>",
       "date": 1796054160000,
@@ -196,13 +218,35 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>La taille 39–42, c’est bon ?</p>",
+          "date": 1796057760000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, je les aime un peu amples.</p>",
+          "date": 1796064960000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Paul Hochon"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/noel-06.webp"
+        "/assets/demo/noel-05-1.webp"
       ],
       "urls": [
         {
-          "name": "Recherche Bing",
-          "url": "https://www.bing.com/search?q=Chaussettes+en+laine"
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Chaussettes+en+laine"
         }
       ]
     },
@@ -221,7 +265,38 @@
       "suggest": true,
       "owner": {
         "name": "Luc Ide"
-      }
+      },
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Tu préfères des parties de moins d’une demi-heure ?</p>",
+          "date": 1796057700000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, on pourra faire jouer tout le monde à tour de rôle.</p>",
+          "date": 1796064900000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Paul Hochon"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/noel-06-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Jeu+de+cartes+coop%C3%A9ratif"
+        }
+      ]
     },
     {
       "id": 1017,
@@ -236,7 +311,35 @@
       "canSuggest": false,
       "listId": "demo-noel",
       "allreadyGiven": true,
-      "given": true
+      "given": true,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je vérifie si on peut louer les patins sur place ?</p>",
+          "date": 1796057640000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, comme ça on ne transportera que les gants.</p>",
+          "date": 1796064840000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Paul Hochon"
+          }
+        }
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Sortie+%C3%A0+la+patinoire"
+        }
+      ]
     },
     {
       "id": 1018,
@@ -249,7 +352,331 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "listId": "demo-noel"
+      "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Des étoiles blanches vont sur le sapin ?</p>",
+          "date": 1796057580000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, elles ressortiront bien entre les branches.</p>",
+          "date": 1796064780000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Paul Hochon"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/noel-07-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Ornements+en+papier"
+        }
+      ]
+    },
+    {
+      "id": 1220,
+      "label": "Bouillotte à housse tricotée",
+      "emoji": "♨️",
+      "price": "26",
+      "description": "<p>Une bouillotte avec une housse beige pour réchauffer les pieds avant de dormir.</p>",
+      "date": 1796053920000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Tu préfères une housse qui se retire ?</p>",
+          "date": 1796057520000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, je pourrai la laver séparément.</p>",
+          "date": 1796064720000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Paul Hochon"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/noel-08-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Bouillotte+%C3%A0+housse+tricot%C3%A9e"
+        }
+      ]
+    },
+    {
+      "id": 1221,
+      "label": "Poêle à châtaignes",
+      "emoji": "🌰",
+      "price": "27",
+      "description": "<p>Une petite poêle percée pour faire griller les châtaignes au four.</p>",
+      "date": 1796053860000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je peux en choisir une avec un manche court ?</p>",
+          "date": 1796057460000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, la grille de notre four n’est pas très profonde.</p>",
+          "date": 1796064660000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Paul Hochon"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/noel-09-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Po%C3%AAle+%C3%A0+ch%C3%A2taignes"
+        }
+      ]
+    },
+    {
+      "id": 1222,
+      "label": "Éteignoir à bougie",
+      "emoji": "🕯️",
+      "price": "12",
+      "description": "<p>Un éteignoir en laiton pour éviter de souffler sur la cire du bougeoir.</p>",
+      "date": 1796053800000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Un manche droit, ça te convient ?</p>",
+          "date": 1796057400000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, tant qu’il tient dans le vide-poche.</p>",
+          "date": 1796064600000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Paul Hochon"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/noel-10-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Darty",
+          "url": "https://www.darty.com/nav/recherche?text=%C3%89teignoir+%C3%A0+bougie"
+        }
+      ]
+    },
+    {
+      "id": 1223,
+      "label": "Porte-livre de cuisine",
+      "emoji": "📖",
+      "price": "28",
+      "description": "<p>Un support pliant en bois pour lire une recette sans poser le livre à plat.</p>",
+      "date": 1796053740000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Il doit tenir un gros livre ?</p>",
+          "date": 1796057340000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Plutôt un livre de la taille d’un cahier, rien de très lourd.</p>",
+          "date": 1796064540000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Paul Hochon"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/noel-11-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Porte-livre+de+cuisine"
+        }
+      ]
+    },
+    {
+      "id": 1224,
+      "label": "Balade aux lanternes",
+      "emoji": "🏮",
+      "price": "15",
+      "description": "<p>Deux places pour une balade guidée à la nuit tombée, à choisir ensemble.</p>",
+      "date": 1796053680000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Même un soir de semaine ?</p>",
+          "date": 1796057280000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Le vendredi soir serait plus simple.</p>",
+          "date": 1796064480000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Paul Hochon"
+          }
+        }
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Balade+aux+lanternes"
+        }
+      ]
+    },
+    {
+      "id": 1225,
+      "label": "Soirée soupe et jeux",
+      "emoji": "🥣",
+      "price": null,
+      "description": "<p>Un dîner sans menu compliqué, à la maison, avec des jeux qui se jouent à six.</p>",
+      "date": 1796053620000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je peux venir avec une soupe de potimarron ?</p>",
+          "date": 1796057220000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, je ferai du pain grillé pour aller avec.</p>",
+          "date": 1796064420000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Paul Hochon"
+          }
+        }
+      ]
+    },
+    {
+      "id": 1226,
+      "label": "Bon pour une brioche",
+      "emoji": "🍞",
+      "price": "9",
+      "description": "<p>Une brioche nature à partager le 26 au petit-déjeuner.</p>",
+      "date": 1796053560000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je la prépare la veille ?</p>",
+          "date": 1796057160000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, elle sera très bien légèrement toastée.</p>",
+          "date": 1796064360000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Paul Hochon"
+          }
+        }
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Bon+pour+une+brioche"
+        }
+      ]
     }
   ]
 }

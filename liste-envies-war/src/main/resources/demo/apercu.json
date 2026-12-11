@@ -4,7 +4,7 @@
     "label": "Trousse de crayons",
     "emoji": "✏️",
     "price": "24",
-    "description": "<p>Une trousse à rouler et quelques crayons pour dessiner en voyage.</p>",
+    "description": "<p>Une trousse verte à rouler avec quelques crayons pour dessiner en voyage.</p>",
     "date": 1796000340000,
     "rating": 4,
     "canEdit": false,
@@ -26,7 +26,7 @@
         "from": {
           "name": "Luc Ide"
         },
-        "text": "<p>Je peux le récupérer vendredi.</p>",
+        "text": "<p>Je peux récupérer la trousse verte à l’atelier vendredi.</p>",
         "date": 1796054400000,
         "type": "PARTICIPANTS"
       },
@@ -42,15 +42,22 @@
       }
     ],
     "pictures": [
-      "/assets/demo/crayons.webp"
+      "/assets/demo/apercu-01-1.webp",
+      "/assets/demo/apercu-01-2.webp"
+    ],
+    "urls": [
+      {
+        "name": "Recherche Amazon.fr",
+        "url": "https://www.amazon.fr/s?k=Trousse+de+crayons"
+      }
     ]
   },
   {
     "id": 902,
-    "label": "Cadeau réservé",
+    "label": "Puzzle de montagne réservé",
     "emoji": "🧩",
     "price": "19",
-    "description": "<p>Une personne s’est proposée pour offrir ce cadeau.</p>",
+    "description": "<p>Un puzzle de montagne de mille pièces qu’une personne s’est proposée d’offrir.</p>",
     "date": 1796000280000,
     "rating": 4,
     "canEdit": false,
@@ -70,9 +77,38 @@
         "from": {
           "name": "Luc Ide"
         },
-        "text": "<p>Je peux passer te prendre avant de l’acheter.</p>",
+        "text": "<p>Je garde le puzzle de montagne chez moi pour ne pas gâcher la surprise.</p>",
         "date": 1796054400000,
         "type": "OFFERS"
+      },
+      {
+        "id": "question",
+        "text": "<p>Tu as une table assez grande pour le puzzle ?</p>",
+        "date": 1796003880000,
+        "type": "ALL",
+        "from": {
+          "name": "Emma Pelle"
+        }
+      },
+      {
+        "id": "reponse",
+        "text": "<p>Oui, je dégagerai la table près de la fenêtre.</p>",
+        "date": 1796011080000,
+        "type": "ALL",
+        "replyTo": "question",
+        "from": {
+          "name": "Paul Hochon"
+        }
+      }
+    ],
+    "pictures": [
+      "/assets/demo/apercu-02-1.webp",
+      "/assets/demo/apercu-02-2.webp"
+    ],
+    "urls": [
+      {
+        "name": "Recherche Google",
+        "url": "https://www.google.fr/search?q=Puzzle+de+montagne+r%C3%A9serv%C3%A9"
       }
     ]
   },
@@ -81,7 +117,7 @@
     "label": "Suggestion d’un proche",
     "emoji": "🪴",
     "price": "15",
-    "description": "<p>Un pot de basilic pour le rebord de la fenêtre, proposé par un proche.</p>",
+    "description": "<p>Un basilic en pot bleu à poser sur le rebord de la fenêtre, proposé par un proche.</p>",
     "date": 1796000220000,
     "rating": 4,
     "canEdit": false,
@@ -91,30 +127,84 @@
     "owner": {
       "name": "Luc Ide"
     },
+    "canComment": true,
+    "comments": [
+      {
+        "id": "question",
+        "text": "<p>Tu peux garder le basilic près de la fenêtre ?</p>",
+        "date": 1796003820000,
+        "type": "ALL",
+        "from": {
+          "name": "Emma Pelle"
+        }
+      },
+      {
+        "id": "reponse",
+        "text": "<p>Oui, près de la fenêtre qui donne sur la cour.</p>",
+        "date": 1796011020000,
+        "type": "ALL",
+        "replyTo": "question",
+        "from": {
+          "name": "Paul Hochon"
+        }
+      }
+    ],
     "pictures": [
-      "/assets/demo/basilic.webp"
+      "/assets/demo/apercu-03-1.webp",
+      "/assets/demo/apercu-03-2.webp"
+    ],
+    "urls": [
+      {
+        "name": "Recherche Bing",
+        "url": "https://www.bing.com/search?q=basilic+en+pot+bleu"
+      }
     ]
   },
   {
     "id": 904,
-    "label": "Cadeau déjà reçu",
+    "label": "Carnet de voyage déjà reçu",
     "emoji": "📕",
     "price": null,
-    "description": "<p>Cet exemple est marqué comme déjà offert.</p>",
+    "description": "<p>Un carnet rigide et fin, pour dessiner en train. Cet exemple est marqué comme déjà offert.</p>",
     "date": 1796000160000,
     "rating": 4,
     "canEdit": false,
     "canParticipate": false,
     "canSuggest": false,
     "allreadyGiven": true,
-    "given": true
+    "given": true,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "question",
+        "text": "<p>Tu as essayé les pages du carnet au crayon ?</p>",
+        "date": 1796003760000,
+        "type": "ALL",
+        "from": {
+          "name": "Luc Ide"
+        }
+      },
+      {
+        "id": "reponse",
+        "text": "<p>Oui, le papier est parfait pour faire quelques croquis.</p>",
+        "date": 1796010960000,
+        "type": "ALL",
+        "replyTo": "question",
+        "from": {
+          "name": "Paul Hochon"
+        }
+      }
+    ],
+    "pictures": [
+      "/assets/demo/apercu-04-1.webp"
+    ]
   },
   {
     "id": 905,
-    "label": "Cadeau à offrir à plusieurs",
+    "label": "Tente à offrir à plusieurs",
     "emoji": "🏕️",
     "price": "85",
-    "description": "<p>Deux personnes se sont associées pour ce cadeau.</p>",
+    "description": "<p>Une tente verte pour deux personnes. Deux proches participent au cadeau.</p>",
     "date": 1796000100000,
     "rating": 4,
     "canEdit": false,
@@ -128,18 +218,431 @@
       {
         "name": "Luc Ide"
       }
+    ],
+    "canComment": true,
+    "comments": [
+      {
+        "id": "question",
+        "text": "<p>Il faut que la tente rentre dans un sac de randonnée ?</p>",
+        "date": 1796003700000,
+        "type": "ALL",
+        "from": {
+          "name": "Emma Pelle"
+        }
+      },
+      {
+        "id": "reponse",
+        "text": "<p>Oui, je cherche une tente pour des sorties d’une nuit.</p>",
+        "date": 1796010900000,
+        "type": "ALL",
+        "replyTo": "question",
+        "from": {
+          "name": "Paul Hochon"
+        }
+      }
+    ],
+    "pictures": [
+      "/assets/demo/apercu-05-1.webp"
+    ],
+    "urls": [
+      {
+        "name": "Recherche Google",
+        "url": "https://www.google.fr/search?q=Tente+%C3%A0+offrir+%C3%A0+plusieurs"
+      }
     ]
   },
   {
     "id": 906,
-    "label": "Envie sans prix indiqué",
+    "label": "Aquarelles sans prix indiqué",
     "emoji": "🎨",
     "price": null,
-    "description": "<p>Un petit atelier créatif, sans budget fixé.</p>",
+    "description": "<p>Une petite boîte d’aquarelles et un pinceau, sans budget fixé.</p>",
     "date": 1796000040000,
     "rating": 4,
     "canEdit": false,
     "canParticipate": false,
-    "canSuggest": false
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "question",
+        "text": "<p>Tu as déjà un pinceau fin pour les détails ?</p>",
+        "date": 1796003640000,
+        "type": "ALL",
+        "from": {
+          "name": "Luc Ide"
+        }
+      },
+      {
+        "id": "reponse",
+        "text": "<p>Non, un seul pinceau moyen ferait déjà l’affaire.</p>",
+        "date": 1796010840000,
+        "type": "ALL",
+        "replyTo": "question",
+        "from": {
+          "name": "Paul Hochon"
+        }
+      }
+    ],
+    "pictures": [
+      "/assets/demo/apercu-06-1.webp"
+    ]
+  },
+  {
+    "id": 1420,
+    "label": "Étui à lunettes en feutre",
+    "emoji": "👓",
+    "price": "14",
+    "description": "<p>Un étui souple carré qui évite de rayer les lunettes dans le sac.</p>",
+    "date": 1795999980000,
+    "rating": 3,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "question",
+        "text": "<p>Une fermeture pression te convient ?</p>",
+        "date": 1796003580000,
+        "type": "ALL",
+        "from": {
+          "name": "Luc Ide"
+        }
+      },
+      {
+        "id": "reponse",
+        "text": "<p>Oui, tant qu’elle ne touche pas les verres.</p>",
+        "date": 1796010780000,
+        "type": "ALL",
+        "replyTo": "question",
+        "from": {
+          "name": "Paul Hochon"
+        }
+      }
+    ],
+    "pictures": [
+      "/assets/demo/apercu-07-1.webp"
+    ],
+    "urls": [
+      {
+        "name": "Recherche Amazon.fr",
+        "url": "https://www.amazon.fr/s?k=%C3%89tui+%C3%A0+lunettes+en+feutre"
+      }
+    ]
+  },
+  {
+    "id": 1421,
+    "label": "Tasses à expresso rayées",
+    "emoji": "☕",
+    "price": "22",
+    "description": "<p>Deux petites tasses en céramique rayée pour les cafés du matin.</p>",
+    "date": 1795999920000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "question",
+        "text": "<p>Je peux prendre des rayures bleues ?</p>",
+        "date": 1796003520000,
+        "type": "ALL",
+        "from": {
+          "name": "Emma Pelle"
+        }
+      },
+      {
+        "id": "reponse",
+        "text": "<p>Oui, en bleu clair sur fond crème.</p>",
+        "date": 1796010720000,
+        "type": "ALL",
+        "replyTo": "question",
+        "from": {
+          "name": "Paul Hochon"
+        }
+      }
+    ],
+    "pictures": [
+      "/assets/demo/apercu-08-1.webp"
+    ],
+    "urls": [
+      {
+        "name": "Recherche Google",
+        "url": "https://www.google.fr/search?q=Tasses+%C3%A0+expresso+ray%C3%A9es"
+      }
+    ]
+  },
+  {
+    "id": 1422,
+    "label": "Vide-poche en bois",
+    "emoji": "🔑",
+    "price": "18",
+    "description": "<p>Une coupelle ronde pour déposer les clés dans l’entrée.</p>",
+    "date": 1795999860000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "question",
+        "text": "<p>Un diamètre de 15 cm suffit ?</p>",
+        "date": 1796003460000,
+        "type": "ALL",
+        "from": {
+          "name": "Luc Ide"
+        }
+      },
+      {
+        "id": "reponse",
+        "text": "<p>Oui, on n’y mettra pas le courrier.</p>",
+        "date": 1796010660000,
+        "type": "ALL",
+        "replyTo": "question",
+        "from": {
+          "name": "Paul Hochon"
+        }
+      }
+    ],
+    "pictures": [
+      "/assets/demo/apercu-09-1.webp"
+    ],
+    "urls": [
+      {
+        "name": "Recherche Bing",
+        "url": "https://www.bing.com/search?q=Vide-poche+en+bois"
+      }
+    ]
+  },
+  {
+    "id": 1423,
+    "label": "Carte postale à l’aquarelle",
+    "emoji": "🎨",
+    "price": "7",
+    "description": "<p>Une petite carte peinte à la main, à garder près des livres.</p>",
+    "date": 1795999800000,
+    "rating": 5,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "question",
+        "text": "<p>Je peux peindre un paysage côtier ?</p>",
+        "date": 1796003400000,
+        "type": "ALL",
+        "from": {
+          "name": "Emma Pelle"
+        }
+      },
+      {
+        "id": "reponse",
+        "text": "<p>Oui, avec un ciel de fin de journée.</p>",
+        "date": 1796010600000,
+        "type": "ALL",
+        "replyTo": "question",
+        "from": {
+          "name": "Paul Hochon"
+        }
+      }
+    ],
+    "pictures": [
+      "/assets/demo/apercu-10-1.webp"
+    ],
+    "urls": [
+      {
+        "name": "Recherche Amazon.fr",
+        "url": "https://www.amazon.fr/s?k=Carte+postale+%C3%A0+l%E2%80%99aquarelle"
+      }
+    ]
+  },
+  {
+    "id": 1424,
+    "label": "Mini-lanterne de poche",
+    "emoji": "🔦",
+    "price": "24",
+    "description": "<p>Une petite lampe rechargeable à glisser dans le sac de balade.</p>",
+    "date": 1795999740000,
+    "rating": 3,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "question",
+        "text": "<p>Il y a un mode faible ?</p>",
+        "date": 1796003340000,
+        "type": "ALL",
+        "from": {
+          "name": "Luc Ide"
+        }
+      },
+      {
+        "id": "reponse",
+        "text": "<p>C’est celui que j’utiliserai le plus pour lire au bivouac.</p>",
+        "date": 1796010540000,
+        "type": "ALL",
+        "replyTo": "question",
+        "from": {
+          "name": "Paul Hochon"
+        }
+      }
+    ],
+    "pictures": [
+      "/assets/demo/apercu-11-1.webp"
+    ],
+    "urls": [
+      {
+        "name": "Recherche Darty",
+        "url": "https://www.darty.com/nav/recherche?text=Mini-lanterne+de+poche"
+      }
+    ]
+  },
+  {
+    "id": 1425,
+    "label": "Bain de forêt",
+    "emoji": "🌲",
+    "price": "16",
+    "description": "<p>Une courte balade guidée sous les arbres, sans difficulté sportive.</p>",
+    "date": 1795999680000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "question",
+        "text": "<p>Même s’il pleut un peu ?</p>",
+        "date": 1796003280000,
+        "type": "ALL",
+        "from": {
+          "name": "Emma Pelle"
+        }
+      },
+      {
+        "id": "reponse",
+        "text": "<p>Oui, si le sentier n’est pas trop glissant.</p>",
+        "date": 1796010480000,
+        "type": "ALL",
+        "replyTo": "question",
+        "from": {
+          "name": "Paul Hochon"
+        }
+      }
+    ]
+  },
+  {
+    "id": 1426,
+    "label": "Échange de livres",
+    "emoji": "📚",
+    "price": null,
+    "description": "<p>Un café pour s’échanger deux livres qu’on a aimés récemment.</p>",
+    "date": 1795999620000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "question",
+        "text": "<p>Je peux prendre un roman graphique ?</p>",
+        "date": 1796003220000,
+        "type": "ALL",
+        "from": {
+          "name": "Luc Ide"
+        }
+      },
+      {
+        "id": "reponse",
+        "text": "<p>Oui, je te prêterai mon recueil de nouvelles.</p>",
+        "date": 1796010420000,
+        "type": "ALL",
+        "replyTo": "question",
+        "from": {
+          "name": "Paul Hochon"
+        }
+      }
+    ]
+  },
+  {
+    "id": 1427,
+    "label": "Cours d’initiation au dessin",
+    "emoji": "✏️",
+    "price": "31",
+    "description": "<p>Un cours d’une heure sur les ombres au crayon.</p>",
+    "date": 1795999560000,
+    "rating": 5,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "question",
+        "text": "<p>Je ramène un carnet A5 ?</p>",
+        "date": 1796003160000,
+        "type": "ALL",
+        "from": {
+          "name": "Emma Pelle"
+        }
+      },
+      {
+        "id": "reponse",
+        "text": "<p>Oui, c’est suffisant pour les exercices.</p>",
+        "date": 1796010360000,
+        "type": "ALL",
+        "replyTo": "question",
+        "from": {
+          "name": "Paul Hochon"
+        }
+      }
+    ]
+  },
+  {
+    "id": 1428,
+    "label": "Invitation à un goûter",
+    "emoji": "🍰",
+    "price": null,
+    "description": "<p>Un goûter à partager en terrasse au retour de la balade.</p>",
+    "date": 1795999500000,
+    "rating": 3,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "question",
+        "text": "<p>On apporte un gâteau à l’orange ?</p>",
+        "date": 1796003100000,
+        "type": "ALL",
+        "from": {
+          "name": "Luc Ide"
+        }
+      },
+      {
+        "id": "reponse",
+        "text": "<p>Oui, je prépare une tisane.</p>",
+        "date": 1796010300000,
+        "type": "ALL",
+        "replyTo": "question",
+        "from": {
+          "name": "Paul Hochon"
+        }
+      }
+    ],
+    "urls": [
+      {
+        "name": "Page exemple",
+        "url": "https://example.com/"
+      }
+    ]
   }
 ]

@@ -15,7 +15,7 @@
       }
     ],
     "counts": {
-      "ACTIVE": 8,
+      "ACTIVE": 15,
       "ARCHIVED": 0
     },
     "demo": true
@@ -24,6 +24,7 @@
     {
       "id": 81,
       "label": "Boîte à souvenirs",
+      "emoji": "🎁",
       "price": "24",
       "description": "<p>Pour les cartes, photos et petits trésors de famille.</p>",
       "date": 1796054400000,
@@ -35,43 +36,40 @@
       "comments": [
         {
           "id": "question",
+          "text": "<p>Une boîte avec un couvercle sans serrure ?</p>",
+          "date": 1796058000000,
+          "type": "PUBLIC",
           "from": {
             "name": "Emma Pelle"
-          },
-          "text": "<p>La boîte doit pouvoir contenir des cartes A5 ?</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
+          }
         },
         {
           "id": "reponse",
+          "text": "<p>Oui, Iris pourra l’ouvrir seule quand elle sera plus grande.</p>",
+          "date": 1796065200000,
+          "type": "PUBLIC",
           "replyTo": "question",
           "from": {
             "name": "Iris Table"
-          },
-          "text": "<p>Oui, et un peu plus si possible.</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
+          }
         }
       ],
       "listId": "demo-ceremonie",
       "pictures": [
-        "/assets/demo/ceremonie-01.webp",
-        "/assets/demo/ceremonie-02.webp"
+        "/assets/demo/ceremonie-01-1.webp",
+        "/assets/demo/ceremonie-01-2.webp"
       ],
       "urls": [
         {
-          "name": "Recherche Google",
-          "url": "https://www.google.com/search?q=Bo%C3%AEte+%C3%A0+souvenirs"
-        },
-        {
-          "name": "Recherche Bing",
-          "url": "https://www.bing.com/search?q=Bo%C3%AEte+%C3%A0+souvenirs"
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Bo%C3%AEte+%C3%A0+souvenirs"
         }
       ]
     },
     {
       "id": 82,
       "label": "Arbre à planter",
+      "emoji": "🍃",
       "price": "32",
       "description": "<p>Un petit fruitier qui grandira avec Iris.</p>",
       "date": 1796054340000,
@@ -84,19 +82,43 @@
         "name": "Luc Ide"
       },
       "listId": "demo-ceremonie",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Un poirier, ça marcherait près de la haie ?</p>",
+          "date": 1796057940000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, cet endroit a du soleil une bonne partie de la journée.</p>",
+          "date": 1796065140000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Iris Table"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/ceremonie-03.webp"
+        "/assets/demo/ceremonie-02-1.webp",
+        "/assets/demo/ceremonie-02-2.webp"
       ],
       "urls": [
         {
-          "name": "Recherche Bing",
-          "url": "https://www.bing.com/search?q=jeune+arbre+ornemental+%C3%A0+planter+jardin"
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Arbre+%C3%A0+planter"
         }
       ]
     },
     {
       "id": 83,
       "label": "Cadre pour deux photos",
+      "emoji": "🖼️",
       "price": "20",
       "description": "<p>Deux fenêtres, pour un portrait et une photo de famille.</p>",
       "date": 1796054280000,
@@ -107,49 +129,43 @@
       "allreadyGiven": true,
       "given": true,
       "listId": "demo-ceremonie",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Tu veux le cadre en bois clair ?</p>",
+          "date": 1796057880000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, il ira sur le meuble où on met déjà les albums.</p>",
+          "date": 1796065080000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Iris Table"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/ceremonie-04.webp"
+        "/assets/demo/ceremonie-03-1.webp",
+        "/assets/demo/ceremonie-03-2.webp"
       ],
       "urls": [
         {
-          "name": "Recherche Google",
-          "url": "https://www.google.com/search?q=Cadre+pour+deux+photos"
-        }
-      ],
-      "comments": [
-        {
-          "id": "demo-2-question",
-          "from": {
-            "name": "Emma Pelle"
-          },
-          "text": "<p>Quel format pour les deux photos ?</p>",
-          "date": 1796055180000,
-          "type": "PUBLIC"
-        },
-        {
-          "id": "demo-2-reponse",
-          "replyTo": "demo-2-question",
-          "from": {
-            "name": "Iris Table"
-          },
-          "text": "<p>Du 10 × 15 cm, on fera les tirages après la fête.</p>",
-          "date": 1796055780000,
-          "type": "PUBLIC"
-        },
-        {
-          "id": "suite",
-          "from": {
-            "name": "Luc Ide"
-          },
-          "text": "<p>Une finition mate pour la boîte irait bien avec le buffet.</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Cadre+pour+deux+photos"
         }
       ]
     },
     {
       "id": 1084,
       "label": "Guirlande de fanions",
+      "emoji": "🎊",
       "price": "15",
       "description": "<p>Une guirlande en tissu qu’on ressortira pour les anniversaires.</p>",
       "date": 1796054220000,
@@ -158,13 +174,35 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-ceremonie",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Des fanions lavables en machine ?</p>",
+          "date": 1796057820000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, je veux les garder après la fête.</p>",
+          "date": 1796065020000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Iris Table"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/ceremonie-05.webp"
+        "/assets/demo/ceremonie-04-1.webp"
       ],
       "urls": [
         {
-          "name": "Recherche Bing",
-          "url": "https://www.bing.com/search?q=Guirlande+de+fanions"
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Guirlande+de+fanions"
         }
       ]
     },
@@ -179,7 +217,38 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "listId": "demo-ceremonie"
+      "listId": "demo-ceremonie",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>On dédicace la première page ou la dernière ?</p>",
+          "date": 1796057760000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>La première, comme ça Iris verra le mot avant l’histoire.</p>",
+          "date": 1796064960000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Iris Table"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/ceremonie-05-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Livre+illustr%C3%A9+%C3%A0+d%C3%A9dicacer"
+        }
+      ]
     },
     {
       "id": 1086,
@@ -196,11 +265,43 @@
       "suggest": true,
       "owner": {
         "name": "Luc Ide"
-      }
+      },
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je fais les tirages en 10 par 15 ?</p>",
+          "date": 1796057700000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, ils entreront aussi dans la boîte à souvenirs.</p>",
+          "date": 1796064900000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Iris Table"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/ceremonie-06-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Tirages+sur+papier+mat"
+        }
+      ]
     },
     {
       "id": 1087,
       "label": "Vase en grès",
+      "emoji": "💐",
       "price": "27",
       "description": "<p>Pour garder une poignée de fleurs du jardin.</p>",
       "date": 1796054040000,
@@ -211,34 +312,35 @@
       "listId": "demo-ceremonie",
       "allreadyGiven": true,
       "given": true,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Tu cherches un vase assez bas ?</p>",
+          "date": 1796057640000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, les fleurs du jardin ont souvent la tige courte.</p>",
+          "date": 1796064840000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Iris Table"
+          }
+        }
+      ],
       "pictures": [
-        "/assets/demo/ceremonie-06.webp"
+        "/assets/demo/ceremonie-07-1.webp"
       ],
       "urls": [
         {
-          "name": "Recherche Google",
-          "url": "https://www.google.com/search?q=Vase+en+gr%C3%A8s"
-        }
-      ],
-      "comments": [
-        {
-          "id": "demo-6-question",
-          "from": {
-            "name": "Emma Pelle"
-          },
-          "text": "<p>Le vase est pour un gros bouquet ?</p>",
-          "date": 1796054940000,
-          "type": "PUBLIC"
-        },
-        {
-          "id": "demo-6-reponse",
-          "replyTo": "demo-6-question",
-          "from": {
-            "name": "Iris Table"
-          },
-          "text": "<p>Non, un petit modèle pour quelques tiges suffit.</p>",
-          "date": 1796055540000,
-          "type": "PUBLIC"
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Vase+en+gr%C3%A8s"
         }
       ]
     },
@@ -253,7 +355,316 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "listId": "demo-ceremonie"
+      "listId": "demo-ceremonie",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Une pochette en tissu sans bouton dur ?</p>",
+          "date": 1796057580000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, elle sera plus facile à glisser dans la boîte.</p>",
+          "date": 1796064780000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Iris Table"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/ceremonie-08-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Pochette+pour+les+petits+mots"
+        }
+      ]
+    },
+    {
+      "id": 1360,
+      "label": "Graines de fleurs sauvages",
+      "emoji": "🌼",
+      "price": "8",
+      "description": "<p>Un petit sachet à semer autour du nouveau poirier.</p>",
+      "date": 1796053920000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-ceremonie",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Tu veux surtout des fleurs pour les abeilles ?</p>",
+          "date": 1796057520000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, des variétés qui poussent sans beaucoup d’arrosage.</p>",
+          "date": 1796064720000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Iris Table"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/ceremonie-09-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Graines+de+fleurs+sauvages"
+        }
+      ]
+    },
+    {
+      "id": 1361,
+      "label": "Couverture de pique-nique",
+      "emoji": "🧺",
+      "price": "35",
+      "description": "<p>Une couverture en coton pour poser le goûter sous le poirier.</p>",
+      "date": 1796053860000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-ceremonie",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Une couverture d’environ deux mètres ?</p>",
+          "date": 1796057460000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, pour pouvoir s’y asseoir à quatre.</p>",
+          "date": 1796064660000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Iris Table"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/ceremonie-10-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Couverture+de+pique-nique"
+        }
+      ]
+    },
+    {
+      "id": 1362,
+      "label": "Lanterne de terrasse",
+      "emoji": "🏮",
+      "price": "14",
+      "description": "<p>Une lanterne en papier avec une lumière chaude pour la pergola.</p>",
+      "date": 1796053800000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-ceremonie",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je prends un modèle qui fonctionne sur piles ?</p>",
+          "date": 1796057400000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, la prise est de l’autre côté de la terrasse.</p>",
+          "date": 1796064600000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Iris Table"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/ceremonie-11-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Lanterne+de+terrasse"
+        }
+      ]
+    },
+    {
+      "id": 1363,
+      "label": "Lecture en famille",
+      "emoji": "📚",
+      "price": null,
+      "description": "<p>Un après-midi où chacun peut lire une histoire à Iris.</p>",
+      "date": 1796053740000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-ceremonie",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>On doit apporter un livre ?</p>",
+          "date": 1796057340000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Seulement si vous en avez un que vous aimiez petits.</p>",
+          "date": 1796064540000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Iris Table"
+          }
+        }
+      ]
+    },
+    {
+      "id": 1364,
+      "label": "Pique-nique de retrouvailles",
+      "emoji": "🥪",
+      "price": null,
+      "description": "<p>Un deuxième goûter dans le jardin à la première journée de beau temps.</p>",
+      "date": 1796053680000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-ceremonie",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je prépare de la limonade ?</p>",
+          "date": 1796057280000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, j’apporterai une carafe et les verres.</p>",
+          "date": 1796064480000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Iris Table"
+          }
+        }
+      ]
+    },
+    {
+      "id": 1365,
+      "label": "Atelier d’empreintes de feuilles",
+      "emoji": "🍃",
+      "price": "12",
+      "description": "<p>Des feutres lavables et du papier pour relever les formes des feuilles du jardin.</p>",
+      "date": 1796053620000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-ceremonie",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>On pourra essayer avec la feuille du poirier ?</p>",
+          "date": 1796057220000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Emma Pelle"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, on en prendra une tombée au sol.</p>",
+          "date": 1796064420000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Iris Table"
+          }
+        }
+      ]
+    },
+    {
+      "id": 1366,
+      "label": "Carte à ouvrir dans dix ans",
+      "emoji": "✉️",
+      "price": null,
+      "description": "<p>Une carte où chacun pourra noter un souvenir de cette journée.</p>",
+      "date": 1796053560000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-ceremonie",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "question",
+          "text": "<p>Je peux ajouter un dessin de la table du goûter ?</p>",
+          "date": 1796057160000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Luc Ide"
+          }
+        },
+        {
+          "id": "reponse",
+          "text": "<p>Oui, ce sera drôle de comparer avec les photos plus tard.</p>",
+          "date": 1796064360000,
+          "type": "PUBLIC",
+          "replyTo": "question",
+          "from": {
+            "name": "Iris Table"
+          }
+        }
+      ],
+      "urls": [
+        {
+          "name": "Page exemple",
+          "url": "https://example.com/"
+        }
+      ]
     }
   ]
 }
