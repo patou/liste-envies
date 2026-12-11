@@ -29,8 +29,7 @@ export interface PreferencesNotifications {
 
 /**
  * Préférences de notification : récapitulatif par e-mail (fréquence et types). Chaque changement est
- * enregistré tout de suite, sans bouton « Enregistrer ». Le bouton « Envoyer l'e-mail maintenant » envoie
- * le récapitulatif actuel au seul utilisateur connecté, pour tester l'envoi et voir le rendu.
+ * enregistré tout de suite, sans bouton « Enregistrer ». Le bouton « Envoyer le récap maintenant » envoie les non lues éligibles au seul utilisateur connecté.
  */
 @Component({
   selector: "app-notification-preferences",

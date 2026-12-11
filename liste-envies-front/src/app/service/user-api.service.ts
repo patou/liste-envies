@@ -18,16 +18,8 @@ export class UserAPIService {
     );
   }
 
-  /** Marque les notifications comme lues jusqu'à `upTo` (ms) ; sans `upTo`, toutes ; avec `listId`, celles de cette liste. */
-  notificationsSeen(email: string, upTo?: number, listId?: string): Observable<void> {
-    const params: string[] = [];
-    if (upTo) params.push(`upTo=${upTo}`);
-    if (listId) params.push(`listId=${encodeURIComponent(listId)}`);
-    const query = params.length ? `?${params.join("&")}` : "";
-    return this.http.post<void>(
-      `${this.basePath}/${email}/notifications/seen${query}`,
-      null
-    );
+  notificationsReadIds(email: string, ids: string[]): Observable<string[]> {
+    return this.http.post<string[]>(`${this.basePath}/${encodeURIComponent(email)}/notifications/read-ids`, ids);
   }
 
   notificationPreferences(email: string): Observable<any> {

@@ -19,6 +19,8 @@ public class Notification {
     @Id
     Long id;
 
+    public Long getId() { return id; }
+
     @Index
     List<String> user;
 
@@ -59,6 +61,7 @@ public class Notification {
 
     public NotificationDto toDto() {
         NotificationDto dto = new NotificationDto();
+        dto.setId(id == null ? null : id.toString());
         dto.setDate(this.getDate());
         dto.setListName(this.getListName());
         dto.setListId(this.getListId());

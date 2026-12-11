@@ -39,6 +39,14 @@ public class AppUser {
 	/** Curseurs de lecture par liste : consulter une liste ne marque lues que les notifications de cette liste. */
 	@Serialize
 	private Map<String, Date> lastNotificationsSeenByList;
+	/** Lectures unitaires, bornées à la durée de l'historique. */
+	@Serialize
+	private Map<String, Date> notificationsLues;
+
+	public Map<String, Date> getNotificationsLues() {
+		if (notificationsLues == null) notificationsLues = new HashMap<>();
+		return notificationsLues;
+	}
 	private String loginProvider;
 	/** Fréquence du récapitulatif par e-mail ; null = valeur par défaut (quotidien). */
 	private fr.desaintsteban.liste.envies.enums.DigestFrequency digestFrequency;

@@ -3,7 +3,7 @@ import { provideHttpClient } from "@angular/common/http";
 import { HttpTestingController, provideHttpClientTesting } from "@angular/common/http/testing";
 import { akitaConfig } from "@datorama/akita";
 import { firstValueFrom } from "rxjs";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { WishItemState } from "../models/WishItem";
 import { NotificationsQuery } from "./app/notifications.query";
 import { NotificationsService } from "./app/notifications.service";
@@ -158,21 +158,21 @@ describe("NotificationsService", () => {
   });
 
   const n = (date: number, listId = "l") =>
-    ({ date, listId, message: "x" }) as any;
+    ({ id: String(date), date, listId, message: "x" }) as any;
 
   it("ajoute des notifications, les plus récentes en premier", async () => {
     service.add([n(1), n(2)]);
-    service.add([n(3)]);
+    service.add([n(1), n(2), n(3)]);
     const all = await firstValueFrom(query.selectAll());
     expect(all.map(x => x.date)).toEqual([3, 2, 1]);
   });
 
   it("met à jour et supprime une notification", () => {
     service.add([n(1), n(2)]);
-    service.update(1, { message: "modifié" } as any);
-    expect(query.getEntity(1 as any)?.message).toBe("modifié");
-    service.remove(1);
-    expect(query.getEntity(1 as any)).toBeUndefined();
+    service.update("1", { message: "modifié" } as any);
+    expect(query.getEntity("1")?.message).toBe("modifié");
+    service.remove("1");
+    expect(query.getEntity("1")).toBeUndefined();
     expect(query.getCount()).toBe(1);
   });
 
@@ -200,15 +200,19 @@ describe("NotificationsService", () => {
     expect(await firstValueFrom(query.selectUnreadCount())).toBe(0);
   });
 
-  it("markAllSeen : pastille à 0 tout de suite, et le serveur reçoit la date de la plus récente non lue", async () => {
+  it("markAllSeen : seuls les identifiants du clic changent après confirmation", async () => {
     TestBed.inject(UserStore).update({ user: { email: "camille@exemple.fr" } as any });
     const http = TestBed.inject(HttpTestingController);
     service.add([{ ...n(100), unread: false }, { ...n(200), unread: true }, { ...n(300), unread: true }]);
     service.markAllSeen();
-    expect(await firstValueFrom(query.selectUnreadCount())).toBe(0);
-    const req = http.expectOne(r => r.urlWithParams === "/api/utilisateur/camille@exemple.fr/notifications/seen?upTo=300");
+    expect(await firstValueFrom(query.selectUnreadCount())).toBe(2);
+    const req = http.expectOne(r => r.urlWithParams === "/api/utilisateur/camille%40exemple.fr/notifications/read-ids");
     expect(req.request.method).toBe("POST");
-    req.flush(null);
+    expect(req.request.body).toEqual(["300", "200"]);
+    service.add([{ ...n(400), unread: true }, { ...n(300), unread: true }, { ...n(200), unread: true }]);
+    req.flush(["300", "200"]);
+    service.add([{ ...n(400), unread: true }, { ...n(300), unread: true }, { ...n(200), unread: true }]);
+    expect(await firstValueFrom(query.selectUnreadCount())).toBe(1);
     http.verify();
   });
 
@@ -219,7 +223,7 @@ describe("NotificationsService", () => {
     http.expectNone(() => true);
   });
 
-  it("markListSeen : seules les notifications de la liste consultée sont lues, le serveur reçoit upTo et listId", async () => {
+  it("markListSeen : seules les notifications de la liste consultée sont lues, le serveur reçoit seulement les identifiants concernés", async () => {
     TestBed.inject(UserStore).update({ user: { email: "camille@exemple.fr" } as any });
     const http = TestBed.inject(HttpTestingController);
     service.add([
@@ -228,14 +232,11 @@ describe("NotificationsService", () => {
       { ...n(300, "noel"), unread: true }
     ]);
     service.markListSeen("noel");
-    // reste seulement la notification de l'autre liste
+    const req = http.expectOne(r => r.urlWithParams.endsWith("/notifications/read-ids"));
+    expect(req.request.body).toEqual(["300", "100"]);
+    req.flush(["300", "100"]);
     expect(await firstValueFrom(query.selectUnreadCount())).toBe(1);
-    expect(query.getAll().find(x => x.date === 200)?.unread).toBe(true);
-    const req = http.expectOne(
-      r => r.urlWithParams === "/api/utilisateur/camille@exemple.fr/notifications/seen?upTo=300&listId=noel"
-    );
-    expect(req.request.method).toBe("POST");
-    req.flush(null);
+    expect(query.getEntity("200")?.unread).toBe(true);
     http.verify();
   });
 
@@ -244,6 +245,56 @@ describe("NotificationsService", () => {
     service.add([{ ...n(1, "noel"), unread: false }]);
     service.markListSeen("noel");
     http.expectNone(() => true);
+  });
+
+  it("ne relit à la reconnexion que les alertes affichées, même si deux alertes ont la même date", async () => {
+    const email = "alice@example.test";
+    localStorage.clear();
+    TestBed.inject(UserStore).update({ user: { email } as any });
+    const http = TestBed.inject(HttpTestingController);
+    service.add([{ ...n(200), id: "21", unread: true }, { ...n(200), id: "22", unread: true }]);
+    service.enregistrerAffichage(["21"]);
+    service.reprendreSession();
+    http.expectNone(() => true);
+    service.terminerSession();
+    service.reset();
+    service.reprendreSession();
+    const req = http.expectOne(r => r.url.endsWith("/notifications/read-ids"));
+    expect(req.request.body).toEqual(["21"]);
+    req.flush(["21"]);
+    service.add([{ ...n(200), id: "21", unread: true }, { ...n(200), id: "22", unread: true }, { ...n(300), id: "23", unread: true }]);
+    expect(query.getEntity("21")?.unread).toBe(false);
+    expect(await firstValueFrom(query.selectUnreadCount())).toBe(2);
+    service.reprendreSession();
+    http.verify();
+    localStorage.clear();
+  });
+
+  it("attend deux heures depuis le dernier onglet visible, sans compter une actualisation comme une nouvelle session", () => {
+    const heure = 60 * 60 * 1000;
+    let maintenant = Date.now();
+    const horloge = vi.spyOn(Date, "now").mockImplementation(() => maintenant);
+    const email = "noa@example.test";
+    const cle = `notifications-session-v1:${email}`;
+    localStorage.removeItem(cle);
+    try {
+      TestBed.inject(UserStore).update({ user: { email } as any });
+      const http = TestBed.inject(HttpTestingController);
+      service.add([{ ...n(200), unread: true }, { ...n(300), unread: true }]);
+      service.enregistrerAffichage(["200"]);
+      maintenant += 2 * heure - 1;
+      service.reprendreSession();
+      http.expectNone(() => true);
+      service.reset();
+      service.reprendreSession();
+      http.expectNone(() => true);
+      maintenant += 2 * heure;
+      service.reprendreSession();
+      const req = http.expectOne(r => r.url.endsWith("/notifications/read-ids"));
+      expect(req.request.body).toEqual(["200"]);
+      req.flush(["200"]);
+      http.verify();
+    } finally { horloge.mockRestore(); localStorage.removeItem(cle); }
   });
 
   it("reset vide la liste (resettable activé comme dans app.module.ts)", () => {
