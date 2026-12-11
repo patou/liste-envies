@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -32,14 +33,15 @@ class DemoCatalogTest {
             assertSame(liste, new WishListRestService().getOneWishListForUser(liste.getName()));
             var envies = new WishRestService().getWish(liste.getName());
             assertEquals(envies.size(), liste.getCounts().get(WishState.ACTIVE));
-            verifierContenu(envies, images);
+            assertTrue(envies.size() <= 15, liste.getName());
+            verifierContenu(envies, images, true);
             assertTrue(envies.stream().anyMatch(WishDto::getSuggest));
             assertTrue(envies.stream().anyMatch(WishDto::getAllreadyGiven));
-            assertTrue(envies.stream().allMatch(envie -> envie.getEmoji() != null && !envie.getCanEdit()));
+            assertTrue(envies.stream().allMatch(envie -> envie.getEmoji() != null && !envie.getCanEdit() && !envie.getCanComment()));
         }
     }
 
-    private void verifierContenu(List<WishDto> envies, HashSet<String> images) {
+    private void verifierContenu(List<WishDto> envies, HashSet<String> images, boolean catalogue) {
         assertTrue(envies.size() >= 15 && envies.size() <= 30);
         double total = envies.size();
         long illustrees = envies.stream().filter(envie -> envie.getPictures() != null && !envie.getPictures().isEmpty()).count();
@@ -48,16 +50,22 @@ class DemoCatalogTest {
         assertEquals(0.20, plusieurs / total, 0.05);
         assertTrue(total - illustrees >= 2 && total - illustrees <= 4);
         assertTrue(envies.stream().anyMatch(envie -> envie.getUrls() != null && !envie.getUrls().isEmpty()));
+        if (catalogue) {
+            assertEquals(Set.of(0, 1, 2, 3, 4, 5), envies.stream()
+                    .map(envie -> envie.getComments().size()).collect(Collectors.toSet()));
+        }
         for (WishDto envie : envies) {
             assertFalse(envie.getLabel().isBlank());
             assertFalse(envie.getDescription().isBlank());
-            assertTrue(envie.getComments().size() >= 2);
+            if (!catalogue) assertTrue(envie.getComments().size() >= 2);
             var ids = envie.getComments().stream().map(commentaire -> commentaire.getId()).collect(Collectors.toSet());
             assertEquals(envie.getComments().size(), ids.size());
             assertTrue(envie.getComments().stream().allMatch(commentaire ->
                     !commentaire.getText().isBlank() && commentaire.getFrom().getEmail() == null
                             && (commentaire.getReplyTo() == null || ids.contains(commentaire.getReplyTo()))));
-            assertTrue(envie.getComments().stream().map(commentaire -> commentaire.getFrom().getName()).distinct().count() >= 2);
+            if (envie.getComments().size() >= 2) {
+                assertTrue(envie.getComments().stream().map(commentaire -> commentaire.getFrom().getName()).distinct().count() >= 2);
+            }
             if (envie.getPictures() != null) for (String image : envie.getPictures()) {
                 assertTrue(image.startsWith("/assets/demo/") && image.endsWith(".webp"));
                 assertTrue(images.add(image), "Photo partagée par deux exemples : " + image);
@@ -78,7 +86,7 @@ class DemoCatalogTest {
     void lesEnviesDeLApercuNeFigurentPasDansLeCatalogue() {
         var ids = new HashSet<Long>();
         DemoCatalog.listes().forEach(liste -> DemoCatalog.exemple(liste.getName()).envies().forEach(envie -> ids.add(envie.getId())));
-        verifierContenu(DemoCatalog.apercu(), new HashSet<>());
+        verifierContenu(DemoCatalog.apercu(), new HashSet<>(), false);
         assertTrue(DemoCatalog.apercu().stream().noneMatch(envie -> ids.contains(envie.getId())));
         assertNull(DemoCatalog.exemple("apercu"));
     }

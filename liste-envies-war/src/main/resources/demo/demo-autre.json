@@ -32,7 +32,7 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -52,6 +52,36 @@
           "from": {
             "name": "Annie Versaire"
           }
+        },
+        {
+          "id": "discussion-101-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>On y joue facilement à deux ?</p>",
+          "date": 1796066100000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-101-2",
+          "replyTo": "discussion-101-1",
+          "from": {
+            "name": "Annie Versaire"
+          },
+          "text": "<p>Oui, et on pourra l’emporter dans le train.</p>",
+          "date": 1796067000000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-101-3",
+          "replyTo": "discussion-101-2",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je prends le jeu pour notre prochain trajet.</p>",
+          "date": 1796067900000,
+          "type": "PUBLIC"
         }
       ],
       "listId": "demo-autre",
@@ -82,7 +112,7 @@
         "name": "Luc Ide"
       },
       "listId": "demo-autre",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -129,7 +159,7 @@
       "allreadyGiven": true,
       "given": true,
       "listId": "demo-autre",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -149,6 +179,16 @@
           "from": {
             "name": "Annie Versaire"
           }
+        },
+        {
+          "id": "discussion-103-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je mesurerai la largeur de la poche avant de choisir.</p>",
+          "date": 1796065980000,
+          "type": "PUBLIC"
         }
       ],
       "pictures": [
@@ -174,28 +214,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-autre",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Je cherche une lampe avec un crochet ?</p>",
-          "date": 1796057820000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, pour l’accrocher au milieu de la tente.</p>",
-          "date": 1796065020000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Annie Versaire"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/autre-04-1.webp"
       ],
@@ -218,7 +238,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-autre",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -266,7 +286,7 @@
       "owner": {
         "name": "Luc Ide"
       },
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -286,6 +306,26 @@
           "from": {
             "name": "Annie Versaire"
           }
+        },
+        {
+          "id": "discussion-1106-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Un étui en tissu te conviendrait ?</p>",
+          "date": 1796065800000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-1106-2",
+          "replyTo": "discussion-1106-1",
+          "from": {
+            "name": "Annie Versaire"
+          },
+          "text": "<p>Oui, surtout s’il peut passer à la machine.</p>",
+          "date": 1796066700000,
+          "type": "PUBLIC"
         }
       ],
       "pictures": [
@@ -312,28 +352,8 @@
       "listId": "demo-autre",
       "allreadyGiven": true,
       "given": true,
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Un sac qui se ferme en s’enroulant ?</p>",
-          "date": 1796057640000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, il doit garder la boue à l’intérieur si je le couche.</p>",
-          "date": 1796064840000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Annie Versaire"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/autre-07-1.webp"
       ],
@@ -356,7 +376,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-autre",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -400,7 +420,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-autre",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -409,16 +429,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, je l’accrocherai à l’intérieur du sac.</p>",
-          "date": 1796064720000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Annie Versaire"
           }
         }
       ],
@@ -444,28 +454,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-autre",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Un modèle mousse assez fin ?</p>",
-          "date": 1796057460000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, il doit pouvoir se glisser contre ma gourde.</p>",
-          "date": 1796064660000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Annie Versaire"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/autre-10-1.webp"
       ],
@@ -488,7 +478,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-autre",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -532,7 +522,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-autre",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -541,16 +531,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, avec une lampe si on part avant le jour.</p>",
-          "date": 1796064540000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Annie Versaire"
           }
         }
       ]
@@ -567,28 +547,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-autre",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Tu veux une pâte préparée la veille ?</p>",
-          "date": 1796057280000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, ce sera plus rapide au réveil.</p>",
-          "date": 1796064480000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Annie Versaire"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "urls": [
         {
           "name": "Recherche Bing",
@@ -608,7 +568,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-autre",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -643,7 +603,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-autre",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -652,16 +612,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, le sol risque d’être encore humide.</p>",
-          "date": 1796064360000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Annie Versaire"
           }
         }
       ],

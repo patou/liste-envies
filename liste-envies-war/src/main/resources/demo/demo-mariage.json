@@ -32,7 +32,7 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -52,6 +52,36 @@
           "from": {
             "name": "Rose Després"
           }
+        },
+        {
+          "id": "discussion-31-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Vous les utiliserez aussi pour la soupe ?</p>",
+          "date": 1796066100000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-31-2",
+          "replyTo": "discussion-31-1",
+          "from": {
+            "name": "Rose Després"
+          },
+          "text": "<p>Oui, un modèle un peu profond serait idéal.</p>",
+          "date": 1796067000000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-31-3",
+          "replyTo": "discussion-31-2",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je chercherai des bols profonds qui s’empilent bien.</p>",
+          "date": 1796067900000,
+          "type": "PUBLIC"
         }
       ],
       "listId": "demo-mariage",
@@ -82,7 +112,7 @@
         "name": "Luc Ide"
       },
       "listId": "demo-mariage",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -129,7 +159,7 @@
       "allreadyGiven": true,
       "given": true,
       "listId": "demo-mariage",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -149,6 +179,16 @@
           "from": {
             "name": "Rose Després"
           }
+        },
+        {
+          "id": "discussion-33-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je mettrai les tirages en vrac dans une enveloppe à la fin.</p>",
+          "date": 1796065980000,
+          "type": "PUBLIC"
         }
       ],
       "pictures": [
@@ -174,7 +214,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-mariage",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -218,7 +258,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-mariage",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -227,16 +267,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, on aimerait apprendre la pâte maison.</p>",
-          "date": 1796064960000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Rose Després"
           }
         }
       ],
@@ -263,28 +293,8 @@
       "owner": {
         "name": "Luc Ide"
       },
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Vous préférez les quatre serviettes en bleu doux ?</p>",
-          "date": 1796057700000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, elles iront avec les assiettes écrues.</p>",
-          "date": 1796064900000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Rose Després"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/mariage-05-1.webp"
       ],
@@ -309,7 +319,7 @@
       "listId": "demo-mariage",
       "allreadyGiven": true,
       "given": true,
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -350,7 +360,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-mariage",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -359,16 +369,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, pour qu’on puisse se voir de l’autre côté de la table.</p>",
-          "date": 1796064780000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Rose Després"
           }
         }
       ],
@@ -394,28 +394,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-mariage",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Le lin froissé te plaît ?</p>",
-          "date": 1796057520000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, je ne compte pas le repasser à chaque dîner.</p>",
-          "date": 1796064720000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Rose Després"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/mariage-07-1.webp"
       ],
@@ -438,7 +418,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-mariage",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -482,7 +462,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-mariage",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -491,16 +471,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Pas forcément, on emporte déjà nos gourdes.</p>",
-          "date": 1796064600000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Rose Després"
           }
         }
       ],
@@ -526,28 +496,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-mariage",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Vous avez la place pour deux pots ?</p>",
-          "date": 1796057340000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, on dégagera les deux coins près des marches.</p>",
-          "date": 1796064540000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Rose Després"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/mariage-10-1.webp"
       ],
@@ -570,7 +520,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-mariage",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -614,7 +564,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-mariage",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -634,6 +584,26 @@
           "from": {
             "name": "Rose Després"
           }
+        },
+        {
+          "id": "discussion-1265-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>On commence avec un cours pour débutants ?</p>",
+          "date": 1796065320000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-1265-2",
+          "replyTo": "discussion-1265-1",
+          "from": {
+            "name": "Rose Després"
+          },
+          "text": "<p>Oui, et on pourra s’entraîner un peu avant la soirée.</p>",
+          "date": 1796066220000,
+          "type": "PUBLIC"
         }
       ]
     },
@@ -649,28 +619,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-mariage",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Vous voulez une date fixée ?</p>",
-          "date": 1796057160000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Non, on choisira quand la météo sera douce.</p>",
-          "date": 1796064360000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Rose Després"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "urls": [
         {
           "name": "Recherche Google",

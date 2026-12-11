@@ -32,7 +32,7 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -52,6 +52,36 @@
           "from": {
             "name": "Alain Terrieur"
           }
+        },
+        {
+          "id": "discussion-21-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>A5 ou A4 pour les croquis en balade ?</p>",
+          "date": 1796066100000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-21-2",
+          "replyTo": "discussion-21-1",
+          "from": {
+            "name": "Alain Terrieur"
+          },
+          "text": "<p>A5, il rentrera dans la poche du sac.</p>",
+          "date": 1796067000000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-21-3",
+          "replyTo": "discussion-21-2",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je chercherai un A5 avec une couverture rigide.</p>",
+          "date": 1796067900000,
+          "type": "PUBLIC"
         }
       ],
       "listId": "demo-anniversaire",
@@ -82,7 +112,7 @@
         "name": "Luc Ide"
       },
       "listId": "demo-anniversaire",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -129,7 +159,7 @@
       "allreadyGiven": true,
       "given": true,
       "listId": "demo-anniversaire",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -149,6 +179,16 @@
           "from": {
             "name": "Alain Terrieur"
           }
+        },
+        {
+          "id": "discussion-23-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je vérifierai si on peut régler la mouture.</p>",
+          "date": 1796065980000,
+          "type": "PUBLIC"
         }
       ],
       "pictures": [
@@ -174,7 +214,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-anniversaire",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -183,16 +223,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, j’essaierai de l’imprimer sur des cartes.</p>",
-          "date": 1796065020000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Alain Terrieur"
           }
         }
       ],
@@ -218,28 +248,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-anniversaire",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Tu empruntes aussi des livres audio ?</p>",
-          "date": 1796057760000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Pour l’instant surtout des BD, mais je regarderai le catalogue audio.</p>",
-          "date": 1796064960000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Alain Terrieur"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "urls": [
         {
           "name": "Recherche Google",
@@ -263,7 +273,7 @@
       "owner": {
         "name": "Luc Ide"
       },
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -309,7 +319,7 @@
       "listId": "demo-anniversaire",
       "allreadyGiven": true,
       "given": true,
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -329,6 +339,26 @@
           "from": {
             "name": "Alain Terrieur"
           }
+        },
+        {
+          "id": "discussion-1027-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Il y a une séance le jeudi soir, c’est bon ?</p>",
+          "date": 1796065740000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-1027-2",
+          "replyTo": "discussion-1027-1",
+          "from": {
+            "name": "Alain Terrieur"
+          },
+          "text": "<p>Oui, le jeudi je peux venir après le travail.</p>",
+          "date": 1796066640000,
+          "type": "PUBLIC"
         }
       ],
       "urls": [
@@ -350,28 +380,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-anniversaire",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Tu veux une anse assez large pour trois doigts ?</p>",
-          "date": 1796057580000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, j’aime tenir la tasse sans toucher le grès chaud.</p>",
-          "date": 1796064780000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Alain Terrieur"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/anniversaire-06-1.webp"
       ],
@@ -394,7 +404,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-anniversaire",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -438,7 +448,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-anniversaire",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -447,16 +457,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, je dessine sur la table où l’on mange.</p>",
-          "date": 1796064660000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Alain Terrieur"
           }
         }
       ],
@@ -482,28 +482,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-anniversaire",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Un mélange de coton et de laine ?</p>",
-          "date": 1796057400000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, si elle est douce au cou.</p>",
-          "date": 1796064600000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Alain Terrieur"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/anniversaire-09-1.webp"
       ],
@@ -526,7 +506,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-anniversaire",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -570,7 +550,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-anniversaire",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -579,16 +559,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, sur la tablette du balcon l’après-midi.</p>",
-          "date": 1796064480000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Alain Terrieur"
           }
         }
       ],
@@ -614,28 +584,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-anniversaire",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Je peux inscrire une équipe de quatre ?</p>",
-          "date": 1796057220000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, je vais proposer à deux amis de venir.</p>",
-          "date": 1796064420000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Alain Terrieur"
-          }
-        }
-      ]
+      "canComment": false,
+      "comments": []
     },
     {
       "id": 1246,
@@ -649,7 +599,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-anniversaire",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",

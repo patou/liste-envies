@@ -32,7 +32,7 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -52,6 +52,36 @@
           "from": {
             "name": "Hugo Lino"
           }
+        },
+        {
+          "id": "discussion-61-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Une ampoule remplaçable, tu préfères ?</p>",
+          "date": 1796066100000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-61-2",
+          "replyTo": "discussion-61-1",
+          "from": {
+            "name": "Hugo Lino"
+          },
+          "text": "<p>Oui, en blanc chaud pour le coin lecture.</p>",
+          "date": 1796067000000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-61-3",
+          "replyTo": "discussion-61-2",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je vérifierai que l’interrupteur reste accessible depuis le fauteuil.</p>",
+          "date": 1796067900000,
+          "type": "PUBLIC"
         }
       ],
       "listId": "demo-cremaillere",
@@ -82,7 +112,7 @@
         "name": "Luc Ide"
       },
       "listId": "demo-cremaillere",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -129,7 +159,7 @@
       "allreadyGiven": true,
       "given": true,
       "listId": "demo-cremaillere",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -149,6 +179,16 @@
           "from": {
             "name": "Hugo Lino"
           }
+        },
+        {
+          "id": "discussion-63-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je regarderai les dimensions pour qu’elle rentre bien dans le tiroir.</p>",
+          "date": 1796065980000,
+          "type": "PUBLIC"
         }
       ],
       "pictures": [
@@ -174,7 +214,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-cremaillere",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -194,6 +234,26 @@
           "from": {
             "name": "Hugo Lino"
           }
+        },
+        {
+          "id": "discussion-1064-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je peux venir les poser samedi ?</p>",
+          "date": 1796065920000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-1064-2",
+          "replyTo": "discussion-1064-1",
+          "from": {
+            "name": "Hugo Lino"
+          },
+          "text": "<p>Oui, on choisira la hauteur ensemble dans l’entrée.</p>",
+          "date": 1796066820000,
+          "type": "PUBLIC"
         }
       ],
       "pictures": [
@@ -218,28 +278,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-cremaillere",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Tu veux un pot assez haut pour les grandes cuillères ?</p>",
-          "date": 1796057760000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, et lourd pour qu’il ne bascule pas quand j’en prends une.</p>",
-          "date": 1796064960000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Hugo Lino"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/cremaillere-05-1.webp"
       ],
@@ -266,7 +306,7 @@
       "owner": {
         "name": "Luc Ide"
       },
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -312,7 +352,7 @@
       "listId": "demo-cremaillere",
       "allreadyGiven": true,
       "given": true,
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -321,16 +361,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, juste pour le torchon dont je me sers en cuisinant.</p>",
-          "date": 1796064840000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Hugo Lino"
           }
         }
       ],
@@ -356,28 +386,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-cremaillere",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Je mets les légumes de saison dans le panier ?</p>",
-          "date": 1796057580000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, avec de quoi faire une soupe le lendemain.</p>",
-          "date": 1796064780000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Hugo Lino"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/cremaillere-08-1.webp"
       ],
@@ -400,7 +410,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-cremaillere",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -444,7 +454,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-cremaillere",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -453,16 +463,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, le carrelage peut être glissant en sortant du bain.</p>",
-          "date": 1796064660000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Hugo Lino"
           }
         }
       ],
@@ -488,28 +488,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-cremaillere",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Tu les veux assorties ?</p>",
-          "date": 1796057400000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, une pour la cuisine et l’autre pour la salle de bain.</p>",
-          "date": 1796064600000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Hugo Lino"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/cremaillere-11-1.webp"
       ],
@@ -532,7 +512,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-cremaillere",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -567,7 +547,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-cremaillere",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -576,16 +556,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, mais prends ton niveau si tu peux.</p>",
-          "date": 1796064480000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Hugo Lino"
           }
         }
       ]
@@ -602,28 +572,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-cremaillere",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>On vise plutôt des assiettes ?</p>",
-          "date": 1796057220000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Des petites assiettes, il manque juste ça.</p>",
-          "date": 1796064420000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Hugo Lino"
-          }
-        }
-      ]
+      "canComment": false,
+      "comments": []
     },
     {
       "id": 1326,
@@ -637,7 +587,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-cremaillere",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",

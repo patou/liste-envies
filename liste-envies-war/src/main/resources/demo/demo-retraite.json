@@ -32,7 +32,7 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -52,6 +52,36 @@
           "from": {
             "name": "Jean Bon"
           }
+        },
+        {
+          "id": "discussion-71-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Un modèle léger avec une sangle ?</p>",
+          "date": 1796066100000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-71-2",
+          "replyTo": "discussion-71-1",
+          "from": {
+            "name": "Jean Bon"
+          },
+          "text": "<p>Oui, il me le faudrait aussi utilisable avec mes lunettes.</p>",
+          "date": 1796067000000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-71-3",
+          "replyTo": "discussion-71-2",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je regarderai les modèles avec des œilletons réglables.</p>",
+          "date": 1796067900000,
+          "type": "PUBLIC"
         }
       ],
       "listId": "demo-retraite",
@@ -82,7 +112,7 @@
         "name": "Luc Ide"
       },
       "listId": "demo-retraite",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -129,7 +159,7 @@
       "allreadyGiven": true,
       "given": true,
       "listId": "demo-retraite",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -149,6 +179,16 @@
           "from": {
             "name": "Jean Bon"
           }
+        },
+        {
+          "id": "discussion-73-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je te laisserai les premières étiquettes de semis dans la pochette.</p>",
+          "date": 1796065980000,
+          "type": "PUBLIC"
         }
       ],
       "pictures": [
@@ -174,7 +214,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-retraite",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -183,16 +223,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, au bord de l’eau ce sera plus rapide pour chercher.</p>",
-          "date": 1796065020000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Jean Bon"
           }
         }
       ],
@@ -218,28 +248,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-retraite",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Je prends des ciseaux qui se démontent ?</p>",
-          "date": 1796057760000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, ce sera plus simple d’enlever la terre avant de les ranger.</p>",
-          "date": 1796064960000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Jean Bon"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/retraite-05-1.webp"
       ],
@@ -266,7 +276,7 @@
       "owner": {
         "name": "Luc Ide"
       },
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -312,7 +322,7 @@
       "listId": "demo-retraite",
       "allreadyGiven": true,
       "given": true,
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -321,16 +331,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Si possible, j’aimerais surtout apprendre à prendre un oiseau en photo.</p>",
-          "date": 1796064840000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Jean Bon"
           }
         }
       ],
@@ -353,28 +353,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-retraite",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Des gants souples avec des poignets longs ?</p>",
-          "date": 1796057580000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, pour pouvoir désherber près des ronces.</p>",
-          "date": 1796064780000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Jean Bon"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/retraite-07-1.webp"
       ],
@@ -397,7 +377,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-retraite",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -441,7 +421,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-retraite",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -461,6 +441,26 @@
           "from": {
             "name": "Jean Bon"
           }
+        },
+        {
+          "id": "discussion-1341-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Un modèle qui s’utilise aussi comme petit siège ?</p>",
+          "date": 1796065560000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-1341-2",
+          "replyTo": "discussion-1341-1",
+          "from": {
+            "name": "Jean Bon"
+          },
+          "text": "<p>Oui, je pourrai m’y asseoir pour rempoter.</p>",
+          "date": 1796066460000,
+          "type": "PUBLIC"
         }
       ],
       "pictures": [
@@ -485,28 +485,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-retraite",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>À mettre près de la fenêtre ?</p>",
-          "date": 1796057400000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Dans le pommier, on la voit depuis la cuisine.</p>",
-          "date": 1796064600000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Jean Bon"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/retraite-10-1.webp"
       ],
@@ -529,7 +509,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-retraite",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -573,7 +553,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-retraite",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -582,16 +562,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, garde-en une pour tes pommes.</p>",
-          "date": 1796064480000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Jean Bon"
           }
         }
       ]
@@ -608,28 +578,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-retraite",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>On attend la fin du printemps ?</p>",
-          "date": 1796057220000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, la première moitié de juin m’irait bien.</p>",
-          "date": 1796064420000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Jean Bon"
-          }
-        }
-      ]
+      "canComment": false,
+      "comments": []
     },
     {
       "id": 1346,
@@ -643,7 +593,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-retraite",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",

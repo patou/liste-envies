@@ -32,7 +32,7 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -52,6 +52,36 @@
           "from": {
             "name": "Iris Table"
           }
+        },
+        {
+          "id": "discussion-81-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Les cartes A5 tiennent dedans ?</p>",
+          "date": 1796066100000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-81-2",
+          "replyTo": "discussion-81-1",
+          "from": {
+            "name": "Iris Table"
+          },
+          "text": "<p>Oui, avec un peu de place pour les photos.</p>",
+          "date": 1796067000000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-81-3",
+          "replyTo": "discussion-81-2",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je garderai les enveloppes de la fête pour les ranger avec.</p>",
+          "date": 1796067900000,
+          "type": "PUBLIC"
         }
       ],
       "listId": "demo-ceremonie",
@@ -82,7 +112,7 @@
         "name": "Luc Ide"
       },
       "listId": "demo-ceremonie",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -129,7 +159,7 @@
       "allreadyGiven": true,
       "given": true,
       "listId": "demo-ceremonie",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -149,6 +179,16 @@
           "from": {
             "name": "Iris Table"
           }
+        },
+        {
+          "id": "discussion-83-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je mesurerai la place à côté des albums.</p>",
+          "date": 1796065980000,
+          "type": "PUBLIC"
         }
       ],
       "pictures": [
@@ -174,7 +214,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-ceremonie",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -218,7 +258,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-ceremonie",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -238,6 +278,26 @@
           "from": {
             "name": "Iris Table"
           }
+        },
+        {
+          "id": "discussion-1085-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>On réserve la première page aux petits mots ?</p>",
+          "date": 1796065860000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-1085-2",
+          "replyTo": "discussion-1085-1",
+          "from": {
+            "name": "Iris Table"
+          },
+          "text": "<p>Oui, et on pourra signer chacun après le repas.</p>",
+          "date": 1796066760000,
+          "type": "PUBLIC"
         }
       ],
       "pictures": [
@@ -266,28 +326,8 @@
       "owner": {
         "name": "Luc Ide"
       },
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Je fais les tirages en 10 par 15 ?</p>",
-          "date": 1796057700000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, ils entreront aussi dans la boîte à souvenirs.</p>",
-          "date": 1796064900000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Iris Table"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/ceremonie-06-1.webp"
       ],
@@ -312,7 +352,7 @@
       "listId": "demo-ceremonie",
       "allreadyGiven": true,
       "given": true,
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -356,7 +396,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-ceremonie",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -365,16 +405,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, elle sera plus facile à glisser dans la boîte.</p>",
-          "date": 1796064780000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Iris Table"
           }
         }
       ],
@@ -400,28 +430,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-ceremonie",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Tu veux surtout des fleurs pour les abeilles ?</p>",
-          "date": 1796057520000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, des variétés qui poussent sans beaucoup d’arrosage.</p>",
-          "date": 1796064720000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Iris Table"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/ceremonie-09-1.webp"
       ],
@@ -444,7 +454,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-ceremonie",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -488,7 +498,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-ceremonie",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -497,16 +507,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, la prise est de l’autre côté de la terrasse.</p>",
-          "date": 1796064600000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Iris Table"
           }
         }
       ],
@@ -532,28 +532,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-ceremonie",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>On doit apporter un livre ?</p>",
-          "date": 1796057340000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Seulement si vous en avez un que vous aimiez petits.</p>",
-          "date": 1796064540000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Iris Table"
-          }
-        }
-      ]
+      "canComment": false,
+      "comments": []
     },
     {
       "id": 1364,
@@ -567,7 +547,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-ceremonie",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -602,7 +582,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-ceremonie",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -611,16 +591,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, on en prendra une tombée au sol.</p>",
-          "date": 1796064420000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Iris Table"
           }
         }
       ]
@@ -637,28 +607,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-ceremonie",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Je peux ajouter un dessin de la table du goûter ?</p>",
-          "date": 1796057160000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, ce sera drôle de comparer avec les photos plus tard.</p>",
-          "date": 1796064360000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Iris Table"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "urls": [
         {
           "name": "Page exemple",

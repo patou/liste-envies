@@ -32,7 +32,7 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -52,6 +52,36 @@
           "from": {
             "name": "Clara Net"
           }
+        },
+        {
+          "id": "discussion-91-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Il faut pouvoir y poser un classeur A4 ?</p>",
+          "date": 1796066100000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-91-2",
+          "replyTo": "discussion-91-1",
+          "from": {
+            "name": "Clara Net"
+          },
+          "text": "<p>Oui, et régler la hauteur pour jouer assis.</p>",
+          "date": 1796067000000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-91-3",
+          "replyTo": "discussion-91-2",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je vérifierai le poids du pupitre avant de choisir.</p>",
+          "date": 1796067900000,
+          "type": "PUBLIC"
         }
       ],
       "listId": "demo-occasion",
@@ -82,7 +112,7 @@
         "name": "Luc Ide"
       },
       "listId": "demo-occasion",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -129,7 +159,7 @@
       "allreadyGiven": true,
       "given": true,
       "listId": "demo-occasion",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -149,6 +179,16 @@
           "from": {
             "name": "Clara Net"
           }
+        },
+        {
+          "id": "discussion-93-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je regarderai si la bandoulière est réglable.</p>",
+          "date": 1796065980000,
+          "type": "PUBLIC"
         }
       ],
       "pictures": [
@@ -174,7 +214,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-occasion",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -218,7 +258,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-occasion",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -227,16 +267,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Un jeudi irait, on évite les répétitions ce jour-là.</p>",
-          "date": 1796064960000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Clara Net"
           }
         }
       ],
@@ -263,28 +293,8 @@
       "owner": {
         "name": "Luc Ide"
       },
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Un couvercle à vis pour la tasse ?</p>",
-          "date": 1796057700000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, je la glisserai dans le sac entre deux morceaux.</p>",
-          "date": 1796064900000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Clara Net"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/occasion-05-1.webp"
       ],
@@ -309,7 +319,7 @@
       "listId": "demo-occasion",
       "allreadyGiven": true,
       "given": true,
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -353,7 +363,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-occasion",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -362,16 +372,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, l’ampli sera juste derrière mon pupitre.</p>",
-          "date": 1796064780000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Clara Net"
           }
         }
       ],
@@ -397,28 +397,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-occasion",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Tu le veux avec une cloche ?</p>",
-          "date": 1796057520000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Non, le clic seul suffit pour travailler le tempo.</p>",
-          "date": 1796064720000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Clara Net"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/occasion-08-1.webp"
       ],
@@ -441,7 +421,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-occasion",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -485,7 +465,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-occasion",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -505,6 +485,26 @@
           "from": {
             "name": "Clara Net"
           }
+        },
+        {
+          "id": "discussion-1382-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Tu veux pouvoir le glisser dans l’étui ?</p>",
+          "date": 1796065500000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-1382-2",
+          "replyTo": "discussion-1382-1",
+          "from": {
+            "name": "Clara Net"
+          },
+          "text": "<p>Oui, sans devoir démonter le support en plusieurs pièces.</p>",
+          "date": 1796066400000,
+          "type": "PUBLIC"
         }
       ],
       "pictures": [
@@ -529,28 +529,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-occasion",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Un bras souple, ça aide ?</p>",
-          "date": 1796057340000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, je pourrai l’orienter vers le bas.</p>",
-          "date": 1796064540000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Clara Net"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/occasion-11-1.webp"
       ],
@@ -573,7 +553,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-occasion",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -608,7 +588,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-occasion",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -617,16 +597,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, je sortirai par la petite porte des musiciens.</p>",
-          "date": 1796064420000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Clara Net"
           }
         }
       ]
@@ -643,28 +613,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-occasion",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>On écoute le morceau lent en premier ?</p>",
-          "date": 1796057160000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, c’est celui où je veux travailler les liaisons.</p>",
-          "date": 1796064360000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Clara Net"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "urls": [
         {
           "name": "Page exemple",

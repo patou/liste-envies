@@ -32,7 +32,7 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -52,6 +52,36 @@
           "from": {
             "name": "Lou Trec"
           }
+        },
+        {
+          "id": "discussion-41-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Une fermeture qui s’ouvre par le bas ?</p>",
+          "date": 1796066100000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-41-2",
+          "replyTo": "discussion-41-1",
+          "from": {
+            "name": "Lou Trec"
+          },
+          "text": "<p>Oui, ce sera pratique pour le change.</p>",
+          "date": 1796067000000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-41-3",
+          "replyTo": "discussion-41-2",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je regarderai aussi si la gigoteuse se lave en machine.</p>",
+          "date": 1796067900000,
+          "type": "PUBLIC"
         }
       ],
       "listId": "demo-naissance",
@@ -82,7 +112,7 @@
         "name": "Luc Ide"
       },
       "listId": "demo-naissance",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -129,7 +159,7 @@
       "allreadyGiven": true,
       "given": true,
       "listId": "demo-naissance",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -149,6 +179,16 @@
           "from": {
             "name": "Lou Trec"
           }
+        },
+        {
+          "id": "discussion-43-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je regarderai l’étiquette de lavage avant de le prendre.</p>",
+          "date": 1796065980000,
+          "type": "PUBLIC"
         }
       ],
       "pictures": [
@@ -174,7 +214,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-naissance",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -183,16 +223,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, de 70 cm environ, pour les plier de plusieurs façons.</p>",
-          "date": 1796065020000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Lou Trec"
           }
         }
       ],
@@ -218,28 +248,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-naissance",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Le mobile avec des nuages en feutrine, ça te plaît ?</p>",
-          "date": 1796057760000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, on le mettra au mur, loin du lit.</p>",
-          "date": 1796064960000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Lou Trec"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/naissance-05-1.webp"
       ],
@@ -266,7 +276,7 @@
       "owner": {
         "name": "Luc Ide"
       },
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -312,7 +322,7 @@
       "listId": "demo-naissance",
       "allreadyGiven": true,
       "given": true,
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -321,16 +331,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, et prends la couverture légère s’il y a du vent.</p>",
-          "date": 1796064840000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Lou Trec"
           }
         }
       ],
@@ -353,28 +353,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-naissance",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Un panier sans couvercle suffit ?</p>",
-          "date": 1796057580000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, on veut pouvoir y jeter les jouets d’une main.</p>",
-          "date": 1796064780000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Lou Trec"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/naissance-07-1.webp"
       ],
@@ -397,7 +377,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-naissance",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -441,7 +421,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-naissance",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -450,16 +430,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, pour un petit body et un legging roulés.</p>",
-          "date": 1796064660000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Lou Trec"
           }
         }
       ],
@@ -485,28 +455,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-naissance",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Je pars sur du coton éponge uni ?</p>",
-          "date": 1796057400000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, ce sera facile à laver avec le reste.</p>",
-          "date": 1796064600000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Lou Trec"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/naissance-10-1.webp"
       ],
@@ -529,7 +479,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-naissance",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -573,7 +523,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-naissance",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -593,6 +543,26 @@
           "from": {
             "name": "Lou Trec"
           }
+        },
+        {
+          "id": "discussion-1284-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>J’apporte deux sacs solides ?</p>",
+          "date": 1796065380000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-1284-2",
+          "replyTo": "discussion-1284-1",
+          "from": {
+            "name": "Lou Trec"
+          },
+          "text": "<p>Oui, et on se retrouve devant le stand des légumes.</p>",
+          "date": 1796066280000,
+          "type": "PUBLIC"
         }
       ]
     },
@@ -608,28 +578,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-naissance",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Je passe vers onze heures ?</p>",
-          "date": 1796057220000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Parfait, un message en arrivant et je descends.</p>",
-          "date": 1796064420000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Lou Trec"
-          }
-        }
-      ]
+      "canComment": false,
+      "comments": []
     },
     {
       "id": 1286,
@@ -643,7 +593,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-naissance",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",

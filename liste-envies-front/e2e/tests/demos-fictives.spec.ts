@@ -28,6 +28,10 @@ test("le visiteur peut consulter les démos sans modifier leurs envies", async (
   await carte.getByRole("button", { name: "Commentaires" }).click();
   await expect(carte.getByText("Je peux prendre le plaid en vert forêt ?", { exact: true })).toBeVisible();
   await expect(carte.getByText("Oui, ça ira très bien avec le canapé !", { exact: true })).toBeVisible();
+  await expect(carte.locator(".comment_item")).toHaveCount(5);
+  await expect(carte.getByText("Je regarderai les dimensions avant de choisir le plaid.", { exact: true })).toBeVisible();
+  const sansCommentaire = grille.locator("app-wish-card").filter({ hasText: "Boîte de biscuits maison" });
+  await expect(sansCommentaire.getByRole("button", { name: /Commentaires?/ })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Ajouter une nouvelle envie" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Répondre" })).toHaveCount(0);
 });

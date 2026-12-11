@@ -32,7 +32,7 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -52,6 +52,36 @@
           "from": {
             "name": "Sam Suffit"
           }
+        },
+        {
+          "id": "discussion-51-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Et un format qui rentre dans le porte-gourde ?</p>",
+          "date": 1796066100000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-51-2",
+          "replyTo": "discussion-51-1",
+          "from": {
+            "name": "Sam Suffit"
+          },
+          "text": "<p>Un demi-litre devrait suffire.</p>",
+          "date": 1796067000000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-51-3",
+          "replyTo": "discussion-51-2",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je vérifierai aussi qu’on peut laver le bouchon facilement.</p>",
+          "date": 1796067900000,
+          "type": "PUBLIC"
         }
       ],
       "listId": "demo-depart",
@@ -82,7 +112,7 @@
         "name": "Luc Ide"
       },
       "listId": "demo-depart",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -129,7 +159,7 @@
       "allreadyGiven": true,
       "given": true,
       "listId": "demo-depart",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -149,6 +179,16 @@
           "from": {
             "name": "Sam Suffit"
           }
+        },
+        {
+          "id": "discussion-53-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je mesurerai le chargeur avant de prendre la trousse.</p>",
+          "date": 1796065980000,
+          "type": "PUBLIC"
         }
       ],
       "pictures": [
@@ -174,28 +214,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>On fait le déjeuner dans notre cantine habituelle ?</p>",
-          "date": 1796057820000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, la première fois que je rentre un jour de semaine.</p>",
-          "date": 1796065020000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Sam Suffit"
-          }
-        }
-      ]
+      "canComment": false,
+      "comments": []
     },
     {
       "id": 1055,
@@ -209,7 +229,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -257,7 +277,7 @@
       "owner": {
         "name": "Luc Ide"
       },
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -266,16 +286,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, je ne veux pas ouvrir la valise dans le train.</p>",
-          "date": 1796064900000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Sam Suffit"
           }
         }
       ],
@@ -303,28 +313,8 @@
       "listId": "demo-depart",
       "allreadyGiven": true,
       "given": true,
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Je prends deux étiquettes discrètes ?</p>",
-          "date": 1796057640000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, pas besoin de voir mon adresse sur le devant.</p>",
-          "date": 1796064840000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Sam Suffit"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/depart-06-1.webp"
       ],
@@ -347,7 +337,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -391,7 +381,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -400,16 +390,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, pour qu’il ne se déplie pas dans ma valise.</p>",
-          "date": 1796064720000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Sam Suffit"
           }
         }
       ],
@@ -435,28 +415,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Elle doit rentrer dans la poche avant du sac ?</p>",
-          "date": 1796057460000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, à côté du thermos sans se plier.</p>",
-          "date": 1796064660000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Sam Suffit"
-          }
-        }
-      ],
+      "canComment": false,
+      "comments": [],
       "pictures": [
         "/assets/demo/depart-09-1.webp"
       ],
@@ -479,7 +439,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -523,7 +483,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -532,16 +492,6 @@
           "type": "PUBLIC",
           "from": {
             "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, tant qu’il se replie facilement sur le quai.</p>",
-          "date": 1796064540000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Sam Suffit"
           }
         }
       ],
@@ -567,28 +517,8 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
-      "canComment": true,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>On prévoit le dimanche soir ?</p>",
-          "date": 1796057280000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, j’aurai probablement monté le canapé d’ici là.</p>",
-          "date": 1796064480000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Sam Suffit"
-          }
-        }
-      ]
+      "canComment": false,
+      "comments": []
     },
     {
       "id": 1305,
@@ -602,7 +532,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -637,7 +567,7 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
-      "canComment": true,
+      "canComment": false,
       "comments": [
         {
           "id": "question",
@@ -657,6 +587,26 @@
           "from": {
             "name": "Sam Suffit"
           }
+        },
+        {
+          "id": "discussion-1306-1",
+          "replyTo": "reponse",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je peux apporter un diable pour le descendre ?</p>",
+          "date": 1796065260000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "discussion-1306-2",
+          "replyTo": "discussion-1306-1",
+          "from": {
+            "name": "Sam Suffit"
+          },
+          "text": "<p>Oui, il sera utile au bas de l’escalier.</p>",
+          "date": 1796066160000,
+          "type": "PUBLIC"
         }
       ],
       "urls": [
