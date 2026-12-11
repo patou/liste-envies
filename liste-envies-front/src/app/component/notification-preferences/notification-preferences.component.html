@@ -90,7 +90,7 @@
       bénéficiaires ne leur sont jamais signalés.
     </p>
 
-    <h3>Voir le rendu</h3>
+    <h3>Recevoir le récapitulatif</h3>
     <button
       mat-stroked-button
       type="button"
@@ -98,10 +98,10 @@
       [disabled]="envoiEnCours()"
       (click)="envoyerMaintenant()"
     >
-      Envoyer l'e-mail maintenant
+      Envoyer le récap maintenant
     </button>
     <p class="prefs-aide">
-      Reçoit à votre adresse un aperçu de vos 10 dernières notifications (lues ou non), ou des exemples fictifs si vous n'en avez aucune. Sans changer l'état lu/non lu ni la planification.
+      Envoie uniquement les notifications non lues éligibles, sans les marquer comme lues. Si la sélection est vide, aucun e-mail ne part.
     </p>
     @if (messageEnvoi(); as m) {
       <p class="prefs-aide" data-testid="envoyer-maintenant-message">{{ m }}</p>

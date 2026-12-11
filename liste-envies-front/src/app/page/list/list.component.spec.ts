@@ -25,7 +25,7 @@ describe("ListComponent (page d'une liste : logique)", () => {
   const snack = { open: vi.fn() };
   const router = { navigate: vi.fn() };
   const dialog = { open: vi.fn() };
-  const notifications = { markListSeen: vi.fn() };
+  const notifications = { markListSeen: vi.fn(), chargement: () => of(false) };
   const route = { snapshot: { url: ["noel", "toOffer"], params: { listId: "noel" } }, params: of({ listId: "noel" }) };
   let cmp: ListComponent;
   let store: WishStore;
@@ -72,6 +72,22 @@ describe("ListComponent (page d'une liste : logique)", () => {
     expect(colors.setColorFromUrl).toHaveBeenLastCalledWith("assets/img/noel.jpg");
     store.update({ wishList: { name: "noel", picture: "img/noel.jpg", title: "Noël" } as any });
     expect(colors.setColorFromUrl).toHaveBeenCalledTimes(2);
+  });
+
+  it("ne marque que la liste chargée et visible", () => {
+    const visibilite = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+    try {
+      cmp.ngOnInit();
+      store.setLoading(false);
+      expect(notifications.markListSeen).not.toHaveBeenCalled();
+      store.update({ wishList: { name: "autre" } });
+      expect(notifications.markListSeen).not.toHaveBeenCalled();
+      store.update({ wishList: { name: "noel" } });
+      expect(notifications.markListSeen).not.toHaveBeenCalled();
+      visibilite.mockReturnValue("visible");
+      cmp.lireListeVisible();
+      expect(notifications.markListSeen).toHaveBeenCalledExactlyOnceWith("noel");
+    } finally { visibilite.mockRestore(); }
   });
 
   it("une connexion en cours de page recharge la liste (nom et identifiant de la route)", () => {

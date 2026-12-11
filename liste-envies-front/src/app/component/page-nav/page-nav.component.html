@@ -308,6 +308,8 @@
     position="end"
     fixedTopGap="70"
     [(opened)]="openedRightSideNav"
+    (opened)="panneauNotificationsVisible.set(true)"
+    (closedStart)="panneauNotificationsVisible.set(false)"
   >
     <mat-tab-group
       class="bottom-tabs"
@@ -354,7 +356,7 @@
           </mat-toolbar>
           <div class="sidenav-content">
             <app-notifications
-              [ouvert]="openedRightSideNav && selectedTabsRightSidebar === 0"
+              [ouvert]="panneauNotificationsVisible() && selectedTabsRightSidebar === 0"
               (onSelect)="closeNotifications(right_sidebar)"
             />
           </div>

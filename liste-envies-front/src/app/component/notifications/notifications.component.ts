@@ -1,17 +1,18 @@
 import {
   Component,
   OnInit,
-  OnDestroy,
   output,
   input,
-  Injector,
+  ElementRef,
+  DestroyRef,
+  afterRenderEffect,
   inject,
   ChangeDetectionStrategy
 } from "@angular/core";
 import { ID } from "@datorama/akita";
-import { BehaviorSubject, Observable, combineLatest } from "rxjs";
-import { toObservable } from "@angular/core/rxjs-interop";
-import { map, tap } from "rxjs/operators";
+import { Observable } from "rxjs";
+import { toSignal } from "@angular/core/rxjs-interop";
+
 import { NotificationsService } from "../../state/app/notifications.service";
 import { NotificationsQuery } from "../../state/app/notifications.query";
 import {
@@ -34,12 +35,6 @@ import { AsyncPipe, DatePipe } from "@angular/common";
 import { StripTagsPipe } from "../../shared/pipes/strip-tags.pipe";
 import { TruncatePipe } from "../../shared/pipes/truncate.pipe";
 import { MomentModule } from "ngx-moment";
-
-/**
- * Durée d'affichage continu du panneau avant de marquer les notifications comme lues.
- * Facile à changer : Emmanuel peut préférer une autre durée.
- */
-export const DELAI_MARQUAGE_LU_MS = 30_000;
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -64,80 +59,70 @@ export const DELAI_MARQUAGE_LU_MS = 30_000;
     MomentModule
   ]
 })
-export class NotificationsComponent implements OnInit, OnDestroy {
+export class NotificationsComponent implements OnInit {
   private notificationsQuery = inject(NotificationsQuery);
   private notificationsService = inject(NotificationsService);
-  private injector = inject(Injector);
+  private element = inject<ElementRef<HTMLElement>>(ElementRef);
+  private items = toSignal(this.notificationsQuery.selectAll(), { initialValue: [] });
 
   Notification_type = Notification_type;
-
-  vue$: Observable<{ items: Notification[]; nouvelles: Set<number> }>;
-  /** Notifications non lues à l'ouverture du panneau : elles restent mises en avant pendant cette visite. */
-  private nouvelles = new Set<number>();
-  /** Réémet la vue quand « Tout marquer comme lu » retire la mise en avant sans changement du store. */
-  private rafraichir$ = new BehaviorSubject<void>(undefined);
   isLoading$: Observable<boolean>;
-
   readonly onSelect = output<void>();
-
-  /** Le panneau est-il ouvert ? Les notifications ne sont lues qu'à l'ouverture (le composant existe déjà fermé). */
   readonly ouvert = input<boolean>(true);
 
-  /** Timer du marquage comme lu, annulé si le panneau se ferme avant la fin du délai. */
-  private lectureTimer?: ReturnType<typeof setTimeout>;
-
-  ngOnInit() {
-    this.vue$ = combineLatest([
-      this.notificationsQuery.selectAll(),
-      toObservable(this.ouvert, { injector: this.injector }),
-      this.rafraichir$
-    ]).pipe(
-      tap(([list, ouvert]) => {
-        if (!ouvert) {
-          // panneau fermé avant la fin du délai : rien n'est marqué lu, la mise en avant disparaît
-          this.annulerLecture();
-          this.nouvelles.clear();
-          return;
-        }
-        // On retient ce qui est nouveau pour la mise en avant…
-        const nonLues = list.filter(n => n.unread);
-        nonLues.forEach(n => this.nouvelles.add(n.date));
-        if (nonLues.length > 0) {
-          // …mais le marquage comme lu n'a lieu qu'après DELAI_MARQUAGE_LU_MS d'affichage continu
-          this.programmerLecture();
-        }
-      }),
-      map(([items]) => ({ items, nouvelles: new Set(this.nouvelles) }))
-    );
-    this.isLoading$ = this.notificationsQuery.selectLoading();
+  sections() {
+    const items = this.items();
+    return [
+      { titre: "Non lues", id: "notifications-nouvelles", items: items.filter(n => n.unread) },
+      { titre: "Historique", id: "notifications-vues", items: items.filter(n => !n.unread) }
+    ];
   }
 
-  ngOnDestroy() {
-    this.annulerLecture();
+  constructor() {
+    const hote = this.element.nativeElement;
+    let image: number | undefined;
+    const relever = () => {
+      if (image !== undefined) return;
+      image = requestAnimationFrame(() => {
+        image = undefined;
+        if (!this.ouvert() || document.visibilityState !== "visible") return;
+        const cadre = hote.closest(".sidenav-content") ?? hote;
+        const zone = cadre.getBoundingClientRect();
+        const visibles = Array.from(hote.querySelectorAll<HTMLElement>("[data-notification-id]")).filter(ligne => {
+          const rect = ligne.getBoundingClientRect();
+          return rect.width > 0 && rect.height > 0 && rect.right > Math.max(0, zone.left)
+            && rect.left < Math.min(window.innerWidth, zone.right) && rect.bottom > Math.max(0, zone.top)
+            && rect.top < Math.min(window.innerHeight, zone.bottom);
+        }).map(ligne => ligne.dataset.notificationId ?? "");
+        if (visibles.length) this.notificationsService.enregistrerAffichage(visibles);
+      });
+    };
+    const dom = new MutationObserver(relever);
+    dom.observe(hote, { childList: true, subtree: true });
+    afterRenderEffect(() => { this.ouvert(); this.items(); relever(); });
+    document.addEventListener("visibilitychange", relever);
+    document.addEventListener("scroll", relever, true);
+    window.addEventListener("resize", relever);
+    const panneau = hote.closest("mat-sidenav");
+    panneau?.addEventListener("transitionend", relever);
+    inject(DestroyRef).onDestroy(() => {
+      dom.disconnect();
+      if (image !== undefined) cancelAnimationFrame(image);
+      document.removeEventListener("visibilitychange", relever);
+      document.removeEventListener("scroll", relever, true);
+      window.removeEventListener("resize", relever);
+      panneau?.removeEventListener("transitionend", relever);
+    });
   }
 
-  /** Marque tout comme lu après DELAI_MARQUAGE_LU_MS ; un timer déjà en cours n'est pas relancé. */
-  private programmerLecture() {
-    if (this.lectureTimer !== undefined) return;
-    this.lectureTimer = setTimeout(() => {
-      this.lectureTimer = undefined;
-      this.notificationsService.markAllSeen();
-    }, DELAI_MARQUAGE_LU_MS);
+  ngOnInit() { this.isLoading$ = this.notificationsQuery.selectLoading(); }
+
+  lire(notification: Notification) {
+    if (notification.unread) this.notificationsService.markIdsSeen([notification.id]);
   }
 
-  private annulerLecture() {
-    if (this.lectureTimer !== undefined) {
-      clearTimeout(this.lectureTimer);
-      this.lectureTimer = undefined;
-    }
-  }
-
-  /** « Tout marquer comme lu » : la mise en avant disparaît tout de suite, le timer en cours est annulé. */
   toutMarquerCommeLu(event: Event) {
     event.stopPropagation();
-    this.annulerLecture();
-    this.nouvelles.clear();
     this.notificationsService.markAllSeen();
-    this.rafraichir$.next();
   }
 }

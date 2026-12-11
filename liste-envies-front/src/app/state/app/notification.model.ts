@@ -11,6 +11,7 @@ export enum Notification_type {
 }
 
 export interface Notification {
+  id: string;
   type: Notification_type;
   listName: string;
   listId: string;
@@ -18,7 +19,7 @@ export interface Notification {
   message: string;
   actionUser: string;
   actionUserName: string;
-  /** Plus récente que la dernière lecture (calculé par le serveur). Absent = déjà lue. */
+  /** État de lecture confirmé par le serveur. Absent = déjà lue. */
   unread?: boolean;
 }
 
