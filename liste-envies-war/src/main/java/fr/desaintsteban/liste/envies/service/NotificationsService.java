@@ -77,9 +77,39 @@ public final class NotificationsService {
 		readCursor(user);
 		return list(user).stream().map(n -> {
 			NotificationDto dto = n.toDto();
-			dto.setUnread(n.getDate() != null && n.getDate().after(readCursorFor(user, n.getListId())));
+			dto.setUnread(isUnread(user, n));
 			return dto;
 		}).collect(toList());
+	}
+
+	public static boolean isUnread(AppUser user, Notification n) {
+		Date curseur = seenCursorFor(user, n.getListId());
+		return n.getDate() != null && (curseur == null || n.getDate().after(curseur))
+				&& (n.getId() == null || !user.getNotificationsLues().containsKey(n.getId().toString()));
+	}
+
+	/** Marque seulement les identifiants demandés dont l'utilisateur est destinataire. */
+	public static List<String> markIdsSeen(AppUser user, List<String> ids) {
+		if (ids == null || ids.isEmpty() || ids.size() > 100) return List.of();
+		List<Long> numeric = ids.stream().filter(java.util.Objects::nonNull)
+				.filter(id -> id.matches("[1-9][0-9]{0,18}"))
+				.map(id -> { try { return Long.valueOf(id); } catch (NumberFormatException e) { return null; } })
+				.filter(java.util.Objects::nonNull).distinct().toList();
+		if (numeric.isEmpty()) return List.of();
+		Date limite = new Date(System.currentTimeMillis() - HISTORIQUE_MS);
+		var concernees = OfyService.ofy().load().type(Notification.class).ids(numeric).values().stream()
+				.filter(n -> n.getUser() != null && n.getUser().contains(user.getEmail())
+						&& n.getDate() != null && !n.getDate().before(limite)).toList();
+		if (concernees.isEmpty()) return List.of();
+		return OfyService.ofy().transact(() -> {
+			AppUser courant = OfyService.ofy().load().type(AppUser.class).id(user.getEmail()).now();
+			if (courant == null) return List.of();
+			var lues = courant.getNotificationsLues();
+			lues.values().removeIf(date -> date.before(limite));
+			concernees.forEach(n -> lues.put(n.getId().toString(), n.getDate()));
+			OfyService.ofy().save().entity(courant).now();
+			return concernees.stream().map(n -> n.getId().toString()).toList();
+		});
 	}
 
 	/**

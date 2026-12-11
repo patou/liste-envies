@@ -1,7 +1,7 @@
 <ng-template #loading>Loading...</ng-template>
 <mat-nav-list (click)="onSelect.emit()">
-  @if (vue$ | async; as vue) {
-  @if (vue.nouvelles.size > 0) {
+  @if (sections(); as sections) {
+  @if (sections[0].items.length > 0) {
     <div class="notification-actions">
       <button
         mat-stroked-button
@@ -14,18 +14,17 @@
       </button>
     </div>
   }
-  @for (notification of vue.items; track notification.date; let i = $index) {
-    @if (vue.nouvelles.size > 0 && i === 0) {
-      <div class="notification-titre" data-testid="notifications-nouvelles">Nouvelles ({{ vue.nouvelles.size }})</div>
+  @for (section of sections; track section.id) {
+    @if (section.items.length > 0) {
+      <div class="notification-titre" [attr.data-testid]="section.id">{{ section.titre }}</div>
     }
-    @if (vue.nouvelles.size > 0 && i === vue.nouvelles.size && i < vue.items.length) {
-      <div class="notification-titre" data-testid="notifications-vues">Déjà vues</div>
-    }
+    @for (notification of section.items; track notification.id) {
     @switch (notification.type) {
       @case (Notification_type.ADD_WISH) {
         <mat-list-item
           class="notification-items"
-          [class.notification-nouvelle]="vue.nouvelles.has(notification.date)"
+          [class.notification-nouvelle]="notification.unread"
+          [attr.data-notification-id]="notification.id" (click)="lire(notification)"
           [routerLink]="['/', notification.listId]"
         >
           <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-plus" />
@@ -50,7 +49,8 @@
       @case (Notification_type.UPDATE_WISH) {
         <mat-list-item
           class="notification-items"
-          [class.notification-nouvelle]="vue.nouvelles.has(notification.date)"
+          [class.notification-nouvelle]="notification.unread"
+          [attr.data-notification-id]="notification.id" (click)="lire(notification)"
           [routerLink]="['/', notification.listId]"
         >
           <mat-icon fontSet="far" matListItemIcon fontIcon="fa-edit" />
@@ -73,7 +73,9 @@
       }
       @case (Notification_type.DELETE_WISH) {
         <mat-list-item class="notification-items"
-          [class.notification-nouvelle]="vue.nouvelles.has(notification.date)">
+          [class.notification-nouvelle]="notification.unread"
+          [attr.data-notification-id]="notification.id" (click)="lire(notification)"
+          tabindex="0" (keydown.enter)="lire(notification); onSelect.emit()" (keydown.space)="$event.preventDefault(); lire(notification); onSelect.emit()">
           <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-trash" />
           <h4 matListItemTitle class="notification-text">
             L'envie <b>{{ notification.message }}</b> de la liste "<u>{{
@@ -95,7 +97,8 @@
       @case (Notification_type.GIVEN_WISH) {
         <mat-list-item
           class="notification-items"
-          [class.notification-nouvelle]="vue.nouvelles.has(notification.date)"
+          [class.notification-nouvelle]="notification.unread"
+          [attr.data-notification-id]="notification.id" (click)="lire(notification)"
           [routerLink]="['/', notification.listId]"
         >
           <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-gift" />
@@ -119,7 +122,8 @@
       @case (Notification_type.NEW_LIST) {
         <mat-list-item
           class="notification-items"
-          [class.notification-nouvelle]="vue.nouvelles.has(notification.date)"
+          [class.notification-nouvelle]="notification.unread"
+          [attr.data-notification-id]="notification.id" (click)="lire(notification)"
           [routerLink]="['/', notification.listId]"
         >
           <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-list" />
@@ -141,7 +145,8 @@
       @case (Notification_type.ADD_USER) {
         <mat-list-item
           class="notification-items"
-          [class.notification-nouvelle]="vue.nouvelles.has(notification.date)"
+          [class.notification-nouvelle]="notification.unread"
+          [attr.data-notification-id]="notification.id" (click)="lire(notification)"
           [routerLink]="['/', notification.listId]"
         >
           <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-user-plus" />
@@ -162,7 +167,9 @@
       }
       @case (Notification_type.ARCHIVE_WISH) {
         <mat-list-item class="notification-items"
-          [class.notification-nouvelle]="vue.nouvelles.has(notification.date)">
+          [class.notification-nouvelle]="notification.unread"
+          [attr.data-notification-id]="notification.id" (click)="lire(notification)"
+          tabindex="0" (keydown.enter)="lire(notification); onSelect.emit()" (keydown.space)="$event.preventDefault(); lire(notification); onSelect.emit()">
           <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-archive" />
           <h4 matListItemTitle class="notification-text">
             <b>{{ notification.actionUserName }}</b> a archivé une envie
@@ -185,7 +192,8 @@
       @case (Notification_type.ADD_NOTE) {
         <mat-list-item
           class="notification-items"
-          [class.notification-nouvelle]="vue.nouvelles.has(notification.date)"
+          [class.notification-nouvelle]="notification.unread"
+          [attr.data-notification-id]="notification.id" (click)="lire(notification)"
           [routerLink]="['/', notification.listId]"
         >
           <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-comment" />
@@ -209,6 +217,7 @@
         </mat-list-item>
       }
     }
+  }
   }
 }
 </mat-nav-list>

@@ -37,6 +37,29 @@ public class NotificationsReadStateTest extends BaseDatastoreTest {
         OfyService.ofy().save().entity(n).now();
     }
 
+    @Test
+    public void marqueUnIdentifiantSansToucherLesAutresAlertesDeMemeDate() {
+        AppUser camille = user("camille@x.fr");
+        camille.setLastNotificationsSeen(new Date(0));
+        OfyService.ofy().save().entity(camille).now();
+        Date date = new Date();
+        Notification affichee = new Notification();
+        Notification jamaisAffichee = new Notification();
+        Notification autreCompte = new Notification();
+        for (Notification n : List.of(affichee, jamaisAffichee, autreCompte)) {
+            n.setDate(date);
+            n.setUser(List.of(n == autreCompte ? "noa@x.fr" : "camille@x.fr"));
+            OfyService.ofy().save().entity(n).now();
+        }
+        String id = affichee.toDto().getId();
+        assertThat(NotificationsService.markIdsSeen(camille, List.of(id, autreCompte.toDto().getId(), "abc"))).containsExactly(id);
+        OfyService.ofy().clear();
+        AppUser courant = OfyService.ofy().load().type(AppUser.class).id("camille@x.fr").now();
+        assertThat(NotificationsService.listWithReadState(courant)).filteredOn(NotificationDto::isUnread)
+                .extracting(NotificationDto::getId).containsExactly(jamaisAffichee.toDto().getId());
+        assertThat(courant.getNotificationsLues()).containsOnlyKeys(id);
+    }
+
     private void pause() throws InterruptedException {
         Thread.sleep(25);
     }

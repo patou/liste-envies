@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  signal,
   OnInit,
   inject
 } from "@angular/core";
@@ -159,6 +160,7 @@ export class PageNavComponent implements OnInit {
   public selectListControl = new UntypedFormControl("");
   public isOpened: boolean = false;
   public openedRightSideNav: boolean = false;
+  readonly panneauNotificationsVisible = signal(false);
   public selectedTabsRightSidebar: number = 0;
   public links: LinkMenuItem[] = [
     {

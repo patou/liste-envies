@@ -36,6 +36,9 @@ test("accessibilité : accueil visiteur et page d'une liste", async ({ page, req
   await seConnecter(page, await creerCompte(request, "Proprietaire E2E"));
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await scanner(page, "accueil-connecte", testInfo, CONNUES);
+  await page.locator('button:has(mat-icon:text-is("notifications_active"))').first().click();
+  await expect(page.locator("app-notifications")).toBeVisible();
+  await scanner(page, "panneau-notifications", testInfo, CONNUES);
 
   await creerListe(page, `Liste accessible ${id}`, "Ouvert / Connecté");
   await ajouterEnvie(page, `Livre ${id}`, "15");

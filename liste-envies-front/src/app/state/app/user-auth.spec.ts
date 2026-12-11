@@ -64,7 +64,7 @@ describe("UserService (connexion / déconnexion)", () => {
     expect(query.getValue().token).toBe("tok");
     await vi.advanceTimersByTimeAsync(900);
     const req = http.expectOne(r => r.url.includes("a@b.fr"));
-    req.flush([{ date: 5, message: "m" }]);
+    req.flush([{ id: "5", date: 5, message: "m" }]);
     await p;
     expect(TestBed.inject(NotificationsQuery).getCount()).toBe(1);
     service.logout();

@@ -5,7 +5,7 @@ import { Notification } from "./notification.model";
 export interface NotificationsState extends EntityState<Notification> {}
 
 @Injectable({ providedIn: "root" })
-@StoreConfig({ name: "notifications", idKey: "date" })
+@StoreConfig({ name: "notifications", idKey: "id" })
 export class NotificationsStore extends EntityStore<
   NotificationsState,
   Notification
