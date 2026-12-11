@@ -46,6 +46,9 @@ test("accessibilité : carte de démo et sélecteur de profil de l'aperçu", asy
   await page.goto("/demo-noel/toOffer");
   await expect(page.getByText("Plaid en laine")).toBeVisible();
   await scanner(page, "demo-noel", testInfo, CONNUES);
+  await page.goto("/demo-voyage/toOffer");
+  await expect(page.getByRole("heading", { name: /Un week-end sur la côte/ })).toBeVisible();
+  await scanner(page, "demo-voyage", testInfo, CONNUES);
   await seConnecter(page, await creerCompte(request, "Lou Trec"));
   await page.goto("/addList");
   await expect(page.getByLabel("Voir comme")).toBeVisible();

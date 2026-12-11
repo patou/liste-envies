@@ -1,0 +1,614 @@
+{
+  "liste": {
+    "name": "demo-voyage",
+    "title": "Un week-end sur la côte (démo)",
+    "description": "<p>Des idées pour une escapade fictive au bord de l’Atlantique : préparer le sac, choisir des balades et garder une place pour les imprévus.</p>",
+    "picture": "demo/voyage-couverture.webp",
+    "type": "OTHER",
+    "privacy": "PUBLIC",
+    "owner": false,
+    "canSuggest": false,
+    "owners": [
+      {
+        "name": "Camille Lacôte",
+        "type": "OWNER"
+      }
+    ],
+    "counts": {
+      "ACTIVE": 15,
+      "ARCHIVED": 0
+    },
+    "demo": true
+  },
+  "envies": [
+    {
+      "id": 1600,
+      "label": "Carte des sentiers du littoral",
+      "emoji": "🗺️",
+      "price": "12",
+      "description": "<p>Une carte papier pour choisir une boucle courte, même sans réseau.</p>",
+      "date": 1796054400000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": false,
+      "listId": "demo-voyage",
+      "comments": [
+        {
+          "id": "message-1",
+          "text": "<p>Tu préfères une carte étanche ou une pochette à part ?</p>",
+          "date": 1796054460000,
+          "type": "ALL",
+          "from": {
+            "name": "Noé Détour"
+          }
+        },
+        {
+          "id": "message-2",
+          "text": "<p>Je noterai deux boucles au départ de la gare.</p>",
+          "date": 1796054520000,
+          "type": "PARTICIPANTS",
+          "from": {
+            "name": "Lila Plage"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/voyage-a2.webp",
+        "/assets/demo/voyage-a3.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.com/search?q=carte+papier+sentiers+littoral+atlantique"
+        }
+      ]
+    },
+    {
+      "id": 1601,
+      "label": "Une matinée à vélo sur la côte",
+      "emoji": "🚲",
+      "price": "28",
+      "description": "<p>Une sortie tranquille entre deux villages, avec une pause face à la mer.</p>",
+      "date": 1796054340000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": false,
+      "listId": "demo-voyage",
+      "comments": [
+        {
+          "id": "message-1",
+          "text": "<p>Je regarde les boucles accessibles depuis la gare.</p>",
+          "date": 1796054400000,
+          "type": "PARTICIPANTS",
+          "from": {
+            "name": "Noé Détour"
+          }
+        },
+        {
+          "id": "message-2",
+          "text": "<p>Prenons la plus courte pour garder du temps à la plage.</p>",
+          "date": 1796054460000,
+          "type": "PARTICIPANTS",
+          "from": {
+            "name": "Lila Plage"
+          },
+          "replyTo": "message-1"
+        },
+        {
+          "id": "message-3",
+          "text": "<p>On peut emporter le pique-nique dans une sacoche.</p>",
+          "date": 1796054520000,
+          "type": "PARTICIPANTS",
+          "from": {
+            "name": "Noé Détour"
+          },
+          "replyTo": "message-2"
+        },
+        {
+          "id": "message-4",
+          "text": "<p>Je préparerai une variante si le vent se lève.</p>",
+          "date": 1796054580000,
+          "type": "PARTICIPANTS",
+          "from": {
+            "name": "Lila Plage"
+          },
+          "replyTo": "message-3"
+        },
+        {
+          "id": "message-5",
+          "text": "<p>Bonne idée, on pourra décider sur place.</p>",
+          "date": 1796054640000,
+          "type": "PARTICIPANTS",
+          "from": {
+            "name": "Noé Détour"
+          },
+          "replyTo": "message-4"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/voyage-a4.webp",
+        "/assets/demo/voyage-a5.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=location+v%C3%A9lo+balade+c%C3%B4te+atlantique"
+        }
+      ],
+      "suggest": true,
+      "owner": {
+        "name": "Noé Détour"
+      }
+    },
+    {
+      "id": 1602,
+      "label": "Jumelles pour observer les oiseaux",
+      "emoji": "🔭",
+      "price": "32",
+      "description": "<p>Une paire compacte pour une halte au bord des marais.</p>",
+      "date": 1796054280000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": false,
+      "listId": "demo-voyage",
+      "comments": [
+        {
+          "id": "message-1",
+          "text": "<p>On emporte des jumelles pour l’arrêt au marais ?</p>",
+          "date": 1796054340000,
+          "type": "PUBLIC",
+          "from": {
+            "name": "Noé Détour"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/voyage-a6.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.com/search?q=jumelles+compactes+observation+oiseaux"
+        }
+      ]
+    },
+    {
+      "id": 1603,
+      "label": "Sac à dos pour les balades",
+      "emoji": "🎒",
+      "price": "39",
+      "description": "<p>Un petit sac de journée, avec de la place pour une veste et une gourde.</p>",
+      "date": 1796054220000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": false,
+      "listId": "demo-voyage",
+      "comments": [],
+      "pictures": [
+        "/assets/demo/voyage-b1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=sac+%C3%A0+dos+randonn%C3%A9e+15+litres"
+        }
+      ]
+    },
+    {
+      "id": 1604,
+      "label": "Pochette étanche pour le carnet",
+      "emoji": "🧳",
+      "price": "15",
+      "description": "<p>Une petite pochette à fermeture étanche, à sortir facilement du sac.</p>",
+      "date": 1796054160000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": false,
+      "listId": "demo-voyage",
+      "comments": [
+        {
+          "id": "message-1",
+          "text": "<p>Je vérifie que notre carnet rentre dans la pochette.</p>",
+          "date": 1796054220000,
+          "type": "PARTICIPANTS",
+          "from": {
+            "name": "Noé Détour"
+          }
+        },
+        {
+          "id": "message-2",
+          "text": "<p>Pense aussi à la place pour le crayon.</p>",
+          "date": 1796054280000,
+          "type": "PARTICIPANTS",
+          "from": {
+            "name": "Lila Plage"
+          },
+          "replyTo": "message-1"
+        },
+        {
+          "id": "message-3",
+          "text": "<p>Je mesurerai les deux avant de choisir.</p>",
+          "date": 1796054340000,
+          "type": "PARTICIPANTS",
+          "from": {
+            "name": "Noé Détour"
+          },
+          "replyTo": "message-2"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/voyage-b2.webp",
+        "/assets/demo/voyage-b3.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.com/search?q=pochette+%C3%A9tanche+carnet+randonn%C3%A9e"
+        }
+      ]
+    },
+    {
+      "id": 1605,
+      "label": "Thermos pour la traversée",
+      "emoji": "🫖",
+      "price": "24",
+      "description": "<p>Une boisson chaude à emporter sur le pont du bateau.</p>",
+      "date": 1796054100000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": false,
+      "listId": "demo-voyage",
+      "comments": [
+        {
+          "id": "message-1",
+          "text": "<p>Je peux apporter mon thermos pour la traversée.</p>",
+          "date": 1796054160000,
+          "type": "OFFERS",
+          "from": {
+            "name": "Noé Détour"
+          }
+        },
+        {
+          "id": "message-2",
+          "text": "<p>Merci, j’apporterai deux gobelets.</p>",
+          "date": 1796054220000,
+          "type": "OFFERS",
+          "from": {
+            "name": "Lila Plage"
+          },
+          "replyTo": "message-1"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/voyage-b4.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=thermos+compact+de+voyage"
+        }
+      ],
+      "given": true,
+      "allreadyGiven": true
+    },
+    {
+      "id": 1606,
+      "label": "Pique-nique après les dunes",
+      "emoji": "🧺",
+      "price": "20",
+      "description": "<p>Le déjeuner se prépare le matin et se partage sur une table à l’abri du vent.</p>",
+      "date": 1796054040000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": false,
+      "listId": "demo-voyage",
+      "comments": [
+        {
+          "id": "message-1",
+          "text": "<p>Je m’occupe du pain et des fruits.</p>",
+          "date": 1796054100000,
+          "type": "PARTICIPANTS",
+          "from": {
+            "name": "Noé Détour"
+          }
+        },
+        {
+          "id": "message-2",
+          "text": "<p>J’ajoute des serviettes en tissu.</p>",
+          "date": 1796054160000,
+          "type": "PARTICIPANTS",
+          "from": {
+            "name": "Lila Plage"
+          },
+          "replyTo": "message-1"
+        },
+        {
+          "id": "message-3",
+          "text": "<p>Retrouvons-nous près de la table après la balade.</p>",
+          "date": 1796054220000,
+          "type": "PARTICIPANTS",
+          "from": {
+            "name": "Noé Détour"
+          },
+          "replyTo": "message-2"
+        },
+        {
+          "id": "message-4",
+          "text": "<p>Je prends aussi un sac pour remporter les déchets.</p>",
+          "date": 1796054280000,
+          "type": "PARTICIPANTS",
+          "from": {
+            "name": "Lila Plage"
+          },
+          "replyTo": "message-3"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/voyage-b5.webp"
+      ]
+    },
+    {
+      "id": 1607,
+      "label": "Carnet de croquis au bord de la mer",
+      "emoji": "✏️",
+      "price": "9",
+      "description": "<p>Quelques pages pour dessiner les coquillages et noter la couleur du ciel.</p>",
+      "date": 1796053980000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": false,
+      "listId": "demo-voyage",
+      "comments": [
+        {
+          "id": "message-1",
+          "text": "<p>Tu préfères des pages blanches pour dessiner les coquillages ?</p>",
+          "date": 1796054040000,
+          "type": "OWNERS",
+          "from": {
+            "name": "Noé Détour"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/voyage-b6.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=carnet+dessin+de+poche+papier+%C3%A9pais"
+        }
+      ]
+    },
+    {
+      "id": 1608,
+      "label": "Déjeuner au marché du port",
+      "emoji": "🍋",
+      "price": "22",
+      "description": "<p>Une halte pour choisir ensemble ce qui nous tente sur les étals.</p>",
+      "date": 1796053920000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": false,
+      "listId": "demo-voyage",
+      "comments": [
+        {
+          "id": "message-1",
+          "text": "<p>Arrivons avant midi pour avoir le temps de faire le tour.</p>",
+          "date": 1796053980000,
+          "type": "PARTICIPANTS",
+          "from": {
+            "name": "Noé Détour"
+          }
+        },
+        {
+          "id": "message-2",
+          "text": "<p>On décidera du déjeuner en regardant les étals.</p>",
+          "date": 1796054040000,
+          "type": "PARTICIPANTS",
+          "from": {
+            "name": "Lila Plage"
+          },
+          "replyTo": "message-1"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/voyage-c1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.com/search?q=march%C3%A9+poisson+produits+locaux+c%C3%B4te+atlantique"
+        }
+      ]
+    },
+    {
+      "id": 1609,
+      "label": "Veste de pluie légère",
+      "emoji": "🌧️",
+      "price": "36",
+      "description": "<p>Une couche à garder dans le sac si le temps change.</p>",
+      "date": 1796053860000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": false,
+      "listId": "demo-voyage",
+      "comments": [],
+      "pictures": [
+        "/assets/demo/voyage-c2.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=veste+pluie+l%C3%A9g%C3%A8re+randonn%C3%A9e"
+        }
+      ]
+    },
+    {
+      "id": 1610,
+      "label": "Batterie de poche pour le trajet",
+      "emoji": "🔋",
+      "price": "19",
+      "description": "<p>De quoi recharger le téléphone après avoir utilisé la carte toute la journée.</p>",
+      "date": 1796053800000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": false,
+      "listId": "demo-voyage",
+      "comments": [
+        {
+          "id": "message-1",
+          "text": "<p>Il faut prévoir un câble court pour la batterie ?</p>",
+          "date": 1796053860000,
+          "type": "ALL",
+          "from": {
+            "name": "Noé Détour"
+          }
+        },
+        {
+          "id": "message-2",
+          "text": "<p>Je mettrai dans la pochette le câble qu’on utilise déjà.</p>",
+          "date": 1796053920000,
+          "type": "PARTICIPANTS",
+          "from": {
+            "name": "Lila Plage"
+          }
+        }
+      ],
+      "pictures": [
+        "/assets/demo/voyage-c4.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.com/search?q=batterie+externe+compacte+t%C3%A9l%C3%A9phone"
+        }
+      ]
+    },
+    {
+      "id": 1611,
+      "label": "Coucher de soleil depuis la digue",
+      "emoji": "🌅",
+      "price": null,
+      "description": "<p>Une pause sans horaire serré pour regarder l’estuaire changer de couleur.</p>",
+      "date": 1796053740000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": false,
+      "listId": "demo-voyage",
+      "comments": []
+    },
+    {
+      "id": 1612,
+      "label": "Playlist pour le trajet en train",
+      "emoji": "🎧",
+      "price": null,
+      "description": "<p>Chacun ajoute deux morceaux à écouter pendant le trajet.</p>",
+      "date": 1796053680000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": false,
+      "listId": "demo-voyage",
+      "comments": [
+        {
+          "id": "message-1",
+          "text": "<p>Je commence avec deux morceaux pour le départ.</p>",
+          "date": 1796053740000,
+          "type": "PARTICIPANTS",
+          "from": {
+            "name": "Noé Détour"
+          }
+        },
+        {
+          "id": "message-2",
+          "text": "<p>Je garde les miens pour le retour.</p>",
+          "date": 1796053800000,
+          "type": "PARTICIPANTS",
+          "from": {
+            "name": "Lila Plage"
+          },
+          "replyTo": "message-1"
+        },
+        {
+          "id": "message-3",
+          "text": "<p>Téléchargeons la liste avant de monter dans le train.</p>",
+          "date": 1796053860000,
+          "type": "PARTICIPANTS",
+          "from": {
+            "name": "Noé Détour"
+          },
+          "replyTo": "message-2"
+        }
+      ],
+      "suggest": true,
+      "owner": {
+        "name": "Noé Détour"
+      }
+    },
+    {
+      "id": 1613,
+      "label": "Carte postale à écrire au retour",
+      "emoji": "💌",
+      "price": "3",
+      "description": "<p>Un souvenir avec le meilleur moment du week-end, à envoyer plus tard.</p>",
+      "date": 1796053620000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": false,
+      "listId": "demo-voyage",
+      "comments": [
+        {
+          "id": "message-1",
+          "text": "<p>Quel moment tu voudrais raconter sur la carte ?</p>",
+          "date": 1796053680000,
+          "type": "OWNERS",
+          "from": {
+            "name": "Noé Détour"
+          }
+        }
+      ]
+    },
+    {
+      "id": 1614,
+      "label": "Balade dans le village au matin",
+      "emoji": "🥾",
+      "price": null,
+      "description": "<p>Marcher tôt jusqu’au port et prendre le temps de voir la ville se réveiller.</p>",
+      "date": 1796053560000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": false,
+      "listId": "demo-voyage",
+      "comments": []
+    }
+  ]
+}

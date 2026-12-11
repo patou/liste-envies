@@ -13,16 +13,17 @@ import org.junit.jupiter.api.Test;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class DemoCatalogTest {
     @Test
-    void unExempleParTypeAvecDesEnviesFictivesEnLectureSeule() {
+    void tousLesTypesOntDesExemplesFictifsEnLectureSeule() {
         assertEquals(Arrays.stream(WishListType.values()).collect(Collectors.toSet()),
                 DemoCatalog.listes().stream().map(WishListDto::getType).collect(Collectors.toSet()));
-        assertEquals(WishListType.values().length, DemoCatalog.listes().size());
+        assertEquals(WishListType.values().length + 1, DemoCatalog.listes().size());
         var images = new HashSet<String>();
         for (var liste : DemoCatalog.listes()) {
             assertTrue(liste.getDemo());
@@ -74,6 +75,16 @@ class DemoCatalogTest {
                 assertTrue(images.add(image), "Photo partagée par deux exemples : " + image);
             }
         }
+    }
+
+    @Test
+    void lesIdeesDeVoyageFormentUnExempleDistinctDuDepart() {
+        var exemple = DemoCatalog.exemple("demo-voyage");
+        assertNotNull(exemple);
+        assertEquals(WishListType.OTHER, exemple.liste().getType());
+        assertEquals(WishListType.LEAVING, DemoCatalog.exemple("demo-depart").liste().getType());
+        assertEquals(Set.of(0, 1, 2, 3, 4, 5), exemple.envies().stream()
+                .map(envie -> envie.getComments().size()).collect(Collectors.toSet()));
     }
 
     @Test
