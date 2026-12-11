@@ -12,9 +12,14 @@ import com.google.firebase.messaging.WebpushNotification;
 /** Envoi via Firebase Cloud Messaging (l'app Firebase est déjà initialisée par AuthFilter, sans nouveau secret). */
 public final class FcmPushSender implements PushSender {
     @Override
+    public boolean estDisponible() {
+        return FirebaseApp.getApps().stream().anyMatch(app -> FirebaseApp.DEFAULT_APP_NAME.equals(app.getName()));
+    }
+
+    @Override
     public boolean send(String token, String title, String body, String link) throws Exception {
-        if (FirebaseApp.getApps().isEmpty()) {
-            return true; // pas configuré : on ne perd pas le jeton
+        if (!estDisponible()) {
+            throw new IllegalStateException("Firebase non initialisé");
         }
         WebpushConfig.Builder web = WebpushConfig.builder()
                 .setNotification(new WebpushNotification(title, body, "/assets/pwa/icon-192.png"));
@@ -26,7 +31,12 @@ public final class FcmPushSender implements PushSender {
             return true;
         } catch (FirebaseMessagingException e) {
             MessagingErrorCode code = e.getMessagingErrorCode();
-            return !(code == MessagingErrorCode.UNREGISTERED || code == MessagingErrorCode.INVALID_ARGUMENT);
+            if (code == MessagingErrorCode.UNREGISTERED) {
+                return false;
+            }
+            // Ne pas journaliser la réponse brute de FCM ni supprimer un jeton pour une erreur de requête.
+            throw new IllegalStateException("FCM a refusé le push : "
+                    + (code == null ? e.getErrorCode() : code));
         }
     }
 }
