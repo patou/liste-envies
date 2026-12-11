@@ -1,0 +1,735 @@
+{
+  "liste": {
+    "name": "demo-noel",
+    "title": "Noël au coin du feu (démo)",
+    "description": "<p>Un Noël en chaussettes épaisses, autour d’un bon chocolat. Des idées à piocher pour passer plus de temps ensemble.</p>",
+    "picture": "img/christmas3.jpg",
+    "type": "CHRISTMAS",
+    "privacy": "PUBLIC",
+    "owner": false,
+    "canSuggest": false,
+    "owners": [
+      {
+        "name": "Paul Hochon",
+        "type": "OWNER"
+      }
+    ],
+    "counts": {
+      "ACTIVE": 15,
+      "ARCHIVED": 0
+    },
+    "demo": true
+  },
+  "envies": [
+    {
+      "id": 11,
+      "label": "Plaid en laine",
+      "emoji": "🧶",
+      "price": "42",
+      "description": "<p>Quelque chose de doux, assez grand pour deux.</p>",
+      "date": 1796054400000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je peux prendre le plaid en vert forêt ?</p>",
+          "date": 1796058000000,
+          "type": "ALL"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>J’ai repéré un plaid vert forêt. Je peux le garder chez moi jusqu’au réveillon.</p>",
+          "date": 1796059800000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Parfait, je m’occupe de l’emballer le 24.</p>",
+          "date": 1796061600000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        }
+      ],
+      "listId": "demo-noel",
+      "pictures": [
+        "/assets/demo/noel-01-1.webp",
+        "/assets/demo/noel-01-2.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Plaid+en+laine"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "label": "Mélange pour chocolat chaud",
+      "emoji": "☕",
+      "price": "12",
+      "description": "<p>Le genre qu’on partage après une balade.</p>",
+      "date": 1796054340000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Tu préfères du cacao peu sucré ?</p>",
+          "date": 1796057940000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059740000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/noel-02-1.webp",
+        "/assets/demo/noel-02-2.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=M%C3%A9lange+pour+chocolat+chaud"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "label": "Puzzle de montagne",
+      "emoji": "🧩",
+      "price": "19",
+      "description": "<p>Mille pièces pour les longues soirées.</p>",
+      "date": 1796054280000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "allreadyGiven": true,
+      "given": true,
+      "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Est-ce qu’on a de la place pour mille pièces ?</p>",
+          "date": 1796057880000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059680000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061480000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796063280000,
+          "type": "OFFERS"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/noel-03-1.webp",
+        "/assets/demo/noel-03-2.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Puzzle+de+montagne"
+        }
+      ]
+    },
+    {
+      "id": 1014,
+      "label": "Boîte de biscuits maison",
+      "emoji": "🍪",
+      "price": "12",
+      "description": "<p>Un assortiment à partager avec le café.</p>",
+      "date": 1796054220000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je fais surtout des sablés ?</p>",
+          "date": 1796057820000,
+          "type": "OWNERS"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/noel-04-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Bo%C3%AEte+de+biscuits+maison"
+        }
+      ]
+    },
+    {
+      "id": 1015,
+      "label": "Chaussettes en laine",
+      "emoji": "🧦",
+      "price": "21",
+      "description": "<p>Une paire épaisse, taille 39–42, pour les soirées d’hiver.</p>",
+      "date": 1796054160000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "canComment": false,
+      "comments": [],
+      "pictures": [
+        "/assets/demo/noel-05-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Chaussettes+en+laine"
+        }
+      ]
+    },
+    {
+      "id": 1016,
+      "label": "Jeu de cartes coopératif",
+      "emoji": "🃏",
+      "price": "18",
+      "description": "<p>Un jeu court qui se découvre après le repas.</p>",
+      "date": 1796054100000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Tu préfères des parties de moins d’une demi-heure ?</p>",
+          "date": 1796057700000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059500000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061300000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796063100000,
+          "type": "OFFERS"
+        },
+        {
+          "id": "c5",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>Ça marche. Je te confirme ici dès que j’ai une réponse.</p>",
+          "date": 1796064900000,
+          "type": "OFFERS",
+          "replyTo": "c4"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/noel-06-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Jeu+de+cartes+coop%C3%A9ratif"
+        }
+      ]
+    },
+    {
+      "id": 1017,
+      "label": "Sortie à la patinoire",
+      "emoji": "⛸️",
+      "price": "24",
+      "description": "<p>Deux entrées, location des patins comprise.</p>",
+      "date": 1796054040000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "allreadyGiven": true,
+      "given": true,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je vérifie si on peut louer les patins sur place ?</p>",
+          "date": 1796057640000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059440000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        }
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Sortie+%C3%A0+la+patinoire"
+        }
+      ]
+    },
+    {
+      "id": 1018,
+      "label": "Ornements en papier",
+      "emoji": "⭐",
+      "price": "9",
+      "description": "<p>Trois étoiles légères à suspendre au sapin.</p>",
+      "date": 1796053980000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Des étoiles blanches vont sur le sapin ?</p>",
+          "date": 1796057580000,
+          "type": "PARTICIPANTS"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/noel-07-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Ornements+en+papier"
+        }
+      ]
+    },
+    {
+      "id": 1220,
+      "label": "Bouillotte à housse tricotée",
+      "emoji": "♨️",
+      "price": "26",
+      "description": "<p>Une bouillotte avec une housse beige pour réchauffer les pieds avant de dormir.</p>",
+      "date": 1796053920000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Tu préfères une housse qui se retire ?</p>",
+          "date": 1796057520000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>Gardons la préparation de ce cadeau entre nous.</p>",
+          "date": 1796059320000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061120000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/noel-08-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Bouillotte+%C3%A0+housse+tricot%C3%A9e"
+        }
+      ]
+    },
+    {
+      "id": 1221,
+      "label": "Poêle à châtaignes",
+      "emoji": "🌰",
+      "price": "27",
+      "description": "<p>Une petite poêle percée pour faire griller les châtaignes au four.</p>",
+      "date": 1796053860000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "canComment": false,
+      "comments": [],
+      "pictures": [
+        "/assets/demo/noel-09-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Po%C3%AAle+%C3%A0+ch%C3%A2taignes"
+        }
+      ]
+    },
+    {
+      "id": 1222,
+      "label": "Éteignoir à bougie",
+      "emoji": "🕯️",
+      "price": "12",
+      "description": "<p>Un éteignoir en laiton pour éviter de souffler sur la cire du bougeoir.</p>",
+      "date": 1796053800000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Un manche droit, ça te convient ?</p>",
+          "date": 1796057400000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059200000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061000000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796062800000,
+          "type": "OFFERS"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/noel-10-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Darty",
+          "url": "https://www.darty.com/nav/recherche?text=%C3%89teignoir+%C3%A0+bougie"
+        }
+      ]
+    },
+    {
+      "id": 1223,
+      "label": "Porte-livre de cuisine",
+      "emoji": "📖",
+      "price": "28",
+      "description": "<p>Un support pliant en bois pour lire une recette sans poser le livre à plat.</p>",
+      "date": 1796053740000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Il doit tenir un gros livre ?</p>",
+          "date": 1796057340000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059140000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/noel-11-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Porte-livre+de+cuisine"
+        }
+      ]
+    },
+    {
+      "id": 1224,
+      "label": "Balade aux lanternes",
+      "emoji": "🏮",
+      "price": "15",
+      "description": "<p>Deux places pour une balade guidée à la nuit tombée, à choisir ensemble.</p>",
+      "date": 1796053680000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Même un soir de semaine ?</p>",
+          "date": 1796057280000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059080000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796060880000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796062680000,
+          "type": "OFFERS"
+        },
+        {
+          "id": "c5",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Ça marche. Je te confirme ici dès que j’ai une réponse.</p>",
+          "date": 1796064480000,
+          "type": "OFFERS",
+          "replyTo": "c4"
+        }
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Balade+aux+lanternes"
+        }
+      ]
+    },
+    {
+      "id": 1225,
+      "label": "Soirée soupe et jeux",
+      "emoji": "🥣",
+      "price": null,
+      "description": "<p>Un dîner sans menu compliqué, à la maison, avec des jeux qui se jouent à six.</p>",
+      "date": 1796053620000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je peux venir avec une soupe de potimarron ?</p>",
+          "date": 1796057220000,
+          "type": "OWNERS"
+        }
+      ]
+    },
+    {
+      "id": 1226,
+      "label": "Bon pour une brioche",
+      "emoji": "🍞",
+      "price": "9",
+      "description": "<p>Une brioche nature à partager le 26 au petit-déjeuner.</p>",
+      "date": 1796053560000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-noel",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>Je la prépare la veille ?</p>",
+          "date": 1796057160000,
+          "type": "ALL"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Gardons la préparation de ce cadeau entre nous.</p>",
+          "date": 1796058960000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796060760000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        }
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Bon+pour+une+brioche"
+        }
+      ]
+    }
+  ]
+}

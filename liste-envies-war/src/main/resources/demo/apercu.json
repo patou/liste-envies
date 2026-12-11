@@ -1,0 +1,683 @@
+[
+  {
+    "id": 901,
+    "label": "Envie avec commentaires",
+    "emoji": "✏️",
+    "price": "24",
+    "description": "<p>Plusieurs messages illustrent les échanges et les réponses entre les membres de la liste.</p>",
+    "date": 1796000340000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "c1",
+        "from": {
+          "name": "Emma Pelle"
+        },
+        "text": "<p>Je l’ai vu aussi en vert, ça te plairait ?</p>",
+        "date": 1796054400000,
+        "type": "ALL"
+      },
+      {
+        "id": "c2",
+        "from": {
+          "name": "Luc Ide"
+        },
+        "text": "<p>Je peux récupérer la trousse verte à l’atelier vendredi.</p>",
+        "date": 1796056200000,
+        "type": "PARTICIPANTS"
+      },
+      {
+        "id": "c3",
+        "from": {
+          "name": "Anne Hiversaire"
+        },
+        "text": "<p>Merci, je l’emballerai pour le trajet.</p>",
+        "date": 1796058000000,
+        "type": "PARTICIPANTS",
+        "replyTo": "c2"
+      }
+    ],
+    "pictures": [
+      "/assets/demo/apercu-01-1.webp",
+      "/assets/demo/apercu-01-2.webp"
+    ],
+    "urls": [
+      {
+        "name": "Recherche Amazon.fr",
+        "url": "https://www.amazon.fr/s?k=Trousse+de+crayons"
+      }
+    ]
+  },
+  {
+    "id": 902,
+    "label": "Envie réservée par une personne",
+    "emoji": "🧩",
+    "price": "19",
+    "description": "<p>Une personne s’est proposée d’offrir cette envie. Les messages réservés aux offrants illustrent leur espace de discussion.</p>",
+    "date": 1796000280000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "given": true,
+    "userGiven": true,
+    "userTake": [
+      {
+        "name": "Emma Pelle"
+      }
+    ],
+    "canComment": true,
+    "comments": [
+      {
+        "id": "c1",
+        "from": {
+          "name": "Luc Ide"
+        },
+        "text": "<p>Je garde le puzzle chez moi pour ne pas gâcher la surprise.</p>",
+        "date": 1796054400000,
+        "type": "OFFERS"
+      },
+      {
+        "id": "c2",
+        "from": {
+          "name": "Anne Hiversaire"
+        },
+        "text": "<p>Parfait, j’apporte le papier cadeau pour le puzzle.</p>",
+        "date": 1796056200000,
+        "type": "OFFERS",
+        "replyTo": "c1"
+      }
+    ],
+    "pictures": [
+      "/assets/demo/apercu-02-1.webp",
+      "/assets/demo/apercu-02-2.webp"
+    ],
+    "urls": [
+      {
+        "name": "Recherche Google",
+        "url": "https://www.google.fr/search?q=Puzzle+de+montagne+r%C3%A9serv%C3%A9"
+      }
+    ]
+  },
+  {
+    "id": 903,
+    "label": "Suggestion d’un membre",
+    "emoji": "🪴",
+    "price": "15",
+    "description": "<p>Un membre a proposé cette envie. La suggestion est signalée sur la carte.</p>",
+    "date": 1796000220000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "suggest": true,
+    "owner": {
+      "name": "Luc Ide"
+    },
+    "canComment": true,
+    "comments": [
+      {
+        "id": "c1",
+        "from": {
+          "name": "Anne Hiversaire"
+        },
+        "text": "<p>Tu peux garder le basilic près de la fenêtre ?</p>",
+        "date": 1796003820000,
+        "type": "PARTICIPANTS"
+      },
+      {
+        "id": "c2",
+        "from": {
+          "name": "Lise Tair"
+        },
+        "text": "<p>Je vérifie ce point avant de choisir.</p>",
+        "date": 1796005620000,
+        "type": "PARTICIPANTS",
+        "replyTo": "c1"
+      },
+      {
+        "id": "c3",
+        "from": {
+          "name": "Alain Térieur"
+        },
+        "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+        "date": 1796007420000,
+        "type": "PARTICIPANTS",
+        "replyTo": "c2"
+      },
+      {
+        "id": "c4",
+        "from": {
+          "name": "Emma Pelle"
+        },
+        "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+        "date": 1796009220000,
+        "type": "OFFERS"
+      }
+    ],
+    "pictures": [
+      "/assets/demo/apercu-03-1.webp",
+      "/assets/demo/apercu-03-2.webp"
+    ],
+    "urls": [
+      {
+        "name": "Recherche Bing",
+        "url": "https://www.bing.com/search?q=basilic+en+pot+bleu"
+      }
+    ]
+  },
+  {
+    "id": 904,
+    "label": "Envie déjà offerte",
+    "emoji": "📕",
+    "price": null,
+    "description": "<p>Cette envie est marquée comme déjà offerte et ne peut plus être réservée.</p>",
+    "date": 1796000160000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "allreadyGiven": true,
+    "given": true,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "c1",
+        "from": {
+          "name": "Lise Tair"
+        },
+        "text": "<p>Tu as essayé les pages du carnet au crayon ?</p>",
+        "date": 1796003760000,
+        "type": "OWNERS"
+      }
+    ],
+    "pictures": [
+      "/assets/demo/apercu-04-1.webp"
+    ]
+  },
+  {
+    "id": 905,
+    "label": "Envie offerte par plusieurs personnes",
+    "emoji": "🏕️",
+    "price": "85",
+    "description": "<p>Deux personnes se sont proposées pour offrir cette envie ensemble.</p>",
+    "date": 1796000100000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "given": true,
+    "userTake": [
+      {
+        "name": "Emma Pelle"
+      },
+      {
+        "name": "Luc Ide"
+      }
+    ],
+    "canComment": false,
+    "comments": [],
+    "pictures": [
+      "/assets/demo/apercu-05-1.webp"
+    ],
+    "urls": [
+      {
+        "name": "Recherche Google",
+        "url": "https://www.google.fr/search?q=Tente+%C3%A0+offrir+%C3%A0+plusieurs"
+      }
+    ]
+  },
+  {
+    "id": 906,
+    "label": "Envie sans prix indiqué",
+    "emoji": "🎨",
+    "price": null,
+    "description": "<p>Le prix peut rester vide sur une envie.</p>",
+    "date": 1796000040000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "c1",
+        "from": {
+          "name": "Emma Pelle"
+        },
+        "text": "<p>Tu as déjà un pinceau fin pour les détails ?</p>",
+        "date": 1796003640000,
+        "type": "PARTICIPANTS"
+      },
+      {
+        "id": "c2",
+        "from": {
+          "name": "Luc Ide"
+        },
+        "text": "<p>Je vérifie ce point avant de choisir.</p>",
+        "date": 1796005440000,
+        "type": "PARTICIPANTS",
+        "replyTo": "c1"
+      },
+      {
+        "id": "c3",
+        "from": {
+          "name": "Anne Hiversaire"
+        },
+        "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+        "date": 1796007240000,
+        "type": "PARTICIPANTS",
+        "replyTo": "c2"
+      },
+      {
+        "id": "c4",
+        "from": {
+          "name": "Lise Tair"
+        },
+        "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+        "date": 1796009040000,
+        "type": "OFFERS"
+      },
+      {
+        "id": "c5",
+        "from": {
+          "name": "Alain Térieur"
+        },
+        "text": "<p>Ça marche. Je te confirme ici dès que j’ai une réponse.</p>",
+        "date": 1796010840000,
+        "type": "OFFERS",
+        "replyTo": "c4"
+      }
+    ],
+    "pictures": [
+      "/assets/demo/apercu-06-1.webp"
+    ]
+  },
+  {
+    "id": 1420,
+    "label": "Envie à offrir",
+    "emoji": "👓",
+    "price": "14",
+    "description": "<p>Cette envie est disponible : personne ne s’est encore proposé de l’offrir.</p>",
+    "date": 1795999980000,
+    "rating": 3,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "c1",
+        "from": {
+          "name": "Luc Ide"
+        },
+        "text": "<p>Une fermeture pression te convient ?</p>",
+        "date": 1796003580000,
+        "type": "PARTICIPANTS"
+      },
+      {
+        "id": "c2",
+        "from": {
+          "name": "Anne Hiversaire"
+        },
+        "text": "<p>Je vérifie ce point avant de choisir.</p>",
+        "date": 1796005380000,
+        "type": "PARTICIPANTS",
+        "replyTo": "c1"
+      }
+    ],
+    "pictures": [
+      "/assets/demo/apercu-07-1.webp"
+    ],
+    "urls": [
+      {
+        "name": "Recherche Amazon.fr",
+        "url": "https://www.amazon.fr/s?k=%C3%89tui+%C3%A0+lunettes+en+feutre"
+      }
+    ]
+  },
+  {
+    "id": 1421,
+    "label": "Envie avec une photo",
+    "emoji": "☕",
+    "price": "22",
+    "description": "<p>Une seule photo est affichée sur la carte.</p>",
+    "date": 1795999920000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "c1",
+        "from": {
+          "name": "Anne Hiversaire"
+        },
+        "text": "<p>Je peux prendre des rayures bleues ?</p>",
+        "date": 1796003520000,
+        "type": "PARTICIPANTS"
+      }
+    ],
+    "pictures": [
+      "/assets/demo/apercu-08-1.webp"
+    ],
+    "urls": [
+      {
+        "name": "Recherche Google",
+        "url": "https://www.google.fr/search?q=Tasses+%C3%A0+expresso+ray%C3%A9es"
+      }
+    ]
+  },
+  {
+    "id": 1422,
+    "label": "Envie avec un commentaire public",
+    "emoji": "🔑",
+    "price": "18",
+    "description": "<p>Ce commentaire est visible sans connexion lorsque la liste est publique.</p>",
+    "date": 1795999860000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "c1",
+        "from": {
+          "name": "Lise Tair"
+        },
+        "text": "<p>Un diamètre de 15 cm suffit ?</p>",
+        "date": 1796003460000,
+        "type": "PUBLIC"
+      },
+      {
+        "id": "c2",
+        "from": {
+          "name": "Alain Térieur"
+        },
+        "text": "<p>Gardons la préparation de ce cadeau entre nous.</p>",
+        "date": 1796005260000,
+        "type": "PARTICIPANTS"
+      },
+      {
+        "id": "c3",
+        "from": {
+          "name": "Emma Pelle"
+        },
+        "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+        "date": 1796007060000,
+        "type": "PARTICIPANTS",
+        "replyTo": "c2"
+      }
+    ],
+    "pictures": [
+      "/assets/demo/apercu-09-1.webp"
+    ],
+    "urls": [
+      {
+        "name": "Recherche Bing",
+        "url": "https://www.bing.com/search?q=Vide-poche+en+bois"
+      }
+    ]
+  },
+  {
+    "id": 1423,
+    "label": "Envie avec un lien",
+    "emoji": "🎨",
+    "price": "7",
+    "description": "<p>Un lien de recherche donne un exemple de lien que l’on peut ajouter à une envie.</p>",
+    "date": 1795999800000,
+    "rating": 5,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": false,
+    "comments": [],
+    "pictures": [
+      "/assets/demo/apercu-10-1.webp"
+    ],
+    "urls": [
+      {
+        "name": "Recherche Amazon.fr",
+        "url": "https://www.amazon.fr/s?k=Carte+postale+%C3%A0+l%E2%80%99aquarelle"
+      }
+    ]
+  },
+  {
+    "id": 1424,
+    "label": "Envie avec un prix",
+    "emoji": "🔦",
+    "price": "24",
+    "description": "<p>Le prix indicatif s’affiche sur la carte.</p>",
+    "date": 1795999740000,
+    "rating": 3,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "c1",
+        "from": {
+          "name": "Emma Pelle"
+        },
+        "text": "<p>Il y a un mode faible ?</p>",
+        "date": 1796003340000,
+        "type": "PARTICIPANTS"
+      },
+      {
+        "id": "c2",
+        "from": {
+          "name": "Luc Ide"
+        },
+        "text": "<p>Je vérifie ce point avant de choisir.</p>",
+        "date": 1796005140000,
+        "type": "PARTICIPANTS",
+        "replyTo": "c1"
+      },
+      {
+        "id": "c3",
+        "from": {
+          "name": "Anne Hiversaire"
+        },
+        "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+        "date": 1796006940000,
+        "type": "PARTICIPANTS",
+        "replyTo": "c2"
+      },
+      {
+        "id": "c4",
+        "from": {
+          "name": "Lise Tair"
+        },
+        "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+        "date": 1796008740000,
+        "type": "OFFERS"
+      }
+    ],
+    "pictures": [
+      "/assets/demo/apercu-11-1.webp"
+    ],
+    "urls": [
+      {
+        "name": "Recherche Darty",
+        "url": "https://www.darty.com/nav/recherche?text=Mini-lanterne+de+poche"
+      }
+    ]
+  },
+  {
+    "id": 1425,
+    "label": "Envie illustrée par un emoji",
+    "emoji": "🌲",
+    "price": "16",
+    "description": "<p>Sans photo, un emoji illustre l’envie.</p>",
+    "date": 1795999680000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "c1",
+        "from": {
+          "name": "Luc Ide"
+        },
+        "text": "<p>Même s’il pleut un peu ?</p>",
+        "date": 1796003280000,
+        "type": "PARTICIPANTS"
+      },
+      {
+        "id": "c2",
+        "from": {
+          "name": "Anne Hiversaire"
+        },
+        "text": "<p>Je vérifie ce point avant de choisir.</p>",
+        "date": 1796005080000,
+        "type": "PARTICIPANTS",
+        "replyTo": "c1"
+      }
+    ]
+  },
+  {
+    "id": 1426,
+    "label": "Envie avec des commentaires pour les membres",
+    "emoji": "📚",
+    "price": null,
+    "description": "<p>Les membres voient les messages qui leur sont réservés ; les autres profils ne les voient pas.</p>",
+    "date": 1795999620000,
+    "rating": 4,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "c1",
+        "from": {
+          "name": "Anne Hiversaire"
+        },
+        "text": "<p>Je peux prendre un roman graphique ?</p>",
+        "date": 1796003220000,
+        "type": "PARTICIPANTS"
+      },
+      {
+        "id": "c2",
+        "from": {
+          "name": "Lise Tair"
+        },
+        "text": "<p>Je vérifie ce point avant de choisir.</p>",
+        "date": 1796005020000,
+        "type": "PARTICIPANTS",
+        "replyTo": "c1"
+      },
+      {
+        "id": "c3",
+        "from": {
+          "name": "Alain Térieur"
+        },
+        "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+        "date": 1796006820000,
+        "type": "PARTICIPANTS",
+        "replyTo": "c2"
+      },
+      {
+        "id": "c4",
+        "from": {
+          "name": "Emma Pelle"
+        },
+        "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+        "date": 1796008620000,
+        "type": "OFFERS"
+      },
+      {
+        "id": "c5",
+        "from": {
+          "name": "Luc Ide"
+        },
+        "text": "<p>Ça marche. Je te confirme ici dès que j’ai une réponse.</p>",
+        "date": 1796010420000,
+        "type": "OFFERS",
+        "replyTo": "c4"
+      }
+    ]
+  },
+  {
+    "id": 1427,
+    "label": "Envie avec une note",
+    "emoji": "✏️",
+    "price": "31",
+    "description": "<p>Les cœurs montrent la note donnée à cette envie.</p>",
+    "date": 1795999560000,
+    "rating": 5,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "c1",
+        "from": {
+          "name": "Lise Tair"
+        },
+        "text": "<p>Je ramène un carnet A5 ?</p>",
+        "date": 1796003160000,
+        "type": "OWNERS"
+      }
+    ]
+  },
+  {
+    "id": 1428,
+    "label": "Envie avec une description",
+    "emoji": "🍰",
+    "price": null,
+    "description": "<p>Le texte permet de donner du contexte ou de préciser ce que l’on souhaite.</p>",
+    "date": 1795999500000,
+    "rating": 3,
+    "canEdit": false,
+    "canParticipate": false,
+    "canSuggest": false,
+    "canComment": true,
+    "comments": [
+      {
+        "id": "c1",
+        "from": {
+          "name": "Alain Térieur"
+        },
+        "text": "<p>On apporte un gâteau à l’orange ?</p>",
+        "date": 1796003100000,
+        "type": "ALL"
+      },
+      {
+        "id": "c2",
+        "from": {
+          "name": "Emma Pelle"
+        },
+        "text": "<p>Gardons la préparation de ce cadeau entre nous.</p>",
+        "date": 1796004900000,
+        "type": "PARTICIPANTS"
+      },
+      {
+        "id": "c3",
+        "from": {
+          "name": "Luc Ide"
+        },
+        "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+        "date": 1796006700000,
+        "type": "PARTICIPANTS",
+        "replyTo": "c2"
+      }
+    ],
+    "urls": [
+      {
+        "name": "Page exemple",
+        "url": "https://example.com/"
+      }
+    ]
+  }
+]

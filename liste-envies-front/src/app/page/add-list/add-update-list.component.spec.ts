@@ -1,3 +1,4 @@
+import { WishListApiService } from "../../service/wish-list-api.service";
 import { ChangeDetectorRef } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { UntypedFormBuilder } from "@angular/forms";
@@ -30,6 +31,7 @@ describe("AddUpdateListComponent (logique du formulaire, sans rendu)", () => {
         { provide: ChangeDetectorRef, useValue: { markForCheck: vi.fn() } },
         LatinizePipe,
         { provide: DemoService, useValue: demo },
+        { provide: WishListApiService, useValue: { previewWishes: () => of([]) } },
         { provide: WishService, useValue: wishes },
         { provide: WishesListService, useValue: lists },
         { provide: Router, useValue: router },
@@ -89,13 +91,13 @@ describe("AddUpdateListComponent (logique du formulaire, sans rendu)", () => {
     cmp.ngOnInit();
     demo.update.mockClear();
     cmp.wishListFormGroup.get("privacy")!.setValue("PUBLIC");
-    expect(demo.getWishForPrivacy).toHaveBeenCalledWith("PUBLIC", "OWNER", false);
+    expect(demo.getWishForPrivacy).toHaveBeenCalledWith([], "PUBLIC", "OWNER", false);
     expect(demo.update).toHaveBeenCalled();
   });
 
   it("onChangePreview change le mode d'aperçu", () => {
     cmp.ngOnInit();
-    cmp.onChangePreview({ value: "PUBLIC" });
+    cmp.onChangePreview("PUBLIC");
     expect(cmp.previewAs).toBe("PUBLIC");
   });
 

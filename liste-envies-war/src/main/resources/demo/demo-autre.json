@@ -1,0 +1,729 @@
+{
+  "liste": {
+    "name": "demo-autre",
+    "title": "Un week-end sans agenda (démo)",
+    "description": "<p>L’idée est simple : se retrouver dehors, sans programme compliqué. Voici de quoi improviser un bon week-end.</p>",
+    "picture": "img/travel2.jpg",
+    "type": "OTHER",
+    "privacy": "PUBLIC",
+    "owner": false,
+    "canSuggest": false,
+    "owners": [
+      {
+        "name": "Annie Versaire",
+        "type": "OWNER"
+      }
+    ],
+    "counts": {
+      "ACTIVE": 15,
+      "ARCHIVED": 0
+    },
+    "demo": true
+  },
+  "envies": [
+    {
+      "id": 101,
+      "label": "Jeu de cartes illustré",
+      "emoji": "🃏",
+      "price": "12",
+      "description": "<p>Un paquet solide pour jouer même à la terrasse.</p>",
+      "date": 1796054400000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Des cartes qui ne craignent pas quelques gouttes ?</p>",
+          "date": 1796058000000,
+          "type": "ALL"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je prends le jeu pour notre prochain trajet.</p>",
+          "date": 1796059800000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061600000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        }
+      ],
+      "listId": "demo-autre",
+      "pictures": [
+        "/assets/demo/autre-01-1.webp",
+        "/assets/demo/autre-01-2.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Jeu+de+cartes+illustr%C3%A9"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "label": "Couverture de pique-nique",
+      "emoji": "🧺",
+      "price": "31",
+      "description": "<p>Avec une face qui ne craint pas l’herbe humide.</p>",
+      "date": 1796054340000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Une face imperméable sous la couverture ?</p>",
+          "date": 1796057940000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059740000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/autre-02-1.webp",
+        "/assets/demo/autre-02-2.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Couverture+de+pique-nique"
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "label": "Gourde en acier",
+      "emoji": "💧",
+      "price": "18",
+      "description": "<p>Un format moyen facile à glisser dans le sac.</p>",
+      "date": 1796054280000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "allreadyGiven": true,
+      "given": true,
+      "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Une gourde de 500 ml ?</p>",
+          "date": 1796057880000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059680000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061480000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796063280000,
+          "type": "OFFERS"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/autre-03-1.webp",
+        "/assets/demo/autre-03-2.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Gourde+en+acier"
+        }
+      ]
+    },
+    {
+      "id": 1104,
+      "label": "Lampe de bivouac",
+      "emoji": "🔦",
+      "price": "19",
+      "description": "<p>Une petite lumière à suspendre ou à poser.</p>",
+      "date": 1796054220000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je cherche une lampe avec un crochet ?</p>",
+          "date": 1796057820000,
+          "type": "OWNERS"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/autre-04-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Lampe+de+bivouac"
+        }
+      ]
+    },
+    {
+      "id": 1105,
+      "label": "Bocal de granola maison",
+      "emoji": "🥣",
+      "price": "8",
+      "description": "<p>Assez de noisettes pour deux petits-déjeuners.</p>",
+      "date": 1796054160000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "canComment": false,
+      "comments": [],
+      "pictures": [
+        "/assets/demo/autre-05-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Bocal+de+granola+maison"
+        }
+      ]
+    },
+    {
+      "id": 1106,
+      "label": "Couverts de voyage",
+      "emoji": "🍴",
+      "price": "15",
+      "description": "<p>Qui se rangent facilement sans tinter dans le sac.</p>",
+      "date": 1796054100000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Une petite pochette en tissu pour les couverts ?</p>",
+          "date": 1796057700000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059500000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061300000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796063100000,
+          "type": "OFFERS"
+        },
+        {
+          "id": "c5",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>Ça marche. Je te confirme ici dès que j’ai une réponse.</p>",
+          "date": 1796064900000,
+          "type": "OFFERS",
+          "replyTo": "c4"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/autre-06-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Couverts+de+voyage"
+        }
+      ]
+    },
+    {
+      "id": 1107,
+      "label": "Sac pour les chaussures boueuses",
+      "emoji": "🥾",
+      "price": "11",
+      "description": "<p>Un sac lavable qui ferme bien.</p>",
+      "date": 1796054040000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "allreadyGiven": true,
+      "given": true,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Un sac qui se ferme en s’enroulant ?</p>",
+          "date": 1796057640000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059440000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/autre-07-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Sac+pour+les+chaussures+boueuses"
+        }
+      ]
+    },
+    {
+      "id": 1108,
+      "label": "Carnet météo de poche",
+      "emoji": "☁️",
+      "price": "7",
+      "description": "<p>Pour dessiner ou écrire quelques notes au sec.</p>",
+      "date": 1796053980000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Tu préfères des pages blanches ?</p>",
+          "date": 1796057580000,
+          "type": "PARTICIPANTS"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/autre-08-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Carnet+m%C3%A9t%C3%A9o+de+poche"
+        }
+      ]
+    },
+    {
+      "id": 1400,
+      "label": "Pochette étanche pour les clés",
+      "emoji": "🔑",
+      "price": "13",
+      "description": "<p>Une petite pochette qui garde au sec les clés et un billet pendant la balade.</p>",
+      "date": 1796053920000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Il faut une sangle ?</p>",
+          "date": 1796057520000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>Gardons la préparation de ce cadeau entre nous.</p>",
+          "date": 1796059320000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061120000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/autre-09-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Pochette+%C3%A9tanche+pour+les+cl%C3%A9s"
+        }
+      ]
+    },
+    {
+      "id": 1401,
+      "label": "Assise pliable de randonnée",
+      "emoji": "🍂",
+      "price": "17",
+      "description": "<p>Un coussin isolant qu’on peut poser sur un tronc un peu humide.</p>",
+      "date": 1796053860000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "canComment": false,
+      "comments": [],
+      "pictures": [
+        "/assets/demo/autre-10-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Assise+pliable+de+randonn%C3%A9e"
+        }
+      ]
+    },
+    {
+      "id": 1402,
+      "label": "Tasse de camp en émail",
+      "emoji": "☕",
+      "price": "14",
+      "description": "<p>Une tasse rouge en émail pour le café du matin dehors.</p>",
+      "date": 1796053800000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je dois choisir un modèle à bord arrondi ?</p>",
+          "date": 1796057400000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059200000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061000000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796062800000,
+          "type": "OFFERS"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/autre-11-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Tasse+de+camp+en+%C3%A9mail"
+        }
+      ]
+    },
+    {
+      "id": 1403,
+      "label": "Balade au lever du jour",
+      "emoji": "🌄",
+      "price": null,
+      "description": "<p>Deux heures de marche tranquille avant que les chemins soient fréquentés.</p>",
+      "date": 1796053740000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>On prend le sentier près de l’étang ?</p>",
+          "date": 1796057340000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059140000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        }
+      ]
+    },
+    {
+      "id": 1404,
+      "label": "Bon pour des crêpes le dimanche",
+      "emoji": "🥞",
+      "price": "12",
+      "description": "<p>Des crêpes à manger encore chaudes, avec du sucre et du citron.</p>",
+      "date": 1796053680000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Tu veux une pâte préparée la veille ?</p>",
+          "date": 1796057280000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059080000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796060880000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796062680000,
+          "type": "OFFERS"
+        },
+        {
+          "id": "c5",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Ça marche. Je te confirme ici dès que j’ai une réponse.</p>",
+          "date": 1796064480000,
+          "type": "OFFERS",
+          "replyTo": "c4"
+        }
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Bon+pour+des+cr%C3%AApes+le+dimanche"
+        }
+      ]
+    },
+    {
+      "id": 1405,
+      "label": "Tour d’initiation à la boussole",
+      "emoji": "🧭",
+      "price": "18",
+      "description": "<p>Un petit parcours pour apprendre à suivre un cap sans téléphone.</p>",
+      "date": 1796053620000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>On peut s’exercer près du refuge ?</p>",
+          "date": 1796057220000,
+          "type": "OWNERS"
+        }
+      ]
+    },
+    {
+      "id": 1406,
+      "label": "Heure sans téléphone au bord de l’eau",
+      "emoji": "🌊",
+      "price": null,
+      "description": "<p>Une pause pour regarder l’eau et discuter, sans chronomètre.</p>",
+      "date": 1796053560000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-autre",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>On apporte de quoi s’asseoir ?</p>",
+          "date": 1796057160000,
+          "type": "ALL"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Gardons la préparation de ce cadeau entre nous.</p>",
+          "date": 1796058960000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796060760000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        }
+      ],
+      "urls": [
+        {
+          "name": "Page exemple",
+          "url": "https://example.com/"
+        }
+      ]
+    }
+  ]
+}

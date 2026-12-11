@@ -2,10 +2,12 @@ package fr.desaintsteban.liste.envies.rest;
 
 import fr.desaintsteban.liste.envies.dto.WishListDto;
 import fr.desaintsteban.liste.envies.enums.SharingPrivacyType;
+import fr.desaintsteban.liste.envies.enums.WishListStatus;
 import fr.desaintsteban.liste.envies.exception.NotAllowedException;
 import fr.desaintsteban.liste.envies.model.AppUser;
 import fr.desaintsteban.liste.envies.model.WishList;
 import fr.desaintsteban.liste.envies.service.WishListService;
+import fr.desaintsteban.liste.envies.service.DemoCatalog;
 import fr.desaintsteban.liste.envies.util.ServletUtils;
 import fr.desaintsteban.liste.envies.util.WishRules;
 
@@ -34,17 +36,18 @@ public class WishListRestService {
             user = ServletUtils.getUserConnected();
             LOGGER.info("List users");
             List<WishList> list = WishListService.list(user.getEmail());
-            if (!list.isEmpty()) {
-                return WishRules.applyRules(user, list);
+            var actives = list.stream().filter(liste -> liste.getStatus() != WishListStatus.ARCHIVED).toList();
+            if (!actives.isEmpty()) {
+                return WishRules.applyRules(user, actives);
             }
         }
-        LOGGER.info("Get demo list for demo");
-        List<WishList> list = WishListService.list("demo-liste-envie@desaintsteban.fr");
+        return DemoCatalog.listes();
+    }
 
-        if (!list.isEmpty()) {
-            return WishRules.applyRules(user, list);
+    private static void verifierNomReel(String nom) {
+        if (DemoCatalog.exemple(nom) != null) {
+            throw new jakarta.ws.rs.BadRequestException("Ce nom est réservé aux exemples.");
         }
-        return null;
     }
 
     /**
@@ -80,6 +83,8 @@ public class WishListRestService {
     @Path("/{name}")
     public WishListDto updateWishList(@PathParam("name") String name, WishListDto wishListDto) {
         final AppUser user = ServletUtils.getUserConnected();
+        verifierNomReel(name);
+        verifierNomReel(wishListDto.getName());
         LOGGER.info("Save WishList " + wishListDto.getName());
         WishList orUpdate = WishListService.createOrUpdate(user, new WishList(wishListDto));
         return WishRules.applyRules(user, orUpdate);
@@ -89,6 +94,8 @@ public class WishListRestService {
     @Path("/{name}/{new}")
     public void renameWishList(@PathParam("name") String name, @PathParam("new") String newName) throws Exception {
         final AppUser user = ServletUtils.getUserConnected();
+        verifierNomReel(name);
+        verifierNomReel(newName);
         LOGGER.info("rename WishList " + name + " to " + newName);
         WishListService.rename(user, name, newName);
     }
@@ -96,6 +103,7 @@ public class WishListRestService {
     @POST
     public WishListDto addWishList(WishListDto wishListDto) {
         final AppUser user = ServletUtils.getUserConnected();
+        verifierNomReel(wishListDto.getName());
         LOGGER.info("Add WishList " + wishListDto.getName());
         WishList wishList = WishListService.createOrUpdate(user, new WishList(wishListDto));
         return WishRules.applyRules(user, wishList);
@@ -104,6 +112,8 @@ public class WishListRestService {
     @GET
     @Path("/{name}")
     public WishListDto getOneWishListForUser(@PathParam("name") String wishName) {
+        var exemple = DemoCatalog.exemple(wishName);
+        if (exemple != null) return exemple.liste();
         LOGGER.info("Get " + wishName);
         WishList wishList = WishListService.getOrThrow(wishName);
         AppUser user = null;
@@ -116,6 +126,8 @@ public class WishListRestService {
     @GET
     @Path("/{name}/join")
     public WishListDto join(@PathParam("name") String wishName) {
+        var exemple = DemoCatalog.exemple(wishName);
+        if (exemple != null) return exemple.liste();
         AppUser user = null;
         if(ServletUtils.isUserConnected()){
             user = ServletUtils.getUserConnected();
@@ -132,6 +144,7 @@ public class WishListRestService {
     @Path("/{name}")
     public void deleteWishList(@PathParam("name") String name){
         final AppUser user = ServletUtils.getUserConnected();
+        verifierNomReel(name);
         if(user.isAdmin()){
             LOGGER.info("Delete wish list : " + name + " by " + user.getName());
             WishListService.delete(name);
@@ -144,6 +157,7 @@ public class WishListRestService {
     public void archiveWishList(@PathParam("name") String name) throws Exception {
         final AppUser user = ServletUtils.getUserConnected();
         LOGGER.info("Archive wish list : " + name + " by " + user.getName());
+        verifierNomReel(name);
         WishListService.archive(user, name);
     }
 }

@@ -25,6 +25,7 @@ export class ListOfWishComponent implements OnInit {
   wishService = inject(WishService);
   demoQuery = inject(DemoQuery);
 
+  public readonly readOnly = input(false);
   public readonly demo = input<boolean>(undefined);
 
   /** Toutes les envies dans une seule grille masonry (plus de découpage en colonnes). */

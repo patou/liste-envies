@@ -182,7 +182,7 @@ export class ListComponent implements OnInit {
     // Consulter une liste marque lues ses notifications (pas celles des autres listes).
     this.route.params.pipe(untilDestroyed(this)).subscribe(params => {
       const listId = params["listId"];
-      if (listId) {
+      if (listId && !this.list()?.demo) {
         this.notificationsService.markListSeen(listId);
       }
     });
@@ -195,7 +195,7 @@ export class ListComponent implements OnInit {
   }
 
   public refreshList() {
-    if (this.demo()) return;
+    if (this.demo() || this.list()?.demo) return;
     this.wishService.refreshList(
       this.route.snapshot.url.join(""),
       this.route.snapshot.params["listId"]
@@ -203,7 +203,7 @@ export class ListComponent implements OnInit {
   }
 
   addWish() {
-    if (this.demo()) return;
+    if (this.demo() || this.list()?.demo) return;
 
     this.dialog
       .open(WishEditComponent, {

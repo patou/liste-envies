@@ -73,6 +73,7 @@ describe("AddUpdateListComponent : rendu réel en ÉDITION d'une liste existante
     vi.spyOn(TestBed.inject(Router), "navigate").mockImplementation(navigate);
     fixture = TestBed.createComponent(AddUpdateListComponent);
     detect();
+    http.expectOne("/api/demo/preview-wishes").flush([{ id: 901, label: "Envie d’exemple", emoji: "🎁" }]);
     await fixture.whenStable();
     detect();
   });

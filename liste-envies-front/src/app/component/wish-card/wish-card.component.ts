@@ -164,6 +164,7 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   public readonly wishItem = input<WishItem>(undefined);
 
   readonly readOnly = input<boolean>(undefined);
+  readonly emojiSurPhoto = input(true);
 
   /** Emoji de la tuile des envies sans photo : choix manuel, sinon dictionnaire, sinon données emojibase. */
   private readonly emojiDonnees = signal<string | null>(null);
@@ -240,7 +241,7 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
 
   /** On peut répondre à un commentaire qui a un identifiant, si l'on peut commenter. */
   canReply(comment: WishComment): boolean {
-    return !!comment?.id && this.commentairesAffiches();
+    return !this.readOnly() && !!comment?.id && this.commentairesAffiches();
   }
 
   /** Commentaire cité par une réponse, s'il est visible de l'utilisateur. */
@@ -379,7 +380,7 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   /** Participants et bénéficiaires peuvent commenter ; l'envie déjà offerte n'a plus de commentaires. */
   commentairesAffiches(): boolean {
     const wish = this.wishItem();
-    return !!wish?.canParticipate || this.reponseBeneficiaire(wish);
+    return (this.readOnly() && !!wish?.comments?.length) || !!wish?.canParticipate || this.reponseBeneficiaire(wish);
   }
   public isActive$: Observable<boolean>;
 

@@ -1,0 +1,729 @@
+{
+  "liste": {
+    "name": "demo-naissance",
+    "title": "Bienvenue, Lou ! (démo)",
+    "description": "<p>Lou est là ! Nous avons surtout besoin de choses simples qui durent, et d’un peu de temps pour nous reposer.</p>",
+    "picture": "img/baby2.jpg",
+    "type": "BIRTH",
+    "privacy": "PUBLIC",
+    "owner": false,
+    "canSuggest": false,
+    "owners": [
+      {
+        "name": "Lou Trec",
+        "type": "OWNER"
+      }
+    ],
+    "counts": {
+      "ACTIVE": 15,
+      "ARCHIVED": 0
+    },
+    "demo": true
+  },
+  "envies": [
+    {
+      "id": 41,
+      "label": "Gigoteuse légère",
+      "emoji": "🌙",
+      "price": "35",
+      "description": "<p>Une taille 6–12 mois pour préparer les beaux jours.</p>",
+      "date": 1796054400000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>La gigoteuse en coton sauge et en 6–12 mois ?</p>",
+          "date": 1796058000000,
+          "type": "ALL"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je regarderai aussi si la gigoteuse se lave en machine.</p>",
+          "date": 1796059800000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061600000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        }
+      ],
+      "listId": "demo-naissance",
+      "pictures": [
+        "/assets/demo/naissance-01-1.webp",
+        "/assets/demo/naissance-01-2.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Gigoteuse+l%C3%A9g%C3%A8re"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "label": "Repas maison à congeler",
+      "emoji": "🍲",
+      "price": "0",
+      "description": "<p>Une portion qui se réchauffe vite, sans piment.</p>",
+      "date": 1796054340000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je fais un mijoté en portions individuelles ?</p>",
+          "date": 1796057940000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059740000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/naissance-02-1.webp",
+        "/assets/demo/naissance-02-2.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Repas+maison+%C3%A0+congeler"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "label": "Livre en tissu",
+      "emoji": "📖",
+      "price": "17",
+      "description": "<p>Un petit livre à froisser, sans piles.</p>",
+      "date": 1796054280000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "allreadyGiven": true,
+      "given": true,
+      "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Un livre en tissu avec des renards ?</p>",
+          "date": 1796057880000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059680000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>Je regarderai l’étiquette de lavage avant de le prendre.</p>",
+          "date": 1796061480000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796063280000,
+          "type": "OFFERS"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/naissance-03-1.webp",
+        "/assets/demo/naissance-03-2.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Livre+en+tissu"
+        }
+      ]
+    },
+    {
+      "id": 1044,
+      "label": "Langes en coton",
+      "emoji": "🧺",
+      "price": "20",
+      "description": "<p>Deux ou trois grands carrés faciles à laver.</p>",
+      "date": 1796054220000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Tu veux plutôt de grands carrés ?</p>",
+          "date": 1796057820000,
+          "type": "OWNERS"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/naissance-04-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Langes+en+coton"
+        }
+      ]
+    },
+    {
+      "id": 1045,
+      "label": "Mobile en feutrine",
+      "emoji": "⭐",
+      "price": "26",
+      "description": "<p>Des formes simples et des couleurs douces.</p>",
+      "date": 1796054160000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "canComment": false,
+      "comments": [],
+      "pictures": [
+        "/assets/demo/naissance-05-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Mobile+en+feutrine"
+        }
+      ]
+    },
+    {
+      "id": 1046,
+      "label": "Lampe de nuit rechargeable",
+      "emoji": "🌙",
+      "price": "22",
+      "description": "<p>Une lumière faible pour les biberons de nuit.</p>",
+      "date": 1796054100000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>La veilleuse se recharge par câble USB ?</p>",
+          "date": 1796057700000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059500000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061300000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796063100000,
+          "type": "OFFERS"
+        },
+        {
+          "id": "c5",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>Ça marche. Je te confirme ici dès que j’ai une réponse.</p>",
+          "date": 1796064900000,
+          "type": "OFFERS",
+          "replyTo": "c4"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/naissance-06-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Darty",
+          "url": "https://www.darty.com/nav/recherche?text=Lampe+de+nuit+rechargeable"
+        }
+      ]
+    },
+    {
+      "id": 1047,
+      "label": "Promenade avec la poussette",
+      "emoji": "🌳",
+      "price": "0",
+      "description": "<p>Une heure dehors pendant qu’on récupère un peu.</p>",
+      "date": 1796054040000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "allreadyGiven": true,
+      "given": true,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je promène Lou autour du parc en fin d’après-midi ?</p>",
+          "date": 1796057640000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059440000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        }
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Promenade+avec+la+poussette"
+        }
+      ]
+    },
+    {
+      "id": 1048,
+      "label": "Panier à jouets souple",
+      "emoji": "🧸",
+      "price": "18",
+      "description": "<p>Court, sans couvercle, pour que Lou puisse y accéder plus tard.</p>",
+      "date": 1796053980000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Un panier sans couvercle suffit ?</p>",
+          "date": 1796057580000,
+          "type": "PARTICIPANTS"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/naissance-07-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Panier+%C3%A0+jouets+souple"
+        }
+      ]
+    },
+    {
+      "id": 1280,
+      "label": "Tapis à langer lavable",
+      "emoji": "🧼",
+      "price": "29",
+      "description": "<p>Un tapis à langer rembourré, à essuyer facilement et assez fin pour le dessus de la commode.</p>",
+      "date": 1796053920000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je cherche un modèle qui se plie ?</p>",
+          "date": 1796057520000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>Gardons la préparation de ce cadeau entre nous.</p>",
+          "date": 1796059320000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061120000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/naissance-08-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Tapis+%C3%A0+langer+lavable"
+        }
+      ]
+    },
+    {
+      "id": 1281,
+      "label": "Pochette matelassée",
+      "emoji": "🧵",
+      "price": "18",
+      "description": "<p>Une pochette souple pour isoler une tenue de rechange dans le sac.</p>",
+      "date": 1796053860000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "canComment": false,
+      "comments": [],
+      "pictures": [
+        "/assets/demo/naissance-09-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Pochette+matelass%C3%A9e"
+        }
+      ]
+    },
+    {
+      "id": 1282,
+      "label": "Serviette à capuche",
+      "emoji": "🛁",
+      "price": "24",
+      "description": "<p>Une serviette en coton avec capuche, sans décoration rigide.</p>",
+      "date": 1796053800000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je pars sur du coton éponge uni ?</p>",
+          "date": 1796057400000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059200000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061000000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796062800000,
+          "type": "OFFERS"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/naissance-10-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Serviette+%C3%A0+capuche"
+        }
+      ]
+    },
+    {
+      "id": 1283,
+      "label": "Tapis d’éveil souple",
+      "emoji": "🧸",
+      "price": "46",
+      "description": "<p>Un tapis rond et lavable que l’on pourra rouler après usage.</p>",
+      "date": 1796053740000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Un modèle rond irait dans le salon ?</p>",
+          "date": 1796057340000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059140000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/naissance-11-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Tapis+d%E2%80%99%C3%A9veil+souple"
+        }
+      ]
+    },
+    {
+      "id": 1284,
+      "label": "Coups de main au marché",
+      "emoji": "🥕",
+      "price": null,
+      "description": "<p>Un aller-retour au marché du samedi avec notre petite liste de courses.</p>",
+      "date": 1796053680000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je peux prendre aussi du pain ?</p>",
+          "date": 1796057280000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059080000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796060880000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796062680000,
+          "type": "OFFERS"
+        },
+        {
+          "id": "c5",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Ça marche. Je te confirme ici dès que j’ai une réponse.</p>",
+          "date": 1796064480000,
+          "type": "OFFERS",
+          "replyTo": "c4"
+        }
+      ]
+    },
+    {
+      "id": 1285,
+      "label": "Petit-déjeuner livré à domicile",
+      "emoji": "🥐",
+      "price": "20",
+      "description": "<p>Un petit-déjeuner à déposer en fin de matinée, sans besoin de nous attendre.</p>",
+      "date": 1796053620000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je passe vers onze heures ?</p>",
+          "date": 1796057220000,
+          "type": "OWNERS"
+        }
+      ]
+    },
+    {
+      "id": 1286,
+      "label": "Séance photo en famille",
+      "emoji": "📷",
+      "price": "65",
+      "description": "<p>Une courte séance dehors, si possible au calme et sans accessoires.</p>",
+      "date": 1796053560000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-naissance",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>Plutôt au parc ou chez vous ?</p>",
+          "date": 1796057160000,
+          "type": "ALL"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Gardons la préparation de ce cadeau entre nous.</p>",
+          "date": 1796058960000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796060760000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        }
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=S%C3%A9ance+photo+en+famille"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,723 @@
+{
+  "liste": {
+    "name": "demo-depart",
+    "title": "Bon vent, Sam ! (démo)",
+    "description": "<p>Un dernier goûter avant de changer de ville. Des idées légères, faciles à glisser dans les cartons.</p>",
+    "picture": "img/leaving2.jpg",
+    "type": "LEAVING",
+    "privacy": "PUBLIC",
+    "owner": false,
+    "canSuggest": false,
+    "owners": [
+      {
+        "name": "Sam Suffit",
+        "type": "OWNER"
+      }
+    ],
+    "counts": {
+      "ACTIVE": 15,
+      "ARCHIVED": 0
+    },
+    "demo": true
+  },
+  "envies": [
+    {
+      "id": 51,
+      "label": "Thermos de voyage",
+      "emoji": "🫖",
+      "price": "27",
+      "description": "<p>Pas trop large, pour tenir dans la poche du sac.</p>",
+      "date": 1796054400000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Un thermos qui se ferme d’une main ?</p>",
+          "date": 1796058000000,
+          "type": "ALL"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je vérifierai aussi qu’on peut laver le bouchon facilement.</p>",
+          "date": 1796059800000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061600000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        }
+      ],
+      "listId": "demo-depart",
+      "pictures": [
+        "/assets/demo/depart-01-1.webp",
+        "/assets/demo/depart-01-2.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Darty",
+          "url": "https://www.darty.com/nav/recherche?text=Thermos+de+voyage"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "label": "Carte illustrée du quartier",
+      "emoji": "🗺️",
+      "price": "14",
+      "description": "<p>Un petit souvenir de nos trajets à pied.</p>",
+      "date": 1796054340000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>J’indique notre ancien café sur la carte ?</p>",
+          "date": 1796057940000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059740000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/depart-02-1.webp",
+        "/assets/demo/depart-02-2.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Carte+illustr%C3%A9e+du+quartier"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "label": "Trousse à câbles",
+      "emoji": "🧳",
+      "price": "16",
+      "description": "<p>Pour le train et les premiers jours après le déménagement.</p>",
+      "date": 1796054280000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "allreadyGiven": true,
+      "given": true,
+      "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Il te faut des élastiques pour les petits câbles ?</p>",
+          "date": 1796057880000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059680000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061480000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796063280000,
+          "type": "OFFERS"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/depart-03-1.webp",
+        "/assets/demo/depart-03-2.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Trousse+%C3%A0+c%C3%A2bles"
+        }
+      ]
+    },
+    {
+      "id": 1054,
+      "label": "Bon pour un déjeuner ensemble",
+      "emoji": "🥗",
+      "price": "25",
+      "description": "<p>À utiliser lors du premier retour dans le quartier.</p>",
+      "date": 1796054220000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>On fait le déjeuner dans notre cantine habituelle ?</p>",
+          "date": 1796057820000,
+          "type": "OWNERS"
+        }
+      ]
+    },
+    {
+      "id": 1055,
+      "label": "Cahier de recettes partagé",
+      "emoji": "📒",
+      "price": "12",
+      "description": "<p>On écrit chacun un plat et le souvenir qui va avec.</p>",
+      "date": 1796054160000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "canComment": false,
+      "comments": [],
+      "pictures": [
+        "/assets/demo/depart-04-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Cahier+de+recettes+partag%C3%A9"
+        }
+      ]
+    },
+    {
+      "id": 1056,
+      "label": "Coussin de voyage",
+      "emoji": "🚆",
+      "price": "18",
+      "description": "<p>Un petit format qui ne prend pas toute la valise.</p>",
+      "date": 1796054100000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Tu veux un coussin compact qui s’attache au sac ?</p>",
+          "date": 1796057700000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059500000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061300000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796063100000,
+          "type": "OFFERS"
+        },
+        {
+          "id": "c5",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>Ça marche. Je te confirme ici dès que j’ai une réponse.</p>",
+          "date": 1796064900000,
+          "type": "OFFERS",
+          "replyTo": "c4"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/depart-05-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Coussin+de+voyage"
+        }
+      ]
+    },
+    {
+      "id": 1057,
+      "label": "Étiquettes à bagages",
+      "emoji": "🏷️",
+      "price": "10",
+      "description": "<p>Deux étiquettes simples qui s’attachent sans nœud.</p>",
+      "date": 1796054040000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "allreadyGiven": true,
+      "given": true,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je prends deux étiquettes discrètes ?</p>",
+          "date": 1796057640000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059440000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/depart-06-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=%C3%89tiquettes+%C3%A0+bagages"
+        }
+      ]
+    },
+    {
+      "id": 1058,
+      "label": "Carte postale à ouvrir plus tard",
+      "emoji": "💌",
+      "price": "3",
+      "description": "<p>Un mot qu’on pourra lire après le premier mois.</p>",
+      "date": 1796053980000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>On glisse une photo dans l’enveloppe ?</p>",
+          "date": 1796057580000,
+          "type": "PARTICIPANTS"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/depart-07-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Carte+postale+%C3%A0+ouvrir+plus+tard"
+        }
+      ]
+    },
+    {
+      "id": 1300,
+      "label": "Sac de courses pliable",
+      "emoji": "🛍️",
+      "price": "12",
+      "description": "<p>Un sac en toile fine à garder sur soi pour le premier marché du nouveau quartier.</p>",
+      "date": 1796053920000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Une petite pochette intégrée, ça te va ?</p>",
+          "date": 1796057520000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>Gardons la préparation de ce cadeau entre nous.</p>",
+          "date": 1796059320000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061120000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/depart-08-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Sac+de+courses+pliable"
+        }
+      ]
+    },
+    {
+      "id": 1301,
+      "label": "Pochette de documents de voyage",
+      "emoji": "🧳",
+      "price": "25",
+      "description": "<p>Une pochette fine pour les billets et les papiers à garder à portée de main.</p>",
+      "date": 1796053860000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "canComment": false,
+      "comments": [],
+      "pictures": [
+        "/assets/demo/depart-09-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Pochette+de+documents+de+voyage"
+        }
+      ]
+    },
+    {
+      "id": 1302,
+      "label": "Cubes de rangement pour valise",
+      "emoji": "📦",
+      "price": "28",
+      "description": "<p>Trois pochettes souples pour séparer le linge et les affaires de toilette.</p>",
+      "date": 1796053800000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Tu préfères qu’elles soient en filet ?</p>",
+          "date": 1796057400000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059200000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061000000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796062800000,
+          "type": "OFFERS"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/depart-10-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Cubes+de+rangement+pour+valise"
+        }
+      ]
+    },
+    {
+      "id": 1303,
+      "label": "Parapluie de poche",
+      "emoji": "☂️",
+      "price": "22",
+      "description": "<p>Un parapluie pliable et léger pour rejoindre la gare sous la pluie.</p>",
+      "date": 1796053740000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Un manuel suffit ?</p>",
+          "date": 1796057340000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059140000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/depart-11-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Parapluie+de+poche"
+        }
+      ]
+    },
+    {
+      "id": 1304,
+      "label": "Premier appel dans le nouveau salon",
+      "emoji": "📞",
+      "price": null,
+      "description": "<p>Une demi-heure en visio quand les cartons seront posés.</p>",
+      "date": 1796053680000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>On prévoit le dimanche soir ?</p>",
+          "date": 1796057280000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059080000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796060880000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796062680000,
+          "type": "OFFERS"
+        },
+        {
+          "id": "c5",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Ça marche. Je te confirme ici dès que j’ai une réponse.</p>",
+          "date": 1796064480000,
+          "type": "OFFERS",
+          "replyTo": "c4"
+        }
+      ]
+    },
+    {
+      "id": 1305,
+      "label": "Café avant le train",
+      "emoji": "☕",
+      "price": "8",
+      "description": "<p>Un café debout près de la gare, juste le temps de se dire au revoir.</p>",
+      "date": 1796053620000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je viens à la gare une demi-heure avant ?</p>",
+          "date": 1796057220000,
+          "type": "OWNERS"
+        }
+      ]
+    },
+    {
+      "id": 1306,
+      "label": "Coup de main pour le dernier carton",
+      "emoji": "📦",
+      "price": null,
+      "description": "<p>Une heure pour fermer les cartons et vérifier qu’il ne reste rien.</p>",
+      "date": 1796053560000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-depart",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>J’apporte du ruban et un marqueur ?</p>",
+          "date": 1796057160000,
+          "type": "ALL"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Gardons la préparation de ce cadeau entre nous.</p>",
+          "date": 1796058960000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796060760000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        }
+      ],
+      "urls": [
+        {
+          "name": "Page exemple",
+          "url": "https://example.com/"
+        }
+      ]
+    }
+  ]
+}

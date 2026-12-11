@@ -139,66 +139,73 @@
           maxHeight="200"
           (click)="doNothing($event)"
         />
-        <mat-action-row class="list-filters">
-          <app-wish-filters-form (click)="doNothing($event)" />
-        </mat-action-row>
-        <nav mat-tab-nav-bar color="accent" class="tabs-actif-archive">
-          <a
-            mat-tab-link
-            class="tab"
-            [routerLink]="['/', list().name, 'toOffer']"
-            routerLinkActive
-            #currentList="routerLinkActive"
-            [active]="currentList.isActive"
-            (click)="onClickTabGive($event, currentList.isActive)"
-            matTooltip="Afficher les envies en cours de la liste offertes ou qui reste à offrir"
-          >
-            <mat-icon
-              class="tab-icon"
-              [matBadge]="$safeNavigationMigration(list()?.counts?.ACTIVE)"
-              matBadgeSize="small"
-            >
-              card_giftcard
-            </mat-icon>
-            A offrir
-          </a>
-          @if (list()?.counts?.ARCHIVED > 0) {
+        @if (list()?.demo) {
+          <p>Les commentaires sont fictifs : tous les types sont montrés ici. Sur une vraie liste, chacun ne voit que ceux qui lui sont destinés.</p>
+        }
+        @if (!demo()) {
+          <mat-action-row class="list-filters">
+            <app-wish-filters-form (click)="doNothing($event)" />
+          </mat-action-row>
+        }
+        @if (!demo() && !list().demo) {
+          <nav mat-tab-nav-bar color="accent" class="tabs-actif-archive">
             <a
               mat-tab-link
               class="tab"
-              [routerLink]="['/', list().name, 'archived']"
+              [routerLink]="['/', list().name, 'toOffer']"
               routerLinkActive
-              #archiveList="routerLinkActive"
-              [active]="archiveList.isActive"
-              (click)="onClickTabArchive($event, archiveList.isActive)"
-              matTooltip="Afficher les envies de cette liste qui ont déjà été offertes et qui ont été archivées"
+              #currentList="routerLinkActive"
+              [active]="currentList.isActive"
+              (click)="onClickTabGive($event, currentList.isActive)"
+              matTooltip="Afficher les envies en cours de la liste offertes ou qui reste à offrir"
             >
               <mat-icon
                 class="tab-icon"
-                [matBadge]="$safeNavigationMigration(list()?.counts?.ARCHIVED)"
+                [matBadge]="$safeNavigationMigration(list()?.counts?.ACTIVE)"
                 matBadgeSize="small"
               >
-                history
+                card_giftcard
               </mat-icon>
-              Archivé (Déjà reçu)
+              A offrir
             </a>
-          }
-          <a
-            mat-tab-link
-            class="tab refresh-button"
-            (click)="refreshList()"
-            matTooltip="Recharger la liste"
-          >
-            <mat-icon class="tab-icon"> refresh </mat-icon>
-            Rafraichir
-          </a>
-        </nav>
+            @if (list()?.counts?.ARCHIVED > 0) {
+              <a
+                mat-tab-link
+                class="tab"
+                [routerLink]="['/', list().name, 'archived']"
+                routerLinkActive
+                #archiveList="routerLinkActive"
+                [active]="archiveList.isActive"
+                (click)="onClickTabArchive($event, archiveList.isActive)"
+                matTooltip="Afficher les envies de cette liste qui ont déjà été offertes et qui ont été archivées"
+              >
+                <mat-icon
+                  class="tab-icon"
+                  [matBadge]="$safeNavigationMigration(list()?.counts?.ARCHIVED)"
+                  matBadgeSize="small"
+                >
+                  history
+                </mat-icon>
+                Archivé (Déjà reçu)
+              </a>
+            }
+            <a
+              mat-tab-link
+              class="tab refresh-button"
+              (click)="refreshList()"
+              matTooltip="Recharger la liste"
+            >
+              <mat-icon class="tab-icon"> refresh </mat-icon>
+              Rafraichir
+            </a>
+          </nav>
+        }
       </div>
     </mat-expansion-panel>
   }
   @if (!(loading$ | async)) {
     <div>
-      <app-list-of-wish [demo]="demo()" class="col-12" />
+      <app-list-of-wish [demo]="demo()" [readOnly]="list()?.demo === true" class="col-12" />
     </div>
   } @else {
     <div class="layout-column center-center">
@@ -206,16 +213,17 @@
     </div>
   }
 
-  <span class="done">
-    <button
-      mat-fab
-      (click)="addWish()"
-      [disabled]="demo()"
-      aria-label="Ajouter une nouvelle envie"
-      matTooltip="Ajouter une nouvelle envie"
-      matTooltipPosition="left"
-    >
-      <mat-icon>add</mat-icon>
-    </button>
-  </span>
+  @if (!demo() && !list()?.demo) {
+    <span class="done">
+      <button
+        mat-fab
+        (click)="addWish()"
+        aria-label="Ajouter une nouvelle envie"
+        matTooltip="Ajouter une nouvelle envie"
+        matTooltipPosition="left"
+      >
+        <mat-icon>add</mat-icon>
+      </button>
+    </span>
+  }
 </div>

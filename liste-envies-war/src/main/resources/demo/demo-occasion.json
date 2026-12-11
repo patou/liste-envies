@@ -1,0 +1,729 @@
+{
+  "liste": {
+    "name": "demo-occasion",
+    "title": "Le premier concert de Clara (démo)",
+    "description": "<p>Un petit concert pour fêter une grande étape. Après le dernier morceau, on se retrouve pour grignoter.</p>",
+    "picture": "img/fest2.jpg",
+    "type": "SPECIAL_OCCASION",
+    "privacy": "PUBLIC",
+    "owner": false,
+    "canSuggest": false,
+    "owners": [
+      {
+        "name": "Clara Net",
+        "type": "OWNER"
+      }
+    ],
+    "counts": {
+      "ACTIVE": 15,
+      "ARCHIVED": 0
+    },
+    "demo": true
+  },
+  "envies": [
+    {
+      "id": 91,
+      "label": "Pupitre pliant",
+      "emoji": "🎵",
+      "price": "23",
+      "description": "<p>Léger et facile à transporter en répétition.</p>",
+      "date": 1796054400000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Un pupitre pliant en métal noir ?</p>",
+          "date": 1796058000000,
+          "type": "ALL"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je vérifierai le poids du pupitre avant de choisir.</p>",
+          "date": 1796059800000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061600000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        }
+      ],
+      "listId": "demo-occasion",
+      "pictures": [
+        "/assets/demo/occasion-01-1.webp",
+        "/assets/demo/occasion-01-2.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Pupitre+pliant"
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "label": "Carnet de partitions",
+      "emoji": "🎼",
+      "price": "11",
+      "description": "<p>Des portées espacées, avec une marge pour les notes.</p>",
+      "date": 1796054340000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "listId": "demo-occasion",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Des portées larges pour le crayon ?</p>",
+          "date": 1796057940000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059740000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/occasion-02-1.webp",
+        "/assets/demo/occasion-02-2.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Carnet+de+partitions"
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "label": "Sac pour les répétitions",
+      "emoji": "🎒",
+      "price": "27",
+      "description": "<p>Assez large pour contenir des feuilles A4.</p>",
+      "date": 1796054280000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "allreadyGiven": true,
+      "given": true,
+      "listId": "demo-occasion",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Une bandoulière, c’est mieux ?</p>",
+          "date": 1796057880000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059680000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>Je regarderai si la bandoulière est réglable.</p>",
+          "date": 1796061480000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796063280000,
+          "type": "OFFERS"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/occasion-03-1.webp",
+        "/assets/demo/occasion-03-2.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=Sac+pour+les+r%C3%A9p%C3%A9titions"
+        }
+      ]
+    },
+    {
+      "id": 1094,
+      "label": "Accordeur à pince",
+      "emoji": "🎸",
+      "price": "15",
+      "description": "<p>Léger et simple à lire sur scène.</p>",
+      "date": 1796054220000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-occasion",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Tu veux un écran qui se lit de côté ?</p>",
+          "date": 1796057820000,
+          "type": "OWNERS"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/occasion-04-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Darty",
+          "url": "https://www.darty.com/nav/recherche?text=Accordeur+%C3%A0+pince"
+        }
+      ]
+    },
+    {
+      "id": 1095,
+      "label": "Bon pour une petite salle",
+      "emoji": "🎟️",
+      "price": "24",
+      "description": "<p>Deux places, même une date en semaine.</p>",
+      "date": 1796054160000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-occasion",
+      "canComment": false,
+      "comments": [],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Bon+pour+une+petite+salle"
+        }
+      ]
+    },
+    {
+      "id": 1096,
+      "label": "Tasse isotherme",
+      "emoji": "☕",
+      "price": "18",
+      "description": "<p>Pour les répétitions quand la salle est fraîche.</p>",
+      "date": 1796054100000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-occasion",
+      "suggest": true,
+      "owner": {
+        "name": "Luc Ide"
+      },
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Un couvercle à vis pour la tasse ?</p>",
+          "date": 1796057700000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059500000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061300000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796063100000,
+          "type": "OFFERS"
+        },
+        {
+          "id": "c5",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>Ça marche. Je te confirme ici dès que j’ai une réponse.</p>",
+          "date": 1796064900000,
+          "type": "OFFERS",
+          "replyTo": "c4"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/occasion-05-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Darty",
+          "url": "https://www.darty.com/nav/recherche?text=Tasse+isotherme"
+        }
+      ]
+    },
+    {
+      "id": 1097,
+      "label": "Dossier cartonné pour partitions",
+      "emoji": "📁",
+      "price": "9",
+      "description": "<p>Au format A4, avec un élastique.</p>",
+      "date": 1796054040000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-occasion",
+      "allreadyGiven": true,
+      "given": true,
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Un élastique qui tient même avec vingt feuilles ?</p>",
+          "date": 1796057640000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059440000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/occasion-06-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Dossier+cartonn%C3%A9+pour+partitions"
+        }
+      ]
+    },
+    {
+      "id": 1098,
+      "label": "Câble audio de rechange",
+      "emoji": "🎧",
+      "price": "12",
+      "description": "<p>Un câble court pour éviter de trébucher.</p>",
+      "date": 1796053980000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-occasion",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Un câble d’un mètre, ça suffit ?</p>",
+          "date": 1796057580000,
+          "type": "PARTICIPANTS"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/occasion-07-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Darty",
+          "url": "https://www.darty.com/nav/recherche?text=C%C3%A2ble+audio+de+rechange"
+        }
+      ]
+    },
+    {
+      "id": 1380,
+      "label": "Métronome mécanique",
+      "emoji": "🎵",
+      "price": "32",
+      "description": "<p>Un petit métronome en bois qui ne demande ni pile ni téléphone.</p>",
+      "date": 1796053920000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-occasion",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Tu le veux avec une cloche ?</p>",
+          "date": 1796057520000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>Gardons la préparation de ce cadeau entre nous.</p>",
+          "date": 1796059320000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061120000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/occasion-08-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Amazon.fr",
+          "url": "https://www.amazon.fr/s?k=M%C3%A9tronome+m%C3%A9canique"
+        }
+      ]
+    },
+    {
+      "id": 1381,
+      "label": "Bouchons pour les répétitions",
+      "emoji": "🎧",
+      "price": "19",
+      "description": "<p>Des bouchons souples avec un étui pour les répétitions en petite salle.</p>",
+      "date": 1796053860000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-occasion",
+      "canComment": false,
+      "comments": [],
+      "pictures": [
+        "/assets/demo/occasion-09-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.fr/search?q=Bouchons+pour+les+r%C3%A9p%C3%A9titions"
+        }
+      ]
+    },
+    {
+      "id": 1382,
+      "label": "Support pliant pour clarinette",
+      "emoji": "🪈",
+      "price": "24",
+      "description": "<p>Un pied compact pour poser la clarinette pendant les pauses.</p>",
+      "date": 1796053800000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-occasion",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Il doit passer dans l’étui ?</p>",
+          "date": 1796057400000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059200000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061000000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796062800000,
+          "type": "OFFERS"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/occasion-10-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Support+pliant+pour+clarinette"
+        }
+      ]
+    },
+    {
+      "id": 1383,
+      "label": "Lampe à pince pour pupitre",
+      "emoji": "💡",
+      "price": "25",
+      "description": "<p>Une petite lampe rechargeable qui éclaire deux feuilles sans gêner les voisins.</p>",
+      "date": 1796053740000,
+      "rating": 5,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-occasion",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Un bras souple, ça aide ?</p>",
+          "date": 1796057340000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059140000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        }
+      ],
+      "pictures": [
+        "/assets/demo/occasion-11-1.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Darty",
+          "url": "https://www.darty.com/nav/recherche?text=Lampe+%C3%A0+pince+pour+pupitre"
+        }
+      ]
+    },
+    {
+      "id": 1384,
+      "label": "Coup de main pour tourner les pages",
+      "emoji": "📄",
+      "price": null,
+      "description": "<p>Quelqu’un pour tourner les pages au dernier filage.</p>",
+      "date": 1796053680000,
+      "rating": 3,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-occasion",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>On s’entraîne au changement après la reprise ?</p>",
+          "date": 1796057280000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059080000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796060880000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796062680000,
+          "type": "OFFERS"
+        },
+        {
+          "id": "c5",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Ça marche. Je te confirme ici dès que j’ai une réponse.</p>",
+          "date": 1796064480000,
+          "type": "OFFERS",
+          "replyTo": "c4"
+        }
+      ]
+    },
+    {
+      "id": 1385,
+      "label": "Bon pour un trajet retour",
+      "emoji": "🚗",
+      "price": null,
+      "description": "<p>Un trajet pour rentrer du concert avec la clarinette et le pupitre.</p>",
+      "date": 1796053620000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-occasion",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je peux me garer côté cour ?</p>",
+          "date": 1796057220000,
+          "type": "OWNERS"
+        }
+      ]
+    },
+    {
+      "id": 1386,
+      "label": "Critique bienveillante d’un enregistrement",
+      "emoji": "🎙️",
+      "price": null,
+      "description": "<p>Une réécoute ensemble d’un morceau, pour noter ce qui sonne bien et un point à travailler.</p>",
+      "date": 1796053560000,
+      "rating": 4,
+      "canEdit": false,
+      "canParticipate": false,
+      "canSuggest": false,
+      "listId": "demo-occasion",
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>On écoute le morceau lent en premier ?</p>",
+          "date": 1796057160000,
+          "type": "ALL"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Gardons la préparation de ce cadeau entre nous.</p>",
+          "date": 1796058960000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796060760000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        }
+      ],
+      "urls": [
+        {
+          "name": "Page exemple",
+          "url": "https://example.com/"
+        }
+      ]
+    }
+  ]
+}

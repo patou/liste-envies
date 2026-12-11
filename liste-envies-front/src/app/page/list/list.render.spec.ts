@@ -66,7 +66,7 @@ describe("ListComponent : rendu réel avec entrées Angular (setInput) et stores
 
   it("mode démo : titre, propriétaires, envies démo affichées ; pas de menu d'administration", async () => {
     const demo = TestBed.inject(DemoService);
-    demo.update(demo.getWishForPrivacy("OPEN", "REGISTRER"));
+    demo.update(demo.getWishForPrivacy([{ id: 901, label: "Envie d’exemple", emoji: "🎁" }], "OPEN", "REGISTRER"));
     fixture = TestBed.createComponent(ListComponent);
     fixture.componentRef.setInput("demo", true);
     fixture.componentRef.setInput("list", {
@@ -84,7 +84,7 @@ describe("ListComponent : rendu réel avec entrées Angular (setInput) et stores
     expect(el().querySelector(".menu-admin-list-button")).toBeNull();
     expect(el().querySelector(".icon-edit")).toBeNull();
     expect(el().querySelectorAll("app-wish-card").length).toBeGreaterThan(0);
-    expect(text()).toContain("vol hélicoptère");
+    expect(text()).toContain("Envie d’exemple");
     // aperçu : fond et couleurs mis à jour via ngOnChanges (entrée réelle), sans store de liste
     expect((el().querySelector(".page-background") as HTMLElement).style.backgroundImage).toContain("assets/img/default.jpg");
     expect(TestBed.inject(ColorManagementService).setColorFromUrl).toHaveBeenCalledWith("assets/img/default.jpg");
