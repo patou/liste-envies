@@ -1,5 +1,5 @@
 import { Injectable, inject } from "@angular/core";
-import { Order, QueryConfig, QueryEntity } from "@datorama/akita";
+import { Order, QueryConfig, QueryEntity } from "@akita-to-ngrx-signals/core";
 import { NotificationsStore, NotificationsState } from "./notifications.store";
 import { Observable } from "rxjs";
 import { map } from "rxjs/operators";

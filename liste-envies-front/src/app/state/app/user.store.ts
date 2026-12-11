@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { Store, StoreConfig } from "@datorama/akita";
+import { Store, StoreConfig } from "@akita-to-ngrx-signals/core";
 import type { User, UserInfo } from "firebase/auth";
 
 export interface UserState {

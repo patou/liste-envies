@@ -6,7 +6,7 @@ import {
   Order,
   transaction,
   withTransaction
-} from "@datorama/akita";
+} from "@akita-to-ngrx-signals/core";
 import { WishState, WishStore } from "./wish.store";
 import { WishListApiService } from "../../service/wish-list-api.service";
 import { WishList } from "../../models/WishList";

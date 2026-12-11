@@ -1,4 +1,4 @@
-import { ID } from "@datorama/akita";
+import { ID } from "@akita-to-ngrx-signals/core";
 import { UserShare, WishList, WishListType } from "../../models/WishList";
 
 /**

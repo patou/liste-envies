@@ -1,5 +1,9 @@
 import { Injectable } from "@angular/core";
-import { EntityState, EntityStore, StoreConfig } from "@datorama/akita";
+import {
+  EntityState,
+  EntityStore,
+  StoreConfig
+} from "@akita-to-ngrx-signals/core";
 import { WishItem } from "../../../models/WishItem";
 
 export interface MyWishState extends EntityState<WishItem> {

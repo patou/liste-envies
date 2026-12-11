@@ -1,5 +1,5 @@
 import { Injectable, inject } from "@angular/core";
-import { ID } from "@datorama/akita";
+import { ID } from "@akita-to-ngrx-signals/core";
 import { HttpClient } from "@angular/common/http";
 import { NotificationsStore } from "./notifications.store";
 import { Notification } from "./notification.model";
@@ -59,7 +59,9 @@ export class NotificationsService {
     );
     const email = this.userQuery.getValue()?.user?.email;
     if (email) {
-      this.api.notificationsSeen(email, upTo, listId).subscribe({ error: () => {} });
+      this.api
+        .notificationsSeen(email, upTo, listId)
+        .subscribe({ error: () => {} });
     }
   }
 

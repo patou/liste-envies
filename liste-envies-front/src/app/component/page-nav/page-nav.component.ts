@@ -21,7 +21,7 @@ import { Router, RouterLink } from "@angular/router";
 import { WishesListService } from "../../state/wishes/wishes-list.service";
 import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
 import { Debounce as DebounceDecorator } from "lodash-decorators";
-import { ID } from "@datorama/akita";
+import { ID } from "@akita-to-ngrx-signals/core";
 import { MyWishQuery } from "../../state/wishes/my-wish/my-wish.query";
 import { LoginPopUpService } from "../../service/login-pop-up.service";
 import {
@@ -249,7 +249,9 @@ export class PageNavComponent implements OnInit {
   }
 
   ouvrirPreferencesNotifications() {
-    this.dialog.open(NotificationPreferencesComponent, { width: "min(420px, 92vw)" });
+    this.dialog.open(NotificationPreferencesComponent, {
+      width: "min(420px, 92vw)"
+    });
   }
 
   closeRightSidePanel() {

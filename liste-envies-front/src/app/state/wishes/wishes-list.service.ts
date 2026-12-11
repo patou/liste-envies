@@ -1,5 +1,5 @@
 import { Injectable, inject } from "@angular/core";
-import { ID, SelectOptions } from "@datorama/akita";
+import { ID, SelectOptions } from "@akita-to-ngrx-signals/core";
 import { WishesListState, WishesListStore } from "./wishes-list.store";
 import { WishListApiService } from "../../service/wish-list-api.service";
 import { throttle } from "lodash-decorators";

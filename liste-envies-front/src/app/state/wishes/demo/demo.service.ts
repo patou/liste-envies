@@ -1,5 +1,5 @@
 import { Injectable, inject } from "@angular/core";
-import { ID } from "@datorama/akita";
+import { ID } from "@akita-to-ngrx-signals/core";
 import { DemoStore } from "./demo.store";
 import { WishItem } from "../../../models/WishItem";
 import { WishList } from "../../../models/WishList";

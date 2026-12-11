@@ -25,6 +25,7 @@
   },
   "private": true,
   "dependencies": {
+    "@akita-to-ngrx-signals/core": "^9.0.0-beta.2",
     "@angular/animations": "^22.3.0",
     "@angular/cdk": "^22.3.0",
     "@angular/common": "^22.3.0",
@@ -37,9 +38,9 @@
     "@angular/platform-browser": "^22.3.0",
     "@angular/platform-browser-dynamic": "^22.3.0",
     "@angular/router": "^22.3.0",
-    "@datorama/akita": "8.0.1",
     "@datorama/akita-ng-forms-manager": "5.0.2",
     "@ngneat/until-destroy": "^10.0.0",
+    "@ngrx/signals": "^22.0.0",
     "akita-filters-plugin": "7.0.2",
     "core-js": "^3.38.1",
     "emojibase-data": "^18.0.0",

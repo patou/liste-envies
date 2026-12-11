@@ -4,7 +4,7 @@ import {
   EntityState,
   EntityStore,
   StoreConfig
-} from "@datorama/akita";
+} from "@akita-to-ngrx-signals/core";
 import { WishList } from "../../models/WishList";
 
 export interface WishesListState extends EntityState<WishList>, ActiveState {}

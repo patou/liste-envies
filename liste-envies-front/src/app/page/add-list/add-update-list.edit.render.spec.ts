@@ -1,10 +1,13 @@
 import "../../testing/dom-polyfills";
 import { provideHttpClient } from "@angular/common/http";
-import { HttpTestingController, provideHttpClientTesting } from "@angular/common/http/testing";
+import {
+  HttpTestingController,
+  provideHttpClientTesting
+} from "@angular/common/http/testing";
 import { TestBed } from "@angular/core/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { ActivatedRoute, provideRouter, Router } from "@angular/router";
-import { akitaConfig } from "@datorama/akita";
+import { akitaConfig } from "@akita-to-ngrx-signals/core";
 import { of } from "rxjs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MatDialog } from "@angular/material/dialog";
@@ -29,14 +32,27 @@ describe("AddUpdateListComponent : rendu réel en ÉDITION d'une liste existante
   let http: HttpTestingController;
   const root = () => fixture.nativeElement as HTMLElement;
   const button = (text: string) =>
-    Array.from(root().querySelectorAll("button")).find(b => b.textContent!.includes(text)) as HTMLButtonElement | undefined;
+    Array.from(root().querySelectorAll("button")).find(b =>
+      b.textContent!.includes(text)
+    ) as HTMLButtonElement | undefined;
   // Défaut préexistant toléré (voir add-update-list.render.spec : list.name non gardé dans l'aperçu)
   // Détection de changements stricte : plus aucune erreur tolérée (l'ancien défaut `reading 'name'` est corrigé).
   const detect = () => fixture.detectChanges();
   // Contournement de fixture : tabPanel factice (erreur Material dev-only, idem Material 21)
   const original = MatTabNav.prototype.ngAfterViewInit;
 
-  const summary = { name: "noel", title: "Noël en famille", type: "CHRISTMAS", privacy: "PRIVATE", description: "desc", picture: "", date: "", owners: [], users: null, forceAnonymous: false };
+  const summary = {
+    name: "noel",
+    title: "Noël en famille",
+    type: "CHRISTMAS",
+    privacy: "PRIVATE",
+    description: "desc",
+    picture: "",
+    date: "",
+    owners: [],
+    users: null,
+    forceAnonymous: false
+  };
   const owner = { email: "moi@x.fr", name: "Moi", type: "OWNER" };
   const friend = { email: "ami@x.fr", name: "Ami", type: "READER" };
 
@@ -49,7 +65,11 @@ describe("AddUpdateListComponent : rendu réel en ÉDITION d'une liste existante
     vi.clearAllMocks();
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
-      imports: [AddUpdateListComponent, NoopAnimationsModule, MatMomentDateModule],
+      imports: [
+        AddUpdateListComponent,
+        NoopAnimationsModule,
+        MatMomentDateModule
+      ],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
@@ -57,16 +77,27 @@ describe("AddUpdateListComponent : rendu réel en ÉDITION d'une liste existante
         WishListApiService,
         UserAPIService,
         LatinizePipe,
-        { provide: ActivatedRoute, useValue: { queryParams: of({}), snapshot: { params: { listId: "noel" }, url: [] } } },
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            queryParams: of({}),
+            snapshot: { params: { listId: "noel" }, url: [] }
+          }
+        },
         { provide: AuthService, useValue: { user: of(null) } },
-        { provide: ColorManagementService, useValue: { setColorFromUrl: vi.fn(), applyDefaultColor: vi.fn() } },
+        {
+          provide: ColorManagementService,
+          useValue: { setColorFromUrl: vi.fn(), applyDefaultColor: vi.fn() }
+        },
         { provide: MatDialog, useValue: { open: vi.fn() } },
         { provide: MatSnackBar, useValue: { open: vi.fn() } },
         { provide: LoginPopUpService, useValue: { openLoginPopUp: vi.fn() } }
       ]
     });
     http = TestBed.inject(HttpTestingController);
-    TestBed.inject(UserStore).update({ user: { email: "moi@x.fr", displayName: "Moi" } as any });
+    TestBed.inject(UserStore).update({
+      user: { email: "moi@x.fr", displayName: "Moi" } as any
+    });
     const store = TestBed.inject(WishesListStore);
     store.set([summary] as any);
     store.setActive("noel");
@@ -82,9 +113,15 @@ describe("AddUpdateListComponent : rendu réel en ÉDITION d'une liste existante
   });
 
   it("préremplit le formulaire avec la liste active, titre « Editer », nom d'URL en lecture seule", () => {
-    expect(root().querySelector("h1")!.textContent).toContain("Editer : Noël en famille");
-    const title = root().querySelector('input[formcontrolname="title"]') as HTMLInputElement;
-    const name = root().querySelector('input[formcontrolname="name"]') as HTMLInputElement;
+    expect(root().querySelector("h1")!.textContent).toContain(
+      "Editer : Noël en famille"
+    );
+    const title = root().querySelector(
+      'input[formcontrolname="title"]'
+    ) as HTMLInputElement;
+    const name = root().querySelector(
+      'input[formcontrolname="name"]'
+    ) as HTMLInputElement;
     expect(title.value).toBe("Noël en famille");
     expect(name.value).toBe("noel");
     expect(name.readOnly).toBe(true);
@@ -94,13 +131,22 @@ describe("AddUpdateListComponent : rendu réel en ÉDITION d'une liste existante
   it("mise à jour : charge d'abord le détail (membres), puis POST en conservant les partages (pas d'effacement)", async () => {
     button("Mettre à jour la liste")!.click();
     await fixture.whenStable();
-    const get = http.expectOne(r => r.method === "GET" && /\/list\/noel$/.test(r.url));
+    const get = http.expectOne(
+      r => r.method === "GET" && /\/list\/noel$/.test(r.url)
+    );
     get.flush({ ...summary, users: [owner, friend], owners: [owner] });
     await fixture.whenStable();
-    const post = http.expectOne(r => r.method === "POST" && /\/list\/noel$/.test(r.url));
+    const post = http.expectOne(
+      r => r.method === "POST" && /\/list\/noel$/.test(r.url)
+    );
     expect(post.request.body.title).toBe("Noël en famille");
-    expect(post.request.body.users.map((u: any) => u.email).sort()).toEqual(["ami@x.fr", "moi@x.fr"]);
-    expect(post.request.body.owners.map((u: any) => u.email)).toEqual(["moi@x.fr"]);
+    expect(post.request.body.users.map((u: any) => u.email).sort()).toEqual([
+      "ami@x.fr",
+      "moi@x.fr"
+    ]);
+    expect(post.request.body.owners.map((u: any) => u.email)).toEqual([
+      "moi@x.fr"
+    ]);
     post.flush({ ...summary, users: [owner, friend] });
     await fixture.whenStable();
     expect(navigate).toHaveBeenCalledWith(["/", "noel"]);
@@ -108,7 +154,9 @@ describe("AddUpdateListComponent : rendu réel en ÉDITION d'une liste existante
   });
 
   it("renommage : le titre saisi n'est pas écrasé par le détail chargé au moment de la mise à jour", async () => {
-    const title = root().querySelector('input[formcontrolname="title"]') as HTMLInputElement;
+    const title = root().querySelector(
+      'input[formcontrolname="title"]'
+    ) as HTMLInputElement;
     title.value = "Noël chez Camille";
     title.dispatchEvent(new Event("input"));
     detect();
@@ -118,9 +166,15 @@ describe("AddUpdateListComponent : rendu réel en ÉDITION d'une liste existante
       .expectOne(r => r.method === "GET" && /\/list\/noel$/.test(r.url))
       .flush({ ...summary, users: [owner, friend], owners: [owner] });
     await fixture.whenStable();
-    const post = http.expectOne(r => r.method === "POST" && /\/list\/noel$/.test(r.url));
+    const post = http.expectOne(
+      r => r.method === "POST" && /\/list\/noel$/.test(r.url)
+    );
     expect(post.request.body.title).toBe("Noël chez Camille");
-    post.flush({ ...summary, title: "Noël chez Camille", users: [owner, friend] });
+    post.flush({
+      ...summary,
+      title: "Noël chez Camille",
+      users: [owner, friend]
+    });
     await fixture.whenStable();
     http.verify();
   });
@@ -128,7 +182,9 @@ describe("AddUpdateListComponent : rendu réel en ÉDITION d'une liste existante
   it("échec du chargement du détail : aucun POST (ne risque pas d'effacer les partages), bouton réactivé", async () => {
     button("Mettre à jour la liste")!.click();
     await fixture.whenStable();
-    http.expectOne(r => r.method === "GET" && /\/list\/noel$/.test(r.url)).flush("err", { status: 500, statusText: "Server Error" });
+    http
+      .expectOne(r => r.method === "GET" && /\/list\/noel$/.test(r.url))
+      .flush("err", { status: 500, statusText: "Server Error" });
     await fixture.whenStable();
     http.expectNone(r => r.method === "POST");
     expect(fixture.componentInstance.sending()).toBe(false);

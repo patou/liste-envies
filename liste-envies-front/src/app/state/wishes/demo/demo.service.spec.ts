@@ -1,6 +1,6 @@
 import { TestBed } from "@angular/core/testing";
 import { beforeEach, describe, expect, it } from "vitest";
-import { akitaConfig } from "@datorama/akita";
+import { akitaConfig } from "@akita-to-ngrx-signals/core";
 import { DemoQuery } from "./demo.query";
 import { DemoService } from "./demo.service";
 import { DemoStore } from "./demo.store";
@@ -19,7 +19,8 @@ describe("DemoService / DemoQuery (données de démonstration)", () => {
     store.reset();
   });
 
-  const all = (p: any, u?: any, a?: boolean) => service.getWishForPrivacy(p, u, a);
+  const all = (p: any, u?: any, a?: boolean) =>
+    service.getWishForPrivacy(p, u, a);
 
   it("propriétaire : peut modifier, ne peut pas participer ni suggérer, sans commentaires", () => {
     for (const p of ["OPEN", "PRIVATE", "PUBLIC"] as const) {
@@ -47,7 +48,9 @@ describe("DemoService / DemoQuery (données de démonstration)", () => {
 
   it("forceAnonymous : le propriétaire voit un donateur anonyme sur les envies déjà offertes", () => {
     const items = all("OPEN", "OWNER", true);
-    const anon = items.filter(w => w.userTake && w.userTake[0] && w.userTake[0].name === "anonymous");
+    const anon = items.filter(
+      w => w.userTake && w.userTake[0] && w.userTake[0].name === "anonymous"
+    );
     expect(anon.length).toBeGreaterThan(0);
     for (const w of anon) {
       expect(w.given).toBe(true);
