@@ -190,6 +190,12 @@
       right: 16px;
       margin-top: 9px;
       z-index: 2;
+      padding: 4px 10px;
+      border-radius: 16px;
+      background: $white;
+      color: #252525;
+      font-size: 0.85rem;
+      pointer-events: none;
     }
 
     img {

@@ -31,12 +31,40 @@ class DemoCatalogTest {
             assertEquals(8, envies.size());
             assertTrue(envies.stream().anyMatch(WishDto::getSuggest));
             assertTrue(envies.stream().anyMatch(WishDto::getAllreadyGiven));
-            assertTrue(envies.stream().anyMatch(envie -> envie.getComments() != null && envie.getComments().size() > 1));
-            assertTrue(envies.stream().allMatch(envie -> envie.getEmoji() != null && !envie.getCanEdit()));
-            assertTrue(envies.stream().anyMatch(envie -> envie.getPictures() == null));
-            assertTrue(envies.stream().anyMatch(envie -> envie.getPictures() != null && envie.getPictures().stream()
-                    .allMatch(image -> image.startsWith("/assets/demo/"))));
+            assertTrue(envies.stream().allMatch(envie -> !envie.getCanEdit()));
+            long avecEmoji = envies.stream().filter(envie -> envie.getPictures() == null).count();
+            long galeries = envies.stream().filter(envie -> envie.getPictures() != null
+                    && envie.getPictures().size() > 1).count();
+            assertTrue(avecEmoji >= 2 && avecEmoji <= 4, liste.getName());
+            assertTrue(galeries >= 1 && galeries <= 3, liste.getName());
+            assertTrue(envies.stream().allMatch(envie -> envie.getPictures() == null
+                    ? envie.getEmoji() != null
+                    : envie.getEmoji() == null && !envie.getPictures().isEmpty()
+                    && envie.getPictures().stream().allMatch(image -> image.startsWith("/assets/demo/"))));
+            assertTrue(envies.stream().filter(envie -> envie.getUrls() != null && !envie.getUrls().isEmpty()).count() >= 3);
+            assertTrue(envies.stream().filter(envie -> envie.getComments() != null && !envie.getComments().isEmpty())
+                    .count() >= 3);
+            for (var envie : envies) {
+                if (envie.getComments() == null) continue;
+                var dejaVus = new HashSet<String>();
+                for (var commentaire : envie.getComments()) {
+                    assertNull(commentaire.getFrom().getEmail());
+                    if (commentaire.getReplyTo() != null) {
+                        assertTrue(dejaVus.contains(commentaire.getReplyTo()), envie.getLabel());
+                    }
+                    assertTrue(dejaVus.add(commentaire.getId()), envie.getLabel());
+                }
+            }
         }
+    }
+
+    @Test
+    void leCommentaireSurLesBouturesEstRattacheAuBasilic() {
+        var envies = DemoCatalog.exemple("demo-cremaillere").envies();
+        var lampe = envies.stream().filter(envie -> envie.getLabel().equals("Lampe de lecture")).findFirst().orElseThrow();
+        var basilic = envies.stream().filter(envie -> envie.getLabel().equals("Basilic en pot")).findFirst().orElseThrow();
+        assertTrue(lampe.getComments().stream().noneMatch(commentaire -> commentaire.getText().contains("boutures")));
+        assertTrue(basilic.getComments().stream().anyMatch(commentaire -> commentaire.getText().contains("boutures")));
     }
 
     @Test

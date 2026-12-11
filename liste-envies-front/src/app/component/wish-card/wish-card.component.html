@@ -20,10 +20,9 @@
           wishItem().label?.length >= 20 && wishItem().label?.length < 60
         "
         [class.wish-title-big]="wishItem().label?.length >= 60"
-        ><span class="titre-emoji" aria-hidden="true" data-testid="titre-emoji">{{
-          emojiTuile()
-        }}</span
-        >{{ wishItem().label }}</span
+        >@if (emojiSurPhoto() || images().length === 0) {
+          <span class="titre-emoji" aria-hidden="true" data-testid="titre-emoji">{{ emojiTuile() }}</span>
+        }{{ wishItem().label }}</span
       >
       <span>
         @if (wishItem().suggest) {
@@ -98,10 +97,8 @@
   </mat-card-header>
   @if (images().length > 1) {
     <div class="card-image">
-      <div class="swiper-fraction">
-        <mat-chip-option
-          >{{ index + 1 }} / {{ images().length }}</mat-chip-option
-        >
+      <div class="swiper-fraction" role="status">
+        {{ index + 1 }} / {{ images().length }}
       </div>
       <swiper-container
         slides-per-view="1"

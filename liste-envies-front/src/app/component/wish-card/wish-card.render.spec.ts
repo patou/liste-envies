@@ -378,6 +378,17 @@ describe("WishCardComponent : rendu réel selon les droits (entrée wishItem via
     expect(root().querySelector("[data-testid=titre-emoji]")!.textContent).toContain("🎵");
   });
 
+  it("peut masquer l'emoji du titre sur les envies illustrées par une photo", async () => {
+    await show({ ...base, label: "Raquette de tennis", pictures: ["http://i/1.png"] });
+    fixture.componentRef.setInput("emojiSurPhoto", false);
+    fixture.detectChanges();
+    expect(root().querySelector("[data-testid=titre-emoji]")).toBeNull();
+    root().querySelector("img.border")!.dispatchEvent(new Event("error"));
+    fixture.detectChanges();
+    expect(root().querySelector("[data-testid=titre-emoji]")!.textContent).toContain("🎾");
+    expect(root().querySelector(".emoji-tile")!.textContent).toContain("🎾");
+  });
+
   it("image qui ne charge pas : elle disparaît et la tuile emoji prend sa place", async () => {
     await show({ ...base, label: "Raquette de tennis", pictures: ["http://i/cassee.png"] });
     const img = root().querySelector("img.border") as HTMLImageElement;

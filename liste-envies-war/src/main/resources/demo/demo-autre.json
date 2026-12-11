@@ -58,7 +58,7 @@
           "from": {
             "name": "Luc Ide"
           },
-          "text": "<p>Je peux aussi apporter une nappe pour le repas.</p>",
+          "text": "<p>Je peux apporter le jeu de cartes pour l’essayer après le repas.</p>",
           "date": 1796054400000,
           "type": "PUBLIC"
         }
@@ -68,7 +68,6 @@
     {
       "id": 102,
       "label": "Couverture de pique-nique",
-      "emoji": "🧺",
       "price": "31",
       "description": "<p>Avec une face qui ne craint pas l’herbe humide.</p>",
       "date": 1796054340000,
@@ -82,13 +81,44 @@
       },
       "listId": "demo-autre",
       "pictures": [
-        "/assets/demo/pique-nique.webp"
+        "/assets/demo/autre-01.webp",
+        "/assets/demo/autre-02.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Couverture+de+pique-nique"
+        },
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.com/search?q=Couverture+de+pique-nique"
+        }
+      ],
+      "comments": [
+        {
+          "id": "demo-1-question",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Tu veux une couverture assez grande pour quatre ?</p>",
+          "date": 1796055240000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "demo-1-reponse",
+          "replyTo": "demo-1-question",
+          "from": {
+            "name": "Annie Versaire"
+          },
+          "text": "<p>Oui, et qui se replie facilement dans le sac.</p>",
+          "date": 1796055840000,
+          "type": "PUBLIC"
+        }
       ]
     },
     {
       "id": 103,
       "label": "Gourde en acier",
-      "emoji": "💧",
       "price": "18",
       "description": "<p>Un format moyen facile à glisser dans le sac.</p>",
       "date": 1796054280000,
@@ -98,12 +128,20 @@
       "canSuggest": false,
       "allreadyGiven": true,
       "given": true,
-      "listId": "demo-autre"
+      "listId": "demo-autre",
+      "pictures": [
+        "/assets/demo/autre-03.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.com/search?q=Gourde+en+acier"
+        }
+      ]
     },
     {
       "id": 1104,
       "label": "Lampe de bivouac",
-      "emoji": "🔦",
       "price": "19",
       "description": "<p>Une petite lumière à suspendre ou à poser.</p>",
       "date": 1796054220000,
@@ -111,12 +149,41 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "listId": "demo-autre"
+      "listId": "demo-autre",
+      "pictures": [
+        "/assets/demo/autre-04.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Lampe+de+bivouac"
+        }
+      ],
+      "comments": [
+        {
+          "id": "demo-3-question",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Une lanterne rechargeable, ça te va ?</p>",
+          "date": 1796055120000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "demo-3-reponse",
+          "replyTo": "demo-3-question",
+          "from": {
+            "name": "Annie Versaire"
+          },
+          "text": "<p>Oui, surtout si elle a un mode de lumière doux.</p>",
+          "date": 1796055720000,
+          "type": "PUBLIC"
+        }
+      ]
     },
     {
       "id": 1105,
       "label": "Bocal de granola maison",
-      "emoji": "🥣",
       "price": "8",
       "description": "<p>Assez de noisettes pour deux petits-déjeuners.</p>",
       "date": 1796054160000,
@@ -124,12 +191,14 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "listId": "demo-autre"
+      "listId": "demo-autre",
+      "pictures": [
+        "/assets/demo/autre-05.webp"
+      ]
     },
     {
       "id": 1106,
       "label": "Couverts de voyage",
-      "emoji": "🍴",
       "price": "15",
       "description": "<p>Qui se rangent facilement sans tinter dans le sac.</p>",
       "date": 1796054100000,
@@ -141,7 +210,16 @@
       "suggest": true,
       "owner": {
         "name": "Luc Ide"
-      }
+      },
+      "pictures": [
+        "/assets/demo/autre-06.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Couverts+de+voyage"
+        }
+      ]
     },
     {
       "id": 1107,

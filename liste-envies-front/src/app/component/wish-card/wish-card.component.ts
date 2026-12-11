@@ -164,6 +164,7 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   public readonly wishItem = input<WishItem>(undefined);
 
   readonly readOnly = input<boolean>(undefined);
+  readonly emojiSurPhoto = input(true);
 
   /** Emoji de la tuile des envies sans photo : choix manuel, sinon dictionnaire, sinon données emojibase. */
   private readonly emojiDonnees = signal<string | null>(null);

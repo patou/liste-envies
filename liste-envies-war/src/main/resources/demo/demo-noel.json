@@ -24,7 +24,6 @@
     {
       "id": 11,
       "label": "Plaid en laine",
-      "emoji": "🧶",
       "price": "42",
       "description": "<p>Quelque chose de doux, assez grand pour deux.</p>",
       "date": 1796054400000,
@@ -52,26 +51,27 @@
           "text": "<p>Oui, ça ira très bien avec le canapé !</p>",
           "date": 1796054400000,
           "type": "PUBLIC"
-        },
-        {
-          "id": "suite",
-          "from": {
-            "name": "Luc Ide"
-          },
-          "text": "<p>Je glisserai le puzzle sous le sapin.</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
         }
       ],
       "listId": "demo-noel",
       "pictures": [
-        "/assets/demo/plaid.webp"
+        "/assets/demo/noel-01.webp",
+        "/assets/demo/noel-02.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=plaid+laine+vert+for%C3%AAt+canap%C3%A9"
+        },
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.com/search?q=plaid+laine+vert+for%C3%AAt+canap%C3%A9"
+        }
       ]
     },
     {
       "id": 12,
       "label": "Mélange pour chocolat chaud",
-      "emoji": "☕",
       "price": "12",
       "description": "<p>Le genre qu’on partage après une balade.</p>",
       "date": 1796054340000,
@@ -83,12 +83,41 @@
       "owner": {
         "name": "Luc Ide"
       },
-      "listId": "demo-noel"
+      "listId": "demo-noel",
+      "pictures": [
+        "/assets/demo/noel-03.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.com/search?q=M%C3%A9lange+pour+chocolat+chaud"
+        }
+      ],
+      "comments": [
+        {
+          "id": "demo-1-question",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je prends un mélange pas trop sucré ?</p>",
+          "date": 1796055240000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "demo-1-reponse",
+          "replyTo": "demo-1-question",
+          "from": {
+            "name": "Paul Hochon"
+          },
+          "text": "<p>Oui, on pourra ajouter des marshmallows au moment de servir.</p>",
+          "date": 1796055840000,
+          "type": "PUBLIC"
+        }
+      ]
     },
     {
       "id": 13,
       "label": "Puzzle de montagne",
-      "emoji": "🧩",
       "price": "19",
       "description": "<p>Mille pièces pour les longues soirées.</p>",
       "date": 1796054280000,
@@ -98,12 +127,31 @@
       "canSuggest": false,
       "allreadyGiven": true,
       "given": true,
-      "listId": "demo-noel"
+      "listId": "demo-noel",
+      "pictures": [
+        "/assets/demo/noel-04.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Puzzle+de+montagne"
+        }
+      ],
+      "comments": [
+        {
+          "id": "suite",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je glisserai le puzzle sous le sapin.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        }
+      ]
     },
     {
       "id": 1014,
       "label": "Boîte de biscuits maison",
-      "emoji": "🍪",
       "price": "12",
       "description": "<p>Un assortiment à partager avec le café.</p>",
       "date": 1796054220000,
@@ -111,12 +159,35 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "listId": "demo-noel"
+      "listId": "demo-noel",
+      "pictures": [
+        "/assets/demo/noel-05.webp"
+      ],
+      "comments": [
+        {
+          "id": "demo-3-question",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Vous aimez les sablés au citron ?</p>",
+          "date": 1796055120000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "demo-3-reponse",
+          "replyTo": "demo-3-question",
+          "from": {
+            "name": "Paul Hochon"
+          },
+          "text": "<p>Oui, on les gardera pour le café du lendemain !</p>",
+          "date": 1796055720000,
+          "type": "PUBLIC"
+        }
+      ]
     },
     {
       "id": 1015,
       "label": "Chaussettes en laine",
-      "emoji": "🧦",
       "price": "21",
       "description": "<p>Une paire épaisse, taille 39–42, pour les soirées d’hiver.</p>",
       "date": 1796054160000,
@@ -124,7 +195,16 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "listId": "demo-noel"
+      "listId": "demo-noel",
+      "pictures": [
+        "/assets/demo/noel-06.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Chaussettes+en+laine"
+        }
+      ]
     },
     {
       "id": 1016,

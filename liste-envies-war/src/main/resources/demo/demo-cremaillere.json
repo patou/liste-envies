@@ -24,7 +24,6 @@
     {
       "id": 61,
       "label": "Lampe de lecture",
-      "emoji": "💡",
       "price": "38",
       "description": "<p>Une lumière chaude pour le coin canapé.</p>",
       "date": 1796054400000,
@@ -52,26 +51,27 @@
           "text": "<p>Oui, c’est encore mieux pour l’étagère.</p>",
           "date": 1796054400000,
           "type": "PUBLIC"
-        },
-        {
-          "id": "suite",
-          "from": {
-            "name": "Luc Ide"
-          },
-          "text": "<p>Je peux préparer deux boutures pour aller avec le basilic.</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
         }
       ],
       "listId": "demo-cremaillere",
       "pictures": [
-        "/assets/demo/lampe.webp"
+        "/assets/demo/cremaillere-01.webp",
+        "/assets/demo/cremaillere-02.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.com/search?q=Lampe+de+lecture"
+        },
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Lampe+de+lecture"
+        }
       ]
     },
     {
       "id": 62,
       "label": "Basilic en pot",
-      "emoji": "🌱",
       "price": "8",
       "description": "<p>Le rebord de la fenêtre donne plein sud.</p>",
       "date": 1796054340000,
@@ -83,12 +83,31 @@
       "owner": {
         "name": "Luc Ide"
       },
-      "listId": "demo-cremaillere"
+      "listId": "demo-cremaillere",
+      "pictures": [
+        "/assets/demo/cremaillere-03.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Basilic+en+pot"
+        }
+      ],
+      "comments": [
+        {
+          "id": "suite",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je peux préparer deux boutures pour aller avec le basilic.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        }
+      ]
     },
     {
       "id": 63,
       "label": "Corbeille à pain",
-      "emoji": "🥖",
       "price": "18",
       "description": "<p>Lavable et facile à ranger dans un tiroir.</p>",
       "date": 1796054280000,
@@ -98,12 +117,41 @@
       "canSuggest": false,
       "allreadyGiven": true,
       "given": true,
-      "listId": "demo-cremaillere"
+      "listId": "demo-cremaillere",
+      "pictures": [
+        "/assets/demo/cremaillere-04.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.com/search?q=Corbeille+%C3%A0+pain"
+        }
+      ],
+      "comments": [
+        {
+          "id": "demo-2-question",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>La corbeille doit tenir un pain entier ?</p>",
+          "date": 1796055180000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "demo-2-reponse",
+          "replyTo": "demo-2-question",
+          "from": {
+            "name": "Hugo Lino"
+          },
+          "text": "<p>Une demi-baguette suffit, mon plan de travail est petit.</p>",
+          "date": 1796055780000,
+          "type": "PUBLIC"
+        }
+      ]
     },
     {
       "id": 1064,
       "label": "Patères murales",
-      "emoji": "🧥",
       "price": "19",
       "description": "<p>Trois crochets solides pour l’entrée.</p>",
       "date": 1796054220000,
@@ -111,12 +159,20 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "listId": "demo-cremaillere"
+      "listId": "demo-cremaillere",
+      "pictures": [
+        "/assets/demo/cremaillere-05.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Pat%C3%A8res+murales"
+        }
+      ]
     },
     {
       "id": 1065,
       "label": "Jarre à ustensiles",
-      "emoji": "🥄",
       "price": "17",
       "description": "<p>Assez lourde pour ne pas basculer.</p>",
       "date": 1796054160000,
@@ -124,7 +180,37 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "listId": "demo-cremaillere"
+      "listId": "demo-cremaillere",
+      "pictures": [
+        "/assets/demo/cremaillere-06.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.com/search?q=Jarre+%C3%A0+ustensiles"
+        }
+      ],
+      "comments": [
+        {
+          "id": "demo-4-question",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Tu préfères une jarre haute ou basse ?</p>",
+          "date": 1796055060000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "demo-4-reponse",
+          "replyTo": "demo-4-question",
+          "from": {
+            "name": "Hugo Lino"
+          },
+          "text": "<p>Haute, pour les grandes spatules en bois.</p>",
+          "date": 1796055660000,
+          "type": "PUBLIC"
+        }
+      ]
     },
     {
       "id": 1066,

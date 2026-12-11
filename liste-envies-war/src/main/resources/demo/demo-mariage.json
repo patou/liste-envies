@@ -24,7 +24,6 @@
     {
       "id": 31,
       "label": "Ensemble de bols en grès",
-      "emoji": "🥣",
       "price": "36",
       "description": "<p>Quatre bols dépareillés dans des tons naturels.</p>",
       "date": 1796054400000,
@@ -52,26 +51,27 @@
           "text": "<p>Oui, surtout s’ils ne sont pas tous identiques.</p>",
           "date": 1796054400000,
           "type": "PUBLIC"
-        },
-        {
-          "id": "suite",
-          "from": {
-            "name": "Luc Ide"
-          },
-          "text": "<p>Je peux imprimer quelques photos pour lancer l’album.</p>",
-          "date": 1796054400000,
-          "type": "PUBLIC"
         }
       ],
       "listId": "demo-mariage",
       "pictures": [
-        "/assets/demo/bols.webp"
+        "/assets/demo/mariage-01.webp",
+        "/assets/demo/mariage-02.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.com/search?q=Ensemble+de+bols+en+gr%C3%A8s"
+        },
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Ensemble+de+bols+en+gr%C3%A8s"
+        }
       ]
     },
     {
       "id": 32,
       "label": "Une nuit en cabane",
-      "emoji": "🌲",
       "price": "95",
       "description": "<p>Un cadeau auquel on peut contribuer à plusieurs.</p>",
       "date": 1796054340000,
@@ -83,12 +83,41 @@
       "owner": {
         "name": "Luc Ide"
       },
-      "listId": "demo-mariage"
+      "listId": "demo-mariage",
+      "pictures": [
+        "/assets/demo/mariage-03.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=nuit+cabane+bois+bon+cadeau"
+        }
+      ],
+      "comments": [
+        {
+          "id": "demo-1-question",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Un bon sans date vous arrangerait ?</p>",
+          "date": 1796055240000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "demo-1-reponse",
+          "replyTo": "demo-1-question",
+          "from": {
+            "name": "Rose Després"
+          },
+          "text": "<p>Oui, on réservera ensemble un week-end d’automne.</p>",
+          "date": 1796055840000,
+          "type": "PUBLIC"
+        }
+      ]
     },
     {
       "id": 33,
       "label": "Album photo à remplir",
-      "emoji": "📷",
       "price": "25",
       "description": "<p>Des pages épaisses pour coller des tirages et des petits mots.</p>",
       "date": 1796054280000,
@@ -98,12 +127,31 @@
       "canSuggest": false,
       "allreadyGiven": true,
       "given": true,
-      "listId": "demo-mariage"
+      "listId": "demo-mariage",
+      "pictures": [
+        "/assets/demo/mariage-04.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Google",
+          "url": "https://www.google.com/search?q=Album+photo+%C3%A0+remplir"
+        }
+      ],
+      "comments": [
+        {
+          "id": "suite",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je peux imprimer quelques photos pour lancer l’album.</p>",
+          "date": 1796054400000,
+          "type": "PUBLIC"
+        }
+      ]
     },
     {
       "id": 1034,
       "label": "Planche de service en bois",
-      "emoji": "🪵",
       "price": "30",
       "description": "<p>Pour les apéros à deux qui finissent à six.</p>",
       "date": 1796054220000,
@@ -111,7 +159,16 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "listId": "demo-mariage"
+      "listId": "demo-mariage",
+      "pictures": [
+        "/assets/demo/mariage-05.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Planche+de+service+en+bois"
+        }
+      ]
     },
     {
       "id": 1035,
@@ -129,7 +186,6 @@
     {
       "id": 1036,
       "label": "Jeu de serviettes en lin",
-      "emoji": "🧵",
       "price": "29",
       "description": "<p>Quatre serviettes, bleu doux ou écru.</p>",
       "date": 1796054100000,
@@ -141,7 +197,37 @@
       "suggest": true,
       "owner": {
         "name": "Luc Ide"
-      }
+      },
+      "pictures": [
+        "/assets/demo/mariage-06.webp"
+      ],
+      "urls": [
+        {
+          "name": "Recherche Bing",
+          "url": "https://www.bing.com/search?q=Jeu+de+serviettes+en+lin"
+        }
+      ],
+      "comments": [
+        {
+          "id": "demo-5-question",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Écru, ça vous plaît pour les serviettes ?</p>",
+          "date": 1796055000000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "demo-5-reponse",
+          "replyTo": "demo-5-question",
+          "from": {
+            "name": "Rose Després"
+          },
+          "text": "<p>Oui, on pourra les sortir à chaque repas de famille.</p>",
+          "date": 1796055600000,
+          "type": "PUBLIC"
+        }
+      ]
     },
     {
       "id": 1037,
