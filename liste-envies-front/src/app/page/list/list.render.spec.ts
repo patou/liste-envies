@@ -1,9 +1,6 @@
 import "../../testing/dom-polyfills";
 import { provideHttpClient } from "@angular/common/http";
-import {
-  HttpTestingController,
-  provideHttpClientTesting
-} from "@angular/common/http/testing";
+import { HttpTestingController, provideHttpClientTesting } from "@angular/common/http/testing";
 import { TestBed } from "@angular/core/testing";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
@@ -43,16 +40,10 @@ describe("ListComponent : rendu réel avec entrées Angular (setInput) et stores
         WishListApiService,
         UserAPIService,
         { provide: AuthService, useValue: { user: of(null) } }, // doublure : l'auth réelle est testée dans auth.service.spec
-        {
-          provide: ColorManagementService,
-          useValue: { setColorFromUrl: vi.fn(), applyDefaultColor: vi.fn() }
-        }, // doublure : dépend du global tinycolor chargé par script
+        { provide: ColorManagementService, useValue: { setColorFromUrl: vi.fn(), applyDefaultColor: vi.fn() } }, // doublure : dépend du global tinycolor chargé par script
         { provide: MatDialog, useValue: dialog },
         { provide: MatSnackBar, useValue: snack },
-        {
-          provide: LoginPopUpService,
-          useValue: { openLoginPopUp: () => of(null) }
-        }
+        { provide: LoginPopUpService, useValue: { openLoginPopUp: () => of(null) } }
       ]
     });
   }
@@ -95,29 +86,16 @@ describe("ListComponent : rendu réel avec entrées Angular (setInput) et stores
     expect(el().querySelectorAll("app-wish-card").length).toBeGreaterThan(0);
     expect(text()).toContain("vol hélicoptère");
     // aperçu : fond et couleurs mis à jour via ngOnChanges (entrée réelle), sans store de liste
-    expect(
-      (el().querySelector(".page-background") as HTMLElement).style
-        .backgroundImage
-    ).toContain("assets/img/default.jpg");
-    expect(
-      TestBed.inject(ColorManagementService).setColorFromUrl
-    ).toHaveBeenCalledWith("assets/img/default.jpg");
+    expect((el().querySelector(".page-background") as HTMLElement).style.backgroundImage).toContain("assets/img/default.jpg");
+    expect(TestBed.inject(ColorManagementService).setColorFromUrl).toHaveBeenCalledWith("assets/img/default.jpg");
   });
 
   it("mode réel propriétaire : titre depuis le store, bouton d'administration et édition visibles", async () => {
     const store = TestBed.inject(WishStore);
     store.update({
-      wishList: {
-        name: "noel",
-        title: "Liste réelle",
-        type: "OPEN",
-        owner: true,
-        owners: []
-      } as any
+      wishList: { name: "noel", title: "Liste réelle", type: "OPEN", owner: true, owners: [] } as any
     });
-    store.set([
-      { id: 1, label: "Vélo bleu", listId: "noel", state: "ACTIVE", date: 1 }
-    ] as any);
+    store.set([{ id: 1, label: "Vélo bleu", listId: "noel", state: "ACTIVE", date: 1 }] as any);
     fixture = TestBed.createComponent(ListComponent);
     fixture.detectChanges();
     await fixture.whenStable();
@@ -130,14 +108,7 @@ describe("ListComponent : rendu réel avec entrées Angular (setInput) et stores
 
   it("mode réel visiteur (non propriétaire) : pas de menu d'administration", async () => {
     const store = TestBed.inject(WishStore);
-    store.update({
-      wishList: {
-        name: "noel",
-        title: "Liste d'un autre",
-        type: "OPEN",
-        owner: false
-      } as any
-    });
+    store.update({ wishList: { name: "noel", title: "Liste d'un autre", type: "OPEN", owner: false } as any });
     store.set([] as any);
     fixture = TestBed.createComponent(ListComponent);
     fixture.detectChanges();
@@ -149,14 +120,7 @@ describe("ListComponent : rendu réel avec entrées Angular (setInput) et stores
 
   it("rechargement de la liste (chargement puis nouveau titre dans le store) : le rendu suit", async () => {
     const store = TestBed.inject(WishStore);
-    store.update({
-      wishList: {
-        name: "noel",
-        title: "Avant",
-        type: "OPEN",
-        owner: false
-      } as any
-    });
+    store.update({ wishList: { name: "noel", title: "Avant", type: "OPEN", owner: false } as any });
     fixture = TestBed.createComponent(ListComponent);
     fixture.detectChanges();
     await fixture.whenStable();
@@ -165,14 +129,7 @@ describe("ListComponent : rendu réel avec entrées Angular (setInput) et stores
     // Comme un rechargement réel : le store passe par l'état "chargement" (c'est ce qui
     // déclenche le rendu dans ce composant OnPush, déjà OnPush sur develop).
     store.setLoading(true);
-    store.update({
-      wishList: {
-        name: "noel",
-        title: "Après",
-        type: "OPEN",
-        owner: false
-      } as any
-    });
+    store.update({ wishList: { name: "noel", title: "Après", type: "OPEN", owner: false } as any });
     store.setLoading(false);
     fixture.detectChanges();
     await fixture.whenStable();

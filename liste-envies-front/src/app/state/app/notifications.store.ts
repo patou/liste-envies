@@ -1,9 +1,5 @@
 import { Injectable } from "@angular/core";
-import {
-  EntityState,
-  EntityStore,
-  StoreConfig
-} from "@akita-to-ngrx-signals/core";
+import { EntityState, EntityStore, StoreConfig } from "@akita-to-ngrx-signals/core";
 import { Notification } from "./notification.model";
 
 export interface NotificationsState extends EntityState<Notification> {}

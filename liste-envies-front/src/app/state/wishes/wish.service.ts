@@ -7,7 +7,7 @@ import {
   transaction,
   withTransaction
 } from "@akita-to-ngrx-signals/core";
-import { WishState, WishStore } from "./wish.store";
+import { WishStore } from "./wish.store";
 import { WishListApiService } from "../../service/wish-list-api.service";
 import { WishList } from "../../models/WishList";
 import { WishComment, WishItem, WishItemState } from "../../models/WishItem";
@@ -25,7 +25,7 @@ import {
   tap
 } from "rxjs/operators";
 import { MatSnackBar } from "@angular/material/snack-bar";
-import { AkitaFiltersPlugin } from "akita-filters-plugin";
+import { LocalFilters } from "./local-filters";
 import { WishesListStore } from "./wishes-list.store";
 import { UserAPIService } from "../../service/user-api.service";
 import { LoginPopUpService } from "../../service/login-pop-up.service";
@@ -52,7 +52,7 @@ export function priceComparator(order: Order) {
 }
 
 @Injectable({ providedIn: "root" })
-export class WishService extends AkitaFiltersPlugin<WishState> {
+export class WishService extends LocalFilters<WishItem> {
   private wishStore = inject(WishStore);
   private wishQuery: WishQuery;
   private wishListApiService = inject(WishListApiService);
@@ -67,8 +67,7 @@ export class WishService extends AkitaFiltersPlugin<WishState> {
   constructor() {
     const wishQuery = inject(WishQuery);
 
-    // @ts-ignore todo correct error with this parameters typescript error
-    super(wishQuery, { filtersStoreName: "WishFilters" });
+    super({ selectAll: options => wishQuery.selectAll({ ...options, asObject: false }) }, "WishFilters");
     this.wishQuery = wishQuery;
 
     // @ts-ignore todo correct error with this parameters typescript error
@@ -108,7 +107,6 @@ export class WishService extends AkitaFiltersPlugin<WishState> {
     this.setFilter({
       id: "status",
       hide: true,
-      server: false,
       name: "actif",
       order: 1,
       predicate: wish => wish.state === WishItemState.ACTIVE
@@ -137,7 +135,6 @@ export class WishService extends AkitaFiltersPlugin<WishState> {
     this.setFilter({
       id: "status",
       hide: true,
-      server: false,
       name: "archived",
       order: 1,
       predicate: wish => wish.state === WishItemState.ARCHIVED

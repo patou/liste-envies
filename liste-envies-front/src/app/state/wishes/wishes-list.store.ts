@@ -1,13 +1,15 @@
 import { Injectable } from "@angular/core";
 import {
-  ActiveState,
+  ID,
   EntityState,
   EntityStore,
   StoreConfig
 } from "@akita-to-ngrx-signals/core";
 import { WishList } from "../../models/WishList";
 
-export interface WishesListState extends EntityState<WishList>, ActiveState {}
+export interface WishesListState extends EntityState<WishList> {
+  active: ID | null;
+}
 
 @Injectable({ providedIn: "root" })
 @StoreConfig({ name: "wishesList", idKey: "name" })

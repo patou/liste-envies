@@ -249,9 +249,7 @@ export class PageNavComponent implements OnInit {
   }
 
   ouvrirPreferencesNotifications() {
-    this.dialog.open(NotificationPreferencesComponent, {
-      width: "min(420px, 92vw)"
-    });
+    this.dialog.open(NotificationPreferencesComponent, { width: "min(420px, 92vw)" });
   }
 
   closeRightSidePanel() {

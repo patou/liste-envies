@@ -1,12 +1,12 @@
 import { Injectable, inject } from "@angular/core";
 import { ID, SelectOptions } from "@akita-to-ngrx-signals/core";
-import { WishesListState, WishesListStore } from "./wishes-list.store";
+import { WishesListStore } from "./wishes-list.store";
 import { WishListApiService } from "../../service/wish-list-api.service";
 import { throttle } from "lodash-decorators";
 import { WishList } from "../../models/WishList";
 import { WishService } from "./wish.service";
 import { WishesListQuery } from "./wishes-list.query";
-import { AkitaFiltersPlugin, searchFilterIn } from "akita-filters-plugin";
+import { LocalFilters, searchFilterIn } from "./local-filters";
 import {
   catchError,
   delayWhen,
@@ -31,11 +31,12 @@ export class WishesListService {
   private loginPopUp = inject(LoginPopUpService);
   private snackBar = inject(MatSnackBar);
 
-  private filters: AkitaFiltersPlugin<WishesListState>;
+  private filters: LocalFilters<WishList>;
 
   constructor() {
-    this.filters = new AkitaFiltersPlugin<WishesListState>(
-      this.wishesListQuery
+    this.filters = new LocalFilters<WishList>(
+      { selectAll: options => this.wishesListQuery.selectAll({ ...options, asObject: false }) },
+      "wishesListFilters"
     );
   }
 

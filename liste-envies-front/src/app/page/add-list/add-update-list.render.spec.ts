@@ -1,9 +1,6 @@
 import "../../testing/dom-polyfills";
 import { provideHttpClient } from "@angular/common/http";
-import {
-  HttpTestingController,
-  provideHttpClientTesting
-} from "@angular/common/http/testing";
+import { HttpTestingController, provideHttpClientTesting } from "@angular/common/http/testing";
 import { TestBed } from "@angular/core/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
 import { ActivatedRoute, provideRouter, Router } from "@angular/router";
@@ -32,23 +29,16 @@ describe("AddUpdateListComponent : rendu réel du formulaire (API simulée, aucu
   let http: HttpTestingController;
   // Détection de changements stricte : plus aucune erreur tolérée (l'ancien défaut `reading 'name'` est corrigé).
   const detect = () => fixture.detectChanges();
-  const stepper = () =>
-    fixture.debugElement.query(By.directive(MatStepper))
-      .componentInstance as MatStepper;
+  const stepper = () => fixture.debugElement.query(By.directive(MatStepper)).componentInstance as MatStepper;
   const root = () => fixture.nativeElement as HTMLElement;
-  const input = (name: string) =>
-    root().querySelector(
-      `input[formcontrolname="${name}"]`
-    ) as HTMLInputElement;
+  const input = (name: string) => root().querySelector(`input[formcontrolname="${name}"]`) as HTMLInputElement;
   const type = (el: HTMLInputElement, value: string) => {
     el.value = value;
     el.dispatchEvent(new Event("input"));
     detect();
   };
   const button = (text: string) =>
-    Array.from(root().querySelectorAll("button")).find(b =>
-      b.textContent!.includes(text)
-    ) as HTMLButtonElement | undefined;
+    Array.from(root().querySelectorAll("button")).find(b => b.textContent!.includes(text)) as HTMLButtonElement | undefined;
 
   // Contournement de fixture (pas un comportement testé) : l'aperçu embarque <app-list> qui contient
   // un <nav mat-tab-nav-bar> sans [tabPanel] (erreur Material en mode développement uniquement,
@@ -65,11 +55,7 @@ describe("AddUpdateListComponent : rendu réel du formulaire (API simulée, aucu
     queryParams.next({});
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
-      imports: [
-        AddUpdateListComponent,
-        NoopAnimationsModule,
-        MatMomentDateModule
-      ],
+      imports: [AddUpdateListComponent, NoopAnimationsModule, MatMomentDateModule],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
@@ -77,15 +63,9 @@ describe("AddUpdateListComponent : rendu réel du formulaire (API simulée, aucu
         WishListApiService,
         UserAPIService,
         LatinizePipe,
-        {
-          provide: ActivatedRoute,
-          useValue: { queryParams, snapshot: { params: {}, url: [] } }
-        },
+        { provide: ActivatedRoute, useValue: { queryParams, snapshot: { params: {}, url: [] } } },
         { provide: AuthService, useValue: { user: of(null) } }, // doublure (auth réelle testée ailleurs)
-        {
-          provide: ColorManagementService,
-          useValue: { setColorFromUrl: vi.fn(), applyDefaultColor: vi.fn() }
-        }, // doublure (global tinycolor)
+        { provide: ColorManagementService, useValue: { setColorFromUrl: vi.fn(), applyDefaultColor: vi.fn() } }, // doublure (global tinycolor)
         { provide: MatDialog, useValue: { open: vi.fn() } },
         { provide: MatSnackBar, useValue: { open: vi.fn() } },
         { provide: LoginPopUpService, useValue: { openLoginPopUp: vi.fn() } }
@@ -105,9 +85,7 @@ describe("AddUpdateListComponent : rendu réel du formulaire (API simulée, aucu
   it("étape 1 : titre saisi -> nom d'URL déduit dans le champ et dans le formulaire", () => {
     type(input("title"), "Fête d'été");
     expect(input("name").value).toBe("fete_d'ete");
-    expect(fixture.componentInstance.wishListFormGroup.get("title").value).toBe(
-      "Fête d'été"
-    );
+    expect(fixture.componentInstance.wishListFormGroup.get("title").value).toBe("Fête d'été");
   });
 
   it("nom d'URL invalide : le champ est marqué invalide (ng-invalid) dans le DOM", () => {
@@ -115,19 +93,13 @@ describe("AddUpdateListComponent : rendu réel du formulaire (API simulée, aucu
     type(input("name"), "Nom Invalide 1");
     input("name").dispatchEvent(new Event("blur"));
     detect();
-    expect(fixture.componentInstance.wishListFormGroup.get("name").valid).toBe(
-      false
-    );
+    expect(fixture.componentInstance.wishListFormGroup.get("name").valid).toBe(false);
     expect(input("name").classList.contains("ng-invalid")).toBe(true);
     // Non-régression : le nom invalide bloque « Suivant » et « Créer », et un message d'erreur est affiché.
-    expect(root().querySelector("mat-error")!.textContent).toContain(
-      "minuscules"
-    );
+    expect(root().querySelector("mat-error")!.textContent).toContain("minuscules");
     expect(button("Suivant")!.disabled).toBe(true);
     type(input("name"), "nom_valide-2026");
-    expect(fixture.componentInstance.wishListFormGroup.get("name").valid).toBe(
-      true
-    );
+    expect(fixture.componentInstance.wishListFormGroup.get("name").valid).toBe(true);
     expect(root().querySelector("mat-error")).toBeNull();
     expect(button("Suivant")!.disabled).toBe(false);
   });
@@ -142,9 +114,7 @@ describe("AddUpdateListComponent : rendu réel du formulaire (API simulée, aucu
     expect(stepper().selectedIndex).toBe(0);
     stepper().selectedIndex = 2;
     detect();
-    const create = Array.from(root().querySelectorAll("button")).find(b =>
-      /Créer/.test(b.textContent!)
-    ) as HTMLButtonElement;
+    const create = Array.from(root().querySelectorAll("button")).find(b => /Créer/.test(b.textContent!)) as HTMLButtonElement;
     expect(create.disabled).toBe(true);
     create.click();
     http.expectNone(r => r.method === "POST");
@@ -153,9 +123,7 @@ describe("AddUpdateListComponent : rendu réel du formulaire (API simulée, aucu
   it("titre avec un caractère interdit : l'erreur du nom déduit s'affiche sans avoir touché le champ", () => {
     type(input("title"), "Noël 2026 !");
     expect(input("name").value).toBe("noel_2026_!");
-    expect(root().querySelector("mat-error")!.textContent).toContain(
-      "minuscules"
-    );
+    expect(root().querySelector("mat-error")!.textContent).toContain("minuscules");
     expect(button("Suivant")!.disabled).toBe(true);
   });
 
@@ -168,9 +136,7 @@ describe("AddUpdateListComponent : rendu réel du formulaire (API simulée, aucu
     // Quill s'initialise de façon asynchrone, hors du suivi de stabilité (sans zone.js).
     await vi.waitFor(() => {
       detect();
-      expect(
-        root().querySelector("app-html-editor .ql-container")
-      ).toBeTruthy();
+      expect(root().querySelector("app-html-editor .ql-container")).toBeTruthy();
     });
     expect(root().querySelector("app-html-editor .ql-container")).toBeTruthy();
     expect(root().querySelector("app-html-editor .ql-editor")).toBeTruthy();
@@ -193,15 +159,11 @@ describe("AddUpdateListComponent : rendu réel du formulaire (API simulée, aucu
       await fixture.whenStable();
       detect();
     }
-    const create = Array.from(root().querySelectorAll("button")).find(b =>
-      /Créer/.test(b.textContent!)
-    ) as HTMLButtonElement;
+    const create = Array.from(root().querySelectorAll("button")).find(b => /Créer/.test(b.textContent!)) as HTMLButtonElement;
     expect(create).toBeTruthy();
     create.click();
     await fixture.whenStable();
-    const req = http.expectOne(
-      r => r.method === "POST" && /\/list\/noel$/.test(r.url)
-    );
+    const req = http.expectOne(r => r.method === "POST" && /\/list\/noel$/.test(r.url));
     expect(req.request.body.title).toBe("Noël");
     expect(req.request.body.name).toBe("noel");
     expect(req.request.body.privacy).toBe("PRIVATE");

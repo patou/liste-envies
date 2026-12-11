@@ -59,9 +59,7 @@ export class NotificationsService {
     );
     const email = this.userQuery.getValue()?.user?.email;
     if (email) {
-      this.api
-        .notificationsSeen(email, upTo, listId)
-        .subscribe({ error: () => {} });
+      this.api.notificationsSeen(email, upTo, listId).subscribe({ error: () => {} });
     }
   }
 

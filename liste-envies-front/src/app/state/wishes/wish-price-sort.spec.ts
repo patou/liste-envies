@@ -21,9 +21,7 @@ describe("tri par prix (texte libre)", () => {
     ];
     const asc = [...envies].sort(priceComparator(Order.ASC)).map(e => e.label);
     expect(asc).toEqual(["a", "b", "c", "sans"]);
-    const desc = [...envies]
-      .sort(priceComparator(Order.DESC))
-      .map(e => e.label);
+    const desc = [...envies].sort(priceComparator(Order.DESC)).map(e => e.label);
     expect(desc).toEqual(["c", "b", "a", "sans"]);
   });
 });
