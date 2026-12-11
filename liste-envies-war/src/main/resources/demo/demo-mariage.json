@@ -32,56 +32,35 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "canComment": false,
+      "canComment": true,
       "comments": [
         {
-          "id": "question",
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
           "text": "<p>On peut mélanger la couleur des quatre bols ?</p>",
           "date": 1796058000000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
+          "type": "ALL"
         },
         {
-          "id": "reponse",
-          "text": "<p>Oui, des tons naturels, on aime qu’ils ne soient pas identiques.</p>",
-          "date": 1796065200000,
-          "type": "PUBLIC",
-          "replyTo": "question",
+          "id": "c2",
           "from": {
-            "name": "Rose Després"
-          }
-        },
-        {
-          "id": "discussion-31-1",
-          "replyTo": "reponse",
-          "from": {
-            "name": "Emma Pelle"
-          },
-          "text": "<p>Vous les utiliserez aussi pour la soupe ?</p>",
-          "date": 1796066100000,
-          "type": "PUBLIC"
-        },
-        {
-          "id": "discussion-31-2",
-          "replyTo": "discussion-31-1",
-          "from": {
-            "name": "Rose Després"
-          },
-          "text": "<p>Oui, un modèle un peu profond serait idéal.</p>",
-          "date": 1796067000000,
-          "type": "PUBLIC"
-        },
-        {
-          "id": "discussion-31-3",
-          "replyTo": "discussion-31-2",
-          "from": {
-            "name": "Emma Pelle"
+            "name": "Luc Ide"
           },
           "text": "<p>Je chercherai des bols profonds qui s’empilent bien.</p>",
-          "date": 1796067900000,
-          "type": "PUBLIC"
+          "date": 1796059800000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061600000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
         }
       ],
       "listId": "demo-mariage",
@@ -112,26 +91,26 @@
         "name": "Luc Ide"
       },
       "listId": "demo-mariage",
-      "canComment": false,
+      "canComment": true,
       "comments": [
         {
-          "id": "question",
-          "text": "<p>La cabane doit avoir un poêle ?</p>",
-          "date": 1796057940000,
-          "type": "PUBLIC",
+          "id": "c1",
           "from": {
             "name": "Luc Ide"
-          }
+          },
+          "text": "<p>La cabane doit avoir un poêle ?</p>",
+          "date": 1796057940000,
+          "type": "PARTICIPANTS"
         },
         {
-          "id": "reponse",
-          "text": "<p>Pas forcément, on choisira un week-end où les soirées sont douces.</p>",
-          "date": 1796065140000,
-          "type": "PUBLIC",
-          "replyTo": "question",
+          "id": "c2",
           "from": {
-            "name": "Rose Després"
-          }
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059740000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
         }
       ],
       "pictures": [
@@ -159,36 +138,45 @@
       "allreadyGiven": true,
       "given": true,
       "listId": "demo-mariage",
-      "canComment": false,
+      "canComment": true,
       "comments": [
         {
-          "id": "question",
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
           "text": "<p>Je peux commencer l’album avec quelques photos du mariage ?</p>",
           "date": 1796057880000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
+          "type": "PARTICIPANTS"
         },
         {
-          "id": "reponse",
-          "text": "<p>Oui, laisse-nous des pages libres pour les petits mots.</p>",
-          "date": 1796065080000,
-          "type": "PUBLIC",
-          "replyTo": "question",
+          "id": "c2",
           "from": {
-            "name": "Rose Després"
-          }
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059680000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
         },
         {
-          "id": "discussion-33-1",
-          "replyTo": "reponse",
+          "id": "c3",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061480000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
           "from": {
             "name": "Emma Pelle"
           },
-          "text": "<p>Je mettrai les tirages en vrac dans une enveloppe à la fin.</p>",
-          "date": 1796065980000,
-          "type": "PUBLIC"
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796063280000,
+          "type": "OFFERS"
         }
       ],
       "pictures": [
@@ -214,26 +202,16 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-mariage",
-      "canComment": false,
+      "canComment": true,
       "comments": [
         {
-          "id": "question",
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
           "text": "<p>Vous voulez une rainure sur la planche ?</p>",
           "date": 1796057820000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Non, c’est surtout pour présenter le fromage ou les figues.</p>",
-          "date": 1796065020000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Rose Després"
-          }
+          "type": "OWNERS"
         }
       ],
       "pictures": [
@@ -259,17 +237,7 @@
       "canSuggest": false,
       "listId": "demo-mariage",
       "canComment": false,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Un atelier sur les raviolis, ça vous dirait ?</p>",
-          "date": 1796057760000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        }
-      ],
+      "comments": [],
       "urls": [
         {
           "name": "Recherche Bing",
@@ -293,8 +261,57 @@
       "owner": {
         "name": "Luc Ide"
       },
-      "canComment": false,
-      "comments": [],
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Vous préférez les quatre serviettes en bleu doux ?</p>",
+          "date": 1796057700000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059500000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061300000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796063100000,
+          "type": "OFFERS"
+        },
+        {
+          "id": "c5",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>Ça marche. Je te confirme ici dès que j’ai une réponse.</p>",
+          "date": 1796064900000,
+          "type": "OFFERS",
+          "replyTo": "c4"
+        }
+      ],
       "pictures": [
         "/assets/demo/mariage-05-1.webp"
       ],
@@ -319,26 +336,26 @@
       "listId": "demo-mariage",
       "allreadyGiven": true,
       "given": true,
-      "canComment": false,
+      "canComment": true,
       "comments": [
         {
-          "id": "question",
+          "id": "c1",
+          "from": {
+            "name": "Luc Ide"
+          },
           "text": "<p>Je cherche une formule brunch sans réservation rigide ?</p>",
           "date": 1796057640000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
+          "type": "PARTICIPANTS"
         },
         {
-          "id": "reponse",
-          "text": "<p>Oui, on gardera le bon pour un dimanche sans visite.</p>",
-          "date": 1796064840000,
-          "type": "PUBLIC",
-          "replyTo": "question",
+          "id": "c2",
           "from": {
-            "name": "Rose Després"
-          }
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059440000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
         }
       ],
       "urls": [
@@ -360,16 +377,16 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-mariage",
-      "canComment": false,
+      "canComment": true,
       "comments": [
         {
-          "id": "question",
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
           "text": "<p>Les bougeoirs doivent être assez bas ?</p>",
           "date": 1796057580000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
+          "type": "PARTICIPANTS"
         }
       ],
       "pictures": [
@@ -394,8 +411,37 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-mariage",
-      "canComment": false,
-      "comments": [],
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Le lin froissé te plaît ?</p>",
+          "date": 1796057520000,
+          "type": "PUBLIC"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>Gardons la préparation de ce cadeau entre nous.</p>",
+          "date": 1796059320000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061120000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        }
+      ],
       "pictures": [
         "/assets/demo/mariage-07-1.webp"
       ],
@@ -419,27 +465,7 @@
       "canSuggest": false,
       "listId": "demo-mariage",
       "canComment": false,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Des verres un peu irréguliers, ça vous va ?</p>",
-          "date": 1796057460000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>C’est même ce qu’on préfère.</p>",
-          "date": 1796064660000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Rose Després"
-          }
-        }
-      ],
+      "comments": [],
       "pictures": [
         "/assets/demo/mariage-08-1.webp"
       ],
@@ -462,16 +488,45 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-mariage",
-      "canComment": false,
+      "canComment": true,
       "comments": [
         {
-          "id": "question",
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
           "text": "<p>Il vous faut des verres dedans ?</p>",
           "date": 1796057400000,
-          "type": "PUBLIC",
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
           "from": {
             "name": "Luc Ide"
-          }
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059200000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061000000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796062800000,
+          "type": "OFFERS"
         }
       ],
       "pictures": [
@@ -496,8 +551,28 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-mariage",
-      "canComment": false,
-      "comments": [],
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Vous avez la place pour deux pots ?</p>",
+          "date": 1796057340000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059140000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        }
+      ],
       "pictures": [
         "/assets/demo/mariage-10-1.webp"
       ],
@@ -520,26 +595,55 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-mariage",
-      "canComment": false,
+      "canComment": true,
       "comments": [
         {
-          "id": "question",
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
           "text": "<p>Une longueur de 30 cm, ça suffit ?</p>",
           "date": 1796057280000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
+          "type": "PARTICIPANTS"
         },
         {
-          "id": "reponse",
-          "text": "<p>Oui, pour quatre parts sans problème.</p>",
-          "date": 1796064480000,
-          "type": "PUBLIC",
-          "replyTo": "question",
+          "id": "c2",
           "from": {
-            "name": "Rose Després"
-          }
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059080000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796060880000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796062680000,
+          "type": "OFFERS"
+        },
+        {
+          "id": "c5",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Ça marche. Je te confirme ici dès que j’ai une réponse.</p>",
+          "date": 1796064480000,
+          "type": "OFFERS",
+          "replyTo": "c4"
         }
       ],
       "pictures": [
@@ -564,46 +668,16 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-mariage",
-      "canComment": false,
+      "canComment": true,
       "comments": [
         {
-          "id": "question",
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
           "text": "<p>Vous préférez une danse en particulier ?</p>",
           "date": 1796057220000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Une initiation au swing nous plairait bien.</p>",
-          "date": 1796064420000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Rose Després"
-          }
-        },
-        {
-          "id": "discussion-1265-1",
-          "replyTo": "reponse",
-          "from": {
-            "name": "Emma Pelle"
-          },
-          "text": "<p>On commence avec un cours pour débutants ?</p>",
-          "date": 1796065320000,
-          "type": "PUBLIC"
-        },
-        {
-          "id": "discussion-1265-2",
-          "replyTo": "discussion-1265-1",
-          "from": {
-            "name": "Rose Després"
-          },
-          "text": "<p>Oui, et on pourra s’entraîner un peu avant la soirée.</p>",
-          "date": 1796066220000,
-          "type": "PUBLIC"
+          "type": "OWNERS"
         }
       ]
     },
@@ -619,8 +693,37 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-mariage",
-      "canComment": false,
-      "comments": [],
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>Vous voulez une date fixée ?</p>",
+          "date": 1796057160000,
+          "type": "ALL"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Gardons la préparation de ce cadeau entre nous.</p>",
+          "date": 1796058960000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796060760000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        }
+      ],
       "urls": [
         {
           "name": "Recherche Google",

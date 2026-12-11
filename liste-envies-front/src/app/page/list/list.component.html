@@ -139,6 +139,9 @@
           maxHeight="200"
           (click)="doNothing($event)"
         />
+        @if (list()?.demo) {
+          <p>Les commentaires sont fictifs : tous les types sont montrés ici. Sur une vraie liste, chacun ne voit que ceux qui lui sont destinés.</p>
+        }
         @if (!demo()) {
           <mat-action-row class="list-filters">
             <app-wish-filters-form (click)="doNothing($event)" />

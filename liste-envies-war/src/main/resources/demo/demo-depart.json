@@ -32,56 +32,35 @@
       "canEdit": false,
       "canParticipate": false,
       "canSuggest": false,
-      "canComment": false,
+      "canComment": true,
       "comments": [
         {
-          "id": "question",
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
           "text": "<p>Un thermos qui se ferme d’une main ?</p>",
           "date": 1796058000000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
+          "type": "ALL"
         },
         {
-          "id": "reponse",
-          "text": "<p>Oui, je l’utiliserai surtout aux changements de train.</p>",
-          "date": 1796065200000,
-          "type": "PUBLIC",
-          "replyTo": "question",
+          "id": "c2",
           "from": {
-            "name": "Sam Suffit"
-          }
-        },
-        {
-          "id": "discussion-51-1",
-          "replyTo": "reponse",
-          "from": {
-            "name": "Emma Pelle"
-          },
-          "text": "<p>Et un format qui rentre dans le porte-gourde ?</p>",
-          "date": 1796066100000,
-          "type": "PUBLIC"
-        },
-        {
-          "id": "discussion-51-2",
-          "replyTo": "discussion-51-1",
-          "from": {
-            "name": "Sam Suffit"
-          },
-          "text": "<p>Un demi-litre devrait suffire.</p>",
-          "date": 1796067000000,
-          "type": "PUBLIC"
-        },
-        {
-          "id": "discussion-51-3",
-          "replyTo": "discussion-51-2",
-          "from": {
-            "name": "Emma Pelle"
+            "name": "Luc Ide"
           },
           "text": "<p>Je vérifierai aussi qu’on peut laver le bouchon facilement.</p>",
-          "date": 1796067900000,
-          "type": "PUBLIC"
+          "date": 1796059800000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061600000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
         }
       ],
       "listId": "demo-depart",
@@ -112,26 +91,26 @@
         "name": "Luc Ide"
       },
       "listId": "demo-depart",
-      "canComment": false,
+      "canComment": true,
       "comments": [
         {
-          "id": "question",
-          "text": "<p>J’indique notre ancien café sur la carte ?</p>",
-          "date": 1796057940000,
-          "type": "PUBLIC",
+          "id": "c1",
           "from": {
             "name": "Luc Ide"
-          }
+          },
+          "text": "<p>J’indique notre ancien café sur la carte ?</p>",
+          "date": 1796057940000,
+          "type": "PARTICIPANTS"
         },
         {
-          "id": "reponse",
-          "text": "<p>Oui, et le raccourci derrière le marché.</p>",
-          "date": 1796065140000,
-          "type": "PUBLIC",
-          "replyTo": "question",
+          "id": "c2",
           "from": {
-            "name": "Sam Suffit"
-          }
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059740000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
         }
       ],
       "pictures": [
@@ -159,36 +138,45 @@
       "allreadyGiven": true,
       "given": true,
       "listId": "demo-depart",
-      "canComment": false,
+      "canComment": true,
       "comments": [
         {
-          "id": "question",
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
           "text": "<p>Il te faut des élastiques pour les petits câbles ?</p>",
           "date": 1796057880000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
+          "type": "PARTICIPANTS"
         },
         {
-          "id": "reponse",
-          "text": "<p>Oui, surtout pour le câble et l’adaptateur du téléphone.</p>",
-          "date": 1796065080000,
-          "type": "PUBLIC",
-          "replyTo": "question",
+          "id": "c2",
           "from": {
-            "name": "Sam Suffit"
-          }
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059680000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
         },
         {
-          "id": "discussion-53-1",
-          "replyTo": "reponse",
+          "id": "c3",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061480000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
           "from": {
             "name": "Emma Pelle"
           },
-          "text": "<p>Je mesurerai le chargeur avant de prendre la trousse.</p>",
-          "date": 1796065980000,
-          "type": "PUBLIC"
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796063280000,
+          "type": "OFFERS"
         }
       ],
       "pictures": [
@@ -214,8 +202,18 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
-      "canComment": false,
-      "comments": []
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>On fait le déjeuner dans notre cantine habituelle ?</p>",
+          "date": 1796057820000,
+          "type": "OWNERS"
+        }
+      ]
     },
     {
       "id": 1055,
@@ -230,27 +228,7 @@
       "canSuggest": false,
       "listId": "demo-depart",
       "canComment": false,
-      "comments": [
-        {
-          "id": "question",
-          "text": "<p>Je peux mettre mon gratin de courge dans le cahier ?</p>",
-          "date": 1796057760000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, raconte aussi le dîner où on l’a fait pour la première fois.</p>",
-          "date": 1796064960000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Sam Suffit"
-          }
-        }
-      ],
+      "comments": [],
       "pictures": [
         "/assets/demo/depart-04-1.webp"
       ],
@@ -277,16 +255,55 @@
       "owner": {
         "name": "Luc Ide"
       },
-      "canComment": false,
+      "canComment": true,
       "comments": [
         {
-          "id": "question",
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
           "text": "<p>Tu veux un coussin compact qui s’attache au sac ?</p>",
           "date": 1796057700000,
-          "type": "PUBLIC",
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
           "from": {
             "name": "Luc Ide"
-          }
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059500000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061300000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796063100000,
+          "type": "OFFERS"
+        },
+        {
+          "id": "c5",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>Ça marche. Je te confirme ici dès que j’ai une réponse.</p>",
+          "date": 1796064900000,
+          "type": "OFFERS",
+          "replyTo": "c4"
         }
       ],
       "pictures": [
@@ -313,8 +330,28 @@
       "listId": "demo-depart",
       "allreadyGiven": true,
       "given": true,
-      "canComment": false,
-      "comments": [],
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je prends deux étiquettes discrètes ?</p>",
+          "date": 1796057640000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059440000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        }
+      ],
       "pictures": [
         "/assets/demo/depart-06-1.webp"
       ],
@@ -337,26 +374,16 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
-      "canComment": false,
+      "canComment": true,
       "comments": [
         {
-          "id": "question",
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
           "text": "<p>On glisse une photo dans l’enveloppe ?</p>",
           "date": 1796057580000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Oui, du quartier, pour quand j’aurai le mal du pays.</p>",
-          "date": 1796064780000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Sam Suffit"
-          }
+          "type": "PARTICIPANTS"
         }
       ],
       "pictures": [
@@ -381,16 +408,35 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
-      "canComment": false,
+      "canComment": true,
       "comments": [
         {
-          "id": "question",
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
           "text": "<p>Une petite pochette intégrée, ça te va ?</p>",
           "date": 1796057520000,
-          "type": "PUBLIC",
+          "type": "PUBLIC"
+        },
+        {
+          "id": "c2",
           "from": {
-            "name": "Luc Ide"
-          }
+            "name": "Alain Térieur"
+          },
+          "text": "<p>Gardons la préparation de ce cadeau entre nous.</p>",
+          "date": 1796059320000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061120000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
         }
       ],
       "pictures": [
@@ -439,26 +485,45 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
-      "canComment": false,
+      "canComment": true,
       "comments": [
         {
-          "id": "question",
+          "id": "c1",
+          "from": {
+            "name": "Emma Pelle"
+          },
           "text": "<p>Tu préfères qu’elles soient en filet ?</p>",
           "date": 1796057400000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
+          "type": "PARTICIPANTS"
         },
         {
-          "id": "reponse",
-          "text": "<p>Oui, pour voir tout de suite ce qu’il y a dedans.</p>",
-          "date": 1796064600000,
-          "type": "PUBLIC",
-          "replyTo": "question",
+          "id": "c2",
           "from": {
-            "name": "Sam Suffit"
-          }
+            "name": "Luc Ide"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059200000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796061000000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796062800000,
+          "type": "OFFERS"
         }
       ],
       "pictures": [
@@ -483,16 +548,26 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
-      "canComment": false,
+      "canComment": true,
       "comments": [
         {
-          "id": "question",
+          "id": "c1",
+          "from": {
+            "name": "Luc Ide"
+          },
           "text": "<p>Un manuel suffit ?</p>",
           "date": 1796057340000,
-          "type": "PUBLIC",
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
           "from": {
-            "name": "Emma Pelle"
-          }
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059140000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
         }
       ],
       "pictures": [
@@ -517,8 +592,57 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
-      "canComment": false,
-      "comments": []
+      "canComment": true,
+      "comments": [
+        {
+          "id": "c1",
+          "from": {
+            "name": "Anne Hiversaire"
+          },
+          "text": "<p>On prévoit le dimanche soir ?</p>",
+          "date": 1796057280000,
+          "type": "PARTICIPANTS"
+        },
+        {
+          "id": "c2",
+          "from": {
+            "name": "Lise Tair"
+          },
+          "text": "<p>Je vérifie ce point avant de choisir.</p>",
+          "date": 1796059080000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c1"
+        },
+        {
+          "id": "c3",
+          "from": {
+            "name": "Alain Térieur"
+          },
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796060880000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
+        },
+        {
+          "id": "c4",
+          "from": {
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Je peux m’occuper du suivi de ce cadeau avec les autres offrants.</p>",
+          "date": 1796062680000,
+          "type": "OFFERS"
+        },
+        {
+          "id": "c5",
+          "from": {
+            "name": "Luc Ide"
+          },
+          "text": "<p>Ça marche. Je te confirme ici dès que j’ai une réponse.</p>",
+          "date": 1796064480000,
+          "type": "OFFERS",
+          "replyTo": "c4"
+        }
+      ]
     },
     {
       "id": 1305,
@@ -532,26 +656,16 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
-      "canComment": false,
+      "canComment": true,
       "comments": [
         {
-          "id": "question",
+          "id": "c1",
+          "from": {
+            "name": "Lise Tair"
+          },
           "text": "<p>Je viens à la gare une demi-heure avant ?</p>",
           "date": 1796057220000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Emma Pelle"
-          }
-        },
-        {
-          "id": "reponse",
-          "text": "<p>Parfait, je voyagerai avec un seul sac.</p>",
-          "date": 1796064420000,
-          "type": "PUBLIC",
-          "replyTo": "question",
-          "from": {
-            "name": "Sam Suffit"
-          }
+          "type": "OWNERS"
         }
       ]
     },
@@ -567,46 +681,35 @@
       "canParticipate": false,
       "canSuggest": false,
       "listId": "demo-depart",
-      "canComment": false,
+      "canComment": true,
       "comments": [
         {
-          "id": "question",
+          "id": "c1",
+          "from": {
+            "name": "Alain Térieur"
+          },
           "text": "<p>J’apporte du ruban et un marqueur ?</p>",
           "date": 1796057160000,
-          "type": "PUBLIC",
-          "from": {
-            "name": "Luc Ide"
-          }
+          "type": "ALL"
         },
         {
-          "id": "reponse",
-          "text": "<p>Oui, on notera les pièces de destination sur chaque carton.</p>",
-          "date": 1796064360000,
-          "type": "PUBLIC",
-          "replyTo": "question",
+          "id": "c2",
           "from": {
-            "name": "Sam Suffit"
-          }
+            "name": "Emma Pelle"
+          },
+          "text": "<p>Gardons la préparation de ce cadeau entre nous.</p>",
+          "date": 1796058960000,
+          "type": "PARTICIPANTS"
         },
         {
-          "id": "discussion-1306-1",
-          "replyTo": "reponse",
+          "id": "c3",
           "from": {
             "name": "Luc Ide"
           },
-          "text": "<p>Je peux apporter un diable pour le descendre ?</p>",
-          "date": 1796065260000,
-          "type": "PUBLIC"
-        },
-        {
-          "id": "discussion-1306-2",
-          "replyTo": "discussion-1306-1",
-          "from": {
-            "name": "Sam Suffit"
-          },
-          "text": "<p>Oui, il sera utile au bas de l’escalier.</p>",
-          "date": 1796066160000,
-          "type": "PUBLIC"
+          "text": "<p>J’ai noté le détail dans la liste de courses. On se tient au courant ici.</p>",
+          "date": 1796060760000,
+          "type": "PARTICIPANTS",
+          "replyTo": "c2"
         }
       ],
       "urls": [
