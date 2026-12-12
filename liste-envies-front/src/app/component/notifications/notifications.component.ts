@@ -70,13 +70,13 @@ export class NotificationsComponent implements OnInit {
   readonly onSelect = output<void>();
   readonly ouvert = input<boolean>(true);
 
-  sections() {
+  readonly sections = computed(() => {
     const items = this.items();
     return [
       { titre: "Non lues", id: "notifications-nouvelles", items: items.filter(n => n.unread) },
       { titre: "Historique", id: "notifications-vues", items: items.filter(n => !n.unread) }
     ];
-  }
+  });
 
   constructor() {
     const hote = this.element.nativeElement;
