@@ -199,8 +199,9 @@ export class ListComponent implements OnInit {
 
   @HostListener("document:visibilitychange")
   lireListeVisible() {
-    if (!this.listeChargee) { this.lectureListe = undefined; return; }
-    if (this.lectureListe !== this.listeChargee && document.visibilityState === "visible") {
+    // Onglet masqué : la prochaine visibilité refera une lecture (notifications arrivées entre-temps).
+    if (!this.listeChargee || document.visibilityState !== "visible") { this.lectureListe = undefined; return; }
+    if (this.lectureListe !== this.listeChargee) {
       this.lectureListe = this.listeChargee;
       this.notificationsService.markListSeen(this.listeChargee);
     }

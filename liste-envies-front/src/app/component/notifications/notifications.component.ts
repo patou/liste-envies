@@ -7,7 +7,8 @@ import {
   DestroyRef,
   afterRenderEffect,
   inject,
-  ChangeDetectionStrategy
+  ChangeDetectionStrategy,
+  computed
 } from "@angular/core";
 import { ID } from "@datorama/akita";
 import { Observable } from "rxjs";
