@@ -31,10 +31,10 @@ export class ListOfWishComponent implements OnInit {
   public readonly demo = input<boolean>(undefined);
 
   /** Envie ciblée par un lien de notification : défilée à l'écran, ses commentaires ouverts. */
-  public readonly envieAOuvrir = input<string | number | null>(null);
+  public readonly envieAOuvrir = input<number | null>(null);
 
   private element = inject(ElementRef);
-  private envieDefilee: string | number | null = null;
+  private envieDefilee: number | null = null;
 
   constructor() {
     afterRenderEffect(() => {

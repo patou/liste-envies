@@ -7,7 +7,7 @@
       [wishItem]="wishItem"
       [readOnly]="demo() || readOnly()"
       [emojiSurPhoto]="!readOnly()"
-      [ouvrirCommentaires]="envieAOuvrir() == wishItem.id"
+      [ouvrirCommentaires]="envieAOuvrir() === wishItem.id"
     />
   }
 </div>
