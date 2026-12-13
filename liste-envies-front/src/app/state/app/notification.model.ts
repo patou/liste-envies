@@ -20,6 +20,8 @@ export interface Notification {
   actionUserName: string;
   /** Plus récente que la dernière lecture (calculé par le serveur). Absent = déjà lue. */
   unread?: boolean;
+  /** Envie concernée (commentaire, ajout, modification, offre) : cible du lien de la notification. */
+  wishId?: number;
 }
 
 /**

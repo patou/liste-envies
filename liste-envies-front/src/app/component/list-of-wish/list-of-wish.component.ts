@@ -1,7 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   OnInit,
+  afterRenderEffect,
   input,
   inject
 } from "@angular/core";
@@ -27,6 +29,24 @@ export class ListOfWishComponent implements OnInit {
 
   public readonly readOnly = input(false);
   public readonly demo = input<boolean>(undefined);
+
+  /** Envie ciblée par un lien de notification : défilée à l'écran, ses commentaires ouverts. */
+  public readonly envieAOuvrir = input<string | number | null>(null);
+
+  private element = inject(ElementRef);
+  private envieDefilee: string | number | null = null;
+
+  constructor() {
+    afterRenderEffect(() => {
+      const id = this.envieAOuvrir();
+      if (id == null || id === this.envieDefilee) return;
+      const carte = this.element.nativeElement.querySelector(`[data-wish-id="${id}"]`);
+      if (carte) {
+        this.envieDefilee = id;
+        carte.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+    });
+  }
 
   /** Toutes les envies dans une seule grille masonry (plus de découpage en colonnes). */
   public items$: Observable<WishItem[]>;

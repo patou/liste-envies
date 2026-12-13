@@ -27,6 +27,7 @@
           class="notification-items"
           [class.notification-nouvelle]="vue.nouvelles.has(notification.date)"
           [routerLink]="['/', notification.listId]"
+          [queryParams]="notification.wishId ? { envie: notification.wishId } : null"
         >
           <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-plus" />
           <h4 matListItemTitle class="notification-text">
@@ -52,6 +53,7 @@
           class="notification-items"
           [class.notification-nouvelle]="vue.nouvelles.has(notification.date)"
           [routerLink]="['/', notification.listId]"
+          [queryParams]="notification.wishId ? { envie: notification.wishId } : null"
         >
           <mat-icon fontSet="far" matListItemIcon fontIcon="fa-edit" />
           <h4 matListItemTitle class="notification-text">
@@ -97,6 +99,7 @@
           class="notification-items"
           [class.notification-nouvelle]="vue.nouvelles.has(notification.date)"
           [routerLink]="['/', notification.listId]"
+          [queryParams]="notification.wishId ? { envie: notification.wishId } : null"
         >
           <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-gift" />
           <h4 matListItemTitle class="notification-text">
@@ -187,6 +190,7 @@
           class="notification-items"
           [class.notification-nouvelle]="vue.nouvelles.has(notification.date)"
           [routerLink]="['/', notification.listId]"
+          [queryParams]="notification.wishId ? { envie: notification.wishId } : null"
         >
           <mat-icon fontSet="fa" matListItemIcon fontIcon="fa-comment" />
           <h4 matListItemTitle class="notification-text">
