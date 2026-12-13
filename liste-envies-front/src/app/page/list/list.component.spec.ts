@@ -25,7 +25,7 @@ describe("ListComponent (page d'une liste : logique)", () => {
   const snack = { open: vi.fn() };
   const router = { navigate: vi.fn() };
   const dialog = { open: vi.fn() };
-  const notifications = { markListSeen: vi.fn() };
+  const notifications = { markListSeen: vi.fn(), chargement: () => of(false) };
   const route = {
     snapshot: { url: ["noel", "toOffer"], params: { listId: "noel" } },
     params: of({ listId: "noel" }),
