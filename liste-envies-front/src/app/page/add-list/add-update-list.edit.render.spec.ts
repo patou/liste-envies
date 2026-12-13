@@ -3,7 +3,7 @@ import { provideHttpClient } from "@angular/common/http";
 import { HttpTestingController, provideHttpClientTesting } from "@angular/common/http/testing";
 import { TestBed } from "@angular/core/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
-import { ActivatedRoute, provideRouter, Router } from "@angular/router";
+import { ActivatedRoute, convertToParamMap, provideRouter, Router } from "@angular/router";
 import { akitaConfig } from "@datorama/akita";
 import { of } from "rxjs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -57,7 +57,10 @@ describe("AddUpdateListComponent : rendu réel en ÉDITION d'une liste existante
         WishListApiService,
         UserAPIService,
         LatinizePipe,
-        { provide: ActivatedRoute, useValue: { queryParams: of({}), snapshot: { params: { listId: "noel" }, url: [] } } },
+        {
+          provide: ActivatedRoute,
+          useValue: { queryParams: of({}), queryParamMap: of(convertToParamMap({})), snapshot: { params: { listId: "noel" }, url: [] } }
+        },
         { provide: AuthService, useValue: { user: of(null) } },
         { provide: ColorManagementService, useValue: { setColorFromUrl: vi.fn(), applyDefaultColor: vi.fn() } },
         { provide: MatDialog, useValue: { open: vi.fn() } },

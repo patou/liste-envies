@@ -103,9 +103,34 @@ public final class PushService {
         });
     }
 
+    /**
+     * Lien absolu ouvert au clic sur la notification : la liste concernée, avec l'envie en paramètre
+     * quand elle existe encore (onglet « archivées » pour une envie archivée), la racine de
+     * l'application sinon. FCM exige une URL absolue : elle vient d'APP_BASE_URL, injectée au
+     * déploiement comme pour le récapitulatif e-mail ; sans elle, le clic garde le comportement
+     * précédent (accueil via le service worker).
+     */
+    public static String lien(Notification n, String baseUrl) {
+        if (baseUrl == null || baseUrl.isBlank()) {
+            return null;
+        }
+        String base = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
+        if (n == null || n.getListId() == null || n.getListId().isBlank()) {
+            return base;
+        }
+        StringBuilder url = new StringBuilder(base).append("/")
+                .append(java.net.URLEncoder.encode(n.getListId(), java.nio.charset.StandardCharsets.UTF_8).replace("+", "%20"));
+        url.append(n.getType() == NotificationType.ARCHIVE_WISH ? "/archived" : "/toOffer");
+        if (n.getWishId() != null && n.getType() != NotificationType.DELETE_WISH) {
+            url.append("?envie=").append(n.getWishId());
+        }
+        return url.toString();
+    }
+
     // Le service worker ouvre déjà la racine de sa propre origine ; FCM n’accepte pas de lien relatif.
     private static void envoyer(Notification n, PushSender emetteur) {
         EchecsEnvoi echecs = new EchecsEnvoi();
+        String lien = lien(n, System.getenv("APP_BASE_URL"));
         try {
             for (AppUser user : OfyService.ofy().load().type(AppUser.class).ids(n.getUser()).values()) {
                 if (user.getPushTokens() == null || user.getPushTokens().isEmpty()) {
@@ -117,7 +142,7 @@ public final class PushService {
                 List<String> gardes = new ArrayList<>(user.getPushTokens());
                 for (String token : user.getPushTokens()) {
                     try {
-                        if (!emetteur.send(token, titre(n), texte(n), null)) {
+                        if (!emetteur.send(token, titre(n), texte(n), lien)) {
                             gardes.remove(token);
                         }
                     } catch (Exception e) {

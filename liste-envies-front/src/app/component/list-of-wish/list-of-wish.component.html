@@ -3,9 +3,11 @@
     <app-wish-card
       class="wish-grid-item"
       appRevealOnScroll
+      [attr.data-wish-id]="wishItem.id"
       [wishItem]="wishItem"
       [readOnly]="demo() || readOnly()"
       [emojiSurPhoto]="!readOnly()"
+      [ouvrirCommentaires]="envieAOuvrir() === wishItem.id"
     />
   }
 </div>

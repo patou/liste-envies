@@ -13,6 +13,8 @@ import { WishListApiService } from "../../service/wish-list-api.service";
 import { UserStore } from "../../state/app/user.store";
 import { WishService } from "../../state/wishes/wish.service";
 import { WishStore } from "../../state/wishes/wish.store";
+import { By } from "@angular/platform-browser";
+import { WishCardComponent } from "../wish-card/wish-card.component";
 import { ListOfWishComponent } from "./list-of-wish.component";
 
 describe("ListOfWishComponent + WishCard (rendu des envies et actions, API simulée)", () => {
@@ -70,6 +72,25 @@ describe("ListOfWishComponent + WishCard (rendu des envies et actions, API simul
     expect(text).toContain("Vélo bleu");
     expect(text).toContain("Casque");
     expect(text).not.toContain("Archive");
+  });
+
+  it("l'envie ciblée (lien de notification) est défilée à l'écran et ses commentaires ouverts", async () => {
+    const scroll = vi.fn();
+    (Element.prototype as any).scrollIntoView = scroll;
+    await render({ displayName: "Moi", email: "m@x.fr" });
+    fixture.componentRef.setInput("envieAOuvrir", 2);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const carte = el().querySelector('[data-wish-id="2"]') as HTMLElement;
+    expect(carte).toBeTruthy();
+    expect(scroll).toHaveBeenCalled();
+    const carte2 = fixture.debugElement.queryAll(By.directive(WishCardComponent))
+      .find((d: any) => d.componentInstance.wishItem().id === 2)!.componentInstance;
+    expect(carte2.commentExpanded).toBe(true);
+    const carte1 = fixture.debugElement.queryAll(By.directive(WishCardComponent))
+      .find((d: any) => d.componentInstance.wishItem().id === 1)!.componentInstance;
+    expect(carte1.commentExpanded).toBe(false);
   });
 
   it("clic sur « je souhaite l'offrir » (connecté) : appel PUT give puis carte mise à jour", async () => {

@@ -38,8 +38,7 @@ public class PushServiceTest extends BaseDatastoreTest {
 
         @Override
         public boolean send(String token, String title, String body, String link) {
-            envois.add(new String[]{token, title, body});
-            assertThat(link).isNull();
+            envois.add(new String[]{token, title, body, link});
             if (refus.contains(token)) throw new IllegalStateException("Refus simulé");
             return !perimes.contains(token);
         }
@@ -97,6 +96,35 @@ public class PushServiceTest extends BaseDatastoreTest {
         PushService.notifier(notif(NotificationType.ADD_WISH, "Lampe LED", "camille@x.fr", "noa@x.fr")).join();
         assertThat(fake.envois).hasSize(1);
         assertThat(fake.envois.get(0)[0]).isEqualTo("tok-camille");
+    }
+
+    @Test
+    public void lienPointeSurLaListeEtLEnvie() {
+        Notification n = notif(NotificationType.ADD_NOTE, "x", "camille@x.fr");
+        n.setWishId(42L);
+        assertThat(PushService.lien(n, "https://test.example.com/"))
+                .isEqualTo("https://test.example.com/noel/toOffer?envie=42");
+    }
+
+    @Test
+    public void lienSansBaseResteNulEtSansListePointeSurLaRacine() {
+        Notification n = notif(NotificationType.ADD_NOTE, "x", "camille@x.fr");
+        assertThat(PushService.lien(n, null)).isNull();
+        assertThat(PushService.lien(n, " ")).isNull();
+        n.setListId(null);
+        assertThat(PushService.lien(n, "https://test.example.com")).isEqualTo("https://test.example.com");
+    }
+
+    @Test
+    public void lienEnvieArchiveeEtSupprimee() {
+        Notification archivee = notif(NotificationType.ARCHIVE_WISH, "x", "camille@x.fr");
+        archivee.setWishId(7L);
+        assertThat(PushService.lien(archivee, "https://test.example.com"))
+                .isEqualTo("https://test.example.com/noel/archived?envie=7");
+        Notification supprimee = notif(NotificationType.DELETE_WISH, "x", "camille@x.fr");
+        supprimee.setWishId(7L);
+        assertThat(PushService.lien(supprimee, "https://test.example.com"))
+                .isEqualTo("https://test.example.com/noel/toOffer");
     }
 
     @Test
