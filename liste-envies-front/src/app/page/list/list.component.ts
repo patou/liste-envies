@@ -7,6 +7,7 @@ import {
   input,
   model,
   inject,
+  signal,
   untracked
 } from "@angular/core";
 
@@ -153,8 +154,17 @@ export class ListComponent implements OnInit {
 
   public headerOpened: boolean;
 
+  /** Envie ciblée par un lien de notification (?envie=), défilée à l'écran dans la liste. */
+  readonly envieAOuvrir = signal<number | null>(null);
+
   ngOnInit() {
     this.userAuth = this.auth.user;
+
+    this.route.queryParamMap.pipe(untilDestroyed(this)).subscribe(q => {
+      const envie = q.get("envie");
+      const id = envie ? parseInt(envie, 10) : null;
+      this.envieAOuvrir.set(id !== null && !isNaN(id) ? id : null);
+    });
 
     if (this.demo()) {
       this.loading$ = this.demoWishQuery.selectLoading();

@@ -21,6 +21,8 @@ export interface Notification {
   actionUserName: string;
   /** État de lecture confirmé par le serveur. Absent = déjà lue. */
   unread?: boolean;
+  /** Envie concernée (commentaire, ajout, modification, offre) : cible du lien de la notification. */
+  wishId?: number;
 }
 
 /**

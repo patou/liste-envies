@@ -3,7 +3,7 @@ import { provideHttpClient } from "@angular/common/http";
 import { HttpTestingController, provideHttpClientTesting } from "@angular/common/http/testing";
 import { TestBed } from "@angular/core/testing";
 import { NoopAnimationsModule } from "@angular/platform-browser/animations";
-import { ActivatedRoute, provideRouter, Router } from "@angular/router";
+import { ActivatedRoute, convertToParamMap, provideRouter, Router } from "@angular/router";
 import { akitaConfig } from "@datorama/akita";
 import { BehaviorSubject, of } from "rxjs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -63,7 +63,7 @@ describe("AddUpdateListComponent : rendu réel du formulaire (API simulée, aucu
         WishListApiService,
         UserAPIService,
         LatinizePipe,
-        { provide: ActivatedRoute, useValue: { queryParams, snapshot: { params: {}, url: [] } } },
+        { provide: ActivatedRoute, useValue: { queryParams, queryParamMap: of(convertToParamMap({})), snapshot: { params: {}, url: [] } } },
         { provide: AuthService, useValue: { user: of(null) } }, // doublure (auth réelle testée ailleurs)
         { provide: ColorManagementService, useValue: { setColorFromUrl: vi.fn(), applyDefaultColor: vi.fn() } }, // doublure (global tinycolor)
         { provide: MatDialog, useValue: { open: vi.fn() } },

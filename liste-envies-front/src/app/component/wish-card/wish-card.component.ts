@@ -164,6 +164,9 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   public readonly wishItem = input<WishItem>(undefined);
 
   readonly readOnly = input<boolean>(undefined);
+
+  /** Ouvre le panneau des commentaires (lien de notification qui cible cette envie). */
+  readonly ouvrirCommentaires = input(false);
   readonly emojiSurPhoto = input(true);
 
   /** Emoji de la tuile des envies sans photo : choix manuel, sinon dictionnaire, sinon données emojibase. */
@@ -186,6 +189,13 @@ export class WishCardComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   constructor() {
+    // Lien de notification qui cible cette envie : le panneau des commentaires s'ouvre.
+    effect(() => {
+      if (this.ouvrirCommentaires()) {
+        this.commentExpanded = true;
+        this.cdr.markForCheck();
+      }
+    });
     effect(onCleanup => {
       const envie = this.wishItem();
       // L'emoji est affiché au début du titre de toutes les cartes : le complément emojibase sert donc aussi aux cartes avec photo.

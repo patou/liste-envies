@@ -2,7 +2,7 @@ import "../../testing/dom-polyfills";
 import { TestBed } from "@angular/core/testing";
 import { MatDialog } from "@angular/material/dialog";
 import { MatSnackBar } from "@angular/material/snack-bar";
-import { ActivatedRoute, Router } from "@angular/router";
+import { ActivatedRoute, Router, convertToParamMap } from "@angular/router";
 import { BehaviorSubject, of, throwError } from "rxjs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthService } from "../../service/auth.service";
@@ -25,8 +25,12 @@ describe("ListComponent (page d'une liste : logique)", () => {
   const snack = { open: vi.fn() };
   const router = { navigate: vi.fn() };
   const dialog = { open: vi.fn() };
-  const notifications = { markListSeen: vi.fn(), chargement: () => of(false) };
-  const route = { snapshot: { url: ["noel", "toOffer"], params: { listId: "noel" } }, params: of({ listId: "noel" }) };
+  const notifications = { markListSeen: vi.fn() };
+  const route = {
+    snapshot: { url: ["noel", "toOffer"], params: { listId: "noel" } },
+    params: of({ listId: "noel" }),
+    queryParamMap: of(convertToParamMap({}))
+  };
   let cmp: ListComponent;
   let store: WishStore;
 

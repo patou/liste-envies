@@ -205,7 +205,7 @@
   }
   @if (!(loading$ | async)) {
     <div>
-      <app-list-of-wish [demo]="demo()" [readOnly]="list()?.demo === true" class="col-12" />
+      <app-list-of-wish [demo]="demo()" [readOnly]="list()?.demo === true" [envieAOuvrir]="envieAOuvrir()" class="col-12" />
     </div>
   } @else {
     <div class="layout-column center-center">
