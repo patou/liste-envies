@@ -39,10 +39,14 @@ export async function creerListe(page: Page, titre: string, partage?: string) {
   await page.goto("/addList");
   await page.getByLabel("Titre").fill(titre);
   await page.getByRole("button", { name: "Suivant" }).click();
+  // Attendre la fin de la transition d'étape avant la suite : sur runner lent,
+  // le clic « Suivant » suivant peut ne jamais devenir « stable » (actionability).
+  await expect(page.getByRole("tab", { name: "Partager la liste à :" })).toHaveAttribute("aria-selected", "true");
   if (partage) {
     await page.getByRole("radio", { name: partage }).check();
   }
   await page.getByRole("button", { name: "Suivant" }).click();
+  await expect(page.getByRole("tab", { name: "Options de la liste" })).toHaveAttribute("aria-selected", "true");
   const creation = page.waitForResponse(
     r => r.request().method() === "POST" && r.url().endsWith("/api/list/" + nom)
   );
@@ -56,7 +60,11 @@ export async function ajouterEnvie(page: Page, titre: string, prix: string) {
   await page.locator("button[mat-fab]").click();
   const edition = page.getByRole("dialog");
   await edition.getByLabel("Titre").fill(titre);
+  // Sur runner lent, le focus peut être volé juste après l'ouverture du dialogue :
+  // la saisie arrive alors dans un autre champ. Vérifier la valeur avant d'enregistrer.
+  await expect(edition.getByLabel("Titre")).toHaveValue(titre);
   await edition.getByLabel("Prix").fill(prix);
+  await expect(edition.getByLabel("Prix")).toHaveValue(prix);
   const enregistre = page.waitForResponse(
     r => r.request().method() === "POST" && /\/api\/wishes\//.test(r.url())
   );
