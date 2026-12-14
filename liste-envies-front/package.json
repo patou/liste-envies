@@ -37,9 +37,9 @@
     "@angular/platform-browser": "^22.3.0",
     "@angular/platform-browser-dynamic": "^22.3.0",
     "@angular/router": "^22.3.0",
-    "@datorama/akita": "8.0.1",
-    "@datorama/akita-ng-forms-manager": "5.0.2",
+    "@datorama/akita": "npm:@akita-to-ngrx-signals/core@9.0.0-beta.3",
     "@ngneat/until-destroy": "^10.0.0",
+    "@ngrx/signals": "22.0.1",
     "akita-filters-plugin": "7.0.2",
     "core-js": "^3.38.1",
     "emojibase-data": "^18.0.0",
@@ -77,7 +77,6 @@
     "@playwright/test": "^1.65.2",
     "@schuchard/prettier": "5.1.0",
     "@types/node": "25.1.0",
-    "akita-schematics": "2.0.1",
     "husky": "9.1.7",
     "istanbul-lib-instrument": "^6.0.3",
     "jsdom": "^31.0.1",
@@ -93,5 +92,8 @@
     "*.{js,json,css,md,ts,html,component.html}": [
       "prettier --write"
     ]
+  },
+  "resolutions": {
+    "**/@datorama/akita": "npm:@akita-to-ngrx-signals/core@9.0.0-beta.3"
   }
 }

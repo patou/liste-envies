@@ -149,14 +149,21 @@ describe("ReceivedComponent (cadeaux reçus)", () => {
 
 describe("ConnectComponent", () => {
   it("redirige vers l'accueil dès qu'un utilisateur est connecté", () => {
-    const store: any = TestBed.inject(UserStore);
-    const c = setup(ConnectComponent, [
-      { provide: Auth, useValue: {} },
-      { provide: UserQuery, useValue: TestBed.runInInjectionContext(() => new UserQuery()) }
-    ]);
+    const c = setup(ConnectComponent, [{ provide: Auth, useValue: {} }]);
+    // Le composant et le test doivent utiliser le store du même injecteur actif.
+    const store = TestBed.inject(UserStore);
     c.ngOnInit();
     expect(router.navigateByUrl).not.toHaveBeenCalled();
-    store.update({ user: { email: "a@b.fr" } });
+    store.update({
+      user: {
+        uid: "u1",
+        email: "camille@example.test",
+        displayName: "Camille",
+        phoneNumber: null,
+        photoURL: null,
+        providerId: "password"
+      }
+    });
     expect(router.navigateByUrl).toHaveBeenCalledWith("/");
   });
 
