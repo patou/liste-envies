@@ -12,7 +12,9 @@ test("ajouter une envie avec prix, lien et description riche, puis la modifier",
   await page.locator("button[mat-fab]").click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Titre").fill(titre);
+  await expect(dialog.getByLabel("Titre")).toHaveValue(titre);
   await dialog.getByLabel("Prix").fill("49.99");
+  await expect(dialog.getByLabel("Prix")).toHaveValue("49.99");
 
   // Description riche : du texte puis une partie en gras (Ctrl+B)
   const editeur = dialog.locator(".ql-editor").first();
@@ -52,7 +54,9 @@ test("ajouter une envie avec prix, lien et description riche, puis la modifier",
   const edition = page.getByRole("dialog");
   await expect(edition.getByLabel("Titre")).toHaveValue(titre);
   await edition.getByLabel("Titre").fill(nouveau);
+  await expect(edition.getByLabel("Titre")).toHaveValue(nouveau);
   await edition.getByLabel("Prix").fill("59");
+  await expect(edition.getByLabel("Prix")).toHaveValue("59");
   const maj = page.waitForResponse(r => r.request().method() !== "GET" && r.url().includes("/api/wishes/"));
   await edition.getByRole("button", { name: "Modifier", exact: true }).click();
   expect((await maj).ok()).toBeTruthy();

@@ -86,6 +86,12 @@ public class AppUserRestService {
     }
 
 
+    @POST
+    @Path("/{email}/notifications/read-ids")
+    public List<String> markNotificationIdsSeen(List<String> ids) {
+        return NotificationsService.markIdsSeen(ServletUtils.getUserConnected(), ids);
+    }
+
     @GET
     @Path("/{email}/notifications/preferences")
     public fr.desaintsteban.liste.envies.dto.NotificationPreferencesDto getNotificationPreferences(@PathParam("email") String email) {

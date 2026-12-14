@@ -278,55 +278,33 @@ public class DigestServiceTest extends BaseDatastoreTest {
     }
 
     @Test
-    public void envoyerMaintenantEnvoieLesDernieresNotificationsLuesOuNonSansToucherAuPlanning() throws Exception {
+    public void envoyerMaintenantEnvoieUniquementLesNonLuesEtEviteUnDoublon() throws Exception {
         AppUser u = user("camille@x.fr", "Camille");
+        notif(NotificationType.ADD_WISH, "Alerte déjà lue", ago(4), "camille@x.fr");
+        NotificationsService.markSeen(u, ago(3));
         notif(NotificationType.ADD_WISH, "Lampe LED", ago(2), "camille@x.fr");
         FakeSender sender = new FakeSender();
         DigestService.Digest d = DigestService.sendNow(u, new Date(), sender, BASE, SECRET);
-        assertThat(d.apercu).isTrue();
-        assertThat(d.exemple).isFalse();
         assertThat(d.count).isEqualTo(1);
-        assertThat(d.subject).startsWith("[Aperçu de test]");
+        assertThat(d.text).contains("Lampe LED").doesNotContain("Alerte déjà lue");
         assertThat(sender.sent).hasSize(1);
-        assertThat(sender.sent.get(0)[0]).isEqualTo("camille@x.fr");
         assertThat(sender.headers.get(0)).containsKey("List-Unsubscribe-Post");
-        // ni lastDigestSent ni curseur touchés : le récap planifié renverra le même contenu
-        assertThat(AppUserService.get("camille@x.fr").getLastDigestSent()).isNull();
-        assertThat(DigestService.runAll(new Date(), sender, BASE, SECRET).sent).isEqualTo(1);
+        assertThat(AppUserService.get("camille@x.fr").getLastDigestSent()).isNotNull();
+        assertThat(NotificationsService.listWithReadState(u)).filteredOn(n -> n.isUnread()).hasSize(1);
+        assertThat(DigestService.runAll(new Date(), sender, BASE, SECRET).sent).isZero();
+        assertThat(sender.sent).hasSize(1);
     }
 
     @Test
-    public void envoyerMaintenantInclutLesNotificationsDejaLuesEtSePlafonneADix() throws Exception {
-        AppUser u = user("camille@x.fr", "Camille");
-        for (int i = 0; i < 12; i++) {
-            notif(NotificationType.ADD_WISH, "Envie " + i, ago(i + 1), "camille@x.fr");
-        }
-        // tout est lu : le récap planifié n'enverrait rien, le bouton montre quand même les 10 dernières
-        NotificationsService.markSeen(AppUserService.get("camille@x.fr"), new Date());
-        FakeSender sender = new FakeSender();
-        DigestService.Digest d = DigestService.sendNow(AppUserService.get("camille@x.fr"), new Date(), sender, BASE, SECRET);
-        assertThat(d.count).isEqualTo(10);
-        assertThat(d.exemple).isFalse();
-        assertThat(d.html).contains("Aperçu de test").contains("Envie 0").doesNotContain("Envie 11");
-        assertThat(sender.sent).hasSize(1);
-        assertThat(AppUserService.get("camille@x.fr").getLastDigestSent()).isNull();
-        assertThat(DigestService.runAll(new Date(), sender, BASE, SECRET).sent).isEqualTo(0);
-        assertThat(sender.sent).hasSize(1); // l'aperçu seulement
-    }
-
-    @Test
-    public void envoyerMaintenantSansAucuneNotificationEnvoieDesExemplesMarques() throws Exception {
+    public void envoyerMaintenantSansNonLueEligibleNeFaitAucunAppel() throws Exception {
         AppUser u = user("camille@x.fr", "Camille");
         FakeSender sender = new FakeSender();
-        DigestService.Digest d = DigestService.sendNow(u, new Date(), sender, BASE, SECRET);
-        assertThat(d.exemple).isTrue();
-        assertThat(d.count).isEqualTo(3);
-        assertThat(d.subject).startsWith("[Aperçu de test : EXEMPLES fictifs]");
-        assertThat(d.html).contains("EXEMPLES fictifs").contains("(EXEMPLE)");
-        assertThat(d.text).contains("(EXEMPLE)");
-        assertThat(sender.sent).hasSize(1);
-        // rien n'est enregistré : aucune notification créée, planning intact
-        assertThat(NotificationsService.list(AppUserService.get("camille@x.fr"))).isEmpty();
+        assertThat(DigestService.sendNow(u, new Date(), sender, BASE, SECRET)).isNull();
+        notif(NotificationType.ADD_WISH, "Déjà lue", ago(2), "camille@x.fr");
+        NotificationsService.markSeen(u, new Date());
+        assertThat(DigestService.sendNow(u, new Date(), sender, BASE, SECRET)).isNull();
+        assertThat(DigestService.runAll(new Date(), sender, BASE, SECRET).sent).isZero();
+        assertThat(sender.sent).isEmpty();
         assertThat(AppUserService.get("camille@x.fr").getLastDigestSent()).isNull();
     }
 

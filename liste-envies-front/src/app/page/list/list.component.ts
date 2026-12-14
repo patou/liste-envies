@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   OnInit,
+  HostListener,
   effect,
   input,
   model,
@@ -11,7 +12,7 @@ import {
 } from "@angular/core";
 
 import { WishListApiService } from "../../service/wish-list-api.service";
-import { Observable } from "rxjs";
+import { combineLatest, Observable } from "rxjs";
 import { WishList } from "../../models/WishList";
 import { WishItem } from "../../models/WishItem";
 import {
@@ -28,6 +29,7 @@ import { MatSnackBar } from "@angular/material/snack-bar";
 import { WishQuery } from "../../state/wishes/wish.query";
 import {
   distinct,
+  distinctUntilChanged,
   distinctUntilKeyChanged,
   map,
   skip,
@@ -189,19 +191,30 @@ export class ListComponent implements OnInit {
 
     this.loading$ = this.wishQuery.selectLoading();
 
-    // Consulter une liste marque lues ses notifications (pas celles des autres listes).
-    this.route.params.pipe(untilDestroyed(this)).subscribe(params => {
-      const listId = params["listId"];
-      if (listId && !this.list()?.demo) {
-        this.notificationsService.markListSeen(listId);
-      }
-    });
+    combineLatest([this.route.params, this.whishList$, this.loading$, this.notificationsService.chargement()]).pipe(
+      map(([params, liste, loading, notificationsLoading]) => !loading && !notificationsLoading && liste?.name === params["listId"] ? liste.name : undefined),
+      distinctUntilChanged(),
+      untilDestroyed(this)
+    ).subscribe(listId => { this.listeChargee = listId; this.lireListeVisible(); });
 
     this.userAuth.pipe(skip(1), untilDestroyed(this)).subscribe(value => {
       if (value) {
         this.refreshList();
       }
     });
+  }
+
+  private listeChargee?: string;
+  private lectureListe?: string;
+
+  @HostListener("document:visibilitychange")
+  lireListeVisible() {
+    // Onglet masqué : la prochaine visibilité refera une lecture (notifications arrivées entre-temps).
+    if (!this.listeChargee || document.visibilityState !== "visible") { this.lectureListe = undefined; return; }
+    if (this.lectureListe !== this.listeChargee) {
+      this.lectureListe = this.listeChargee;
+      this.notificationsService.markListSeen(this.listeChargee);
+    }
   }
 
   public refreshList() {

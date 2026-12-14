@@ -4,7 +4,7 @@ import type { UserInfo } from "firebase/auth";
 import { UserAPIService } from "../../service/user-api.service";
 import { UserQuery } from "./user.query";
 import { EMPTY, timer, Observable } from "rxjs";
-import { concatMap } from "rxjs/operators";
+import { catchError, concatMap } from "rxjs/operators";
 import { Subscription } from "rxjs";
 import { NotificationsService } from "./notifications.service";
 import { Notification } from "./notification.model";
@@ -25,6 +25,8 @@ export class UserService {
   private pollingNotificationsSubscription$: Subscription;
 
   async login(user: UserInfo, token) {
+    if (this.userQuery.getValue()?.user?.email !== user.email) this.notificationService.reset();
+    this.pollingNotificationsSubscription$?.unsubscribe();
     const updateUser = this.userStore.update({ user, token });
     await this.pollingNotifications();
     setTimeout(() => this.myWishService.loadAll(), 2000);
@@ -32,6 +34,8 @@ export class UserService {
   }
 
   logout() {
+    this.notificationService.terminerSession();
+    this.notificationService.reset();
     resetStores();
     this.userStore.update(createInitialState());
     if (this.pollingNotificationsSubscription$) {
@@ -45,7 +49,8 @@ export class UserService {
       const snapshot = this.userQuery.getValue();
 
       if (snapshot && snapshot.user && snapshot.user.email) {
-        return this.api.notifications(snapshot.user.email);
+        if (document.visibilityState === "visible") this.notificationService.reprendreSession();
+        return this.api.notifications(snapshot.user.email).pipe(catchError(() => EMPTY));
       }
     }
     return EMPTY;
@@ -63,6 +68,7 @@ export class UserService {
         this.pollingNotifications$.subscribe(
           (notifications: Notification[]) => {
             if (isFirst) {
+              isFirst = false;
               resolve();
             }
             this.notificationService.add(notifications);

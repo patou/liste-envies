@@ -28,17 +28,16 @@ import java.util.logging.Logger;
 public class DigestRestService {
     private static final Logger LOGGER = Logger.getLogger(DigestRestService.class.getName());
 
-    /**
-     * Bouton « Envoyer l'e-mail maintenant » de la rubrique notifications : envoie toujours un aperçu de test (10
-     * dernières notifications, lues ou non, ou exemples fictifs marqués s'il n'y en a aucune) au
-     * seul utilisateur connecté (authentification requise), pour tester l'envoi et voir le rendu. Ne change ni
-     * l'état lu/non lu ni la planification du récapitulatif, et ignore le mode test DIGEST_TEST_RECIPIENTS.
-     */
+    /** Envoie le récapitulatif réel à la demande, uniquement au compte connecté. */
     @POST
     @Path("/envoyer-maintenant")
     @Produces(MediaType.APPLICATION_JSON)
     public Response envoyerMaintenant() {
         AppUser user = ServletUtils.getUserConnected();
+        var allowed = DigestService.testRecipients(System.getenv("DIGEST_TEST_RECIPIENTS"));
+        if (allowed != null && !allowed.contains(user.getEmail().trim().toLowerCase(java.util.Locale.ROOT))) {
+            return Response.ok(Map.of("envoye", false, "message", "L'envoi de récapitulatifs est limité sur cet environnement de test.")).build();
+        }
         MailSender sender = MailSenders.fromEnv(System::getenv);
         String secret = System.getenv("DIGEST_SECRET");
         String baseUrl = System.getenv("APP_BASE_URL");
@@ -50,9 +49,10 @@ public class DigestRestService {
         try {
             String base = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
             DigestService.Digest digest = DigestService.sendNow(user, new Date(), sender, base, secret);
-            return Response.ok(Map.of("envoye", true, "message", digest.exemple
-                    ? "Aucune notification pour l'instant : e-mail d'aperçu envoyé à " + user.getEmail() + " avec des exemples fictifs (lu/non lu et planification inchangés)."
-                    : "Aperçu envoyé à " + user.getEmail() + " : vos " + digest.count + " dernières notifications, lues ou non (lu/non lu et planification inchangés).")).build();
+            if (digest == null) {
+                return Response.ok(Map.of("envoye", false, "message", "Aucune notification non lue à envoyer.")).build();
+            }
+            return Response.ok(Map.of("envoye", true, "message", "Récapitulatif envoyé.")).build();
         } catch (Exception e) {
             LOGGER.log(Level.WARNING, "Récapitulatif de test non envoyé", e);
             return Response.serverError().entity(Map.of("envoye", false, "message", "Envoi impossible pour le moment. Réessayez plus tard.")).build();
