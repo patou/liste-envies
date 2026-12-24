@@ -40,7 +40,7 @@ jobs:
           if [ "$count" == "0" ]; then
             echo "version=8.1.0" >> "$GITHUB_OUTPUT"
           fi
-      - uses: release-drafter/release-drafter@v7
+      - uses: release-drafter/release-drafter@v8
         with:
           config-name: release-drafter.yml
           version: ${{ steps.first.outputs.version }}
